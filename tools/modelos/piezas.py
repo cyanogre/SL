@@ -31,6 +31,9 @@ def placa(p, pts, z0, z1, hueso, name='placa', faces=200, r=.004, views='b', cai
 def solido(p, f=None, s_=None, b=None, hueso='spine_03', caras=700, fondo=None, campo=None, name='solido', suave=1.4, prof=None, espejo=False, **k):
     """Volumen que respeta tres contornos dibujados (capucha, pañuelo, bolsas)."""
     from cabello import Vistas, Volumen
+    if name == 'cuello' and f and b:  # las solapas bajan más por delante que por la nuca: la silueta de espalda no debe cortarlas
+        F, m = max(v for _, v in f), max(v for _, v in b); i = next((i for i in range(len(b)) if b[i][1] == m == b[(i + 1) % len(b)][1]), None)
+        if i is not None and F > m: b = b[:i + 1] + [(b[i][0], F + 2), (b[(i + 1) % len(b)][0], F + 2)] + b[i + 1:]
     o = []
     for m in ((1, -1) if espejo else (1,)):
         q = {a: c for a, c in (('f', f), ('s_', s_), ('b', b)) if c}; q = {a: [(u * (m if a != 's_' else 1), v) for u, v in c] for a, c in q.items()}; H = max(v for c in q.values() for _, v in c) + 14
