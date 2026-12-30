@@ -3,7 +3,7 @@ import glob, os, re, urllib.parse, urllib.request
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = ''.join(open(f, encoding='utf8').read() for f in glob.glob(root + '/js/*.js') + [root + '/index.html'])
 cjk = ''.join(sorted(set(re.findall(r'[\u3040-\u30ff\u4e00-\u9fff]', src))))
-latin = ''.join(map(chr, range(32, 127))) + ''.join(map(chr, range(0xA1, 0x100))) + 'ŌōŪū‘’“”–—…€•¥×★·'
+latin = ''.join(map(chr, range(32, 127))) + ''.join(map(chr, range(0xA1, 0x100))) + 'ŌōŪū‘’“”–—…€•¥×★·←↓→«»'
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA)).read()
 for name, fam, text in [('dotgothic16-subset', 'DotGothic16', latin + cjk)]:

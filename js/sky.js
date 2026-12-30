@@ -27,16 +27,16 @@ export class Sky {
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 1.5);
     const s = this.sun.shadow; this.sun.castShadow = quality > 0; s.mapSize.setScalar(quality > 1 ? 2048 : 1024); this.R = 46; Object.assign(s.camera, { left: -this.R, right: this.R, top: this.R, bottom: -this.R, near: 1, far: 260 }); s.bias = -0.0006; s.normalBias = 0.05; s.radius = 2.2;
     scene.add(this.sun, this.sun.target, this.hemi); scene.fog = new THREE.Fog(0xffffff, 60, 560);
-    this.u = { top: { value: this.now.top }, mid: { value: this.now.mid }, hor: { value: this.now.hor }, sunc: { value: this.now.sun }, sunDir: { value: this.sunDir }, moonDir: { value: new THREE.Vector3() }, night: { value: 0 }, rain: { value: 0 }, uTime: shared.uTime };
+    this.u = { top: { value: this.now.top }, mid: { value: this.now.mid }, hor: { value: this.now.hor }, sunc: { value: this.now.sun }, sunDir: { value: this.sunDir }, moonDir: { value: new THREE.Vector3() }, night: { value: 0 }, rain: { value: 0 }, luna: { value: 0 }, uTime: shared.uTime };
     this.dome = new THREE.Mesh(new THREE.SphereGeometry(1300, 32, 20), new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.u,
       vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `varying vec3 d; uniform vec3 top,mid,hor,sunc,sunDir,moonDir; uniform float night,rain,uTime;
+      fragmentShader: `varying vec3 d; uniform vec3 top,mid,hor,sunc,sunDir,moonDir; uniform float night,rain,luna,uTime;
       float h3(vec3 p){ return fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5); }
       void main(){ vec3 n=normalize(d); float y=max(n.y,0.); vec3 c=mix(hor,mid,smoothstep(0.,.22,y)); c=mix(c,top,smoothstep(.12,.75,y));
         float s=max(dot(n,sunDir),0.); float day=1.-night;
         c+=sunc*(pow(s,8.)*.16+pow(s,60.)*.25)*day*(1.-rain); c=mix(c,vec3(1.,.98,.9),smoothstep(.9991,.9994,s)*day*(1.-rain)*step(-.02,sunDir.y));
-        float m=dot(n,moonDir), m2=dot(n,normalize(moonDir+vec3(.018,.008,0.))); c=mix(c,vec3(1.,.97,.85),smoothstep(.9992,.9994,m)*(1.-smoothstep(.9991,.9994,m2)*.86)*night*(1.-rain)); c+=vec3(.5,.6,.9)*pow(max(m,0.),180.)*.35*night*(1.-rain);
+        float m=dot(n,moonDir), m2=dot(n,normalize(moonDir+vec3(.018,.008,0.))); c=mix(c,vec3(1.,.97,.85),smoothstep(mix(.9992,.9952,luna),mix(.9994,.9955,luna),m)*(1.-smoothstep(.9991,.9994,m2)*.86*(1.-luna))*mix(1.,.86+.14*smoothstep(.35,.5,h3(floor(n*46.))),luna)*night*(1.-rain)); c+=vec3(.5,.6,.9)*pow(max(m,0.),180.)*.35*night*(1.-rain);
         vec3 g=floor(n*170.); float st=h3(g); float tw=.6+.4*sin(uTime*2.+st*90.); vec3 f=fract(n*170.)-.5; c+=vec3(1.,.97,.9)*step(.9925,st)*smoothstep(.42,.05,length(f))*tw*night*smoothstep(.05,.3,y)*(1.-rain);
         float mw=smoothstep(.35,0.,abs(dot(n,normalize(vec3(.6,.35,.7)))))*night*(1.-rain); c+=vec3(.16,.17,.28)*mw*.35;
         gl_FragColor=vec4(c,1.);
@@ -62,7 +62,7 @@ export class Sky {
   }
   water() {
     const mk = (level) => new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, uniforms: { ...shared, sunDir: { value: this.sunDir }, sunc: { value: this.now.sun }, skyc: { value: this.now.mid }, hor: { value: this.now.hor }, fogC: { value: this.scene.fog.color }, night: this.u.night, rain: this.u.rain, lv: { value: level }, light: { value: 1 } },
+      transparent: true, depthWrite: true, uniforms: { ...shared, sunDir: { value: this.sunDir }, sunc: { value: this.now.sun }, skyc: { value: this.now.mid }, hor: { value: this.now.hor }, fogC: { value: this.scene.fog.color }, night: this.u.night, rain: this.u.rain, lv: { value: level }, light: { value: 1 } },
       vertexShader: 'varying vec3 w; void main(){ vec4 p=modelMatrix*vec4(position,1.); w=p.xyz; gl_Position=projectionMatrix*viewMatrix*p; }',
       fragmentShader: `varying vec3 w; uniform vec3 sunDir,sunc,skyc,hor,fogC; uniform float uTime,night,rain,lv,light; ${GROUND_GLSL}
       void main(){ vec2 p=w.xz; float D=length(cameraPosition-w), t=uTime; bool inside=max(abs(p.x),abs(p.y))<${SIZE / 2 - 1}.; float dep=inside?lv-hAt(p):13.; bool pond=lv>1.;

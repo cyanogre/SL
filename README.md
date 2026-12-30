@@ -1,6 +1,8 @@
 # Shiokaze-jima 潮風島
 
-Un verano en una pequeña isla japonesa: senderos, pesca, vecinos con su propia rutina y un festival que lleva doce años esperando. Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil.
+A la isla le falta una hora. Todas las noches, de las tres a las cuatro. Los vecinos lo saben y, cuando se les pregunta, se ponen a barrer.
+
+Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil. Una historia adulta en ocho capítulos, contada en primera persona, con senderos, pesca, un bar de jazz y una radio que encuentra minutos perdidos. Trata el duelo, la separación y el deseo sin escenas explícitas.
 
 ## Jugar
 
@@ -18,16 +20,18 @@ Abre `http://localhost:8080`. También sirve cualquier alojamiento estático, co
 | Mayús | Correr | | M | Mapa |
 | Espacio | Saltar | | Tab | Menú |
 | E | Hablar y usar | | P | Modo foto |
-| Arrastrar ratón | Mirar | | Rueda | Zoom |
+| B | Bicicleta | | Arrastrar ratón | Mirar |
+| Rueda | Zoom | | Flechas | Tocar en el bar |
 
 La partida se guarda sola en el navegador.
 
 ## Qué hay
 
-- Una isla continua con 12 lugares, 9 sellos de senderismo, energía, cuestas, nado y botas que ayudan.
-- 19 especies de peces según zona, hora y lluvia; tres cañas, cebo, récords y una leyenda en el estanque.
-- 12 misiones, con el festival de las linternas como final. Después la isla sigue abierta.
-- 10 vecinos con horarios, amistad, regalos favoritos y conversaciones propias, más seis gatos.
+- Una historia en ocho capítulos con cuaderno, decisiones y dos finales, y trece encargos de los vecinos.
+- La hora que falta: cada noche se puede salir de tres a cuatro con la radio, seguir la señal hasta los minutos perdidos (hay sesenta, cada uno con su frase) y esquivar al sereno. Los minutos guardados mueven el reloj y desbloquean ocho mejoras.
+- Minijuegos: tocar con Tadashi en el bar Cara B, contrarreloj en bicicleta, piedras que rebotan, café de filtro y pesca.
+- Una isla compacta con veintiséis cosas que mirar, ocho discos, nueve sellos, diecinueve especies de peces y una barca para ir de un embarcadero a otro.
+- Diez vecinos con horarios, amistad, regalos favoritos y conversaciones que cambian con cada capítulo, más seis gatos.
 - Ciclo de día y noche, lluvia, onsen, tienda, cocina, omikuji y bancos donde dejar pasar la tarde.
 
 ## Aspecto
@@ -36,7 +40,7 @@ El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: cont
 
 ## Código
 
-`js/main.js` lleva el bucle, el jugador y las misiones; `js/data.js` contiene todos los textos y el contenido; `terrain`, `world`, `plants` y `sky` levantan la isla; `actors` y `npcs`, a sus habitantes. Gráficos, música y sonidos se generan por código.
+`js/main.js` lleva el bucle, el jugador y las misiones; `js/historia.js` contiene la historia y los diálogos, y `js/data.js`, objetos, peces y vecinos; `js/hora.js` es la hora que falta y `js/juegos.js`, los minijuegos; `terrain`, `world`, `lugares`, `plants` y `sky` levantan la isla; `actors` y `npcs`, a sus habitantes. Gráficos, música y sonidos se generan por código.
 
 ### Rehacer los personajes
 
@@ -54,7 +58,7 @@ node tests/misiones.mjs
 node tests/caminos.mjs
 ```
 
-La primera juega las 12 misiones hasta el festival y recupera la partida; la segunda camina desde casa hasta cada lugar. `python3 tools/fonts.py` regenera las fuentes si se añaden caracteres nuevos.
+La primera juega los ocho capítulos con los dos finales y todos los encargos, y recupera la partida; la segunda camina desde casa hasta cada lugar. `python3 tools/fonts.py` regenera las fuentes si se añaden caracteres nuevos.
 
 ## Licencias de terceros
 

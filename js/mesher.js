@@ -70,14 +70,14 @@ export class Mesher {
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);
-      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'sign'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
     }
     return g;
   }
 }
 
 // Atlas de carteles pintados
-const AT = 1024; let actx, ax = 4, ay = 4, ah = 0;
+const AT = 2048; let actx, ax = 4, ay = 4, ah = 0;
 export let signTex;
 export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; }
 export function drawSign(w, h, draw) { // devuelve geometría de plano con UV del atlas

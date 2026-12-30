@@ -2,39 +2,46 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { clamp, lerp, smooth, noise, fbm, distSeg, smax, spline } from './util.js';
 
-export const SIZE = 480, CELLS = 320, N = CELLS + 1, STEP = SIZE / CELLS;
-export const POND = { x: 72, z: -28, r: 17, level: 19.45 };
+export const SIZE = 420, CELLS = 280, N = CELLS + 1, STEP = SIZE / CELLS;
+export const POND = { x: 68, z: -16, r: 17, level: 19.45 };
+// Desplazamiento de cada paraje respecto al plano con que se construyó: así la isla queda recogida alrededor del pueblo
 export const QUAY = { x0: -12, x1: 72, z0: 98, z1: 143 };
 
 // [x, z, radio, altura, difuminado]
 const PADS = {
-  home: [-30, 96, 11, 3.8, 9], shrine: [10, 47, 17, 17, 12], farm: [102, 44, 11, 12.4, 9], pond: [72, -28, 22, 20, 7],
-  light: [168, 6, 14, 15, 8], onsen: [-62, -118, 14, 27, 10], beach: [-142, 68, 19, 1.35, 16], hut: [-126, 57, 6, 1.7, 9], crane: [32, -136, 8, 21, 8],
-  wind: [-116, -28, 7, 25, 9], summit: [-22, -62, 8, 72, 7], bamboo: [-62, 21, 5, 14, 14],
+  home: [-30, 96, 11, 3.8, 9], shrine: [10, 47, 17, 17, 12], farm: [102, 44, 11, 12.4, 9], pond: [68, -16, 22, 20, 7],
+  light: [146, 16, 14, 15, 8], onsen: [-58, -88, 14, 25, 10], beach: [-116, 72, 19, 1.35, 16], hut: [-100, 61, 6, 1.7, 9], crane: [28, -102, 8, 21, 8],
+  wind: [-96, -22, 7, 21, 9], summit: [-20, -46, 8, 62, 7], bamboo: [-62, 21, 5, 13, 14],
+  escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 7, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
 };
 const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
 export const PADDIES = TERRACES;
 
 export const PLACES = {
   puerto: { x: 20, z: 122, name: 'Puerto', k: '港' }, casa: { x: -30, z: 103, name: 'Casa de la abuela', k: '家' },
-  santuario: { x: 10, z: 50, name: 'Santuario Shiokaze', k: '社' }, playa: { x: -136, z: 70, name: 'Playa Shirahama', k: '浜' },
-  bambu: { x: -62, z: 21, name: 'Bosque de bambú', k: '竹' }, estanque: { x: 72, z: -8, name: 'Estanque del Kappa', k: '沼' },
-  faro: { x: 160, z: 8, name: 'Faro de Misaki', k: '灯' }, onsen: { x: -60, z: -110, name: 'Onsen Yukemuri', k: '湯' },
-  grullas: { x: 32, z: -134, name: 'Mirador de las Grullas', k: '鶴' }, viento: { x: -115, z: -27, name: 'Roca del Viento', k: '風' },
-  cima: { x: -22, z: -60, name: 'Monte Tengu', k: '頂' }, granja: { x: 98, z: 54, name: 'Granja de Hana', k: '田' },
+  santuario: { x: 10, z: 50, name: 'Santuario Shiokaze', k: '社' }, playa: { x: -110, z: 74, name: 'Playa Shirahama', k: '浜' },
+  bambu: { x: -62, z: 21, name: 'Bosque de bambú', k: '竹' }, estanque: { x: 68, z: 5, name: 'Estanque del Kappa', k: '沼' },
+  faro: { x: 138, z: 18, name: 'Faro de Misaki', k: '灯' }, onsen: { x: -56, z: -80, name: 'Onsen Yukemuri', k: '湯' },
+  grullas: { x: 28, z: -100, name: 'Mirador de las Grullas', k: '鶴' }, viento: { x: -95, z: -21, name: 'Roca del Viento', k: '風' },
+  cima: { x: -20, z: -44, name: 'Monte Tengu', k: '頂' }, granja: { x: 98, z: 54, name: 'Granja de Hana', k: '田' },
+  escuela: { x: -88, z: 104, name: 'Escuela cerrada', k: '校' }, meteo: { x: 60, z: -78, name: 'Estación meteorológica', k: '測' }, cementerio: { x: -16, z: 60, name: 'Cementerio', k: '墓' },
 };
 
 const TRAIL_DEF = [
   { id: 'calle', w: 2.6, p: [[-62, 106], [-46, 107], [-30, 107], [-8, 111], [20, 112], [62, 111], [84, 106], [100, 95]] },
   { id: 'santuario', w: 2, p: [[10, 112], [10, 100], [10, 89], [10, 64], [10, 50]] },
-  { id: 'cima', w: 1.5, p: [[10, 50], [2, 34], [-12, 22], [-32, 10], [-24, -6], [8, -10], [30, -26], [14, -40], [-14, -34], [-44, -40], [-54, -60], [-42, -82], [-16, -84], [-6, -72], [-22, -62]] },
-  { id: 'bambu', w: 1.5, p: [[-32, 10], [-48, 17], [-62, 21], [-86, 34], [-100, 54], [-112, 68]] },
-  { id: 'playa', w: 1.8, p: [[-62, 106], [-82, 94], [-98, 76], [-112, 68], [-126, 67]] },
-  { id: 'granja', w: 1.7, p: [[100, 95], [106, 76], [98, 56], [92, 34], [92, 14], [78, -3], [56, -6], [30, -26]] },
-  { id: 'faro', w: 1.7, p: [[98, 56], [114, 36], [130, 20], [148, 12], [166, 8]] },
-  { id: 'onsen', w: 1.5, p: [[-54, -60], [-76, -68], [-86, -90], [-72, -108], [-62, -112]] },
-  { id: 'norte', w: 1.5, p: [[-62, -112], [-40, -124], [-8, -126], [18, -128], [32, -134], [54, -116], [76, -86], [98, -56], [100, -30], [98, -8], [92, 14]] },
-  { id: 'viento', w: 1.5, p: [[-86, -90], [-104, -66], [-114, -30], [-108, 2], [-86, 34]] },
+  { id: 'cima', w: 1.5, p: [[10, 50], [2, 34], [-12, 24], [-31, 14], [-24, 0], [6, -3], [28, -14], [15, -27], [-10, -21], [-38, -25], [-47, -44], [-37, -63], [-14, -67], [-4, -56], [-20, -46]] },
+  { id: 'bambu', w: 1.5, p: [[-31, 14], [-46, 18], [-62, 21], [-78, 35], [-86, 52], [-94, 68]] },
+  { id: 'playa', w: 1.8, p: [[-62, 106], [-76, 109], [-88, 108], [-97, 96], [-95, 80], [-94, 68], [-102, 70]] },
+  { id: 'granja', w: 1.7, p: [[100, 95], [106, 76], [98, 56], [91, 36], [89, 20], [75, 9], [53, 6], [28, -14]] },
+  { id: 'faro', w: 1.7, p: [[98, 56], [112, 42], [122, 30], [132, 22], [144, 18]] },
+  { id: 'onsen', w: 1.5, p: [[-47, -44], [-64, -49], [-73, -64], [-66, -78], [-58, -82]] },
+  { id: 'norte', w: 1.5, p: [[-58, -82], [-38, -90], [-8, -92], [14, -94], [28, -100], [46, -90], [58, -74], [78, -56], [96, -36], [99, -14], [95, 4], [89, 20]] },
+  { id: 'huerta', w: 1.5, p: [[20, 112], [31, 92], [42, 76], [44, 62], [52, 46], [53, 28], [53, 6]] },
+  { id: 'cementerio', w: 1.3, p: [[10, 64], [0, 65], [-9, 62], [-16, 61]] },
+  { id: 'viento', w: 1.5, p: [[-73, -64], [-86, -48], [-94, -24], [-83, -12], [-91, 0], [-84, 16], [-78, 35]] },
+  { id: 'barrio', w: 1.6, p: [[-44, 107], [-43.5, 96], [-46, 85], [-42, 76], [-31, 68], [-16, 61]] },
+  { id: 'atajo', w: 1.4, p: [[-42, 76], [-55, 63], [-57, 44], [-62, 21]] },
 ];
 const VIRTUAL = [ // sólo para que los vecinos encuentren camino
   [[20, 112], [20, 126], [20, 142], [20, 156], [20, 170], [20, 183]], [[20, 126], [46, 129], [62, 118]], [[-30, 107], [-30, 102]], [[20, 126], [4, 134]],
@@ -45,28 +52,31 @@ const H = new Float32Array(N * N);
 const SN = 640, SPLAT = new Uint8Array(SN * SN * 4); // R sendero, G arrozal, B hierba, A pavimento
 
 function islandSD(x, z) {
-  const a = Math.atan2(z + 5, x + 5), c = Math.cos(a), s = Math.sin(a);
-  let d = 147 + 26 * (fbm(c * 1.7 + 5, s * 1.7 + 5, 3) - 0.5) + 9 * (noise(c * 7 + 40, s * 7 + 40) - 0.5) - Math.hypot(x + 5, z + 5);
-  d = smax(d, 25 + 5 * noise(x * 0.06, z * 0.06) - distSeg(x, z, 100, 12, 172, 5), 12);
-  d = smax(d, 46 + 6 * noise(x * 0.05, 3) - Math.hypot(x + 118, z - 60), 12);
+  const a = Math.atan2(z - 6, x), c = Math.cos(a), s = Math.sin(a);
+  let d = 121 + 20 * (fbm(c * 1.7 + 5, s * 1.7 + 5, 3) - 0.5) + 8 * (noise(c * 7 + 40, s * 7 + 40) - 0.5) - Math.hypot(x, z - 6);
+  d = smax(d, 25 + 5 * noise(x * 0.06, z * 0.06) - distSeg(x, z, 96, 22, 150, 15), 12);
+  d = smax(d, 46 + 6 * noise(x * 0.05, 3) - Math.hypot(x + 92, z - 64), 12);
+  d = smax(d, 36 + 5 * noise(3, z * 0.05) - Math.hypot(x - 90, z - 88), 12);
+  d = smax(d, 38 - Math.hypot(x + 58, z - 92), 12);
+  d = smax(d, 9.5 - Math.hypot(x - 114, z - 150), 3); // islote
   for (const k of ['crane', 'onsen', 'wind']) { const p = PADS[k]; d = smax(d, p[2] + 9 - Math.hypot(x - p[0], z - p[1]), 8); }
   return d;
 }
 function baseHeight(x, z) {
   const sd = islandSD(x, z);
-  let cliff = smooth(-20, -70, z) * smooth(-150, -90, x + z * -0.2 + 20);
-  cliff = Math.max(cliff, smooth(112, 130, x), smooth(-104, -124, x) * smooth(0, -22, z));
+  let cliff = smooth(-14, -52, z) * smooth(-126, -76, x + z * -0.2 + 16);
+  cliff = Math.max(cliff, smooth(104, 118, x) * smooth(74, 58, z), smooth(-84, -102, x) * smooth(6, -14, z));
   cliff *= 0.6 + 0.4 * noise(x * 0.03 + 9, z * 0.03);
   if (sd < 0) return -Math.min(13, -sd * lerp(0.13, 0.7, cliff) + Math.max(0, -sd - 14) * 0.25) - 0.15;
   let h = lerp(3.4 * smooth(0, 30, sd), 13 * smooth(0, 8, sd), cliff);
   h += 9 * fbm(x * 0.014 + 3, z * 0.014 + 7) * smooth(14, 60, sd);
-  const dm = Math.hypot(x + 22, z + 62), n = fbm(x * 0.022 + 30, z * 0.022 + 11, 4);
-  let m = Math.pow(clamp(1 - dm / (112 + 22 * (n - 0.5))), 1.55) * 60;
+  const dm = Math.hypot(x + 20, z + 46), n = fbm(x * 0.022 + 30, z * 0.022 + 11, 4);
+  let m = Math.pow(clamp(1 - dm / (93 + 18 * (n - 0.5))), 1.5) * 53;
   if (m > 8) { const t = 9, q = m / t, f = q - Math.floor(q); m = lerp(m, (Math.floor(q) + smooth(0.45, 0.95, f)) * t, 0.55 * smooth(8, 20, m)); }
   h += m * (0.86 + 0.28 * n);
   h += 11 * Math.exp(-(((x - 8) ** 2 + (z - 36) ** 2) / 1500));
-  h += 15 * Math.exp(-(((x - 44) ** 2 + (z + 46) ** 2) / 330));
-  h += 7 * Math.exp(-(((x - 90) ** 2 + (z - 10) ** 2) / 1600));
+  h += 15 * Math.exp(-(((x - 40) ** 2 + (z + 34) ** 2) / 330));
+  h += 7 * Math.exp(-(((x - 86) ** 2 + (z - 16) ** 2) / 1300));
   return h;
 }
 const wx = (i) => i * STEP - SIZE / 2;
