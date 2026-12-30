@@ -11,6 +11,8 @@ import { Ui } from './ui.js';
 import { UI, nameOf } from './icons.js';
 import { ITEMS, FISHMAP, NPCS, CHAT, GIFT, QUESTS, QMAP, STAMPS, OMIKUJI, EMA } from './data.js';
 import * as audio from './audio.js';
+import { PixelPass } from './pixel.js';
+import { pixelIcons } from './icons.js';
 import { clamp, lerp, damp, dampAng, angDiff, rng, noise } from './util.js';
 
 const KEY = 'shiokaze-v1', HOUR = 44, $ = (s) => document.querySelector(s), touch = matchMedia('(pointer: coarse)').matches || /[?&]touch/.test(location.search), sfx = audio.sfx;
@@ -22,14 +24,15 @@ class Game {
   constructor() { this.mode = 'load'; this.time = 0; this.rain = 0; this.S = newState('Haru', 0); this.inp = { x: 0, y: 0, run: false, hold: false }; this.cam = { yaw: 0, pitch: 0.24, dist: 6.4, d: 6.4, idle: 9 }; this.talking = null; this.saveT = 0; this.fps = 60; this.slow = 0; }
   async boot() {
     const q = store.get(KEY + '-q'), pq = new URLSearchParams(location.search).get('q'); this.quality = pq != null ? +pq : q ?? (touch ? 0 : 1); document.body.classList.toggle('istouch', touch); const bar = $('#boot i'), tx = $('#boot p');
-    await Promise.race([Promise.all(['400 40px "Yuji Boku"', '700 20px "Zen Maru Gothic"', '500 20px "Zen Maru Gothic"'].map((f) => document.fonts.load(f, '潮風ñ'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
-    this.G = await createScene($('#view'), this.quality, (p, t) => { bar.style.width = p * 100 + '%'; tx.textContent = t; }); const G = this.G; initActors(G.mats); this.scene = G.scene; this.pr = Math.min(devicePixelRatio || 1, [1, 1.5, 2][this.quality]); this.resize(); addEventListener('resize', () => this.resize());
+    await Promise.race([Promise.all(['16px DotGothic16'].map((f) => document.fonts.load(f, '潮風ñ'))), new Promise((r) => setTimeout(r, 4000))]).catch(() => {});
+    await pixelIcons(); this.G = await createScene($('#view'), this.quality, (p, t) => { bar.style.width = p * 100 + '%'; tx.textContent = t; }); const G = this.G; initActors(G.mats); this.scene = G.scene; this.pass = new PixelPass(); this.resize(); addEventListener('resize', () => this.resize());
     this.ui = new Ui(this); this.vil = new Villagers(this); const looks = PLAYER_LOOKS.map((l) => new Person(l)), pr = portraits(G.renderer, [...Object.entries(this.vil.list).map(([k, n]) => [k, n.p]), ...looks.map((p, i) => ['p' + i, p])]); this.ui.por = pr; this.looks = looks;
     this.player = { pos: new THREE.Vector3(20, 2.2, 137), vy: 0, yaw: Math.PI, st: 100, ground: true, speed: 0, safe: [20, 137] }; this.setLook(0); this.amb = new Ambient(G, this.quality); this.fishing = new Fishing(this); this.forageInit(); this.input(); bar.style.width = '100%'; await new Promise((r) => setTimeout(r, 60));
     const s = store.get(KEY); if (s?.v === 1) this.S = { ...newState('Haru', 0), ...s }; Object.assign(audio.vol, this.S.vol); this.vil.reset(); this.sync(); this.toTitle(true); this.last = performance.now(); const loop = (t) => { if (!this.manual) { const dt = Math.min(0.05, (t - this.last) / 1000); this.perf((t - this.last) / 1000); this.last = t; this.step(dt); this.draw(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); addEventListener('pagehide', () => this.save()); document.addEventListener('visibilitychange', () => document.hidden && this.save());
   }
-  perf(r) { if (r > 0.4) return; this.fps = lerp(this.fps, 1 / Math.max(r, 0.004), 0.03); if ((this.pf = (this.pf || 0) + r) > 3) { this.pf = 0; const min = 0.6; if (this.fps < 36 && this.pr > min) { this.pr = Math.max(min, this.pr * 0.82); this.resize(); } else if (this.fps < 26) { this.gd = Math.max(0.25, (this.gd || 1) * 0.7); this.G.plants.grass.setDensity(this.gd); } } }
-  resize() { const w = innerWidth, h = innerHeight, R = this.G.renderer; R.setPixelRatio(this.pr); R.setSize(w, h, false); this.G.camera.aspect = w / h; this.G.camera.fov = w < h ? 62 : 50; this.G.camera.updateProjectionMatrix(); }
+  perf(r) { if (r > 0.4) return; this.fps = lerp(this.fps, 1 / Math.max(r, 0.004), 0.03); if ((this.pf = (this.pf || 0) + r) > 3) { this.pf = 0; if (this.fps < 34) { this.gd = Math.max(0.25, (this.gd || 1) * 0.7); this.G.plants.grass.setDensity(this.gd); } } }
+  resize() { // un píxel de juego = un número entero de píxeles de pantalla
+    const w = innerWidth, h = innerHeight, R = this.G.renderer, dp = devicePixelRatio || 1, k = Math.max(1, Math.round((h * dp) / (w < h ? 400 : 270))), W = Math.ceil((w * dp) / k), H = Math.ceil((h * dp) / k), st = R.domElement.style; R.setPixelRatio(1); R.setSize(W, H, false); this.pass.size(W, H); st.width = (W * k) / dp + 'px'; st.height = (H * k) / dp + 'px'; this.G.camera.aspect = w / h; this.G.camera.fov = w < h ? 62 : 50; this.G.camera.updateProjectionMatrix(); }
   setLook(i) { if (this.player.p) this.scene.remove(this.player.p.root); this.player.p = this.looks[i] || this.looks[0]; this.scene.add(this.player.p.root); }
   setQuality(q) { store.set(KEY + '-q', q); if (this.mode !== 'title') this.save(); location.reload(); }
   // ---------- estado ----------
@@ -201,7 +204,7 @@ class Game {
   soundscape(dt, p, n) {
     if ((this.sT = (this.sT || 0) - dt) > 0) return; const e = 0.2; this.sT = e; let sea = 0; for (const [a, b] of [[10, 0], [-10, 0], [0, 10], [0, -10], [26, 0], [-26, 0], [0, 26], [0, -26]]) if (heightAt(p.x + a, p.z + b) < 0) sea += 0.125; const h = heightAt(p.x, p.z), t = noise(p.x * 0.018 + 50, p.z * 0.018 + 50); const S = this.S, home = S.inv.furin ? clamp(1 - Math.hypot(p.x + 30, p.z - 101) / 22) : 0, F = this.G.world.fall; const hr = this.mode === 'title' ? 17 : S.hour; audio.ambience({ sea: clamp(sea + 0.12), trees: clamp((h - 2) / 6) * (0.5 + t * 0.7), high: clamp((h - 25) / 45), night: n, rain: this.mode === 'title' ? 0 : this.rain, fall: clamp(1 - Math.hypot(p.x - F.x, p.z - F.z) / 45), pondy: clamp(1 - Math.min(Math.hypot(p.x - POND.x, p.z - POND.z), Math.hypot(p.x - 70, p.z - 54)) / 50), chime: home, mode: this.fest ? 'fest' : this.rain > 0.5 ? 'rain' : hr > 16.8 && hr < 19.6 ? 'dusk' : n > 0.6 ? 'night' : 'day' }, e);
   }
-  draw() { this.G.renderer.render(this.scene, this.G.camera); }
+  draw() { this.pass.render(this.G.renderer, this.scene, this.G.camera); }
 }
 const game = (window.game = new Game());
 game.boot().catch((e) => { console.error(e); const p = $('#boot p'); if (p) p.textContent = 'No se ha podido iniciar el 3D. Prueba con un navegador con WebGL 2 activado.'; });

@@ -8,7 +8,7 @@ import { Colliders } from './colliders.js';
 
 export const wait = () => new Promise((r) => setTimeout(r, 16));
 export async function createScene(canvas, quality, progress = () => {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = quality > 0; renderer.shadowMap.type = quality > 1 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.15, 1600);
   progress(0.1, 'Levantando la montaña…'); await wait(); T.buildTerrainData();

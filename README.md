@@ -30,6 +30,10 @@ La partida se guarda sola en el navegador.
 - 10 vecinos con horarios, amistad, regalos favoritos y conversaciones propias, más seis gatos.
 - Ciclo de día y noche, lluvia, onsen, tienda, cocina, omikuji y bancos donde dejar pasar la tarde.
 
+## Aspecto
+
+El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: contornos de un píxel, tramado y una paleta cerrada con sombras que giran al violeta. Los habitantes son animales antropomórficos construidos y animados por código en `js/actors.js`, con poses a doce fotogramas por segundo; sus retratos salen del mismo modelo. Iconos y mapa se pasan a la misma paleta al arrancar.
+
 ## Código
 
 `js/main.js` lleva el bucle, el jugador y las misiones; `js/data.js` contiene todos los textos y el contenido; `terrain`, `world`, `plants` y `sky` levantan la isla; `actors` y `npcs`, a sus habitantes. Gráficos, música y sonidos se generan por código.
@@ -50,4 +54,4 @@ La primera juega las 12 misiones hasta el festival y recupera la partida; la seg
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Yuji Boku y Zen Maru Gothic (SIL Open Font License 1.1, <https://openfontlicense.org>), incluidas como subconjuntos.
+three.js (MIT, `vendor/LICENSE`). DotGothic16 (SIL Open Font License 1.1, <https://openfontlicense.org>), incluida como subconjunto.

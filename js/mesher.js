@@ -86,7 +86,7 @@ export function drawSign(w, h, draw) { // devuelve geometría de plano con UV de
   const g = new THREE.PlaneGeometry(1, 1), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (ax + uv.getX(i) * w) / AT, 1 - (ay + (1 - uv.getY(i)) * h) / AT);
   ax += w + 4; ah = Math.max(ah, h); return g;
 }
-export function textSign(text, { v = false, bg = '#f6efdc', fg = '#26324a', size = 60, font = 'Yuji Boku', pad = 14, border } = {}) {
+export function textSign(text, { v = false, bg = '#f6efdc', fg = '#26324a', size = 60, font = 'DotGothic16', pad = 14, border } = {}) {
   const n = [...text].length, w = v ? size + pad * 2 : size * n + pad * 2, h = v ? size * n * 1.04 + pad * 2 : size + pad * 2;
   return drawSign(Math.ceil(w), Math.ceil(h), (x, W, H) => {
     if (bg) { x.fillStyle = bg; x.fillRect(0, 0, W, H); } if (border) { x.strokeStyle = border; x.lineWidth = 5; x.strokeRect(4, 4, W - 8, H - 8); }
