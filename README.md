@@ -32,11 +32,15 @@ La partida se guarda sola en el navegador.
 
 ## Aspecto
 
-El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: contornos de un píxel, tramado y una paleta cerrada con sombras que giran al violeta. Los habitantes son animales antropomórficos construidos y animados por código en `js/actors.js`, con poses a doce fotogramas por segundo; sus retratos salen del mismo modelo. Iconos y mapa se pasan a la misma paleta al arrancar.
+El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: contornos de un píxel, tramado y una paleta cerrada con sombras que giran al violeta. Los catorce personajes son personas modeladas en Blender a partir de láminas de diseño (`arte/referencias/`): cuerpo, cabeza, pelo y ropa se reconstruyen de las vistas de frente, perfil y espalda, y cada modelo se superpone a su lámina para medir cuánto coincide. `js/actors.js` los anima con un esqueleto de 28 huesos, poses a doce fotogramas por segundo y hojas de gestos para ojos y boca; sus retratos salen del mismo modelo. Iconos y mapa se pasan a la misma paleta al arrancar.
 
 ## Código
 
 `js/main.js` lleva el bucle, el jugador y las misiones; `js/data.js` contiene todos los textos y el contenido; `terrain`, `world`, `plants` y `sky` levantan la isla; `actors` y `npcs`, a sus habitantes. Gráficos, música y sonidos se generan por código.
+
+### Rehacer los personajes
+
+`tools/modelos/` contiene el proceso: `gente.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` escriben en `gente/` lo que carga el juego. Hacen falta los datos CC0 de MakeHuman/MPFB (variable `MPFB`) y `meshoptimizer`.
 
 ## Pruebas
 
@@ -54,4 +58,4 @@ La primera juega las 12 misiones hasta el festival y recupera la partida; la seg
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). DotGothic16 (SIL Open Font License 1.1, <https://openfontlicense.org>), incluida como subconjunto.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). Las láminas de diseño se generaron con ChatGPT. DotGothic16 (SIL Open Font License 1.1, <https://openfontlicense.org>), incluida como subconjunto.

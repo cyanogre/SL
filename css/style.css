@@ -64,8 +64,8 @@ img, canvas, .px { image-rendering: pixelated; }
 #layer > * { pointer-events: auto; }
 .dlg { position: absolute; left: 50%; bottom: calc(22px + var(--sab)); transform: translateX(-50%); width: min(760px, calc(100vw - 24px)); }
 .dlg .box { position: relative; background: var(--paper); padding: 26px 26px 22px 172px; min-height: 132px; cursor: pointer; }
-.dlg .por { position: absolute; left: 12px; bottom: 0; width: 150px; height: 164px; overflow: hidden; }
-.dlg .por img { width: 164px; margin-left: -7px; margin-top: 6px; }
+.dlg .por { position: absolute; left: 6px; bottom: 0; width: 160px; height: 160px; overflow: hidden; }
+.dlg .por img { width: 160px; display: block; }
 .dlg .who { position: absolute; left: 172px; top: -17px; background: var(--ai); color: #fff; padding: 5px 16px; }
 .dlg .who small { opacity: .8; margin-left: 8px; font-size: 16px; }
 .dlg p { margin: 0; font-size: 16px; line-height: 1.5; min-height: 54px; text-wrap: pretty; }
@@ -133,7 +133,7 @@ button.cell:hover, .cell.on { background: #d5e8e6; } .cell.unk { opacity: .55; }
 .pexit { position: absolute; right: 16px; top: calc(16px + var(--sat)); background: rgba(251, 250, 244, .85); padding: 8px 14px; min-height: 44px; }
 
 @media (max-width: 720px) {
-  .dlg .box { padding: 24px 16px 20px 112px; min-height: 124px; } .dlg .por { left: 4px; width: 104px; height: 116px; } .dlg .por img { width: 112px; margin-left: -4px; } .dlg .who { left: 108px; } .dlg .who small { display: none; } .dlg p { font-size: 16px; }
+  .dlg .box { padding: 24px 16px 20px 112px; min-height: 124px; } .dlg .por { left: 4px; width: 104px; height: 104px; } .dlg .por img { width: 104px; } .dlg .who { left: 108px; } .dlg .who small { display: none; } .dlg p { font-size: 16px; }
   .tabs button span { display: none; } .tabs button.on span { display: inline; } .tabs button { padding: 10px 11px; } .body { padding: 16px 15px 22px; } .panel { }
   .clock b { font-size: 16px; } .quest { width: min(250px, 66vw); } .yen { padding: 8px 10px; font-size: 16px; } .q { grid-template-columns: 46px minmax(0, 1fr); } .q .av { width: 46px; height: 46px; } .q .btn { grid-column: 2; justify-self: start; } .stamps { grid-template-columns: repeat(auto-fill, minmax(134px, 1fr)); } .det { flex-wrap: wrap; gap: 10px; }
 }
