@@ -1,0 +1,285 @@
+// Geografía de la isla: alturas, senderos, máscara de suelos y malla del terreno.
+import * as THREE from '../vendor/three.module.min.js';
+import { clamp, lerp, smooth, noise, fbm, distSeg, smax, spline } from './util.js';
+
+export const SIZE = 480, CELLS = 320, N = CELLS + 1, STEP = SIZE / CELLS;
+export const POND = { x: 72, z: -28, r: 17, level: 19.45 };
+export const QUAY = { x0: -12, x1: 72, z0: 98, z1: 143 };
+
+// [x, z, radio, altura, difuminado]
+const PADS = {
+  home: [-30, 96, 11, 3.8, 9], shrine: [10, 47, 17, 17, 12], farm: [102, 44, 11, 12.4, 9], pond: [72, -28, 22, 20, 7],
+  light: [168, 6, 14, 15, 8], onsen: [-62, -118, 14, 27, 10], beach: [-142, 68, 19, 1.35, 16], hut: [-126, 57, 6, 1.7, 9], crane: [32, -136, 8, 21, 8],
+  wind: [-116, -28, 7, 25, 9], summit: [-22, -62, 8, 72, 7], bamboo: [-62, 21, 5, 14, 14],
+};
+const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
+export const PADDIES = TERRACES;
+
+export const PLACES = {
+  puerto: { x: 20, z: 122, name: 'Puerto', k: '港' }, casa: { x: -30, z: 103, name: 'Casa de la abuela', k: '家' },
+  santuario: { x: 10, z: 50, name: 'Santuario Shiokaze', k: '社' }, playa: { x: -136, z: 70, name: 'Playa Shirahama', k: '浜' },
+  bambu: { x: -62, z: 21, name: 'Bosque de bambú', k: '竹' }, estanque: { x: 72, z: -8, name: 'Estanque del Kappa', k: '沼' },
+  faro: { x: 160, z: 8, name: 'Faro de Misaki', k: '灯' }, onsen: { x: -60, z: -110, name: 'Onsen Yukemuri', k: '湯' },
+  grullas: { x: 32, z: -134, name: 'Mirador de las Grullas', k: '鶴' }, viento: { x: -115, z: -27, name: 'Roca del Viento', k: '風' },
+  cima: { x: -22, z: -60, name: 'Monte Tengu', k: '頂' }, granja: { x: 98, z: 54, name: 'Granja de Hana', k: '田' },
+};
+
+const TRAIL_DEF = [
+  { id: 'calle', w: 2.6, p: [[-62, 106], [-46, 107], [-30, 107], [-8, 111], [20, 112], [62, 111], [84, 106], [100, 95]] },
+  { id: 'santuario', w: 2, p: [[10, 112], [10, 100], [10, 89], [10, 64], [10, 50]] },
+  { id: 'cima', w: 1.5, p: [[10, 50], [2, 34], [-12, 22], [-32, 10], [-24, -6], [8, -10], [30, -26], [14, -40], [-14, -34], [-44, -40], [-54, -60], [-42, -82], [-16, -84], [-6, -72], [-22, -62]] },
+  { id: 'bambu', w: 1.5, p: [[-32, 10], [-48, 17], [-62, 21], [-86, 34], [-100, 54], [-112, 68]] },
+  { id: 'playa', w: 1.8, p: [[-62, 106], [-82, 94], [-98, 76], [-112, 68], [-126, 67]] },
+  { id: 'granja', w: 1.7, p: [[100, 95], [106, 76], [98, 56], [92, 34], [92, 14], [78, -3], [56, -6], [30, -26]] },
+  { id: 'faro', w: 1.7, p: [[98, 56], [114, 36], [130, 20], [148, 12], [166, 8]] },
+  { id: 'onsen', w: 1.5, p: [[-54, -60], [-76, -68], [-86, -90], [-72, -108], [-62, -112]] },
+  { id: 'norte', w: 1.5, p: [[-62, -112], [-40, -124], [-8, -126], [18, -128], [32, -134], [54, -116], [76, -86], [98, -56], [100, -30], [98, -8], [92, 14]] },
+  { id: 'viento', w: 1.5, p: [[-86, -90], [-104, -66], [-114, -30], [-108, 2], [-86, 34]] },
+];
+const VIRTUAL = [ // sólo para que los vecinos encuentren camino
+  [[20, 112], [20, 126], [20, 142], [20, 156], [20, 170], [20, 183]], [[20, 126], [46, 129], [62, 118]], [[-30, 107], [-30, 102]], [[20, 126], [4, 134]],
+];
+export let TRAILS = [], NODES = [];
+
+const H = new Float32Array(N * N);
+const SN = 640, SPLAT = new Uint8Array(SN * SN * 4); // R sendero, G arrozal, B hierba, A pavimento
+
+function islandSD(x, z) {
+  const a = Math.atan2(z + 5, x + 5), c = Math.cos(a), s = Math.sin(a);
+  let d = 147 + 26 * (fbm(c * 1.7 + 5, s * 1.7 + 5, 3) - 0.5) + 9 * (noise(c * 7 + 40, s * 7 + 40) - 0.5) - Math.hypot(x + 5, z + 5);
+  d = smax(d, 25 + 5 * noise(x * 0.06, z * 0.06) - distSeg(x, z, 100, 12, 172, 5), 12);
+  d = smax(d, 46 + 6 * noise(x * 0.05, 3) - Math.hypot(x + 118, z - 60), 12);
+  for (const k of ['crane', 'onsen', 'wind']) { const p = PADS[k]; d = smax(d, p[2] + 9 - Math.hypot(x - p[0], z - p[1]), 8); }
+  return d;
+}
+function baseHeight(x, z) {
+  const sd = islandSD(x, z);
+  let cliff = smooth(-20, -70, z) * smooth(-150, -90, x + z * -0.2 + 20);
+  cliff = Math.max(cliff, smooth(112, 130, x), smooth(-104, -124, x) * smooth(0, -22, z));
+  cliff *= 0.6 + 0.4 * noise(x * 0.03 + 9, z * 0.03);
+  if (sd < 0) return -Math.min(13, -sd * lerp(0.13, 0.7, cliff) + Math.max(0, -sd - 14) * 0.25) - 0.15;
+  let h = lerp(3.4 * smooth(0, 30, sd), 13 * smooth(0, 8, sd), cliff);
+  h += 9 * fbm(x * 0.014 + 3, z * 0.014 + 7) * smooth(14, 60, sd);
+  const dm = Math.hypot(x + 22, z + 62), n = fbm(x * 0.022 + 30, z * 0.022 + 11, 4);
+  let m = Math.pow(clamp(1 - dm / (112 + 22 * (n - 0.5))), 1.55) * 60;
+  if (m > 8) { const t = 9, q = m / t, f = q - Math.floor(q); m = lerp(m, (Math.floor(q) + smooth(0.45, 0.95, f)) * t, 0.55 * smooth(8, 20, m)); }
+  h += m * (0.86 + 0.28 * n);
+  h += 11 * Math.exp(-(((x - 8) ** 2 + (z - 36) ** 2) / 1500));
+  h += 15 * Math.exp(-(((x - 44) ** 2 + (z + 46) ** 2) / 330));
+  h += 7 * Math.exp(-(((x - 90) ** 2 + (z - 10) ** 2) / 1600));
+  return h;
+}
+const wx = (i) => i * STEP - SIZE / 2;
+export function heightAt(x, z) {
+  const u = clamp((x + SIZE / 2) / STEP, 0, CELLS - 0.001), v = clamp((z + SIZE / 2) / STEP, 0, CELLS - 0.001);
+  const i = u | 0, j = v | 0, f = u - i, g = v - j, o = j * N + i;
+  // misma diagonal que la malla
+  return f + g < 1 ? H[o] + (H[o + 1] - H[o]) * f + (H[o + N] - H[o]) * g : H[o + N + 1] + (H[o + N] - H[o + N + 1]) * (1 - f) + (H[o + 1] - H[o + N + 1]) * (1 - g);
+}
+export function normalAt(x, z, e = 1.2) { const n = new THREE.Vector3(heightAt(x - e, z) - heightAt(x + e, z), 2 * e, heightAt(x, z - e) - heightAt(x, z + e)); return n.normalize(); }
+export function splatAt(x, z, ch) { const i = clamp(((x / SIZE + 0.5) * SN) | 0, 0, SN - 1), j = clamp(((z / SIZE + 0.5) * SN) | 0, 0, SN - 1); return SPLAT[(j * SN + i) * 4 + ch] / 255; }
+
+function region(x0, x1, z0, z1, fn) {
+  const a = Math.max(0, Math.floor((x0 + SIZE / 2) / STEP)), b = Math.min(CELLS, Math.ceil((x1 + SIZE / 2) / STEP));
+  const c = Math.max(0, Math.floor((z0 + SIZE / 2) / STEP)), d = Math.min(CELLS, Math.ceil((z1 + SIZE / 2) / STEP));
+  for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const o = j * N + i; H[o] = fn(wx(i), wx(j), H[o]); }
+}
+const pad = ([x, z, r, h, f]) => region(x - r - f, x + r + f, z - r - f, z + r + f, (px, pz, c) => lerp(h, c, smooth(r, r + f, Math.hypot(px - x, pz - z))));
+const rectPad = (x0, x1, z0, z1, h, f) => region(x0 - f, x1 + f, z0 - f, z1 + f, (px, pz, c) => lerp(h, c, smooth(0, f, Math.hypot(Math.max(x0 - px, 0, px - x1), Math.max(z0 - pz, 0, pz - z1)))));
+
+function carve(points, w, heights, fade = 4.5) {
+  const best = new Map(), R = w + fade;
+  for (let k = 0; k < points.length - 1; k++) {
+    const [ax, az] = points[k], [bx, bz] = points[k + 1], dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1;
+    const i0 = Math.floor((Math.min(ax, bx) - R + SIZE / 2) / STEP), i1 = Math.ceil((Math.max(ax, bx) + R + SIZE / 2) / STEP);
+    const j0 = Math.floor((Math.min(az, bz) - R + SIZE / 2) / STEP), j1 = Math.ceil((Math.max(az, bz) + R + SIZE / 2) / STEP);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const px = wx(i), pz = wx(j), t = clamp(((px - ax) * dx + (pz - az) * dz) / L), d = Math.hypot(px - ax - dx * t, pz - az - dz * t);
+      if (d > R) continue;
+      const o = j * N + i, b = best.get(o);
+      if (!b || d < b[0]) best.set(o, [d, lerp(heights[k], heights[k + 1], t)]);
+    }
+  }
+  for (const [o, [d, h]] of best) H[o] = lerp(h, H[o], smooth(w, R, d));
+}
+
+export function buildTerrainData() {
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[j * N + i] = baseHeight(wx(i), wx(j));
+  rectPad(QUAY.x0, QUAY.x1, QUAY.z0, QUAY.z1 + 2, 2.2, 10);
+  region(-30, 90, 143.5, 215, (x, z, c) => lerp(Math.min(c, -4.5), c, Math.max(smooth(76, 88, x), smooth(-16, -28, x), smooth(0, 1, (144 - z)))));
+  for (const k in PADS) pad(PADS[k]);
+  for (const [x, z, a, b, h] of TERRACES) rectPad(x - a, x + a, z - b, z + b, h, 2.4);
+  // escalinata del santuario
+  region(3, 17, 62, 92, (x, z, c) => lerp(lerp(17, 3.6, smooth(66, 88, z) * 0.35 + clamp((z - 66) / 22) * 0.65), c, smooth(3, 7, Math.abs(x - 10))));
+  TRAILS = TRAIL_DEF.map((t) => {
+    const pts = spline(t.p, 2); let hs = pts.map(([x, z]) => heightAt(x, z));
+    const a = hs[0], b = hs[hs.length - 1];
+    if (t.id !== 'santuario') {
+      const fix = pts.map(([x, z]) => Object.values(PADS).some((p) => p !== PADS.pond && p !== PADS.beach && p !== PADS.bamboo && Math.hypot(x - p[0], z - p[1]) < p[2]));
+      for (let it = 0; it < 90; it++) hs = hs.map((h, i) => (i === 0 ? a : i === hs.length - 1 ? b : fix[i] ? h : (hs[i - 1] + h * 2 + hs[i + 1]) / 4));
+      hs = hs.map((h) => Math.max(h, 1.45));
+      carve(pts, t.w, hs);
+    }
+    return { ...t, pts };
+  });
+  region(POND.x - 24, POND.x + 24, POND.z - 24, POND.z + 24, (x, z, c) => { const d = Math.hypot(x - POND.x, (z - POND.z) * 1.12) + 2.4 * (noise(x * 0.2, z * 0.2) - 0.5); return Math.min(c, lerp(16.2, 20, smooth(5, 18, d))) * (d < 18 ? 1 : 0) + (d < 18 ? 0 : c); });
+  buildSplat(); buildGraph();
+}
+
+export const paved = []; // rectángulos sin hierba: [x, z, semiancho, semifondo, ry, pavimento?]
+function buildSplat() {
+  const s = SIZE / SN, P = new Float32Array(SN * SN).fill(99);
+  for (const t of TRAILS) for (let k = 0; k < t.pts.length - 1; k++) {
+    const [ax, az] = t.pts[k], [bx, bz] = t.pts[k + 1], R = t.w + 4;
+    const i0 = ((Math.min(ax, bx) - R) / SIZE + 0.5) * SN | 0, i1 = ((Math.max(ax, bx) + R) / SIZE + 0.5) * SN | 0, j0 = ((Math.min(az, bz) - R) / SIZE + 0.5) * SN | 0, j1 = ((Math.max(az, bz) + R) / SIZE + 0.5) * SN | 0;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = distSeg((i + 0.5) * s - SIZE / 2, (j + 0.5) * s - SIZE / 2, ax, az, bx, bz) - t.w; const o = j * SN + i; if (d < P[o]) P[o] = d; }
+  }
+  for (let j = 0; j < SN; j++) for (let i = 0; i < SN; i++) {
+    const x = (i + 0.5) * s - SIZE / 2, z = (j + 0.5) * s - SIZE / 2, o = j * SN + i, h = heightAt(x, z);
+    let path = 1 - smooth(-0.9, 1.3, P[o]), paddy = 0, pave = 0, grass = smooth(0.4, 3, P[o]) * smooth(1.9, 2.6, h + (noise(x * 0.3, z * 0.3) - 0.5) * 0.8);
+    for (const [px, pz, a, b] of TERRACES) if (Math.abs(x - px) < a - 0.7 && Math.abs(z - pz) < b - 0.7) { paddy = 1; grass = 0; }
+    if (x > QUAY.x0 && x < QUAY.x1 && z > 113.5 && z < 146) { pave = 1; grass = 0; }
+    const sh = Math.hypot(x - 10, z - 47); if (sh < 14.5) { pave = Math.max(pave, 1 - smooth(13, 14.5, sh)); grass *= smooth(13, 16, sh); }
+    if (Math.abs(x - 10) < 3 && z > 60 && z < 90) { pave = 1; grass = 0; }
+    if (Math.hypot(x - POND.x, z - POND.z) < 24 && h < POND.level + 0.15) grass = 0;
+    SPLAT.set([path * 255, paddy * 255, grass * 255, pave * 255], o * 4);
+  }
+}
+export function clearGrass(x, z, hx, hz, ry = 0) { // bajo los edificios
+  const r = Math.hypot(hx, hz) + 1, s = SIZE / SN, c = Math.cos(ry), n = Math.sin(ry);
+  for (let j = ((z - r) / SIZE + 0.5) * SN | 0; j <= ((z + r) / SIZE + 0.5) * SN; j++) for (let i = ((x - r) / SIZE + 0.5) * SN | 0; i <= ((x + r) / SIZE + 0.5) * SN; i++) {
+    const dx = (i + 0.5) * s - SIZE / 2 - x, dz = (j + 0.5) * s - SIZE / 2 - z, u = dx * c - dz * n, v = dx * n + dz * c;
+    if (Math.abs(u) < hx + 0.4 && Math.abs(v) < hz + 0.4) SPLAT[(j * SN + i) * 4 + 2] = 0;
+  }
+}
+
+function buildGraph() {
+  NODES = [];
+  const near = (x, z, r) => { let b = -1, bd = r; NODES.forEach((n, i) => { const d = Math.hypot(n.x - x, n.z - z); if (d < bd) { bd = d; b = i; } }); return b; };
+  for (const line of [...TRAILS.map((t) => t.pts), ...VIRTUAL.map((v) => spline(v, 2))]) {
+    let prev = -1;
+    line.forEach(([x, z], k) => {
+      let id = k === 0 || k === line.length - 1 || line.length < 60 ? near(x, z, 2.4) : near(x, z, 1.1);
+      if (id === prev && id >= 0) return;
+      if (id < 0) { id = NODES.length; NODES.push({ x, z, e: [] }); }
+      if (prev >= 0 && !NODES[id].e.includes(prev)) { NODES[id].e.push(prev); NODES[prev].e.push(id); }
+      prev = id;
+    });
+  }
+}
+export function route(ax, az, bx, bz) { // Dijkstra sencillo sobre los senderos
+  const pick = (x, z) => { let b = 0, bd = 1e9; NODES.forEach((n, i) => { const d = Math.hypot(n.x - x, n.z - z); if (d < bd) { bd = d; b = i; } }); return b; };
+  if (Math.hypot(ax - bx, az - bz) < 7) return [[bx, bz]];
+  const s = pick(ax, az), g = pick(bx, bz), D = new Float32Array(NODES.length).fill(1e9), P = new Int32Array(NODES.length).fill(-1), Q = new Set([s]); D[s] = 0;
+  while (Q.size) {
+    let u = -1; for (const q of Q) if (u < 0 || D[q] < D[u]) u = q;
+    Q.delete(u); if (u === g) break;
+    for (const v of NODES[u].e) { const d = D[u] + Math.hypot(NODES[u].x - NODES[v].x, NODES[u].z - NODES[v].z); if (d < D[v]) { D[v] = d; P[v] = u; Q.add(v); } }
+  }
+  const out = [[bx, bz]]; for (let u = g; u >= 0; u = P[u]) out.unshift([NODES[u].x, NODES[u].z]);
+  return out;
+}
+
+// ---- GPU ----
+export const shared = { uTime: { value: 0 }, uWind: { value: 1 }, tHeight: { value: null }, tSplat: { value: null }, tNoise: { value: null }, uPlayer: { value: new THREE.Vector3() }, uWet: { value: 0 } };
+const lin = (hex) => { const c = new THREE.Color(hex); return `vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`; };
+export const GROUND_GLSL = /* glsl */ `
+uniform sampler2D tHeight, tSplat, tNoise; uniform float uWet;
+float nz(vec2 p){ return texture2D(tNoise, p).r; }
+float hAt(vec2 p){ return texture2D(tHeight, (p/${SIZE}.0+.5)*${(CELLS / N).toFixed(6)}+${(0.5 / N).toFixed(6)}).r; }
+vec3 grassColor(vec2 p, float h){
+  float a = nz(p*.0045), b = nz(p*.021+.3), c = nz(p*.09);
+  vec3 g = mix(${lin('#5f9e3f')}, ${lin('#8fbf4a')}, smoothstep(.38,.62,a*.6+b*.4));
+  g = mix(g, ${lin('#3f8344')}, smoothstep(.55,.72,b)*.55);
+  g = mix(g, ${lin('#b9c95a')}, smoothstep(.62,.8,c)*.35);
+  return mix(g, ${lin('#a9b45c')}, smoothstep(38.,66.,h)*.6);
+}
+vec3 groundColor(vec3 p, vec3 n){
+  vec4 s = texture2D(tSplat, p.xz/${SIZE}.0+.5);
+  float b = nz(p.xz*.05), c = nz(p.xz*.21), f = nz(p.xz*.7);
+  vec3 col = grassColor(p.xz, p.y);
+  float beach = 1.-smoothstep(1.72,1.98,p.y+(b-.5)*.7+(c-.5)*.35);
+  vec3 sand = mix(${lin('#f0dfae')}, ${lin('#fbf0cd')}, smoothstep(.35,.65,c)); sand = mix(sand, ${lin('#c9b183')}, 1.-smoothstep(-.1,.55,p.y));
+  col = mix(col, sand, beach);
+  float st = n.y+(c-.5)*.16+(b-.5)*.1;
+  float strata = nz(vec2(p.y*.09+b*.12, p.x*.004+p.z*.003));
+  vec3 rock = mix(${lin('#7d7a80')}, ${lin('#b3a898')}, smoothstep(.35,.65,strata)); rock = mix(rock, ${lin('#5f6472')}, smoothstep(.6,.72,c)*.5);
+  col = mix(col, rock, (1.-smoothstep(.70,.78,st))*step(s.g+s.a,.9));
+  vec3 dirt = mix(${lin('#c99f6b')}, ${lin('#e0c08a')}, smoothstep(.35,.7,c*.6+f*.4)); dirt = mix(dirt, ${lin('#8e6d4c')}, smoothstep(.66,.74,f)*.35);
+  col = mix(col, dirt, smoothstep(.44,.54,s.r+(c-.5)*.5)*(1.-beach*.75));
+  vec2 q = p.xz*vec2(.82,1.1); q.x += step(1., mod(q.y,2.))*.5; vec2 cell = fract(q), id = floor(q);
+  float edge = smoothstep(.0,.06,min(min(cell.x,1.-cell.x),min(cell.y,1.-cell.y)));
+  vec3 stone = mix(${lin('#a9a69c')}, ${lin('#c4bfb1')}, fract(sin(dot(id,vec2(12.9,78.2)))*43758.5)); stone = mix(${lin('#8a897f')}, stone, edge); stone *= .92+.16*c;
+  col = mix(col, stone, smoothstep(.4,.6,s.a));
+  col = mix(col, ${lin('#6f5a3f')}, smoothstep(.4,.6,s.g));
+  col = mix(col, ${lin('#2f7f8c')}, smoothstep(-.4,-7.,p.y)*.75);
+  return col*(1.-.22*uWet*step(0.,p.y));
+}`;
+
+function noiseTexture() {
+  const S = 256, d = new Uint8Array(S * S), per = (x, y, p) => { // ruido periódico
+    const xi = Math.floor(x), yi = Math.floor(y), f = x - xi, g = y - yi, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), w = (n) => ((n % p) + p) % p;
+    const h = (a, b) => { let t = Math.imul(w(a) + p * 7, 374761393) + Math.imul(w(b) + p * 3, 668265263); t = Math.imul(t ^ (t >>> 13), 1274126177); return ((t ^ (t >>> 16)) >>> 0) / 4294967296; };
+    return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v);
+  };
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let s = 0, a = 0.5; for (let o = 0; o < 4; o++) { const p = 8 << o; s += a * per((x / S) * p, (y / S) * p, p); a *= 0.5; } d[y * S + x] = clamp((s / 0.9375 - 0.5) * 1.5 + 0.5) * 255; }
+  const t = new THREE.DataTexture(d, S, S, THREE.RedFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
+}
+export function buildTextures() {
+  const hf = new Uint16Array(N * N); for (let i = 0; i < hf.length; i++) hf[i] = THREE.DataUtils.toHalfFloat(H[i]);
+  const th = new THREE.DataTexture(hf, N, N, THREE.RedFormat, THREE.HalfFloatType); th.magFilter = th.minFilter = THREE.LinearFilter; th.needsUpdate = true; shared.tHeight.value = th;
+  const ts = new THREE.DataTexture(SPLAT, SN, SN, THREE.RGBAFormat); ts.magFilter = ts.minFilter = THREE.LinearFilter; ts.needsUpdate = true; shared.tSplat.value = ts;
+  shared.tNoise.value = noiseTexture();
+}
+export function patchGround(m) {
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, shared);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position; vWN=normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;\n' + GROUND_GLSL).replace('#include <color_fragment>', 'diffuseColor.rgb = groundColor(vWP, normalize(vWN));');
+  };
+  return m;
+}
+export function terrainMesh() {
+  const g = new THREE.Group(), mat = patchGround(new THREE.MeshLambertMaterial()), C = 40;
+  for (let cj = 0; cj < CELLS / C; cj++) for (let ci = 0; ci < CELLS / C; ci++) {
+    const pos = [], nor = [], idx = []; let top = -99;
+    for (let j = 0; j <= C; j++) for (let i = 0; i <= C; i++) {
+      const gi = ci * C + i, gj = cj * C + j, x = wx(gi), z = wx(gj), h = H[gj * N + gi]; top = Math.max(top, h);
+      const l = H[gj * N + Math.max(0, gi - 1)], r = H[gj * N + Math.min(CELLS, gi + 1)], u = H[Math.max(0, gj - 1) * N + gi], d = H[Math.min(CELLS, gj + 1) * N + gi];
+      const n = new THREE.Vector3(l - r, 2 * STEP, u - d).normalize(); pos.push(x, h, z); nor.push(n.x, n.y, n.z);
+    }
+    if (top < -11) continue;
+    for (let j = 0; j < C; j++) for (let i = 0; i < C; i++) { const a = j * (C + 1) + i, b = a + 1, c = a + C + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
+    const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = true; g.add(m);
+  }
+  return g;
+}
+export function mapCanvas(S = 720) { // mapa ilustrado
+  const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'), im = x.createImageData(S, S), k = SIZE / S;
+  const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+    const px = (i + 0.5) * k - SIZE / 2, pz = (j + 0.5) * k - SIZE / 2, h = heightAt(px, pz); let col;
+    if (h < 0) { col = mix([150, 211, 212], [86, 160, 183], smooth(0, -9, h)); if (h > -0.9) col = [225, 243, 236]; }
+    else {
+      col = h < 2.3 ? [244, 229, 186] : mix([166, 201, 122], [214, 208, 150], smooth(8, 68, h));
+      const s = (heightAt(px - 1.5, pz - 1.5) - heightAt(px + 1.5, pz + 1.5)) * 11; col = col.map((v) => v - clamp(s, -34, 46));
+      if (Math.floor(h / 8) !== Math.floor(heightAt(px + k, pz) / 8) || Math.floor(h / 8) !== Math.floor(heightAt(px, pz + k) / 8)) col = mix(col, [120, 130, 90], 0.35);
+      if (Math.hypot(px - POND.x, pz - POND.z) < 20 && h < POND.level) col = [110, 180, 195];
+      if (splatAt(px, pz, 1) > 0.5) col = [139, 190, 128]; if (splatAt(px, pz, 3) > 0.5) col = [214, 206, 192];
+    }
+    const o = (j * S + i) * 4; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 255;
+  }
+  x.putImageData(im, 0, 0);
+  const T = (v) => (v / SIZE + 0.5) * S;
+  for (const [st, w, dash] of [['#fff8e2', 5, []], ['#b0703c', 2.2, [6, 4]]]) { x.strokeStyle = st; x.lineWidth = (w * S) / 720; x.setLineDash(dash); for (const t of TRAILS) { x.beginPath(); t.pts.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](T(a), T(b))); x.stroke(); } }
+  return c;
+}
+
+// Orilla real del estanque: radio por ángulo hasta donde el terreno supera el nivel del agua.
+const PN = 72; let pondRs;
+export function pondEdge(a) {
+  pondRs ||= Array.from({ length: PN }, (_, i) => { const t = (i / PN) * Math.PI * 2; let r = 5; while (r < 22 && heightAt(POND.x + Math.cos(t) * r, POND.z + Math.sin(t) * r) < POND.level) r += 0.2; return r; });
+  const u = (((a / (Math.PI * 2)) % 1) + 1) % 1 * PN, i = Math.floor(u) % PN; return pondRs[i] + (pondRs[(i + 1) % PN] - pondRs[i]) * (u - Math.floor(u));
+}
+export const inPond = (x, z) => { const d = Math.hypot(x - POND.x, z - POND.z); return d < 22 && d < pondEdge(Math.atan2(z - POND.z, x - POND.x)) + 0.4; };
