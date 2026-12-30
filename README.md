@@ -1,8 +1,8 @@
-# Shiokaze-jima 潮風島
+# Las tres y siete
 
-A la isla le falta una hora. Todas las noches, de las tres a las cuatro. Los vecinos lo saben y, cuando se les pregunta, se ponen a barrer.
+Octubre de 1986. Una isla fuera de temporada, un hotel, una emisora que cerró hace doce años y un crimen con una hora equivocada.
 
-Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil. Una historia adulta en ocho capítulos, contada en primera persona, con senderos, pesca, un bar de jazz y una radio que encuentra minutos perdidos. Trata el duelo, la separación, el deseo y las infidelidades sin escenas explícitas.
+Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil. Leo, treinta y tres años, baja de un ferry con una carta sin remite y una sola noche pagada. Una novela negra a color, contada en primera persona, en ocho capítulos. Todos los personajes son mayores de edad; lo que pasa entre ellos se cuenta y no se enseña.
 
 ## Jugar
 
@@ -18,54 +18,65 @@ Abre `http://localhost:8080`. También sirve cualquier alojamiento estático, co
 |---|---|---|---|---|
 | WASD / flechas | Caminar | | F | Pescar |
 | Mayús | Correr | | M | Mapa |
-| Espacio | Saltar | | Tab | Menú |
-| E | Hablar y usar | | P | Modo foto |
-| B | Bicicleta | | Arrastrar ratón | Mirar |
-| Rueda | Zoom | | Flechas | Tocar en el bar |
+| Espacio | Saltar | | Tab / Esc | Cuaderno |
+| E / Intro | Hablar y usar | | I | Bolsa |
+| B | Bicicleta | | P | Modo foto |
+| Rueda | Zoom | | Arrastrar ratón | Mirar |
 
 La partida se guarda sola en el navegador.
 
 ## Qué hay
 
-- Una historia en ocho capítulos con cuaderno, decisiones y dos finales, y trece encargos de los vecinos.
-- Amores entre adultos que se cruzan, se comparten o se rompen según lo que se elija, siempre sugeridos y nunca mostrados.
-- Escenas que se juegan, no sólo se leen: contar hasta sesenta con todo el pueblo, subir los ciento siete escalones, tocar el fa que falta, decidir cuándo colgar.
-- La hora que falta: cada noche se puede salir de tres a cuatro con la radio, seguir la señal hasta los minutos perdidos (hay sesenta, cada uno con su frase) y esquivar al sereno. Los minutos guardados mueven el reloj y desbloquean ocho mejoras.
-- Minijuegos: tocar con Tadashi en el bar Cara B, contrarreloj en bicicleta, piedras que rebotan, café de filtro y pesca.
-- Una isla compacta con veintiséis cosas que mirar, ocho discos, nueve sellos, diecinueve especies de peces y una barca para ir de un embarcadero a otro.
-- Diez vecinos y tres visitas con horarios, amistad, regalos favoritos y conversaciones que cambian con cada capítulo, más seis gatos.
-- Ciclo de día y noche, lluvia, onsen, tienda, cocina, omikuji y bancos donde dejar pasar la tarde.
+- **Un crimen de verdad.** Veinte pistas, cinco hilos que atar en el cuaderno y careos en los que se presiona a alguien, frase a frase, hasta que una no aguanta.
+- **Trece vecinos con vida propia.** Cada uno tiene su rutina según la hora, el día de la semana, la lluvia y lo que haya pasado en la historia. Nadie te conoce al llegar: cada cual entra en escena a su manera y por un motivo.
+- **Cuarenta y cuatro historias personales.** La confianza se gana con ratos y favores, no con un menú de regalos. Siete mujeres con las que puede haber algo más, y consecuencias si hay más de una.
+- **Progresión lenta.** Al principio Leo se cansa enseguida. Piernas, manos, ojo y labia crecen con el uso, y trece herramientas van abriendo la isla: la pala, el hacha, la cizalla, la bicicleta, la barca.
+- **Una casa que levantar.** La cabaña de Ada lleva doce años cerrada. Seis obras, una vitrina que se va llenando y catorce recuerdos que deja la gente.
+- **La hora de las tres.** De noche, con la radio, se buscan los cuarenta minutos que faltan mientras hace su ronda un sereno.
+- **Cosas que hacer sin prisa.** Dieciséis peces, siete discos, nueve postales, seis gatos, ajedrez, piedras que rebotan, contrarreloj en bicicleta, cocina y una barca.
 
 ## Aspecto
 
-El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: contornos de un píxel, tramado y una paleta cerrada con sombras que giran al violeta. Los personajes son personas modeladas en Blender a partir de láminas de diseño (`arte/referencias/`): cuerpo, cabeza, pelo y ropa se reconstruyen de las vistas de frente, perfil y espalda, y cada modelo se superpone a su lámina para medir cuánto coincide. `js/actors.js` los anima con un esqueleto de 28 huesos, poses a doce fotogramas por segundo y hojas de gestos para ojos y boca; los retratos de los diálogos son láminas de ChatGPT con nueve gestos por persona, reducidas a píxeles con `tools/retratos.py`. Iconos y mapa se pasan a la misma paleta al arrancar.
+El mundo es 3D, pero se dibuja a unas 270 líneas y pasa por `js/pixel.js`: contornos de un píxel, tramado y una paleta cerrada de otoño y neón. Los personajes son figuras de proporción humana con esqueleto, y los retratos de las conversaciones son dibujos a lápiz de color con nueve gestos cada uno.
 
 ## Código
 
-`js/main.js` lleva el bucle, el jugador y las misiones; `js/historia.js`, `js/amor.js` y `js/momentos.js` contienen los textos, y `js/data.js`, objetos, peces y vecinos; `js/escenas.js` pone en pie las escenas grandes y `js/retratos.js`, las caras de los diálogos; `js/hora.js` es la hora que falta y `js/juegos.js`, los minijuegos; `terrain`, `world`, `lugares`, `plants` y `sky` levantan la isla; `actors` y `npcs`, a sus habitantes. Gráficos, música y sonidos se generan por código.
+Módulos de JavaScript sin compilación, con three.js en `vendor/`.
+
+| Qué | Dónde |
+|---|---|
+| Bucle, estado y guardado | `js/main.js` |
+| Movimiento, cansancio y cámara | `js/mover.js`, `js/camara.js` |
+| Terreno, edificios, lugares e interiores | `js/terrain.js`, `js/world.js`, `js/arquitectura.js`, `js/lugares.js`, `js/interiores.js`, `js/casa.js` |
+| Motor de la historia y su formato de guion | `js/guion.js` |
+| Trama principal | `js/trama1.js`, `js/trama2.js`, `js/caso.js`, `js/careos.js`, `js/final.js` |
+| Historias personales y charla | `js/vidas1.js` a `js/vidas3.js`, `js/charla.js`, `js/entradas.js` |
+| Escenas filmadas | `js/cine.js` |
+| Rutinas de los vecinos | `js/rutinas.js`, `js/vecinos.js` |
+| Cuerpos, caras y animación | `js/actors.js`, `js/retratos.js` |
+| Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js` |
+| Interfaz | `js/ui.js`, `css/style.css` |
+
+En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` cambia el gesto, `? Texto | valor` ofrece una opción y `* orden` mueve la escena.
 
 ### Rehacer los personajes
 
-`tools/modelos/` contiene el proceso: `gente.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` escriben en `gente/` lo que carga el juego. Hacen falta los datos CC0 de MakeHuman/MPFB (variable `MPFB`) y `meshoptimizer`.
+`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `tools/lapiz.py` prepara los retratos.
 
 ## Pruebas
 
-Con Playwright disponible:
+Con Playwright disponible. Cada una se reparte sola en varios procesos.
 
-```bash
-node tests/misiones.mjs
-```
-
-```bash
-node tests/caminos.mjs
-```
-
-```bash
-node tests/solapes.mjs
-```
-
-La primera juega los ocho capítulos con los dos finales y todos los encargos, y recupera la partida; la segunda camina desde casa hasta cada lugar; la tercera mide que en los diálogos nada se pise, en cinco tamaños de pantalla. `python3 tools/fonts.py` regenera las fuentes si se añaden caracteres nuevos.
+| Prueba | Qué comprueba |
+|---|---|
+| `node tests/misiones.mjs` | Juega la historia entera y todas las historias personales hasta el final |
+| `node tests/caminos.mjs` | Va corriendo desde la plaza hasta cada lugar sin atascarse |
+| `node tests/cosas.mjs` | Usa todo lo que se puede usar, diciendo que sí y que no |
+| `node tests/rutinas.mjs` | Que nadie ocupe el sitio de otro, una semana entera |
+| `node tests/solapes.mjs` | Que nada se pise en las conversaciones, en cinco pantallas |
+| `node tests/caras.mjs` | Que no haya dos superficies peleándose por el mismo sitio |
+| `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). Las láminas de diseño y los retratos se generaron con ChatGPT. DotGothic16 (SIL Open Font License 1.1, <https://openfontlicense.org>), incluida como subconjunto.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). Las láminas de diseño y los retratos se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.

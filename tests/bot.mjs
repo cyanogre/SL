@@ -25,3 +25,23 @@ export const prepara = () => {
   const g = game, T = window.T, P = (T.prep = {}), t = g.trama, D = (q, txt, f) => { const i = t.map[q].pasos.findIndex((p) => typeof p.t === 'string' && p.t.startsWith(txt)); if (i < 0) throw Error('sin paso ' + txt); P[`${q}:${i}`] = f; }, da = (o) => async () => { for (const k in o) g.give(k, o[k]); T.paso(12); await T.quieto(); };
   D('c2', 'Pescar algo', da({ sardina: 1 })); D('c4', 'Llevarle una bujía', da({ bujia: 1 }));
 };
+// cargar una partida y jugar una historia personal entera
+export const vidas = () => {
+  const g = game, T = window.T, da = (o) => () => { for (const k in o) g.give(k, o[k]); };
+  T.carga = async (j) => { g.S = JSON.parse(j); g.arranca(); g.player.st = g.S.st; g.sync(); g.sala = g.S.sala; g.int.mete(g.sala); g.player.pos.set(g.S.pos[0], g.S.pos[3] ?? 80, g.S.pos[1]); g.vec.reset(); g.camara.corta(); g.mode = 'play'; await T.quieto(); };
+  const PV = { 'v2:1': da({ sardina: 3 }), 'o1:0': da({ crisantemo: 5 }), 's1:0': da({ chatarra: 4 }), 'g1:0': da({ trucha: 1 }), 'g2:0': da({ tabla: 3 }), 'n1:0': da({ setas: 4 }), 'n2:0': da({ lena: 5 }), 'y2:0': () => { g.S.post = ['puerto', 'noria', 'hotel', 'capilla']; } };
+  for (const id in g.trama.map) g.trama.map[id].pasos.forEach((p, i) => { if (/noria de la feria/.test(p.t)) PV[id + ':' + i] = () => { g.S.flags.noria = 1; }; });
+  T.vida = async (id) => {
+    const S = g.S, t = g.trama, h = t.map[id]; for (const x of t.vidas[h.q]) { if (x === h) break; if (!S.done.includes(x.id)) S.done.push(x.id); }
+    g.presenta(h.q); Object.assign(S.rel[h.q], { met: 1, p: 60, ult: null }); g.etapa(h.q); if (!t.libre(h)) throw Error('no se abre ' + id + ': ' + t.falta(h));
+    for (let i = 0; i < 4 && !S.q[id] && !S.done.includes(id); i++) { S.rel[h.q].ult = null; await T.habla(h.q); } if (!S.q[id] && !S.done.includes(id)) throw Error('no empieza ' + id);
+    for (let n = 0; S.q[id]; n++) {
+      if (n > 20) throw Error('bucle ' + id); const k = S.q[id].p, p = t.paso(h), e = p.en || {};
+      if (e.ev && e.ev !== 'abre' && e.ev !== 'calle') { // sucesos que en el juego dependen de la mano: se dan por hechos
+        for (let i = 0; i < 80 && t.espera(h); i++) { if (p.dia && S.day - S.q[id].dia < p.dia) { await T.ve('h306'); T.op = ['d']; await T.usa('cama'); T.op = null; } else { g.avanza(0.5); g.vec.reset(); await T.quieto(); } }
+        for (let i = 0; i < (p.n || 1) && S.q[id]?.p === k; i++) { const x = [].concat(e.k || '')[0]; await t.toca(e.ev, x === '*pez' ? 'sardina' : x); await T.quieto(); } if (S.q[id]?.p === k) throw Error('el suceso no avanza ' + id + ':' + k);
+      } else { for (const o in e.tiene || {}) g.give(o === '*pez' ? 'sardina' : o, e.tiene[o]); if (p.cond && !p.cond(g)) PV[id + ':' + k]?.(); await T.da(h); }
+    }
+  };
+  T.vida1 = async (id) => { T.log = []; T.casi = null; let e = ''; try { await T.vida(id); } catch (x) { e = x.stack.slice(0, 420); } const d = JSON.stringify(g.S.q[id]); delete g.S.q[id]; if (!g.S.done.includes(id)) g.S.done.push(id); if (e) { g.ocupado = 0; g.ui.cierra(); g.ui.keys.length = 0; g.juegos.act = null; g.actores = null; g.cut = null; g.ui.fade(false); g.mode = 'play'; } return { n: g.trama.map[id].n, l: T.log, e, d }; };
+};

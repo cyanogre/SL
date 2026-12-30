@@ -80,7 +80,7 @@ export const MIRAR = {
   estanteria: '~ Los libros de la doctora. Patología, aperturas de ajedrez y una novela romántica con las tapas forradas.',
   // ---------- emisora, cabaña, faro, bodega, despacho ----------
   micro: (g) => (S(g).flags.emitido ? '~ El micrófono. Ahora tiene una funda de ganchillo. Es de Nell. Ha quedado horrible y nadie dice nada.' : '~ El micrófono. Le soplé el polvo. En algún sitio alguien se apartó el pelo de la cara.'),
-  cintas: '~ Trescientas cintas. Boletines, anuncios, un concurso de villancicos. Doce años de una isla hablando sola.',
+  cintas: (g) => (S(g).flags.emitido && !S(g).discos.includes('d6') ? 'cintas' : '~ Trescientas cintas. Boletines, anuncios, un concurso de villancicos. Doce años de una isla hablando sola.'),
   relojradio: (g) => (S(g).flags.emitido ? '~ El reloj de la emisora anda. Va en hora. No me fío.' : '~ Las tres y siete.'),
   mesamezcla: '~ La mesa de mezclas. En una tira de esparadrapo, junto al primer mando: «LENA, NO TE RÍAS TAN CERCA».',
   chimenea: (g) => (S(g).obra.fuego ? 'fuego' : '~ La chimenea. En el tiro había un nido. Vacío, pero con pretensiones.'),

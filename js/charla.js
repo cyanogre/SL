@@ -140,6 +140,11 @@ export const CHARLA = {
     R(`^aLo de siempre es lo de siempre porque funciona.`), R(`^nHoy tengo la voz como un cajón. ^aPero abre.`), R(`~ Me guiñó un ojo. Podía ser el humo. Ella no fuma.`),
   ],
   clara: [
+    { c: 7, pri: 1, si: (g) => g.S.discos.includes('d6'), t: `^pLlevas algo debajo del abrigo. ^nEs cuadrado.
+      ~ Se lo enseñé. Leyó la funda. La letra era redonda, de alguien que escribía sonriendo.
+      ^s…Creía que me lo había inventado yo. ^tLa canción. Se me quedaba en la parte de en medio. ^lNunca me acordaba de cómo acababa.
+      - Podemos ponerlo.
+      ^vEsta noche no. ^lEsta noche quiero no saberlo un día más. ^aPero déjalo puesto en la aguja.` },
     { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^nHe puesto a Vivian en la 305. ^pEs la que tiene la gotera.
       - ¿A propósito?
       ^eNo. ^v…Un poco.

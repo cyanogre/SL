@@ -6,7 +6,7 @@ import { NIV } from './data.js';
 import { sfx } from './audio.js';
 import { clamp, damp, dampAng, angDiff } from './util.js';
 
-export const DENTRO = 60; // por encima de esta altura se está en un interior
+export const DENTRO = 70; // por encima de esta altura se está en un interior (la cumbre llega a 62; las salas están en 80)
 export class Mover {
   constructor(g) { this.g = g; this.kx = 0; this.sus = 6; }
   niv(k) { return NIV(this.g.S.attr[k] || 0); }

@@ -133,15 +133,6 @@ export function drawSign(w, h, draw) { // devuelve geometría de plano con UV de
   const g = new THREE.PlaneGeometry(1, 1), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, (ax + uv.getX(i) * w) / AT, 1 - (ay + (1 - uv.getY(i)) * h) / AT);
   ax += w + 4; ah = Math.max(ah, h); return g;
 }
-export function textSign(text, { v = false, bg = '#f6efdc', fg = '#26324a', size = 60, font = 'DotGothic16', pad = 14, border } = {}) {
-  const n = [...text].length, w = v ? size + pad * 2 : size * n + pad * 2, h = v ? size * n * 1.04 + pad * 2 : size + pad * 2;
-  return drawSign(Math.ceil(w), Math.ceil(h), (x, W, H) => {
-    if (bg) { x.fillStyle = bg; x.fillRect(0, 0, W, H); } if (border) { x.strokeStyle = border; x.lineWidth = 5; x.strokeRect(4, 4, W - 8, H - 8); }
-    x.fillStyle = fg; x.font = `${size}px "${font}", serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-    v ? [...text].forEach((c, i) => x.fillText(c, W / 2, pad + size * 1.04 * (i + 0.52))) : [...text].forEach((c, i) => x.fillText(c, pad + size * (i + 0.5), H / 2 + 2));
-  });
-}
-
 export const LETRA = 'Special Elite';
 export function rotulo(t, { fg = '#f3e3bd', bg = '#26282c', size = 60, pad = 16, w, borde, luz, font = LETRA } = {}) { // letrero de una línea con ancho medido; devuelve [geometría, proporción]
   actx.font = `${size}px "${font}", serif`; const W = Math.ceil(w || actx.measureText(t).width + pad * 2), H = Math.ceil(size + pad * 1.3); return [drawSign(W, H, (x) => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, W, H); } if (borde) { x.strokeStyle = borde; x.lineWidth = 5; x.strokeRect(5, 5, W - 10, H - 10); } x.font = `${size}px "${font}", serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (luz) { x.shadowColor = fg; x.shadowBlur = size * 0.3; x.fillStyle = fg; x.fillText(t, W / 2, H / 2 + size * 0.06, W - pad); x.shadowBlur = size * 0.12; } x.fillStyle = luz || fg; x.fillText(t, W / 2, H / 2 + size * 0.06, W - pad); }), W / H];
