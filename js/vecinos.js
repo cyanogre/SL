@@ -26,7 +26,7 @@ export class Vecinos {
   toca(id) { const g = this.g, o = g.trama?.sitio?.(id); if (o !== undefined && o !== null) return Array.isArray(o) && o.length === 1 ? [0, o[0]] : [0, o, g.trama.pose?.(id)]; const h = g.S.hour < 4.8 ? g.S.hour + 24 : g.S.hour, R = this.hoy(id); let e = null; for (const x of R) if (x[0] <= h) e = x; return e || [0, null]; }
   esta(id) { const S = this.g.S; return id === 'dorian' || id === 'vivian' ? !!S.flags[id] : id === 'bell' ? !S.flags.sinbell : id === 'lasalle' ? this.g.cap() < 6 : true; } // Dorian no aparece hasta que la historia lo trae
   destino(w) { if (w == null) return null; if (typeof w === 'string') { const [s, k] = w.split(':'), q = this.g.int.punto(s, k); return { esp: s, ...q }; } return { esp: null, x: w[0], z: w[1], yaw: w[2] || 0, sit: 0 }; }
-  puertaDe(s) { const W = this.g.G.world.puertas; return W[s] || W[{ despacho: 'hotel', h306: 'hotel', h307: 'hotel', bodega: 'hotel' }[s]]; }
+  puertaDe(s) { const W = this.g.G.world.puertas; return W[s] || W[{ despacho: 'hotel', hpon: 'hotel', hnor: 'hotel', bodega: 'hotel' }[s]]; }
   // un camino por tramos: salir, andar por fuera y entrar
   camino(n, D) {
     const L = [], I = this.g.int, pasillo = (s, ax, az, bx, bz) => { const r = I.S[s], z = r.cz + Math.min(r.d / 2 - 0.9, r.sitios.puerta ? r.sitios.puerta[1] - 0.2 : 1.2); return Math.hypot(ax - bx, az - bz) < 1.2 ? [[bx, bz]] : [[ax, z], [bx, z], [bx, bz]]; }; let a = [n.pos.x, n.pos.z], e = n.esp; if (e === undefined) e = null;

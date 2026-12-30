@@ -15,7 +15,7 @@ export const NPCS = {
   nell: { n: 'Nell Abbott', c: 'Nell', edad: 78, of: 'Cocinera del hotel', desc: 'La señora de la cocina', color: '#7a3f5f', voz: 165, casa: 'hotel', d: 'Hace la misma sopa desde 1931. No admite sugerencias.' },
   benny: { n: 'Benny Cho', c: 'Benny', edad: 33, of: 'Tendero', desc: 'El tipo de la tienda', color: '#2f7a72', voz: 150, casa: 'benny', d: 'Vende de todo y sospecha de casi todo. Tiene un tablón con hilos.' },
   lasalle: { n: 'Victor Lasalle', c: 'Victor', edad: 66, of: 'Dueño del hotel', desc: 'El hombre del bastón', color: '#6b4a34', voz: 105, casa: 'hotel', d: 'Fue el hombre más rico de la isla. Ahora se le olvidan las habitaciones.' },
-  dorian: { n: 'Dorian Wells', c: 'Dorian', edad: 37, of: 'Investigador de seguros', desc: 'El huésped de la 204', color: '#5a5f6b', voz: 130, casa: 'hotel', d: 'Buen traje, buenos modales y una maleta que no suelta. Toca el piano demasiado bien.' },
+  dorian: { n: 'Dorian Wells', c: 'Dorian', edad: 37, of: 'Investigador de seguros', desc: 'El huésped de Levante', color: '#5a5f6b', voz: 130, casa: 'hotel', d: 'Buen traje, buenos modales y una maleta que no suelta. Toca el piano demasiado bien.' },
 };
 export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 82 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 140 } };
 export const TODOS = { ...NPCS, ...MUERTOS };
@@ -57,8 +57,8 @@ export const ITEMS = {
   crisantemo: { n: 'Crisantemo', p: 1, ic: 'flor', d: 'La única flor que no se queja del frío.' },
   // cosas de la historia
   carta: { n: 'La carta 107', ic: 'carta', k: 1, d: 'De mi madre. Salió en octubre de 1974 y llegó hace once días.' },
-  llave306: { n: 'Llave de la 306', ic: 'llave', k: 1, d: 'Con un llavero de latón que pesa más que la puerta.' },
-  llave307: { n: 'Llave de la 307', ic: 'llave', k: 1, d: 'Estaba donde nadie barre.' },
+  llavepon: { n: 'Llave de Poniente', ic: 'llave', k: 1, d: 'Con un llavero de latón que pesa más que la puerta.' },
+  llavenor: { n: 'Llave del Noroeste', ic: 'llave', k: 1, d: 'El llavero dice «NO». Estaba donde nadie barre.' },
   transistor: { n: 'Transistor', ic: 'radio', k: 1, d: 'Recibe una emisora que cerró hace doce años. Sólo de tres a cuatro.' },
   bobina: { n: 'La bobina', ic: 'bobina', k: 1, d: 'Siete pulgadas de cinta. Olía a polvo y a música.' },
   llavero: { n: 'Llave de la cabaña', ic: 'llave', k: 1, d: 'Me la dio Clara. No me la dio del todo: tardó en soltarla.' },
@@ -70,7 +70,7 @@ export const ITEMS = {
   reina: { n: 'Reina negra', ic: 'reina', k: 1, d: 'De ajedrez. La tiró al mar alguien que iba perdiendo.' },
   cuentakm: { n: 'Cuentakilómetros', ic: 'reloj', k: 1, d: 'Marca 9 millas. Las nueve que faltaban.' },
   metronomo: { n: 'Metrónomo', ic: 'metro', k: 1, d: 'Cojea. Un tiempo largo y uno corto, como quien vuelve a casa.' },
-  libreta: { n: 'Libreta de averías', ic: 'libreta', k: 1, d: 'Hotel Lasalle. «Lo que se ha roto», tomo IX.' },
+  libreta: { n: 'Libreta de averías', ic: 'libreta', k: 1, d: 'La Rosa de los Vientos. «Lo que se ha roto», tomo IX.' },
 };
 export const cosa = (id) => FISHMAP[id] || ITEMS[id];
 
@@ -143,7 +143,7 @@ export const OBRAS = [
 export const POSTALES = [
   { id: 'puerto', n: 'Puerto Merrow, 1962', x: 8, z: 134, r: 6, d: 'Banderines, sombrillas, una niña con un helado del tamaño de su cabeza.', h: 'Los mismos amarres. El hueco del helado.' },
   { id: 'noria', n: 'La noria', x: -110, z: 68, r: 8, d: 'La cola daba la vuelta a la caseta de tiro.', h: 'Sigue habiendo viento en las cestas. Es el único que no paga.' },
-  { id: 'hotel', n: 'Hotel Lasalle, completo', x: 30, z: 113, r: 5, d: '«Completo» en rojo. Un botones que sonríe con los dos brazos ocupados.', h: 'Una ventana encendida en el tercero. No debería.' },
+  { id: 'hotel', n: 'La Rosa, completo', x: 30, z: 113, r: 5, d: '«Completo» en rojo. Un botones que sonríe con los dos brazos ocupados.', h: 'Una ventana encendida en el tercero. No debería.' },
   { id: 'capilla', n: 'Boda en Santa Cecilia', x: 11, z: 53, r: 6, d: 'Arroz en el aire, detenido para siempre a la altura de los sombreros.', h: 'Hojas en el aire. También se han parado.' },
   { id: 'faro', n: 'Faro de Punta Merrow', x: 138, z: 20, r: 7, d: 'Un matrimonio señala un barco. El barco no sale.', h: 'He señalado yo también. Seguía sin haber barco.' },
   { id: 'estanque', n: 'Bañistas del estanque', x: 66, z: 1, r: 6, d: 'Ocho personas en fila. En la del final, el agua ya está negra.', h: 'El pantalán y nadie. El agua, igual.' },

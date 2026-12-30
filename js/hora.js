@@ -39,7 +39,7 @@ export class Hora {
   }
   async salir(como = 'aqui', antes) { // de esta hora siempre se vuelve a la cama
     const g = this.g, S = g.S, P = g.player; if (!this.on) return; if (this.bolsa.length && como !== 'pillado') this.guardar(true); g.mode = 'cut'; sfx('clac'); await g.ui.fade(true, '<p class="hr">03:11</p>', 1); if (antes) await g.ui.lee(antes, { op: 0 });
-    this.on = false; this.lista = []; this.bolsa = []; for (const r of this.pool) r.visible = false; this.poner('fuera'); audio.radio(0, 0); S.hour = 4; const casa = S.obra.cama && S.flags.duerme === 'cabana' ? 'cabana' : 'h306'; g.sala = casa; g.int.mete(casa); const E = g.int.punto(casa, casa === 'h306' ? 'cama' : 'centro'); P.pos.set(E.x, E.y, E.z); P.yaw = P.md = E.yaw; await g.duerme({ h: 9.5, st: 0.82 });
+    this.on = false; this.lista = []; this.bolsa = []; for (const r of this.pool) r.visible = false; this.poner('fuera'); audio.radio(0, 0); S.hour = 4; const casa = S.obra.cama && S.flags.duerme === 'cabana' ? 'cabana' : 'hpon'; g.sala = casa; g.int.mete(casa); const E = g.int.punto(casa, casa === 'hpon' ? 'cama' : 'centro'); P.pos.set(E.x, E.y, E.z); P.yaw = P.md = E.yaw; await g.duerme({ h: 9.5, st: 0.82 });
   }
   sembrar() { // qué minutos se han caído esta noche
     const S = this.g.S, R = rng(S.seed + S.day * 57), P = this.g.player.pos, quedan = MINUTOS.map((_, i) => i).filter((i) => !S.min.includes(i)).map((i) => ({ i, x: this.sitio[i][0], z: this.sitio[i][1], o: R() })), cerca = [...quedan].sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z)).slice(0, 4);

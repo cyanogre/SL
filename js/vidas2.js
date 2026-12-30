@@ -26,7 +26,7 @@ export const VIDAS2 = {
               - Debajo.
               ~ La abrió por el final, como hacen los que tienen miedo de los finales.
               * take libreta
-              ^n«Viernes, 18 de octubre. Bombilla del ascensor. Dos copas, en el baile. Grifo de la 112.» ^pEsa es mi letra. ^sY esto no.
+              ^n«Viernes, 18 de octubre. Bombilla del ascensor. Dos copas, en el baile. Grifo del Sureste.» ^pEsa es mi letra. ^sY esto no.
               ~ Debajo, con la letra de mi madre, había una línea más.
               ~ «Se ha roto una cosa que no sé en qué columna va. No la busques hasta que tengas a alguien al lado. A.»
               ~ Clara cerró la libreta. La puso en el hueco. Entraba justa.
@@ -45,14 +45,14 @@ export const VIDAS2 = {
         ? ¿Por dónde empiezo? | si
         ? Hoy no llego | no`,
       pasos: [
-        { t: 'Arreglar tres averías del hotel', n: 3, d: 'En el vestíbulo y en las habitaciones. Cada día hay un par', en: { ev: 'averia' }, libre: 1, run: (g) => g.piensa('~ Tres. Me lavé las manos en el fregadero de Nell. El agua salió negra y luego gris y luego agua.') },
+        { t: 'Arreglar tres averías del hotel', n: 3, d: 'En el vestíbulo y en los cuartos. Cada día hay un par', en: { ev: 'averia' }, libre: 1, run: (g) => g.piensa('~ Tres. Me lavé las manos en el fregadero de Nell. El agua salió negra y luego gris y luego agua.') },
         { t: 'Ver a Clara cuando acabe el día', d: 'A partir de las diez de la noche, en el vestíbulo', en: { npc: 'clara' }, h: [21.4, 24], esp: 'Clara no para hasta las diez de la noche.', libre: 1, sitio: { clara: 'hotel:mesa1' }, run: (g) => { const s = g.int.S.hotel, p = g.int.punto('hotel', 'escalera'), x = p.x - s.cx, z = p.z - s.cz; void x; void z; return g.conversa(async () => { await g.di('clara', `
               ~ Estaba sentada en el primer escalón con los zapatos quitados. Me senté en el segundo.
               ^nSe ha ido.
               - ¿El de la guía?
               ^nHa estado cuarenta minutos. Ha tocado las cortinas. Ha preguntado si el reloj hace siempre ese ruido. ^p¿Sabes lo que ha escrito? Lo he leído del revés.
               - ¿Qué?
-              ^l«Hotel Lasalle. No falta nada.»
+              ^l«La Rosa de los Vientos. No falta nada.»
               ~ Se le puso la voz rara en la última palabra.
               ^tLlevo diez años apuntando lo que falta. Y viene uno en cuarenta minutos…
               ~ Nell había dejado dos trozos de tarta en la barandilla. No sé cómo lo sabía. Comimos en la escalera, a oscuras, como dos críos después de una fiesta de mayores.
@@ -69,14 +69,14 @@ export const VIDAS2 = {
       ],
     },
     {
-      id: 'l3', n: 'La cama de la 307', c: 5, p: 17, pts: 7, si: (g) => g.S.flags.libre, falta: 'Que pase el tiempo. Y alguna otra cosa.', ini: `
+      id: 'l3', n: 'La cama del Noroeste', c: 5, p: 17, pts: 7, si: (g) => g.S.flags.libre, falta: 'Que pase el tiempo. Y alguna otra cosa.', ini: `
         ^vTe quería pedir una cosa. Es una tontería.
         - Dime.
-        ^nLa cama de la 307. La hago todos los lunes desde hace doce años. ^tNo sé para quién. ^pHe pensado que hoy no la quiero hacer sola.
+        ^nLa cama del Noroeste. La hago todos los lunes desde hace doce años. ^tNo sé para quién. ^pHe pensado que hoy no la quiero hacer sola.
         ? Vamos | si
         ? Ahora no puedo | no`,
       pasos: [
-        { t: 'Hacer la cama de la 307 con Clara', d: 'Arriba, cuando ella acabe. Por la tarde o por la noche', en: { it: 'cama307' }, h: [15, 24], esp: 'Clara sube por la tarde, a partir de las tres.', libre: 1, run: (g) => { const s = g.int.S.h307, p = g.int.punto('h307', 'cama'), x = p.x - s.cx, z = p.z - s.cz; return g.cine.cita({ sala: 'h307', leo: { x: x, z: z + 0.1, yaw: p.yaw, pose: { bow: 0.12 } }, con: { clara: { x: x + 0.95, z: z + 0.75, yaw: p.yaw - 0.5, look: [0, 0.25] } }, cam: [[0.4, 1.8, 2.3], [x + 0.2, 0.9, z - 0.4], 0.012], fin: { sala: 'h307', x: 0, z: 1.2 } }, async () => { await g.di('clara', `
+        { t: 'Hacer la cama del Noroeste con Clara', d: 'Arriba, cuando ella acabe. Por la tarde o por la noche', en: { it: 'camanor' }, h: [15, 24], esp: 'Clara sube por la tarde, a partir de las tres.', libre: 1, run: (g) => { const s = g.int.S.hnor, p = g.int.punto('hnor', 'cama'), x = p.x - s.cx, z = p.z - s.cz; return g.cine.cita({ sala: 'hnor', leo: { x: x, z: z + 0.1, yaw: p.yaw, pose: { bow: 0.12 } }, con: { clara: { x: x + 0.95, z: z + 0.75, yaw: p.yaw - 0.5, look: [0, 0.25] } }, cam: [[0.4, 1.8, 2.3], [x + 0.2, 0.9, z - 0.4], 0.012], fin: { sala: 'hnor', x: 0, z: 1.2 } }, async () => { await g.di('clara', `
                 ~ Ella por un lado y yo por el otro. La sábana se hinchó entre los dos y durante un segundo no nos vimos. Luego bajó.
                 ^nLa esquina se dobla así. Dos veces. ^aAda decía que una cama bien hecha es una carta que no hace falta abrir.
                 ~ Le salió recta. A mí me salió una cosa.
@@ -441,7 +441,7 @@ export const VIDAS2 = {
               ~ Me los enseñó. Eran unas manos pequeñas, con cicatrices antiguas y muy limpias. No sabía dónde ponerlas sin una llave.
               ^p«Si el aparato persiste…» ^v¿Cómo seguía?
               ? «…quédese con él» | si
-              ? «…consulte a un técnico» | no`), 'sunny'); if (v !== 'si') { await g.conversa(() => g.di('sunny', '^r¡Pero si el técnico soy yo!\n~ Nos dio la risa. Bailamos un rato entre los motores, con las bombillas puestas, hasta que saltó un fusible. A oscuras siguió riéndose un buen rato.'), 'sunny'); hoy(g, 'sunny', 3); return; } await g.cine.noche('sunny', ['No ponía eso. Ponía «desenchúfelo». Pero la edición es antigua y pienso pedir que la corrijan.', 'Se reía. Se reía todo el tiempo, con la cara en mi cuello, y a cada rato decía «perdón», y la lancha, fuera, contestaba golpeando el muelle.', 'Las bombillas se fueron apagando de una en una. Nadie las tocó. Fue como si contaran.'], ['Me desperté porque alguien cantaba. Eran las seis. Sunny estaba desmontando el despertador encima de la manta, con mi camisa puesta y un destornillador en la boca.', '—Es que hacía un ruido raro —dijo—. A lo mejor era yo.', 'Tenía grasa hasta en la nariz. Llevaba limpia nueve horas. Batió su récord.'], { sala: 'h306', sitio: 'cama' }); hoy(g, 'sunny', 5); } },
+              ? «…consulte a un técnico» | no`), 'sunny'); if (v !== 'si') { await g.conversa(() => g.di('sunny', '^r¡Pero si el técnico soy yo!\n~ Nos dio la risa. Bailamos un rato entre los motores, con las bombillas puestas, hasta que saltó un fusible. A oscuras siguió riéndose un buen rato.'), 'sunny'); hoy(g, 'sunny', 3); return; } await g.cine.noche('sunny', ['No ponía eso. Ponía «desenchúfelo». Pero la edición es antigua y pienso pedir que la corrijan.', 'Se reía. Se reía todo el tiempo, con la cara en mi cuello, y a cada rato decía «perdón», y la lancha, fuera, contestaba golpeando el muelle.', 'Las bombillas se fueron apagando de una en una. Nadie las tocó. Fue como si contaran.'], ['Me desperté porque alguien cantaba. Eran las seis. Sunny estaba desmontando el despertador encima de la manta, con mi camisa puesta y un destornillador en la boca.', '—Es que hacía un ruido raro —dijo—. A lo mejor era yo.', 'Tenía grasa hasta en la nariz. Llevaba limpia nueve horas. Batió su récord.'], { sala: 'hpon', sitio: 'cama' }); hoy(g, 'sunny', 5); } },
       ],
     },
   ],

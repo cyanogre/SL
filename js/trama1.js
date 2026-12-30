@@ -3,9 +3,9 @@ const DIA = [7, 19];
 export const T1 = [
   // ================= UNO =================
   {
-    id: 'c1', main: 1, cap: 1, k: 'Capítulo uno', n: 'Habitación 306', sig: 'c2', pasos: [
+    id: 'c1', main: 1, cap: 1, k: 'Capítulo uno', n: 'Poniente', sig: 'c2', pasos: [
       {
-        t: 'Pedir habitación en el Hotel Lasalle', d: 'El edificio del rótulo rojo, al fondo de la plaza', en: { npc: 'clara' }, pres: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: async (g) => {
+        t: 'Pedir un cuarto en La Rosa de los Vientos', d: 'La casa de huéspedes del rótulo rojo, al fondo de la plaza', en: { npc: 'clara' }, pres: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: async (g) => {
           await g.di('clara', `
             Buenas noches. Está cerrado.
             - La puerta estaba abierta.
@@ -14,15 +14,15 @@ export const T1 = [
             ^p¿Cuántas noches?
             ? Las que hagan falta | f
             ? Una. A lo mejor dos | u
-            ? Quisiera la 307 | 7
+            ? Quisiera el Noroeste | 7
             =f
-            Eso no es un número. Pero lo apunto, porque es más honrado que un número.
+            Eso no es una cifra. Pero lo apunto, porque es más honrado que una cifra.
             =u
             La gente que dice «una, a lo mejor dos» se queda un mes. Lo tengo comprobado. Lo apunto todo.
             =7
-            ^sLa 307 no.
-            - ¿Está ocupada?
-            ^pEstá cerrada. Desde antes de que hubiera que explicar por qué.
+            ^sEl Noroeste no.
+            - ¿Está ocupado?
+            ^pEstá cerrado. Desde antes de que hubiera que explicar por qué.
             ==
             ^aFirme aquí. Con letra clara, que luego vienen a preguntar.
             ~ Firmé. Leo Marsh. Giró el libro para leerlo y el lápiz se le cayó de la oreja.
@@ -31,14 +31,16 @@ export const T1 = [
             ^nAquí hubo una Marsh.
             - Era mi madre.
             ~ No dijo que lo sentía. Recogió el lápiz del suelo y comprobó la punta. Me pareció una manera muy decente de sentirlo.
-            Me llamo Clara. Llevo esto. ^nLe doy la 306. La cama es buena, la ventana cierra y la pared del fondo es más fina de lo que debería.
-            - ¿Y qué hay al otro lado?
-            ^pLa 307. ^nQue está cerrada desde 1974. No hay llave.
+            Me llamo Clara. Llevo esto. ^nLe doy Poniente. La cama es buena, la ventana cierra y la pared del fondo es más fina de lo que debería.
+            - ¿No tienen número?
+            ^aTienen viento. ^nLa casa la hizo el abuelo de mi padre, que era ballenero y en tierra se perdía. Ocho cuartos, ocho vientos. Cada uno mira al suyo. ^pAsí, si se levanta a oscuras, por lo menos sabe hacia dónde se ha dado con el pie.
+            - ¿Y qué hay al otro lado de la pared?
+            ^pEl Noroeste. ^nQue está cerrado desde 1974. No hay llave.
             * dicho clara1
             Seis dólares. El desayuno es una sopa. No es negociable, lo de la sopa. ^aLo de los seis dólares, según lo que sepa usted hacer con un destornillador.
             - Escribo manuales de electrodomésticos.
             ^r¿Los escribe? Entonces es culpa suya.
-          `); g.presenta('clara'); g.dinero(-6); g.give('llave306');
+          `); g.presenta('clara'); g.dinero(-6); g.give('llavepon');
         },
       },
       {
@@ -59,16 +61,16 @@ export const T1 = [
         },
       },
       { t: 'Comerme la sopa', d: 'Cuaderno, Bolsillos, Comer. Y la barra de abajo es lo que me queda de día', cond: (g) => !g.S.inv.sopa, en: { ya: 1 }, libre: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: (g) => g.piensa('~ Estaba buena. Me molestó un poco. Uno no viene a una isla así a que la sopa esté buena.') },
-      { t: 'Subir a la 306 y dormir', d: 'La escalera del vestíbulo', en: { it: 'cama' }, libre: 1, sitio: { clara: 'hotel:recepcion', lasalle: [null] }, run: (g) => g.cine.primeraNoche() },
+      { t: 'Subir a Poniente y dormir', d: 'La escalera del vestíbulo', en: { it: 'cama' }, libre: 1, sitio: { clara: 'hotel:recepcion', lasalle: [null] }, run: (g) => g.cine.primeraNoche() },
       {
         t: 'Preguntar en recepción quién ha llamado', en: { npc: 'clara' }, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla' }, run: async (g) => {
           await g.di('clara', `
             Buenos días. Tiene cara de haber dormido encima de algo.
-            - Anoche sonó un teléfono. En la 307.
+            - Anoche sonó un teléfono. En el Noroeste.
             ~ Pasó una página de la libreta. No había nada escrito en la siguiente.
-            En la 307 no hay teléfono.
+            En el Noroeste no hay teléfono.
             - Sonó siete veces.
-            ^eEn la 307 no hay teléfono, no hay luz y no hay nadie. Hay una cama y doce años.
+            ^eEn el Noroeste no hay teléfono, no hay luz y no hay nadie. Hay una cama y doce años.
             - ¿Y la radio?
             ^s¿Qué radio?
             ~ Lo dijo demasiado deprisa. Hay preguntas que salen corriendo antes que la persona.
@@ -126,22 +128,23 @@ export const T1 = [
             ^pAda dice que no lo toque. Que la llave le quita el hambre al reloj. ^aYo no discuto con Ada. Es ella la que sabe dónde está todo.
             - ¿Ada Marsh?
             ^r¿Hay otra?
-            @clara ^tPapá. ^nEs el huésped de la 306. ^vDisculpe. Mi padre hay días que vive en otro año. Suele ser un año bueno.
+            @clara ^tPapá. ^nEs el huésped de Poniente. ^vDisculpe. Mi padre hay días que vive en otro año. Suele ser un año bueno.
           `); g.presenta('lasalle'); g.ui.cierra(); g.hace('trabaja', 2.6); g.gasta(10, 'manos'); g.sube('manos', 8); g.ui.toast('Arreglar cansa'); await g.cine.pausa(2.7); await g.di('~', `
             ~ No estaba roto. Estaba atascado. En la caja del péndulo, envuelto en un trapo de cocina, había un llavero de latón.
-            ~ 307.
-            * give llave307
+            ~ «NO», ponía.
+            ~ Lo miré un buen rato. Luego caí en que no era una negativa. Era un punto cardinal.
+            * give llavenor
             ~ Quité el trapo, empujé el péndulo con un dedo y el reloj dio la hora como quien retoma una frase.
           `); g.S.flags.reloj = 1; g.sfx('bell');
         },
       },
-      { t: 'Abrir la 307', d: 'Por la escalera del vestíbulo', en: { sala: 'h307' }, libre: 1, run: (g) => g.piensa('~ Olía a cera y a jabón. Eso fue lo primero. Doce años cerrada y olía a sábado por la mañana.\n~ Lo segundo fue que aquello no era una habitación.') },
+      { t: 'Abrir el Noroeste', d: 'Por la escalera del vestíbulo', en: { sala: 'hnor' }, libre: 1, run: (g) => g.piensa('~ Olía a cera y a jabón. Eso fue lo primero. Doce años cerrado y olía a sábado por la mañana.\n~ Lo segundo fue que aquello no era un dormitorio.') },
       {
-        t: 'Registrar la 307', n: 3, en: { it: ['escucha', 'telefono307', 'papeles307'] }, sitio: { clara: [null] }, run: async (g, k) => {
-          if (k === 'escucha') await g.di('~', '~ Un magnetófono, unos auriculares, un cenicero lavado. Las clavijas iban por detrás del zócalo hasta la centralita, tres pisos más abajo.\n~ Mi madre limpiaba habitaciones. Eso ponía en las cartas. No ponía que además las escuchaba.\n* pista escuchas');
-          if (k === 'telefono307') await g.di('~', '~ El teléfono no tenía cable. Lo levanté de todos modos.\n~ No daba señal. Pero tampoco daba silencio. Daba algo parecido a una habitación donde alguien acaba de dejar de hablar.\n~ Colgué con cuidado.');
-          if (k === 'papeles307') await g.di('~', '~ Cientos de partes de llamadas, clavados en fila. Hora, habitación, destino. La letra de las cartas. La misma ge, que parece un pez.\n~ El último era del 19 de octubre de 1974.\n* pista centralita\n~ El expediente decía que a las tres y siete estaba matando a alguien en la otra punta de la isla. A las tres menos diez estaba aquí, conectando a la 101 con el faro. Por la carretera del norte hay una hora larga a pie.');
-          if (Object.keys(g.S.q.c1.d).length >= 2) { g.ui.cierra(); g.actores = { resto: 1, clara: () => { const p = g.int.punto('h307', 'puerta'); return { ...p, yaw: Math.atan2(g.player.pos.x - p.x, g.player.pos.z - p.z) }; } }; g.sfx('puerta'); await g.cine.pausa(0.6); g.talking = g.talkCam = 'clara'; await g.di('clara', `
+        t: 'Registrar el Noroeste', n: 3, en: { it: ['escucha', 'telefononor', 'papelesnor'] }, sitio: { clara: [null] }, run: async (g, k) => {
+          if (k === 'escucha') await g.di('~', '~ Un magnetófono, unos auriculares, un cenicero lavado. Las clavijas iban por detrás del zócalo hasta la centralita, tres pisos más abajo.\n~ Mi madre limpiaba cuartos. Eso ponía en las cartas. No ponía que además las escuchaba.\n* pista escuchas');
+          if (k === 'telefononor') await g.di('~', '~ El teléfono no tenía cable. Lo levanté de todos modos.\n~ No daba señal. Pero tampoco daba silencio. Daba algo parecido a una habitación donde alguien acaba de dejar de hablar.\n~ Colgué con cuidado.');
+          if (k === 'papelesnor') await g.di('~', '~ Cientos de partes de llamadas, clavados en fila. Hora, viento, destino. La letra de las cartas. La misma ge, que parece un pez.\n~ El último era del 19 de octubre de 1974.\n* pista centralita\n~ El expediente decía que a las tres y siete estaba matando a alguien en la otra punta de la isla. A las tres menos diez estaba aquí, conectando el Norte con el faro. Por la carretera del norte hay una hora larga a pie.');
+          if (Object.keys(g.S.q.c1.d).length >= 2) { g.ui.cierra(); g.actores = { resto: 1, clara: () => { const p = g.int.punto('hnor', 'puerta'); return { ...p, yaw: Math.atan2(g.player.pos.x - p.x, g.player.pos.z - p.z) }; } }; g.sfx('puerta'); await g.cine.pausa(0.6); g.talking = g.talkCam = 'clara'; await g.di('clara', `
             ^sEsa puerta estaba cerrada.
             - Había una llave.
             ^t¿Dónde?
@@ -189,7 +192,7 @@ export const T1 = [
             ~ No era un fallo. Se oía la sala. Una silla. Cuatro minutos de una habitación en la que nadie decía nada.
             * pista silencio
             ^t¿Ves? La policía dijo que era electricidad estática. ^eLa estática no arrastra una silla.
-            ^pY otra cosa. El de la 204. El del piano. Compra periódicos y no los lee. Yo sólo lo digo.`,
+            ^pY otra cosa. El de Levante. El del piano. Compra periódicos y no los lee. Yo sólo lo digo.`,
           rox: `
             - Busco a alguien que se acuerde de Ada Marsh.
             Cielo, aquí viene la gente a olvidarse de cosas. Te has equivocado de ventanilla.
@@ -292,9 +295,9 @@ export const T1 = [
           if (k === 'bajomesa') await g.di('~', '~ Debajo de la mesa había una tarjeta. Limpia. En una casa en la que hasta el polvo tenía polvo.\n* pista tarjeta\n~ Alguien había estado allí hacía poco, con zapatos buenos y sin barrer después. Un seguro marítimo. La única clase de hombre que registra una casa y deja la tarjeta.\n~ Si dormía en la isla, dormía en el hotel. Y Clara lo apunta todo.');
         },
       },
-      { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.di('~', '~ Las eses de Clara son muy rectas. «204. D. Wells. Motivo de la visita: descanso.»\n* pista registro\n~ Tres semanas descansando. En una isla donde no hay nada de lo que cansarse, salvo las cuestas.\n~ Por la noche toca el piano en el Medianoche. Lo hace bien. Eso me predispuso en contra.') },
+      { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.di('~', '~ Las eses de Clara son muy rectas. «Levante. D. Wells. Motivo de la visita: descanso.»\n* pista registro\n~ Tres semanas descansando. En una isla donde no hay nada de lo que cansarse, salvo las cuestas.\n~ Por la noche toca el piano en el Medianoche. Lo hace bien. Eso me predispuso en contra.') },
       {
-        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, pres: 1, h: [8.6, 24], esp: 'A estas horas el de la 204 duerme. Como descansa tanto…', d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: 'Señor Marsh. Dos veces en una noche. La gente va a hablar.\n~ No tenía nada nuevo. Mejor dejarlo un par de horas.', run: async (g) => {
+        t: 'Tener una charla con el huésped de Levante', en: { npc: 'dorian' }, pres: 1, h: [8.6, 24], esp: 'A estas horas el de Levante duerme. Como descansa tanto…', d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: 'Señor Marsh. Dos veces en una noche. La gente va a hablar.\n~ No tenía nada nuevo. Mejor dejarlo un par de horas.', run: async (g) => {
           const { CAREOS } = await import('./careos.js'); if (!g.S.rel.dorian?.met) { await g.di('dorian', `
             ~ Dejó de tocar en mitad de un compás, con mucha educación, como quien sujeta una puerta.
             Señor Marsh. Dorian Wells. ^aPensaba presentarme, pero tiene usted una manera de cruzar las habitaciones que no invita.
@@ -365,7 +368,7 @@ export const T1 = [
         },
       },
       {
-        t: 'Oír la bobina en la 307', en: { it: 'escucha' }, sitio: { clara: [null] }, libre: 1, run: (g) => g.cine.bobina() },
+        t: 'Oír la bobina en el Noroeste', en: { it: 'escucha' }, sitio: { clara: [null] }, libre: 1, run: (g) => g.cine.bobina() },
       {
         t: 'Estar despierto a las tres con el transistor', d: 'Aguantar hasta las tres, o acostarse y poner el despertador', en: { tres: 1 }, libre: 1, run: (g) => g.hora.primera() },
       {
@@ -441,7 +444,7 @@ export const T1 = [
       { t: 'Entrar en la emisora', en: { sala: 'radio' }, libre: 1, run: (g) => g.piensa('~ Encendí la linterna. Había una taza en la mesa, una rebeca en el respaldo y una silla retirada, como si alguien hubiera ido un momento a la puerta.\n~ El reloj de la pared marcaba las tres y siete. Marcaba, digo. No es lo mismo que estar parado.') },
       {
         t: 'Registrar la emisora', n: 3, en: { it: ['relojradio', 'cintas', 'micro'] }, run: async (g, k) => {
-          if (k === 'relojradio') { await g.di('~', '~ Lo descolgué. El cristal estaba entero. En el informe decía «roto en el forcejeo».\n~ Por detrás, alguien había metido una horquilla del pelo entre dos ruedas dentadas. Con cuidado, para no hacerle daño.\n* pista reloj\n~ No se paró a las tres y siete. Lo pararon. Alguien movió las agujas hasta ahí y las dejó clavadas, como quien pone una nota en la nevera.\n~ Tres y siete. Tres, cero, siete.\n~ Tuve que sentarme.\n* hilo hora'); }
+          if (k === 'relojradio') { await g.di('~', '~ Lo descolgué. El cristal estaba entero. En el informe decía «roto en el forcejeo».\n~ Por detrás, alguien había metido una horquilla del pelo entre dos ruedas dentadas. Con cuidado, para no hacerle daño.\n* pista reloj\n~ No se paró a las tres y siete. Lo pararon. Alguien movió las agujas hasta ahí y las dejó clavadas, como quien pone una nota en la nevera.\n~ Tres y siete. Tres, cero, siete.\n~ Al lado del clavo colgaba una carta náutica, con su rosa y sus grados. La misma rosa que hay detrás del mostrador de Clara.\n~ Trescientos siete. Puse el dedo en el centro y seguí la raya. Noroeste.\n~ En tierra es una hora. En el mar es un rumbo. Mi madre me había dejado dicho a qué puerta llamar, en el único idioma que aquí entiende todo el mundo menos la policía.\n~ Tuve que sentarme.\n* hilo hora'); }
           if (k === 'cintas') await g.di('~', '~ Trescientas cintas por orden alfabético. La mano que las ordenó no tenía prisa. Entre la A y la C había un hueco del tamaño de una caja de zapatos.\n~ El hueco estaba limpio. El resto de la estantería tenía un dedo de polvo.\n* pista cajaB\n~ Doce años allí, y se la habían llevado este mes. Es decir: después de que yo comprara el billete.');
           if (k === 'micro') await g.di('~', '~ Me senté donde se sentaba ella. El micrófono quedaba a la altura exacta de la boca. Lo habían puesto para alguien de mi estatura, o ella y yo éramos iguales sentados.\n~ Dije: «Hola». No estaba encendido. Pero la aguja se movió. Poco. Lo que se mueve una persona cuando la llamas y está dormida.');
         },

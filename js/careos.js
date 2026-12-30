@@ -65,7 +65,7 @@ export const CAREOS = {
       { t: 'Ada Marsh estaba en la emisora. Todo el mundo lo dijo.', pr: `
           - ¿Quién es todo el mundo?
           ^n…Un hombre muy simpático que me ofreció café.`, p: 'centralita', ok: `
-          - A las tres menos diez mi madre conectaba una llamada en el hotel. De la 101 al faro. Aquí está. Con esta letra me enseñó a atarme los zapatos.
+          - A las tres menos diez mi madre conectaba una llamada en el hotel. Del Norte al faro. Aquí está. Con esta letra me enseñó a atarme los zapatos.
           ^sEntonces, a esa hora…
           - A esa hora Lena se estaba muriendo a cinco kilómetros de ella.
           * hilo inocente`, des: 'Ada Marsh estaba en el hotel.' },

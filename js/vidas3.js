@@ -127,7 +127,7 @@ export const VIDAS3 = {
               ? No sé dónde estaba. Pero no en su cuarto | verdad
               =mentira
               ~ La cerilla se paró.
-              ^nBien. ^pUna pregunta fácil. ¿De qué color es la colcha de la 305?
+              ^nBien. ^pUna pregunta fácil. ¿De qué color es la colcha del Suroeste?
               ~ Dije un color. No me acuerdo de cuál.
               ^aMiente usted como quien rellena un impreso. Con muy buena letra. ^nDeme eso. Ahora tengo una viuda sin coartada y un amigo con una falsa.
               * flag vcoart mentira
@@ -242,11 +242,11 @@ export const VIDAS3 = {
         - ¿Con Wells?
         ^aHa comprado dos billetes. ^pSiempre compra dos. Era lo que más me gustaba de él y lo que peor llevé.
         ~ Se ajustó el guante, dedo por dedo.
-        ^nEsta noche hago la maleta. ^pUsted duerme en la 306, ¿verdad? ^vEs curioso. Por esa pared se oye todo.
+        ^nEsta noche hago la maleta. ^pUsted duerme en Poniente, ¿verdad? ^vEs curioso. Por esa pared se oye todo.
         ? Estaré despierto | si
         ? Que tenga buen viaje | no`,
       pasos: [
-        { t: 'Estar en la 306 cuando se haga de noche', d: 'A partir de las diez', en: { sala: 'h306', hora: [21.8, 27] }, h: [21.8, 27], esp: 'Por la noche, a partir de las diez.', libre: 1, sitio: { vivian: 'h306:puerta', dorian: [null] }, run: async (g) => { const v = await g.conversa(() => g.di('vivian', `
+        { t: 'Estar en Poniente cuando se haga de noche', d: 'A partir de las diez', en: { sala: 'hpon', hora: [21.8, 27] }, h: [21.8, 27], esp: 'Por la noche, a partir de las diez.', libre: 1, sitio: { vivian: 'hpon:puerta', dorian: [null] }, run: async (g) => { const v = await g.conversa(() => g.di('vivian', `
               ~ La oí abrir cajones. La oí cerrarlos. La oí no hacer nada, que es lo que mejor se oye.
               ~ Luego, tres golpes en la puerta. Muy educados.
               ~ Llevaba el vestido, los guantes, el sombrero y la maleta verde. Parecía que viniera a inscribirse.
@@ -256,7 +256,7 @@ export const VIDAS3 = {
               ` : '') + `~ Se sacó el cigarrillo del guante. El de siempre. Ya tenía la forma de sus dedos.
               ^v¿Tiene fuego, Leo?
               ? Quitarle el cigarrillo de la mano | si
-              ? Encendérselo | no`), 'vivian'); if (v !== 'si') { await g.conversa(() => g.di('vivian', '~ Se lo encendí. Tosió como quien no ha fumado en su vida. No había fumado en su vida.\n^r¡Qué asco! ^aDos años paseándolo…\n~ Nos reímos hasta que Clara dio un golpe en la tubería. Se quedó en mi silla hasta que clareó, hablándome de sombreros. De cómo se sabe, por el ala, si alguien piensa volver.\n~ A las ocho y media sonó la sirena. No se levantó.\n^lAnda. ^nSe me ha pasado.'), 'vivian'); hoy(g, 'vivian', 3); return; } await g.cine.noche('vivian', ['Se quitó los guantes. Primero uno y luego el otro. Los dejó en el respaldo de la silla, y desde allí, el resto de la noche, pareció que alguien nos aplaudía muy despacio.', '«Dos años durmiendo con una lámpara encendida —dijo—. Apágala tú.» La apagué. La etiqueta decía «lámpara». Alguien la había traído del despacho.', 'A las tres y siete, la pared de la 307 dio dos golpecitos. Vivian contestó con otros dos. «Está bien —dijo—. Dice que está bien.»'], ['A las ocho y media sonó la sirena y no se movió nadie. En el pantalán, me contaron luego, un hombre de gris esperó hasta el final con dos billetes en la mano. Después volvió al hotel y pidió el desayuno. Para uno.', '—Vivian —dije.', '—¿Qué?', '—Nada. Por decirlo.', 'Se tapó la cara con la sábana. «Otra vez», dijo desde dentro.'], { h: 9.2 }); hoy(g, 'vivian', 5); } },
+              ? Encendérselo | no`), 'vivian'); if (v !== 'si') { await g.conversa(() => g.di('vivian', '~ Se lo encendí. Tosió como quien no ha fumado en su vida. No había fumado en su vida.\n^r¡Qué asco! ^aDos años paseándolo…\n~ Nos reímos hasta que Clara dio un golpe en la tubería. Se quedó en mi silla hasta que clareó, hablándome de sombreros. De cómo se sabe, por el ala, si alguien piensa volver.\n~ A las ocho y media sonó la sirena. No se levantó.\n^lAnda. ^nSe me ha pasado.'), 'vivian'); hoy(g, 'vivian', 3); return; } await g.cine.noche('vivian', ['Se quitó los guantes. Primero uno y luego el otro. Los dejó en el respaldo de la silla, y desde allí, el resto de la noche, pareció que alguien nos aplaudía muy despacio.', '«Dos años durmiendo con una lámpara encendida —dijo—. Apágala tú.» La apagué. La etiqueta decía «lámpara». Alguien la había traído del despacho.', 'A las tres y siete, la pared del Noroeste dio dos golpecitos. Vivian contestó con otros dos. «Está bien —dijo—. Dice que está bien.»'], ['A las ocho y media sonó la sirena y no se movió nadie. En el pantalán, me contaron luego, un hombre de gris esperó hasta el final con dos billetes en la mano. Después volvió al hotel y pidió el desayuno. Para uno.', '—Vivian —dije.', '—¿Qué?', '—Nada. Por decirlo.', 'Se tapó la cara con la sábana. «Otra vez», dijo desde dentro.'], { h: 9.2 }); hoy(g, 'vivian', 5); } },
       ],
     },
   ],
