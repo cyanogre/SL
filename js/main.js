@@ -2,7 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { createScene } from './scene.js';
 import { heightAt, splatAt, PLACES, POND, shared } from './terrain.js';
-import { Person, loadPeople, REN, initActors } from './actors.js';
+import { Person, loadPeople, LEO, initActors } from './actors.js';
 import { alumbrar } from './world.js';
 import { Interiores } from './interiores.js';
 import { Ambient } from './ambient.js';
@@ -35,7 +35,7 @@ class Juego {
     const pq = new URLSearchParams(location.search).get('q'); this.quality = pq != null ? +pq : (store.get(KEY + '-q') ?? (touch ? 0 : 1)); document.body.classList.toggle('istouch', touch); const bar = $('#boot i'), tx = $('#boot p');
     await Promise.race([Promise.all(['16px "Special Elite"', '16px "Courier Prime"', '700 16px "Courier Prime"'].map((f) => document.fonts.load(f, 'Isla ñ'))), wait(4000)]).catch(() => {}); await loadPeople();
     this.G = await createScene($('#view'), this.quality, (p, t) => { bar.style.width = p * 90 + '%'; tx.textContent = t; }); const G = this.G; initActors(G.mats); this.scene = G.scene; this.pass = new PixelPass(); this.resize(); addEventListener('resize', () => this.resize());
-    this.int = new Interiores(this, G.col, G.world, G.mats); this.ui = new Ui(this); this.player = { pos: new THREE.Vector3(20, 2.35, 184), off: new THREE.Vector3(), vy: 0, yaw: Math.PI, st: 50, ground: true, speed: 0, safe: [20, 137], p: new Person(REN) }; this.scene.add(this.player.p.root); this.par0 = paraguas(G.mats, '#24262c'); this.par0.visible = false; this.player.p.hand.add(this.par0);
+    this.int = new Interiores(this, G.col, G.world, G.mats); this.ui = new Ui(this); this.player = { pos: new THREE.Vector3(20, 2.35, 184), off: new THREE.Vector3(), vy: 0, yaw: Math.PI, st: 50, ground: true, speed: 0, safe: [20, 137], p: new Person(LEO) }; this.scene.add(this.player.p.root); this.par0 = paraguas(G.mats, '#24262c'); this.par0.visible = false; this.player.p.hand.add(this.par0);
     this.hora = new Hora(this); this.vec = new Vecinos(this); this.juegos = new Juegos(this); this.amb = new Ambient(G, this.quality); this.fishing = new Fishing(this); this.mover = new Mover(this); this.camara = new Camara(this); this.trama = new Trama(this); this.cosas = new Cosas(this); this.cine = new Cine(this); this.cosas.bosque(); entrada(this); tx.textContent = 'Afilando los lápices…'; await Promise.race([cargaTodos(), wait(15000)]); bar.style.width = '100%';
     const s = store.get(KEY); if (s?.v === 1) this.S = { ...nuevo(), ...s }; Object.assign(audio.vol, this.S.vol); this.ui.vel = this.S.vel || 1; this.vec.reset(); this.sync(); this.toTitle(true); this.last = performance.now();
     const loop = (t) => { if (!this.manual) { const r = (t - this.last) / 1000; this.perf(r); this.last = t; this.step(Math.min(0.05, r)); this.draw(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); addEventListener('pagehide', () => this.save()); document.addEventListener('visibilitychange', () => document.hidden && this.save());

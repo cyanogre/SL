@@ -17,10 +17,13 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z), Q4 = () => new THREE.Quatern
 const BONES = ['pelvis', 'spine1', 'spine2', 'spine3', 'neck', 'head', 'clavL', 'armL', 'foreL', 'handL', 'fingL', 'clavR', 'armR', 'foreR', 'handR', 'fingR', 'thighL', 'calfL', 'footL', 'ballL', 'thighR', 'calfR', 'footR', 'ballR', 'mangaL', 'mangaR', 'peloA', 'peloB', 'medL', 'punL', 'medR', 'punR'];
 const UP = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 9, 3, 11, 12, 13, 14, 0, 16, 17, 18, 0, 20, 21, 22, 8, 13, 5, 5, 10, 28, 15, 30];
 // Hechuras: separación de los brazos en reposo, zancada (falda) y balanceo de la cabeza
-const HECHURA = { tadashi: { ab: 0.42, paso: 0.75 }, chiyo: { ab: 0.4, paso: 0.4 }, sachi: { ab: 0.3, paso: 0.5 }, emi: { ab: 0.24, paso: 0.62, giro: 0.55 }, isamu: { ab: 0.24, paso: 0.8 }, gen: { ab: 0.26, paso: 0.8 }, nao: { ab: 0.17, paso: 0.85 }, riku: { ab: 0.2 }, };
-export const GENTE = ['ren', 'nao', 'chiyo', 'hana', 'emi', 'aoi', 'sora', 'isamu', 'gen', 'sachi', 'riku', 'tadashi', 'haru'];
+const HECHURA = {
+  leo: { ab: 0.17, paso: 1 }, vera: { ab: 0.24, paso: 0.9 }, rox: { ab: 0.17, paso: 0.95 }, iris: { ab: 0.24, paso: 0.8 }, odile: { ab: 0.22, paso: 0.6, giro: 0.8 }, clara: { ab: 0.2, paso: 0.72 }, sunny: { ab: 0.2, paso: 1.05 },
+  lena: { ab: 0.24, paso: 0.62, giro: 0.7 }, bell: { ab: 0.26, paso: 0.78 }, gus: { ab: 0.22, paso: 0.78 }, nell: { ab: 0.28, paso: 0.5 }, benny: { ab: 0.2, paso: 0.95 }, lasalle: { ab: 0.18, paso: 0.62 }, dorian: { ab: 0.24, paso: 0.95 },
+};
+export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'lena', 'bell', 'gus', 'nell', 'benny', 'lasalle', 'dorian'];
 // quien no tiene modelo propio comparte cuerpo con otro (y textura propia si está en PROPIA)
-export const COMO = { vera: 'nao', odile: 'chiyo', rox: 'hana', clara: 'emi', iris: 'aoi', sunny: 'sora', lena: 'emi', bell: 'isamu', gus: 'gen', nell: 'sachi', benny: 'riku', lasalle: 'tadashi', dorian: 'haru', sereno: 'tadashi' }, PROPIA = [];
+export const COMO = { sereno: 'lasalle' }, PROPIA = [];
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -127,7 +130,7 @@ export class Person {
   plomo(o, il = 0) { const h = o.parent; this.root.updateMatrixWorld(true); h.getWorldQuaternion(q_).invert(); o.quaternion.copy(q_).multiply(Q4().setFromEuler(e_.set(-il * 0.5, this.yaw, il, 'YXZ'))); }
   detail(on) { this.lejos = !on; for (const l of this.lines) l.visible = on; }
 }
-export const REN = { id: 'ren', h: 0.98 };
+export const LEO = { id: 'leo', h: 1 };
 
 export function makeRod(color = '#b98f4a') { const m = new Mesher(); m.jitter = 0; m.at(0, 0, 0, 0, (m) => { m.tube(0.024, 0.02, 0.3, '#4a3a30', 0, -0.1, 0); m.tube(0.017, 0.006, 2, color, 0, 0.2, 0); m.tube(0.04, 0.04, 0.05, '#5d6670', 0.04, 0.16, 0, { r: [0, 0, 1.57] }); }, 1.95); const g = m.build(mats); g.userData.tip = new THREE.Vector3(0, 2.2 * Math.cos(1.95), 2.2 * Math.sin(1.95)); return g; }
 

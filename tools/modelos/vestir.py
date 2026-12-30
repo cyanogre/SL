@@ -4,7 +4,7 @@ S = os.environ.get('LAMINAS', '/tmp/claude-0/s/013373170184/scratchpad/m/')
 hexa = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
 class Persona:
     def __init__(s, id, cx, sx, eye, chin, top, cont, perfil, mand, oreja, sh, el, wr, kn, tip, hip, knee, ank, pie, heel, toe, cuello, sexo='female', edad='young', musculo='average', peso='average', extra=(), radial={}, piel='#ffcc99', sombra='#e2a271', bx=None, mas={}, **k):
-        s.id = id; L = s.L = Lamina(S + id + '/turn.png', sx=sx, cx=cx, bx=bx); s.cx = cx; s.sx = sx; s.k = L.k; s.chin = chin; s.eye = eye; s.pie = pie; s.boca = k.get('boca'); s.cont = cont; s.perfil = perfil; s.heel = heel; s.toe = toe; s.col = dict(piel=piel, sombra=sombra); s.pielauto(piel, sombra, cx); s.ps = []; s.planas = []; s.cuello = cuello; s.o = k
+        s.id = id; L = s.L = Lamina(S + id + '/turn.png', sx=sx, cx=cx, bx=bx); s.cx = cx; s.sx = sx; s.k = L.k; s.chin = chin; L.piel = hexa(k['piel_']) if 'piel_' in k else None; s.eye = eye; s.pie = pie; s.boca = k.get('boca'); s.cont = cont; s.perfil = perfil; s.heel = heel; s.toe = toe; s.col = dict(piel=piel, sombra=sombra); s.pielauto(piel, sombra, cx); s.ps = []; s.planas = []; s.cuello = cuello; s.o = k
         s.R = Rostro(L, cx, sx, eye, chin, cont, perfil, mand, oreja, top, **mas); V = body(sexo, edad, musculo, peso, extra) * .111; P = s.P; mid = lambda p: (lambda r: (r[0] + r[1]) / 2 / L.k + sx)(L.row('s', L.y(p), None, None, .02)); py = hip[1] - 15; nk = cuello[0][1]; nb = cuello[-1][1]
         J = {'pelvis': P(cx, py, mid(py)), 'spine_01': P(cx, py - 40, mid(py - 40)), 'spine_02': P(cx, py - 85, mid(py - 85)), 'spine_03': P(cx, sh[1] + 68, mid(sh[1] + 68)), 'neck_01': P(cx, chin + 27, nb), 'head': P(cx, chin - 12, nk), 'headtop': P(cx, top, nk)}; az = nb + 3
         for d, m in (('l', 1), ('r', -1)):
@@ -42,7 +42,7 @@ class Persona:
                 t = ((c.V - u) @ (e - u)) / ((e - u) @ (e - u)); keep &= ~((c.V[:, 0] * (1 if d == 'l' else -1) > 0) & (t < vis - .22) & (np.abs(c.V[:, 0]) < abs(e[0])))
             q = parte(keep, 'brazos', .3); q.color = s.col['piel']; s.planas.append(q)
         if piernas:
-            lg = c.W[:, [B[f'{b}_{d}'] for b in ('thigh', 'calf', 'foot') for d in 'lr']].sum(1) > .5; q = parte(lg & (y < s.y(piernas[0] - 22)) & (y > s.y(piernas[1]) - .03), 'piernas', .5); q.color = s.col['piel']
+            lg = c.W[:, [B[f'{b}_{d}'] for b in ('thigh', 'calf', 'foot') for d in 'lr']].sum(1) > .5; q = parte(lg & (y < s.y(piernas[0] - 36)) & (y > s.y(piernas[1]) - .03), 'piernas', .5); q.color = s.col['piel']
             if calc:
                 r = Pieza(q.V, q.F, 'calcetin'); r.nm = q.nm; r.W = q.W; a = Pieza(q.V, q.F); f1 = [f for f in q.F if q.V[list(f), 1].max() > s.y(calc + 9)]; r = parte(lg & (y < s.y(calc) + .03) & (y > s.y(piernas[1]) - .03), 'calcetin', .6); r.V = r.V + r.nm * .003; b = r.bm(); wl = b.verts.layers.int.new('i'); b.verts.ensure_lookup_table()
                 for i, v in enumerate(b.verts): v[wl] = i
@@ -59,11 +59,11 @@ class Persona:
                 for v in 'fsb': s.vis.m[v][:H] |= Vg.m[v][:s.vis.H]; s.vis.tex[v][:H] &= ~Vg.m[v][:s.vis.H]
         for q in partes:
             q = dict(q); m = {a: q.pop(a) for a in ('f', 's_', 'b', 'espejo', 'fondo') if a in q}; hue = q.pop('hueso', 'head'); ech = q.pop('echa', None); n = q.pop('caras', caras if not m or q.get('grosor', 1) else 2200); V = s.vis.parte(**m) if m else s.vis; v = Volumen(V, s.R, gorro=vg, **{**k, **q}); p = v.pieza(n, hueso=hue); s.ps.append(p)
-            if ech: p.sh = np.stack([0 * p.V[:, 0], 0 * p.V[:, 0], -np.maximum(s.y(ech[0]) - p.V[:, 1], 0) * ech[1]], 1)
+            if ech: d = np.interp(s.L.py(p.V[:, 1]), *zip(*ech)) * s.k if hasattr(ech[0], '__len__') else -np.maximum(s.y(ech[0]) - p.V[:, 1], 0) * ech[1]; p.sh = np.stack([0 * d, 0 * d, d], 1)  # (fila, caída) o [(fila, adelanto en px)…]
             s.cabs.append(p); s.vol = getattr(s, 'vol', v)
         s.cab = s.cabs[0]; h = s.R.piel; nn = h.normals(); x, y, z = h.V[:, 0] / s.k, s.L.sole - h.V[:, 1] / s.k, h.V[:, 2] / s.k; t = np.zeros(len(x)); ps = []  # cuero cabelludo: piel que en la lámina va cubierta
         for v, a, w in (('f', x, np.clip(nn[:, 2], 0, 1) ** 2), ('s', z, nn[:, 0] ** 2), ('b', -x, np.clip(-nn[:, 2], 0, 1) ** 2)): m_ = s.vis.m[v]; ok = y < len(m_) - 1; t += w * np.where(ok, m_[np.round(y).astype(int).clip(0, len(m_) - 1), np.round(a).astype(int) + s.vis.R], 0)
-        s.cuero = (t / np.maximum((nn[:, [0, 2]] ** 2).sum(1), 1e-6) > .5) & (y < s.eye + 24) | (y < s.R_top(8)); s.col['cuero'] = '#%02x%02x%02x' % tuple(int(v * .82) for v in hexa(colores[0]))
+        s.cuero = (t / np.maximum((nn[:, [0, 2]] ** 2).sum(1), 1e-6) > .5) & (y < s.eye + 24) & ~((np.abs(x) < 39) & (y > s.eye - 48) & (z > 12) & ~s.vis.m['f'][np.round(y).astype(int).clip(0, len(s.vis.m['f']) - 1), np.round(x).astype(int) + s.vis.R]) | (y < s.R_top(8)); s.col['cuero'] = '#%02x%02x%02x' % tuple(int(v * .82) for v in hexa(colores[0]))
         if barba: b_ = dict(barba); V = Vistas(s.L, b_.pop('y1'), b_.pop('colores'), b_.pop('otros'), b_.pop('fuera', ()), tinta=70, claro=84).parte(f=b_.pop('f'), s_=b_.pop('s_')); v = Volumen(V, s.R, **{**dict(grosor=6.5, abre=6, liso=3, eje=20., corta=True), **b_}); s.barba = v.pieza(2600, 'barba'); s.ps.append(s.barba)
         for tipo, *q in adornos: getattr(s, tipo)(*q)
     def tira(s, color, pts, hueso='head', n=7, caras=None):

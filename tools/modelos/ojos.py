@@ -6,6 +6,7 @@ Q = 8; X0, X1, Y0, Y1 = -46, 46, -36, 22; CEL = 256  # aumento de trabajo, marco
 def hexa(c): return np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
 def recorte(L, cx, cy, x0, x1, y0, y1): return np.asarray(Image.fromarray(L.a.astype('uint8')).crop((int(cx + x0), int(cy + y0), int(cx + x1), int(cy + y1))).resize(((x1 - x0) * Q, (y1 - y0) * Q), Image.LANCZOS)).astype(float)
 def piel_de(L, cx, y0, y1, hw=30):  # color de piel más frecuente de la cara
+    if getattr(L, 'piel', None) is not None: return L.piel.copy()  # fijado en la ficha (barbas, pieles oscuras)
     P = L.a[int(y0):int(y1), int(cx - hw):int(cx + hw)].reshape(-1, 3); P = P[(P[:, 0] > 200) & (P[:, 0] - P[:, 2] > 40)]; h = np.bincount((P[:, 0] // 6) * 10000 + (P[:, 1] // 6) * 100 + P[:, 2] // 6); b = h.argmax(); return P[(P[:, 0] // 6 == b // 10000) & (P[:, 1] // 6 == b // 100 % 100) & (P[:, 2] // 6 == b % 100)].mean(0)
 def alfa(C, piel, a=13., b=30.): return np.clip((np.abs(C - piel).max(-1) - a) / b, 0, 1)
 class Ojos:
