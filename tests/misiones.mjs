@@ -17,7 +17,7 @@ await play(async (p, ok) => {
     console.log(r.log.join('\n')); for (const e of r.err) console.log(e); ok(!r.err.length && r.done.includes(HASTA[arg]), `capítulos hechos: ${r.done.filter((d) => d[0] === 'c').join(', ')} (día ${r.dia})`);
   } else {
     const L = await p.evaluate(async (save) => { await T.carga(save); return Object.keys(game.trama.map).filter((k) => game.trama.map[k].q); }, lee(8)), mias = L.filter((_, i) => i % 4 === +arg[1]);
-    const pronto = await p.evaluate((L) => L.filter((k) => { const h = game.trama.map[k], S = game.S, d = S.done; if (!h.si || h.si(game)) return false; S.done = d.filter((x) => !/^c[5-8]$/.test(x)); const r = h.si(game); S.done = d; return r; }), mias); // las de quien se va antes del final se juegan con la partida del capítulo cinco
+    await p.evaluate((s) => T.carga(s), lee(5)); const antes = await p.evaluate((L) => L.filter((k) => { const h = game.trama.map[k]; return h.si && h.si(game); }), mias); await p.evaluate((s) => T.carga(s), lee(8)); const pronto = await p.evaluate((L) => L.filter((k) => !game.trama.map[k].si(game)), antes); // las de quien se va antes del final se juegan con la partida del capítulo cinco
     for (const id of [...mias.filter((k) => !pronto.includes(k)), ...pronto]) { if (id === pronto[0]) await p.evaluate((s) => T.carga(s), lee(5)); const r = await p.evaluate((id) => T.vida1(id), id); ok(!r.e, `${id} · ${r.n}`); if (r.e) console.log(r.l.join('\n'), '\n', r.d, r.e); }
   }
 }, { fast: 12 });
