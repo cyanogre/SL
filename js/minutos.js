@@ -1,0 +1,81 @@
+// Los cuarenta minutos de niebla: de las 2:31 a las 3:10 del 19 de octubre de 1974.
+// Cada uno se quedó donde lo perdió su dueño. Leídos en orden cuentan toda la noche.
+export const MINUTOS = [
+  [148, 24, 'El farero ve desaparecer el mar. No se levanta. Le echa una mirada al reloj, como quien toma nota de la hora a la que llega un invitado que no ha avisado.'],
+  [20, 176, 'En el pantalán, una gorra de capitán se queda colgada de un noray. Debajo no hay nadie. Tiene que hacer calor en la cabeza para subir una cuesta con prisa.'],
+  [-52, 104, 'Nell se despierta porque no oye el mar. Alarga la mano hacia el otro lado de la cama. Lleva ocho años alargándola.'],
+  [46, 128, 'Un perro de la lonja ladra una vez hacia la carretera del norte. Luego mueve la cola. Conoce a quien pasa.'],
+  [7, 124, 'La niebla llega al roble de la plaza y lo borra de abajo arriba. Durante un minuto hay hojas flotando.'],
+  [62, 3, 'Alguien sube junto al estanque con un termo bajo el brazo. Va silbando. Silba bien.'],
+  [66, 112, 'La mujer del capitán sueña que se levanta y mira en la otra mitad de la cama. A la mañana dirá que él estaba allí. Lo dirá convencida: en el sueño, estaba.'],
+  [14, 110, 'Victor Lasalle, en camisa, se sienta en el vestíbulo donde se le ve desde la calle. Le han dicho que se deje ver. Es la primera vez que obedece en su vida.'],
+  [-30, 106, 'Clara tiene dieciséis años y la radio debajo de la almohada. A las tres va a pasar algo. Ada no ha querido decirle qué. «Tú no te duermas», le ha dicho.'],
+  [57, -58, 'Los pasos se detienen en la verja. Se limpian los zapatos en la hierba. Es un hombre educado.'],
+  [-15, 60, 'En el cementerio hay cuarenta tumbas. Alguien podría contarlas ahora mismo y no se equivocaría.'],
+  [60, -74, 'Lena abre antes de que llame. «August. Traes café.» No es una pregunta. Le hace sitio en la mesa, junto al micrófono.'],
+  [54, -84, '«Sólo vengo a pedírtelo», dice él. Y es verdad. Durante este minuto entero es verdad.'],
+  [68, -78, 'Lena se pone la rebeca. Tiene frío o tiene miedo; desde fuera son iguales. «Los cinco tenían nombre —dice—. Los he ensayado para no equivocarme.»'],
+  [-6, 112, 'Rox, detrás del escenario, se descose sola el vestido prestado. Le falta el aire. Piensa: «Respira poco y canta mucho». Se ríe.'],
+  [63, -88, '«Eres el mejor hombre que conozco —dice Lena—. Por eso vas a contarlo tú.» Y le acerca el micrófono con dos dedos, como se acerca un plato.'],
+  [58, -90, 'Se oye una silla. Una sola vez.'],
+  [36, 104, 'En la centralita se enciende la luz de la 101. Ada conecta con el faro. Apunta la hora: 2:50. La letra le sale recta.'],
+  [142, 10, '«Sí, hay niebla», dice el farero al teléfono. «Bien», contesta una voz, y no cuelga. Se queda tres minutos respirando. No quiere quedarse solo con lo que sabe.'],
+  [24, 100, 'La otra línea, la de la emisora, está siempre abierta. Ada acerca el auricular para darle las buenas noches a su amiga. Escucha. Deja de escribir.'],
+  [40, 96, 'Ada baja por la bodega. No coge el abrigo. Eso lo dirá después todo el mundo: que no cogió el abrigo.'],
+  [64, 122, 'Un remo entra en el agua sin hacer ruido. Por tierra es una hora larga. Por mar, si se rema como rema ella, son nueve minutos.'],
+  [84, 104, 'La doctora joven no duerme. Lleva once días en la isla y no tiene cortinas. Ve la niebla apoyarse en el cristal y le parece que alguien va a pedirle algo.'],
+  [-100, 66, 'Gus está sentado delante de cinco velas. Una por cada uno. La de Danny se tuerce todo el rato.'],
+  [73, 104, 'Benny tiene veintiún años y la misión de vigilar la grabadora de su padre. Se ha dormido con la oreja encima. Le quedará la marca de la rejilla toda la mañana.'],
+  [30, -100, 'Donde se hundió el Perpetua el agua está lisa. Hoy sí hay mar en calma.'],
+  [-88, 96, 'En el motel, una pareja que no es de aquí discute en voz baja. A las tres se callarán para oír la radio. No se callarán para nada más.'],
+  [58, 140, 'El padre de Sunny le quita la toalla al transistor. «Ven —le dice a su hija—, que va a hablar la señorita.»'],
+  [-10, 132, 'Todas las ventanas encendidas de Merrow, vistas desde el agua, serían dieciséis. A estas horas suelen ser dos.'],
+  [57, -70, 'Las tres. La luz roja está encendida. La aguja está quieta. Toda la isla escucha una habitación.'],
+  [2, 104, 'En el Medianoche nadie habla. Alguien dice: «Se habrá ido la luz». La luz está puesta.'],
+  [-34, 108, 'Clara cuenta los segundos para no dormirse. Llega a sesenta. Vuelve a empezar. Hará eso muchas noches.'],
+  [76, -96, 'Ada deja la barca en las rocas del norte. Tiene las manos en carne viva y no se ha dado cuenta. Sube.'],
+  [52, -80, 'La puerta está abierta. Hay dos tazas. Una todavía echa humo.'],
+  [66, -70, 'Ada le cierra los ojos, le abrocha la rebeca y le aparta el pelo de la frente. No llora. Está pensando. Pensar es lo que ella hace en lugar de llorar.'],
+  [60, -66, 'Se quita una horquilla. Descuelga el reloj. Si algo le pasa, su hijo sabrá leerlo. Es un niño que lee los prospectos de las medicinas. Es un niño que lo lee todo.'],
+  [50, -72, 'Las tres y siete. No es la hora. Es la dirección.'],
+  [70, -100, 'Al bajar tropieza con una niebla más espesa que la otra. Lleva gorra en la mano. «Ada», dice él. Lo dice con muchísima pena.'],
+  [80, -104, 'Él la ayuda a subir a la barca. Le da la mano. Le dice que tenga cuidado, que resbala. Después saca la navaja y corta el cabo. No la toca.'],
+  [20, 142, 'La niebla se va por donde vino. En el agua no hay nada. En el cielo hay demasiadas estrellas, como si hubieran estado esperando detrás. Un hombre baja la cuesta silbando. Se para a saludar al perro.'],
+];
+export const HM = (i) => { const m = 31 + i; return m < 60 ? `2:${m}` : `3:${String(m - 60).padStart(2, '0')}`; };
+export const MEJORAS = [[5, 'Oído fino', 'El transistor coge los minutos desde el doble de lejos.'], [12, 'Pasos de otro', 'El sereno me oye menos. Será que ya sé por dónde piso.'], [20, 'Tres de cal', 'La hora de las tres me dura un minuto más.'], [30, 'Hilos', 'Los minutos se ven a lo lejos, como faros muy flacos.'], [40, 'Toda la noche', 'Los cuarenta. Alguien me espera en la parada.']];
+export const SERENO = {
+  primera: 'Buenas noches. ~No tenía cara. Lo digo sin ánimo de ofender.',
+  alto: ['«Oiga. Usted.»', '«Esa hora no es suya.»', '«Caballero.»'],
+  banco: [
+    ['~ En el banco de la parada había un hombre con uniforme de sereno. Donde se suele llevar la cara no llevaba nada. Me hizo sitio.', '~ «Aquí no puedo quitarle nada —dijo—. En las paradas se espera. Es la única cosa que respeto.»', '~ «¿A quién se los devuelve?», pregunté. «A quien se le cayeron. Pero nadie viene. La gente nota que le falta algo y se compra un reloj.»'],
+    ['~ «Yo hacía la ronda aquella noche —dijo—. Con la niebla no vi nada. Me lo preguntaron tantas veces que al final se me borró la cara. De no haber visto.»'],
+    ['~ «¿Duele?», le pregunté. «Pica cuando va a llover.»', '~ Esperamos un autobús que no pasa desde 1971. No llegó. Lo hizo muy puntualmente.'],
+    ['~ «Usted se parece a una mujer que corría —dijo—. Yo le pedí que se detuviera. Es mi trabajo. Me dijo: “Luego”.»', '~ Se miró las manos enguantadas. «Todavía estoy en ese luego.»'],
+    ['~ «¿Cuántos lleva?» Se los enseñé. Los contó con un dedo, sin tocarlos. «No los gaste en arrepentirse. Es en lo que los gasta todo el mundo.»'],
+  ],
+  pillado: ['~ Una mano enguantada en el hombro. «Esto no es suyo», dijo, muy educado. Y me vació los bolsillos como quien le quita las migas a un mantel.', '~ «Otra vez», dijo. No parecía enfadado. Parecía un profesor de gimnasia.', '~ «Corra menos y mire más. Hace ruido hasta con las cejas.»'],
+};
+// lo que suena en la cabina a las tres y siete: una por noche
+export const LLAMADAS = [
+  ['~ Dejé que sonara siete veces.', '~ «¿Leo?» Una voz de mujer, con mucho pasillo detrás. «No digas nada. Si contestas, tengo que decirte la verdad, y sólo tengo tres minutos.»', '~ «La primera instrucción era que cogieras el ferry. La has cumplido. Ya eres más obediente que yo.»', '~ Clic.'],
+  ['~ Siete tonos.', '~ «¿Comes? No me lo digas. Nell te habrá puesto sopa. Está salada desde 1956. Nunca se lo dije. Díselo tú, pero con cariño y después de repetir.»', '~ Clic.'],
+  ['~ Siete tonos.', '~ «Hay dos semanas de cada verano que no he gastado. Las guardé enteras. Tú con el cubo rojo, preguntándome cómo se sabe que una ola es la última. Te dije que no se sabe. Era una respuesta malísima. Se sabe después.»', '~ Clic.'],
+  ['~ Siete tonos.', '~ «No te mandé con tu abuela porque sobraras. Te mandé porque aquí las paredes oyen. Lo sé: las paredes era yo.»', '~ Clic.'],
+  ['~ Siete tonos.', '~ «Cuida de la niña. Ya sé que tiene treinta años. Tú también tienes treinta y tres y sigues sin abrocharte el cuello.»', '~ Me abroché el cuello.', '~ Clic.'],
+  ['~ Siete tonos.', '~ Esta vez no dijo nada. Yo tampoco. Estuvimos los tres minutos enteros oyéndonos respirar. Fue la mejor conversación que tuvimos nunca.', '~ Clic.'],
+];
+export const LLAMADA_NADA = '~ Descolgué. Había tono. Un tono larguísimo, de los que no esperan a nadie.';
+export const CUARENTA = [
+  '~ En el banco de la parada no estaba el sereno. Había una mujer con delantal de hotel y una sola horquilla en el pelo, en un lado. En el otro se le había soltado un mechón.',
+  '~ Era más joven que yo. Nadie te prepara para eso.',
+  '~ «Has tardado», dijo mi madre.',
+  '~ «Doce años. El correo.»',
+  '~ «Ya.» Miró los minutos, los cuarenta, en fila sobre mi pañuelo. Los fue tocando con la punta del dedo. En algunos se paraba más. «Éste no lo tenía», dijo. Era el de Clara contando hasta sesenta.',
+  '~ Le pregunté si había tenido miedo. Se lo pensó. «Tenía prisa —dijo—. Es una cosa muy parecida, pero sirve para algo.»',
+  '~ Luego me colocó bien el cuello del abrigo. Lo hizo sin mirar, como se hacen las cosas que se han hecho muchas veces, aunque aquélla era la primera.',
+  '~ «Ciento ocho —dijo—. No me busques más. Ciento nueve: come. Ciento diez: abre las ventanas, aunque haga frío.»',
+  '~ «¿Y ciento once?»',
+  '~ Se oyó un motor. Por la carretera, con los faros encendidos y todos los asientos vacíos, venía el autobús de 1971.',
+  '~ «Ciento once —dijo mi madre, subiendo—: haz lo que te dé la gana.»',
+];

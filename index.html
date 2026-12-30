@@ -2,23 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Shiokaze-jima</title>
-<meta name="claude:search" content="Juego 3D con aspecto pixel art en una isla japonesa donde todas las noches falta una hora. Historia adulta en ocho capítulos, en primera persona: senderos, pesca, vecinos con rutina propia, un bar de jazz, una radio que encuentra minutos perdidos, contrarreloj en bicicleta, barca, onsen y un festival de farolillos con dos finales. Teclado y ratón o pantalla táctil. Story-driven slice of life, hiking, fishing and mystery game.">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f3a5c">
+<title>Las tres y siete</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Octubre de 1986. Una isla fuera de temporada, un hotel, una emisora que cerró hace doce años y un crimen con una hora equivocada.">
+<meta name="theme-color" content="#1c1a19">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<canvas id="view" aria-label="Isla Shiokaze en 3D"></canvas>
-<div id="vig"></div>
+<body data-m="load">
+<canvas id="view" aria-label="Isla Merrow"></canvas>
+<div id="vin" aria-hidden="true"></div>
 <div id="hud" hidden></div>
-<div id="touch" hidden></div>
 <div id="layer"></div>
-<div id="title" class="load">
-  <div class="brand"><p class="kj" aria-hidden="true">潮風島</p><h1>Shiokaze-jima</h1><p class="sub">A la isla le falta una hora</p></div>
-  <div id="boot"><div class="bar"><i></i></div><p>Zarpando…</p></div>
-</div>
+<div id="touch" hidden></div>
+<div id="title" class="off"></div>
 <div id="fade"></div>
+<div id="boot"><div><b>3:07</b><div class="bar"><i></i></div><p>Preparando la isla…</p></div></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

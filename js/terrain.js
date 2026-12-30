@@ -5,7 +5,7 @@ import { clamp, lerp, smooth, noise, fbm, distSeg, smax, spline } from './util.j
 export const SIZE = 420, CELLS = 280, N = CELLS + 1, STEP = SIZE / CELLS;
 export const POND = { x: 68, z: -16, r: 17, level: 19.45 };
 // Desplazamiento de cada paraje respecto al plano con que se construyó: así la isla queda recogida alrededor del pueblo
-export const QUAY = { x0: -12, x1: 72, z0: 98, z1: 143 };
+export const QUAY = { x0: -12, x1: 72, z0: 95, z1: 143 };
 
 // [x, z, radio, altura, difuminado]
 const PADS = {
@@ -18,29 +18,30 @@ const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.
 export const PADDIES = TERRACES;
 
 export const PLACES = {
-  puerto: { x: 20, z: 122, name: 'Puerto', k: '港' }, casa: { x: -30, z: 103, name: 'Casa de la abuela', k: '家' },
-  santuario: { x: 10, z: 50, name: 'Santuario Shiokaze', k: '社' }, playa: { x: -110, z: 74, name: 'Playa Shirahama', k: '浜' },
-  bambu: { x: -62, z: 21, name: 'Bosque de bambú', k: '竹' }, estanque: { x: 68, z: 5, name: 'Estanque del Kappa', k: '沼' },
-  faro: { x: 138, z: 18, name: 'Faro de Misaki', k: '灯' }, onsen: { x: -56, z: -80, name: 'Onsen Yukemuri', k: '湯' },
-  grullas: { x: 28, z: -100, name: 'Mirador de las Grullas', k: '鶴' }, viento: { x: -95, z: -21, name: 'Roca del Viento', k: '風' },
-  cima: { x: -20, z: -44, name: 'Monte Tengu', k: '頂' }, granja: { x: 98, z: 54, name: 'Granja de Hana', k: '田' },
-  escuela: { x: -88, z: 104, name: 'Escuela cerrada', k: '校' }, meteo: { x: 60, z: -78, name: 'Estación meteorológica', k: '測' }, cementerio: { x: -16, z: 60, name: 'Cementerio', k: '墓' },
+  puerto: { x: 20, z: 122, name: 'Puerto Merrow', k: 'Fin del trayecto' }, hotel: { x: 30, z: 107, name: 'Hotel Lasalle', k: 'Habitaciones con vistas' },
+  cabana: { x: -30, z: 103, name: 'La cabaña de Ada', k: 'Doce años cerrada' }, capilla: { x: 12, z: 50, name: 'Santa Cecilia', k: 'Patrona de los músicos' },
+  playa: { x: -110, z: 74, name: 'Playa de la Feria', k: 'Cerrada por temporada' }, abedules: { x: -62, z: 21, name: 'Los abedules', k: 'Camino de abajo' },
+  estanque: { x: 68, z: 5, name: 'Estanque Negro', k: 'Prohibido bañarse' }, faro: { x: 138, z: 18, name: 'Faro de Punta Merrow', k: 'Doce millas' },
+  banos: { x: -56, z: -80, name: 'Baños de Santa Brígida', k: 'Agua a cuarenta grados' }, perpetua: { x: 28, z: -100, name: 'Mirador del Perpetua', k: 'Cinco hombres' },
+  viento: { x: -95, z: -21, name: 'Roca del Viento', k: 'Desde aquí se ve venir a cualquiera' }, cima: { x: -20, z: -44, name: 'El Pico', k: 'Campana de niebla' },
+  campo: { x: 98, z: 54, name: 'Las calabazas', k: 'Granja Harrow' }, motel: { x: -88, z: 104, name: 'Motel Siesta', k: 'Habitaciones libres' },
+  radio: { x: 60, z: -78, name: 'Radio Merrow', k: '88.9 FM' }, cementerio: { x: -16, z: 60, name: 'Cementerio', k: 'Cuarenta nombres' },
 };
 
 const TRAIL_DEF = [
-  { id: 'calle', w: 2.6, p: [[-62, 106], [-46, 107], [-30, 107], [-8, 111], [20, 112], [62, 111], [84, 106], [100, 95]] },
-  { id: 'santuario', w: 2, p: [[10, 112], [10, 100], [10, 89], [10, 64], [10, 50]] },
+  { id: 'calle', w: 2.7, asf: 1, p: [[-62, 106], [-46, 107], [-30, 107.5], [-8, 111], [20, 111.5], [62, 111], [84, 106], [100, 95]] },
+  { id: 'capilla', w: 2, p: [[10, 112], [10, 100], [10, 89], [10, 64], [10, 50]] },
   { id: 'cima', w: 1.5, p: [[10, 50], [2, 34], [-12, 24], [-31, 14], [-24, 0], [6, -3], [28, -14], [15, -27], [-10, -21], [-38, -25], [-47, -44], [-37, -63], [-14, -67], [-4, -56], [-20, -46]] },
-  { id: 'bambu', w: 1.5, p: [[-31, 14], [-46, 18], [-62, 21], [-78, 35], [-86, 52], [-94, 68]] },
-  { id: 'playa', w: 1.8, p: [[-62, 106], [-76, 109], [-88, 108], [-97, 96], [-95, 80], [-94, 68], [-102, 70]] },
-  { id: 'granja', w: 1.7, p: [[100, 95], [106, 76], [98, 56], [91, 36], [89, 20], [75, 9], [53, 6], [28, -14]] },
+  { id: 'abedules', w: 1.5, p: [[-31, 14], [-46, 18], [-62, 21], [-78, 35], [-86, 52], [-94, 68]] },
+  { id: 'playa', w: 2.2, asf: 1, p: [[-62, 106], [-76, 109], [-88, 108], [-97, 96], [-95, 80], [-94, 68], [-102, 70]] },
+  { id: 'campo', w: 1.9, p: [[100, 95], [106, 76], [98, 56], [91, 36], [89, 20], [75, 9], [53, 6], [28, -14]] },
   { id: 'faro', w: 1.7, p: [[98, 56], [112, 42], [122, 30], [132, 22], [144, 18]] },
-  { id: 'onsen', w: 1.5, p: [[-47, -44], [-64, -49], [-73, -64], [-66, -78], [-58, -82]] },
+  { id: 'banos', w: 1.5, p: [[-47, -44], [-64, -49], [-73, -64], [-66, -78], [-58, -82]] },
   { id: 'norte', w: 1.5, p: [[-58, -82], [-38, -90], [-8, -92], [14, -94], [28, -100], [46, -90], [58, -74], [78, -56], [96, -36], [99, -14], [95, 4], [89, 20]] },
-  { id: 'huerta', w: 1.5, p: [[20, 112], [31, 92], [42, 76], [44, 62], [52, 46], [53, 28], [53, 6]] },
-  { id: 'cementerio', w: 1.3, p: [[10, 64], [0, 65], [-9, 62], [-16, 61]] },
+  { id: 'huerta', w: 1.6, p: [[44.5, 111], [44.5, 101], [44, 90], [43, 76], [44, 62], [52, 46], [53, 28], [53, 6]] },
+  { id: 'cementerio', w: 1.5, p: [[10, 64], [0, 65], [-9, 62], [-16, 61]] },
   { id: 'viento', w: 1.5, p: [[-73, -64], [-86, -48], [-94, -24], [-83, -12], [-91, 0], [-84, 16], [-78, 35]] },
-  { id: 'barrio', w: 1.6, p: [[-44, 107], [-43.5, 96], [-46, 85], [-42, 76], [-31, 68], [-16, 61]] },
+  { id: 'barrio', w: 1.8, p: [[-44, 107], [-43.5, 96], [-46, 85], [-42, 76], [-31, 68], [-16, 61]] },
   { id: 'atajo', w: 1.4, p: [[-42, 76], [-55, 63], [-57, 44], [-62, 21]] },
 ];
 const VIRTUAL = [ // sólo para que los vecinos encuentren camino
@@ -124,7 +125,7 @@ export function buildTerrainData() {
   TRAILS = TRAIL_DEF.map((t) => {
     const pts = spline(t.p, 2); let hs = pts.map(([x, z]) => heightAt(x, z));
     const a = hs[0], b = hs[hs.length - 1];
-    if (t.id !== 'santuario') {
+    if (t.id !== 'capilla') {
       const fix = pts.map(([x, z]) => Object.values(PADS).some((p) => p !== PADS.pond && p !== PADS.beach && p !== PADS.bamboo && Math.hypot(x - p[0], z - p[1]) < p[2]));
       for (let it = 0; it < 90; it++) hs = hs.map((h, i) => (i === 0 ? a : i === hs.length - 1 ? b : fix[i] ? h : (hs[i - 1] + h * 2 + hs[i + 1]) / 4));
       hs = hs.map((h) => Math.max(h, 1.45));
@@ -138,18 +139,18 @@ export function buildTerrainData() {
 
 export const paved = []; // rectángulos sin hierba: [x, z, semiancho, semifondo, ry, pavimento?]
 function buildSplat() {
-  const s = SIZE / SN, P = new Float32Array(SN * SN).fill(99);
+  const s = SIZE / SN, P = new Float32Array(SN * SN).fill(99), Q = new Float32Array(SN * SN).fill(99); // Q: sólo asfalto
   for (const t of TRAILS) for (let k = 0; k < t.pts.length - 1; k++) {
     const [ax, az] = t.pts[k], [bx, bz] = t.pts[k + 1], R = t.w + 4;
     const i0 = ((Math.min(ax, bx) - R) / SIZE + 0.5) * SN | 0, i1 = ((Math.max(ax, bx) + R) / SIZE + 0.5) * SN | 0, j0 = ((Math.min(az, bz) - R) / SIZE + 0.5) * SN | 0, j1 = ((Math.max(az, bz) + R) / SIZE + 0.5) * SN | 0;
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = distSeg((i + 0.5) * s - SIZE / 2, (j + 0.5) * s - SIZE / 2, ax, az, bx, bz) - t.w; const o = j * SN + i; if (d < P[o]) P[o] = d; }
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = distSeg((i + 0.5) * s - SIZE / 2, (j + 0.5) * s - SIZE / 2, ax, az, bx, bz) - t.w; const o = j * SN + i; if (d < P[o]) P[o] = d; if (t.asf && d < Q[o]) Q[o] = d; }
   }
   for (let j = 0; j < SN; j++) for (let i = 0; i < SN; i++) {
     const x = (i + 0.5) * s - SIZE / 2, z = (j + 0.5) * s - SIZE / 2, o = j * SN + i, h = heightAt(x, z);
     let path = 1 - smooth(-0.9, 1.3, P[o]), paddy = 0, pave = 0, grass = smooth(0.4, 3, P[o]) * smooth(1.9, 2.6, h + (noise(x * 0.3, z * 0.3) - 0.5) * 0.8);
     for (const [px, pz, a, b] of TERRACES) if (Math.abs(x - px) < a - 0.7 && Math.abs(z - pz) < b - 0.7) { paddy = 1; grass = 0; }
-    if (x > QUAY.x0 && x < QUAY.x1 && z > 113.5 && z < 146) { pave = 1; grass = 0; }
-    const sh = Math.hypot(x - 10, z - 47); if (sh < 14.5) { pave = Math.max(pave, 1 - smooth(13, 14.5, sh)); grass *= smooth(13, 16, sh); }
+    if (x > QUAY.x0 && x < QUAY.x1 && z > 114.4 && z < 146) { pave = 1; grass = 0; } if (x > QUAY.x0 && x < QUAY.x1 && z > 103.5 && z < 108.7 && (x < 7 || x > 13)) { pave = 1; grass = 0; } if (Q[o] < 1) { paddy = 1 - smooth(-0.4, 0.5, Q[o]); if (paddy > 0.5) pave = 0; }
+    const sh = Math.hypot(x - 11, z - 50); if (sh < 10) { pave = Math.max(pave, 1 - smooth(8.5, 10, sh)); grass *= smooth(8.5, 11, sh); } if (0) { pave = Math.max(pave, 1 - smooth(13, 14.5, sh)); grass *= smooth(13, 16, sh); }
     if (Math.abs(x - 10) < 3 && z > 60 && z < 90) { pave = 1; grass = 0; }
     if (Math.hypot(x - POND.x, z - POND.z) < 24 && h < POND.level + 0.15) grass = 0;
     SPLAT.set([path * 255, paddy * 255, grass * 255, pave * 255], o * 4);
@@ -199,31 +200,32 @@ float nz(vec2 p){ return texture2D(tNoise, p).r; }
 float hAt(vec2 p){ return texture2D(tHeight, (p/${SIZE}.0+.5)*${(CELLS / N).toFixed(6)}+${(0.5 / N).toFixed(6)}).r; }
 vec3 grassColor(vec2 p, float h){
   float a = nz(p*.0045), b = nz(p*.021+.3), c = nz(p*.09);
-  vec3 g = mix(${lin('#5f9e3f')}, ${lin('#8fbf4a')}, smoothstep(.38,.62,a*.6+b*.4));
-  g = mix(g, ${lin('#3f8344')}, smoothstep(.55,.72,b)*.55);
-  g = mix(g, ${lin('#b9c95a')}, smoothstep(.62,.8,c)*.35);
-  return mix(g, ${lin('#a9b45c')}, smoothstep(38.,66.,h)*.6);
+  vec3 g = mix(${lin('#77773f')}, ${lin('#a08d46')}, smoothstep(.38,.62,a*.6+b*.4));
+  g = mix(g, ${lin('#56653f')}, smoothstep(.55,.72,b)*.55);
+  g = mix(g, ${lin('#b99a56')}, smoothstep(.62,.8,c)*.35);
+  return mix(g, ${lin('#8c8356')}, smoothstep(38.,66.,h)*.6);
 }
 vec3 groundColor(vec3 p, vec3 n){
   vec4 s = texture2D(tSplat, p.xz/${SIZE}.0+.5);
   float b = nz(p.xz*.05), c = nz(p.xz*.21), f = nz(p.xz*.7);
   vec3 col = grassColor(p.xz, p.y);
   float beach = 1.-smoothstep(1.72,1.98,p.y+(b-.5)*.7+(c-.5)*.35);
-  vec3 sand = mix(${lin('#f0dfae')}, ${lin('#fbf0cd')}, smoothstep(.35,.65,c)); sand = mix(sand, ${lin('#c9b183')}, 1.-smoothstep(-.1,.55,p.y));
+  vec3 sand = mix(${lin('#cbb58c')}, ${lin('#dccaa3')}, smoothstep(.35,.65,c)); sand = mix(sand, ${lin('#93815f')}, 1.-smoothstep(-.1,.55,p.y));
   col = mix(col, sand, beach);
   float st = n.y+(c-.5)*.16+(b-.5)*.1;
   float strata = nz(vec2(p.y*.09+b*.12, p.x*.004+p.z*.003));
-  vec3 rock = mix(${lin('#7d7a80')}, ${lin('#b3a898')}, smoothstep(.35,.65,strata)); rock = mix(rock, ${lin('#5f6472')}, smoothstep(.6,.72,c)*.5);
+  vec3 rock = mix(${lin('#66656a')}, ${lin('#94887a')}, smoothstep(.35,.65,strata)); rock = mix(rock, ${lin('#474d58')}, smoothstep(.6,.72,c)*.5);
   col = mix(col, rock, (1.-smoothstep(.70,.78,st))*step(s.g+s.a,.9));
-  vec3 dirt = mix(${lin('#c99f6b')}, ${lin('#e0c08a')}, smoothstep(.35,.7,c*.6+f*.4)); dirt = mix(dirt, ${lin('#8e6d4c')}, smoothstep(.66,.74,f)*.35);
+  vec3 dirt = mix(${lin('#8f7352')}, ${lin('#ab8e66')}, smoothstep(.35,.7,c*.6+f*.4)); dirt = mix(dirt, ${lin('#654c38')}, smoothstep(.66,.74,f)*.35);
   col = mix(col, dirt, smoothstep(.44,.54,s.r+(c-.5)*.5)*(1.-beach*.75));
   vec2 q = p.xz*vec2(.82,1.1); q.x += step(1., mod(q.y,2.))*.5; vec2 cell = fract(q), id = floor(q);
   float edge = smoothstep(.0,.06,min(min(cell.x,1.-cell.x),min(cell.y,1.-cell.y)));
-  vec3 stone = mix(${lin('#a9a69c')}, ${lin('#c4bfb1')}, fract(sin(dot(id,vec2(12.9,78.2)))*43758.5)); stone = mix(${lin('#8a897f')}, stone, edge); stone *= .92+.16*c;
+  vec3 stone = mix(${lin('#7c7e7c')}, ${lin('#96948a')}, fract(sin(dot(id,vec2(12.9,78.2)))*43758.5)); stone = mix(${lin('#5c5f5f')}, stone, edge); stone *= .92+.16*c;
   col = mix(col, stone, smoothstep(.4,.6,s.a));
-  col = mix(col, ${lin('#6f5a3f')}, smoothstep(.4,.6,s.g));
-  col = mix(col, ${lin('#2f7f8c')}, smoothstep(-.4,-7.,p.y)*.75);
-  return col*(1.-.22*uWet*step(0.,p.y));
+  vec3 asf=mix(${lin('#4c4e53')}, ${lin('#5d5e61')}, smoothstep(.35,.7,c*.5+f*.5)); asf=mix(asf, ${lin('#3b3d43')}, smoothstep(.62,.74,b)*.6);
+  col = mix(col, mix(${lin('#6b5238')}, asf, smoothstep(.3,.5,s.r)), smoothstep(.4,.6,s.g));
+  col = mix(col, ${lin('#2a5560')}, smoothstep(-.4,-7.,p.y)*.75);
+  return col*(1.-.3*uWet*step(0.,p.y));
 }`;
 
 function noiseTexture() {
@@ -270,19 +272,19 @@ export function mapCanvas(S = 720) { // mapa ilustrado
   const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
   for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
     const px = (i + 0.5) * k - SIZE / 2, pz = (j + 0.5) * k - SIZE / 2, h = heightAt(px, pz); let col;
-    if (h < 0) { col = mix([150, 211, 212], [86, 160, 183], smooth(0, -9, h)); if (h > -0.9) col = [225, 243, 236]; }
+    if (h < 0) { col = mix([128, 158, 156], [70, 104, 112], smooth(0, -9, h)); if (h > -0.9) col = [196, 206, 192]; }
     else {
-      col = h < 2.3 ? [244, 229, 186] : mix([166, 201, 122], [214, 208, 150], smooth(8, 68, h));
+      col = h < 2.3 ? [226, 207, 164] : mix([188, 172, 112], [222, 208, 164], smooth(8, 68, h));
       const s = (heightAt(px - 1.5, pz - 1.5) - heightAt(px + 1.5, pz + 1.5)) * 11; col = col.map((v) => v - clamp(s, -34, 46));
-      if (Math.floor(h / 8) !== Math.floor(heightAt(px + k, pz) / 8) || Math.floor(h / 8) !== Math.floor(heightAt(px, pz + k) / 8)) col = mix(col, [120, 130, 90], 0.35);
-      if (Math.hypot(px - POND.x, pz - POND.z) < 20 && h < POND.level) col = [110, 180, 195];
-      if (splatAt(px, pz, 1) > 0.5) col = [139, 190, 128]; if (splatAt(px, pz, 3) > 0.5) col = [214, 206, 192];
+      if (Math.floor(h / 8) !== Math.floor(heightAt(px + k, pz) / 8) || Math.floor(h / 8) !== Math.floor(heightAt(px, pz + k) / 8)) col = mix(col, [118, 98, 66], 0.35);
+      if (Math.hypot(px - POND.x, pz - POND.z) < 20 && h < POND.level) col = [84, 116, 118];
+      if (splatAt(px, pz, 1) > 0.5) col = splatAt(px, pz, 0) > 0.4 ? [96, 94, 92] : [176, 120, 66]; if (splatAt(px, pz, 3) > 0.5) col = [176, 170, 156];
     }
     const o = (j * S + i) * 4; im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 255;
   }
   x.putImageData(im, 0, 0);
   const T = (v) => (v / SIZE + 0.5) * S;
-  for (const [st, w, dash] of [['#fff8e2', 5, []], ['#b0703c', 2.2, [6, 4]]]) { x.strokeStyle = st; x.lineWidth = (w * S) / 720; x.setLineDash(dash); for (const t of TRAILS) { x.beginPath(); t.pts.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](T(a), T(b))); x.stroke(); } }
+  for (const [st, w, dash] of [['#f1e4c4', 5, []], ['#7c3f2c', 2.2, [6, 4]]]) { x.strokeStyle = st; x.lineWidth = (w * S) / 720; x.setLineDash(dash); for (const t of TRAILS) { x.beginPath(); t.pts.forEach(([a, b], i) => x[i ? 'lineTo' : 'moveTo'](T(a), T(b))); x.stroke(); } }
   return c;
 }
 

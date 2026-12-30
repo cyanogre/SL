@@ -6,17 +6,17 @@ import { shared, SIZE, GROUND_GLSL, POND, pondEdge } from './terrain.js';
 const col = (h) => new THREE.Color(h);
 //  hora, cenit, medio, horizonte, color sol, int sol, hemi cielo, hemi suelo, int hemi
 const KEY = [
-  [0, '#0b1533', '#16264d', '#2c4470', '#8fb0ff', 0.75, '#5d78bd', '#2c3a55', 1.25],
-  [4.3, '#111d42', '#28385f', '#5a628a', '#93aef5', 0.7, '#6a7fc0', '#33405a', 1.25],
-  [5.4, '#3a5a9a', '#d99aa0', '#ffc792', '#ffb27a', 1.3, '#b9a9c8', '#66586a', 1.7],
-  [7, '#3d8fd6', '#8fcbee', '#ffeccb', '#ffe2b0', 2.6, '#bcdcf5', '#8a8f6a', 1.75],
-  [11, '#2277cf', '#6dbcf0', '#d3f0f6', '#fff6e2', 3.1, '#c9e6fb', '#95a070', 1.8],
-  [15.5, '#2a7bcb', '#7cc0ec', '#e4f0e6', '#ffedc8', 3.0, '#c9e2f5', '#959a6c', 1.75],
-  [17.4, '#3f74b8', '#efb58a', '#ffd9a0', '#ffb865', 2.7, '#d7c0c4', '#8b7a66', 1.6],
-  [18.6, '#3c4f94', '#e2788a', '#ffb070', '#ff8a55', 1.7, '#c9a9cc', '#7a6880', 2.05],
-  [19.5, '#1c2a5e', '#5a4c8c', '#c97f92', '#b79ae0', 0.7, '#8a8ccb', '#50527a', 1.65],
-  [20.6, '#0e1a3e', '#1b2c57', '#38507e', '#8fb0ff', 0.75, '#6079bf', '#303e5a', 1.25],
-  [24, '#0b1533', '#16264d', '#2c4470', '#8fb0ff', 0.75, '#5d78bd', '#2c3a55', 1.25],
+  [0, '#0a1420', '#14272f', '#28444a', '#9cc0cf', 0.8, '#577a86', '#2b393c', 1.25],
+  [4.3, '#101d2a', '#233a42', '#4b6063', '#a0bccb', 0.72, '#63808a', '#313d3e', 1.25],
+  [5.6, '#3b5562', '#b48d84', '#ecb985', '#ffb27a', 1.25, '#ada1a2', '#5f5550', 1.65],
+  [7.5, '#5f8a96', '#aebdb2', '#f3deb4', '#ffdca6', 2.35, '#c0cbc4', '#81765a', 1.7],
+  [11, '#5a8794', '#a4bcb6', '#e9dfc0', '#ffedca', 2.8, '#cdd5cb', '#877b5e', 1.75],
+  [15, '#567f8a', '#b3bca8', '#f2dcac', '#ffdca0', 2.7, '#cfcdbd', '#867759', 1.7],
+  [16.8, '#48676f', '#dba26f', '#ffcb82', '#ffac58', 2.55, '#d3b9a4', '#7e6d58', 1.6],
+  [18.1, '#354a5b', '#c96a50', '#ffa75e', '#ff8046', 1.65, '#bd9a96', '#6c5a58', 1.95],
+  [19.2, '#1a2939', '#54465a', '#bd7064', '#b99ab4', 0.7, '#838398', '#4b4c5a', 1.6],
+  [20.3, '#0c1823', '#172f38', '#345056', '#9cc0cf', 0.8, '#5b7c88', '#2e3c40', 1.25],
+  [24, '#0a1420', '#14272f', '#28444a', '#9cc0cf', 0.8, '#577a86', '#2b393c', 1.25],
 ].map((k) => k.map((v) => (typeof v === 'string' ? col(v) : v)));
 
 export class Sky {
@@ -53,7 +53,7 @@ export class Sky {
     for (let i = 0; i < 22; i++) { const big = i < 12, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.cmats[big ? i % 2 : 2 + (i % 2)]); const a = big ? (i / 12) * 6.28 + rnd() * 0.3 : rnd() * 6.28, R = big ? 1080 : 820; const w = big ? 420 + rnd() * 320 : 240 + rnd() * 200; m.scale.set(w, big ? w * (0.42 + rnd() * 0.16) : w * 0.36, 1); m.userData = { a, R, y: big ? m.scale.y * 0.33 - 14 : 210 + rnd() * 190, v: big ? 0.0012 : 0.004 + rnd() * 0.003 }; m.renderOrder = -9 + (big ? 0 : 1); g.add(m); }
     this.scene.add(g);
     // islas lejanas
-    const far = (this.far = new THREE.Group()); this.farMat = new THREE.MeshBasicMaterial({ fog: false, color: '#7fa6c0' });
+    const far = (this.far = new THREE.Group()); this.farMat = new THREE.MeshBasicMaterial({ fog: false, color: '#7f9a9c' });
     for (const [a, R, w, h] of [[0.5, 900, 190, 46], [0.72, 940, 110, 26], [2.2, 960, 260, 64], [2.5, 920, 90, 22], [3.9, 940, 150, 34], [5.2, 930, 220, 52], [5.45, 900, 90, 20]]) {
       const s = new THREE.Shape(), r = rng((a * 100) | 0); s.moveTo(-w / 2, 0); const n = 14; for (let i = 1; i < n; i++) { const t = i / n; s.lineTo((t - 0.5) * w, h * Math.pow(Math.sin(t * Math.PI), 0.8) * (0.65 + 0.35 * r())); } s.lineTo(w / 2, 0);
       const m = new THREE.Mesh(new THREE.ShapeGeometry(s), this.farMat); m.position.set(Math.cos(a) * R, -1, Math.sin(a) * R); m.lookAt(0, -1, 0); m.renderOrder = -8; far.add(m);
@@ -68,7 +68,7 @@ export class Sky {
       void main(){ vec2 p=w.xz; float D=length(cameraPosition-w), t=uTime; bool inside=max(abs(p.x),abs(p.y))<${SIZE / 2 - 1}.; float dep=inside?lv-hAt(p):13.; bool pond=lv>1.;
         float a=nz(p*.012+vec2(t*.006,t*.004)), b=nz(p*.031-vec2(t*.011,-t*.007)), c=nz(p*.09+vec2(-t*.02,t*.016));
         float near=1.-smoothstep(40.,260.,D);
-        vec3 shal=pond?vec3(.16,.42,.33):vec3(.17,.68,.66), mi=pond?vec3(.05,.25,.22):vec3(.03,.40,.52), deep=pond?vec3(.03,.16,.16):vec3(.012,.19,.36);
+        vec3 shal=pond?vec3(.12,.20,.16):vec3(.20,.38,.35), mi=pond?vec3(.04,.10,.09):vec3(.055,.20,.225), deep=pond?vec3(.015,.05,.05):vec3(.018,.085,.115);
         vec3 col=mix(shal,mi,smoothstep(.2,3.5,dep)); col=mix(col,deep,smoothstep(2.5,11.,dep+(a-.5)*3.));
         vec3 v=normalize(cameraPosition-w); vec3 n=normalize(vec3((b-.5)*.5+(c-.5)*.35*near,1.,(a-.5)*.5+(c-.5)*.3*near));
         float fr=pow(1.-max(dot(n,v),0.),4.); col*=light; col=mix(col,mix(hor,skyc,.45),clamp(fr*.85,0.,.72));
@@ -91,14 +91,14 @@ export class Sky {
     const h = ((hour % 24) + 24) % 24; let i = 0; while (KEY[i + 1][0] < h) i++; const A = KEY[i], B = KEY[i + 1], t = (h - A[0]) / (B[0] - A[0]), n = this.now;
     n.top.lerpColors(A[1], B[1], t); n.mid.lerpColors(A[2], B[2], t); n.hor.lerpColors(A[3], B[3], t); n.sun.lerpColors(A[4], B[4], t); n.si = lerp(A[5], B[5], t); n.hs.lerpColors(A[6], B[6], t); n.hg.lerpColors(A[7], B[7], t); n.hi = lerp(A[8], B[8], t);
     this.night = clamp(smooth(18.1, 20, h) + 1 - smooth(4.4, 5.7, h)); this.rain = rain;
-    const L = 1 - this.night, g = col('#8d9dab').multiplyScalar(0.18 + 0.72 * L), k = rain * 0.82; n.top.lerp(g.clone().multiplyScalar(0.72), k); n.mid.lerp(g.clone().multiplyScalar(0.9), k); n.hor.lerp(g, k); n.si *= 1 - rain * 0.72; n.hi *= 1 + rain * 0.12; n.sun.lerp(col('#dfe8f0'), k);
+    const L = 1 - this.night, g = col('#8c9894').multiplyScalar(0.18 + 0.72 * L), k = rain * 0.82; n.top.lerp(g.clone().multiplyScalar(0.72), k); n.mid.lerp(g.clone().multiplyScalar(0.9), k); n.hor.lerp(g, k); n.si *= 1 - rain * 0.72; n.hi *= 1 + rain * 0.12; n.sun.lerp(col('#dfe8f0'), k);
     const a = ((h - 5.2) / 13.9) * Math.PI, d = this.sunDir; if (h > 4.6 && h < 19.7) d.set(Math.cos(a) * 0.86, Math.max(0.05, Math.sin(a)), 0.44); else { const m = (((h + 24 - 19) % 24) / 10.4) * Math.PI; d.set(Math.cos(m) * 0.8, Math.max(0.12, Math.sin(m) * 0.9), 0.4); } d.normalize();
     const mn = (((h + 24 - 19) % 24) / 10.4) * Math.PI; this.u.moonDir.value.set(Math.cos(mn) * 0.8, Math.sin(mn) * 0.75 + 0.08, 0.4).normalize();
     this.u.night.value = this.night; this.u.rain.value = rain;
     const swap = smooth(4.2, 4.6, h) * (1 - smooth(4.6, 5, h)) + smooth(19.3, 19.7, h) * (1 - smooth(19.7, 20.1, h)); // relevo sol/luna sin saltos
     this.sun.color.copy(n.sun); this.sun.intensity = n.si * (1 - swap); this.hemi.color.copy(n.hs); this.hemi.groundColor.copy(n.hg); this.hemi.intensity = n.hi;
     const s = (this.R * 2) / this.sun.shadow.mapSize.x, f = this.sun.target.position; f.set(Math.round(focus.x / s / 4) * s * 4, focus.y, Math.round(focus.z / s / 4) * s * 4); this.sun.position.copy(f).addScaledVector(d, 130);
-    const fog = this.scene.fog; fog.color.copy(n.hor).lerp(n.mid, 0.35); fog.near = lerp(70, 25, rain); fog.far = lerp(620, 300, rain);
+    const fog = this.scene.fog; fog.color.copy(n.hor).lerp(n.mid, 0.35); const ni = this.niebla || 0; fog.near = lerp(lerp(55, 20, rain), 4, ni); fog.far = lerp(lerp(520, 260, rain), 46, ni);
     const li = lerp(1, 0.2, this.night) * lerp(1, 0.75, rain); this.light = li; this.sea.material.uniforms.light.value = this.pond.material.uniforms.light.value = li;
     this.dome.position.set(cam.position.x, 0, cam.position.z); this.sea.position.set(cam.position.x * 0.5, 0, cam.position.z * 0.5);
     const lit = col('#ffffff').lerp(n.sun, 0.55).multiplyScalar(lerp(1, 0.22, this.night) * lerp(1, 0.75, rain)), sh = n.mid.clone().lerp(n.top, 0.25).lerp(col('#fff'), 0.18 * L);

@@ -1,12 +1,10 @@
-"""Descarga subconjuntos woff2 (licencia OFL) con sólo los caracteres que usa el juego."""
-import glob, os, re, urllib.parse, urllib.request
+"""Descarga subconjuntos woff2 de las tipografías del juego (Special Elite, Apache 2.0; Courier Prime, OFL)."""
+import os, re, urllib.parse, urllib.request
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = ''.join(open(f, encoding='utf8').read() for f in glob.glob(root + '/js/*.js') + [root + '/index.html'])
-cjk = ''.join(sorted(set(re.findall(r'[\u3040-\u30ff\u4e00-\u9fff]', src))))
-latin = ''.join(map(chr, range(32, 127))) + ''.join(map(chr, range(0xA1, 0x100))) + 'ŌōŪū‘’“”–—…€•¥×★·←↓→«»'
+latin = ''.join(map(chr, range(32, 127))) + ''.join(map(chr, range(0xA1, 0x100))) + '‘’“”–—…€•¥×★·←↓→«»♯♭'
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'}
 get = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA)).read()
-for name, fam, text in [('dotgothic16-subset', 'DotGothic16', latin + cjk)]:
-    css = get(f'https://fonts.googleapis.com/css2?family={fam}&text={urllib.parse.quote(text)}').decode()
+for name, fam in [('special-elite', 'Special Elite'), ('courier-prime', 'Courier Prime:wght@400'), ('courier-prime-b', 'Courier Prime:wght@700')]:
+    css = get(f'https://fonts.googleapis.com/css2?family={urllib.parse.quote_plus(fam, safe=":@")}&text={urllib.parse.quote(latin)}').decode()
     data = get(re.search(r'url\((.*?)\)', css).group(1)); assert data[:4] == b'wOF2', data[:4]
     open(f'{root}/fonts/{name}.woff2', 'wb').write(data); print(name, len(data))

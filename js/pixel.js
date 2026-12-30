@@ -8,9 +8,9 @@ const toS = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.max(v, 0) ** (1 / 
 function palette() { // rampas con giro de tono: sombras hacia el violeta, luces hacia el amarillo
   const P = [], add = (L, C, h) => { for (let k = 0; k < 12; k++) { const t = (h * Math.PI) / 180, c = rgb(L, C * Math.cos(t), C * Math.sin(t)); if (c.every((v) => v > -0.004 && v < 1.004)) return P.push(c.map((v) => Math.min(1, Math.max(0, v)))); C *= 0.88; } };
   const turn = (h, L) => { const to = L < 0.55 ? 295 : 95, d = ((to - h + 540) % 360) - 180; return h + d * Math.abs(L - 0.55) * 0.42; };
-  for (const h of [27, 45, 68, 90, 112, 135, 160, 192, 222, 250, 282, 325, 5]) for (const L of [0.27, 0.38, 0.49, 0.6, 0.71, 0.82, 0.92]) add(L, 0.2 * (1 - Math.abs(L - 0.62) * 1.15), turn(h, L));
+  for (const h of [27, 45, 68, 90, 112, 135, 160, 192, 222, 250, 282, 325, 5]) for (const L of [0.27, 0.38, 0.49, 0.6, 0.71, 0.82, 0.92]) add(L, 0.17 * (1 - Math.abs(L - 0.62) * 1.15), turn(h, L));
   for (const h of [50, 85, 135, 200, 255, 310]) for (const L of [0.24, 0.35, 0.46, 0.57, 0.68, 0.79, 0.89]) add(L, 0.055, turn(h, L));
-  for (const h of [75, 125, 205, 232, 258]) for (const L of [0.3, 0.4, 0.5, 0.6, 0.7, 0.79, 0.88]) add(L, 0.098, turn(h, L));
+  for (const h of [50, 75, 100, 125, 190, 215, 240]) for (const L of [0.3, 0.4, 0.5, 0.6, 0.7, 0.79, 0.88]) add(L, 0.098, turn(h, L));
   for (const L of [0.13, 0.2, 0.32, 0.45, 0.6, 0.75, 0.88, 0.975]) add(L, 0.012, L > 0.6 ? 90 : 285); return P;
 }
 function lut() {
@@ -32,7 +32,7 @@ export class PixelPass {
       void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec4 s=texelFetch(t,p,0); vec3 c=clamp(s.rgb,0.,1.);
         float z=iz(p), e=max(2.*z-iz(p+ivec2(1,0))-iz(p-ivec2(1,0)),2.*z-iz(p+ivec2(0,1))-iz(p-ivec2(0,1)))/max(z,1e-5), dist=1./max(z,1e-5);
         float k=edge*smoothstep(.09,.2,e)*(1.-smoothstep(25.,110.,dist)); c*=mix(vec3(1.),vec3(.42,.36,.5),k);
-        c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); float l=dot(c,vec3(.3,.6,.1)); c=clamp(mix(vec3(l),c,1.08),0.,1.); if(hora>.002){ float y=dot(c,vec3(.3,.6,.1)); vec3 fr=mix(vec3(.05,.08,.17),vec3(.6,.93,.95),pow(y,1.35)*1.3); fr=mix(fr,c*vec3(.62,.9,1.08),.22); float cal=smoothstep(.16,.42,c.r-c.b); c=mix(c,mix(fr,c*vec3(1.08,1.02,.86),cal),hora); } c+=bay(p)*.015;
+        c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); float l=dot(c,vec3(.3,.6,.1)); c=mix(vec3(l),c,.96); c=mix(c,c*vec3(.90,1.02,1.05)+vec3(0.,.006,.014),(1.-smoothstep(.0,.5,l))*.7); c=mix(c,c*vec3(1.05,1.,.90),smoothstep(.45,.95,l)*.7); c=clamp(c,0.,1.); if(hora>.002){ float y=dot(c,vec3(.3,.6,.1)); vec3 fr=mix(vec3(.05,.08,.17),vec3(.6,.93,.95),pow(y,1.35)*1.3); fr=mix(fr,c*vec3(.62,.9,1.08),.22); float cal=smoothstep(.16,.42,c.r-c.b); c=mix(c,mix(fr,c*vec3(1.08,1.02,.86),cal),hora); } c+=bay(p)*.015;
         gl_FragColor=vec4(texture(lut,clamp(c,0.,.999)).rgb,s.a>.5?1.:0.); }` }); this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.m));
   }
   size(w, h) { this.rt.setSize(w, h); }

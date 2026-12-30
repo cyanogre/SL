@@ -81,12 +81,26 @@ export class Mesher {
     const g = geo(`gab${w},${h}`, () => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.quadraticCurveTo(w * 0.2, h * 0.3, 0, h); s.quadraticCurveTo(-w * 0.2, h * 0.3, -w / 2, 0); return new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: false }).translate(0, 0, -0.05); });
     return this.add(g, c, x, y, z, { r: [0, ry, 0], s: [1, 1, t / 0.1] });
   }
+  // muro con textura repetida (ladrillo, tablón, sillar…); mira hacia +z
+  pared(tx, w, h, c, x = 0, y = 0, z = 0, ry = 0, o = {}) {
+    const g = geo(`par${tx},${w.toFixed(2)},${h.toFixed(2)}`, () => { const T = texturas[tx], P = [], U = [], N = [], I = []; for (let y0 = 0; y0 < h - 1e-3; y0 += T.m) for (let x0 = 0; x0 < w - 1e-3; x0 += T.m) { const x1 = Math.min(w, x0 + T.m), y1 = Math.min(h, y0 + T.m), b = P.length / 3, fu = (x1 - x0) / T.m, fv = (y1 - y0) / T.m; P.push(x0 - w / 2, y0, 0, x1 - w / 2, y0, 0, x1 - w / 2, y1, 0, x0 - w / 2, y1, 0); U.push(T.u0, T.v0, T.u0 + (T.u1 - T.u0) * fu, T.v0, T.u0 + (T.u1 - T.u0) * fu, T.v0 + (T.v1 - T.v0) * fv, T.u0, T.v0 + (T.v1 - T.v0) * fv); for (let i = 0; i < 4; i++) N.push(0, 0, 1); I.push(b, b + 1, b + 2, b, b + 2, b + 3); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setIndex(I); return q; });
+    return this.add(g, c, x, y, z, { mat: 'sign', j: 0, r: [o.rx || 0, ry, o.rz || 0] });
+  }
+  // caja con las cuatro caras texturadas y un alma ciega que da sombra
+  bloque(tx, w, h, d, c, x = 0, y = 0, z = 0, o = {}) {
+    this.box(w - 0.04, h, d - 0.04, o.alma || c, x, y, z, { j: 0 }); if (!o.sinF) this.pared(tx, w, h, c, x, y, z + d / 2, 0); if (!o.sinT) this.pared(tx, w, h, c, x, y, z - d / 2, Math.PI); this.pared(tx, d, h, c, x + w / 2, y, z, Math.PI / 2); this.pared(tx, d, h, c, x - w / 2, y, z, -Math.PI / 2); return this;
+  }
+  // tejado a dos aguas con la cumbrera a lo largo de x
+  aguas(w, d, h, c, x = 0, y = 0, z = 0, o = {}) {
+    const L = Math.hypot(d / 2, h), a = Math.atan2(h, d / 2), t = o.t ?? 0.16; for (const s of [1, -1]) this.at(x, y, z, s > 0 ? 0 : Math.PI, (m) => m.at(0, h, 0, 0, (m) => { m.box(w, t, L, o.canto || c, 0, -t, L / 2, { j: 0 }); m.at(0, 0.012, L / 2, 0, (m) => m.pared(o.tx || 'tejas', w, L, c, 0, 0, L / 2, 0, { rx: -Math.PI / 2 })); }, a)); this.box(w + 0.08, 0.14, 0.3, o.cumbre || o.canto || c, x, y + h - 0.06, z, { j: 0 }); return this;
+  }
+  hastial(w, h, c, x, y, z, ry = 0, t = 0.1) { const g = geo(`has${w},${h}`, () => { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5); }); return this.add(g, c, x, y, z, { r: [0, ry, 0], s: [1, 1, t], j: 0 }); }
   build(mats, { cast = true, receive = true } = {}) {
     const g = new THREE.Group(); separa(this.cajas); this.cajas = [];
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);
-      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
     }
     return g;
   }
@@ -95,7 +109,22 @@ export class Mesher {
 // Atlas de carteles pintados
 const AT = 2048; let actx, ax = 4, ay = 4, ah = 0;
 export let signTex;
-export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; }
+export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; for (const k in texturas) delete texturas[k]; pintaTexturas(); }
+export const texturas = {}; // fragmentos del atlas que se repiten: claros y neutros, para teñirlos con el color del vértice
+function pintaTexturas() {
+  const N = 256, T = (id, m, f) => { const r = rng(id.length * 31 + 7), g = drawSign(N, N, (x) => f(x, r)), u = g.attributes.uv, e = 0.6 / AT; texturas[id] = { m, u0: u.getX(0) + e, u1: u.getX(1) - e, v1: u.getY(0) - e, v0: u.getY(2) + e }; }, gr = (v) => { const k = Math.max(0, Math.min(255, v | 0)); return `rgb(${k},${k},${k})`; };
+  const manchas = (x, r, n, a) => { for (let i = 0; i < n; i++) { x.fillStyle = r() < 0.6 ? `rgba(20,24,30,${a * r()})` : `rgba(255,250,235,${a * r()})`; x.beginPath(); x.ellipse(r() * N, r() * N, 8 + r() * 30, 6 + r() * 40, 0, 0, 7); x.fill(); } };
+  T('ladrillo', 4, (x, r) => { x.fillStyle = gr(150); x.fillRect(0, 0, N, N); for (let j = 0; j < 16; j++) for (let i = -1; i < 7; i++) { const v = 214 + (r() - 0.5) * 62; x.fillStyle = gr(v); x.fillRect(i * 42.67 + (j % 2) * 21.3 + 1.5, j * 16 + 1.5, 39.6, 13); if (r() < 0.12) { x.fillStyle = gr(v - 45); x.fillRect(i * 42.67 + (j % 2) * 21.3 + 1.5, j * 16 + 1.5, 39.6, 13); } } manchas(x, r, 9, 0.12); });
+  T('tablas', 4, (x, r) => { for (let j = 0; j < 12; j++) { const v = 226 + (r() - 0.5) * 26, y = (j * N) / 12; x.fillStyle = gr(v); x.fillRect(0, y, N, N / 12); x.fillStyle = gr(v - 78); x.fillRect(0, y + N / 12 - 3, N, 3); x.fillStyle = gr(v + 18); x.fillRect(0, y, N, 2); const q = r() * N; x.fillStyle = gr(v - 60); x.fillRect(q, y, 2, N / 12 - 2); } manchas(x, r, 7, 0.09); });
+  T('tejas', 4, (x, r) => { x.fillStyle = gr(140); x.fillRect(0, 0, N, N); for (let j = 0; j < 16; j++) for (let i = -1; i < 11; i++) { const v = 208 + (r() - 0.5) * 70; x.fillStyle = gr(v); x.fillRect(i * 25.6 + (j % 2) * 12.8 + 1, j * 16, 23.6, 14); x.fillStyle = gr(v - 60); x.fillRect(i * 25.6 + (j % 2) * 12.8 + 1, j * 16 + 11.5, 23.6, 3); } });
+  T('sillar', 4, (x, r) => { x.fillStyle = gr(142); x.fillRect(0, 0, N, N); for (let j = 0; j < 8; j++) { let q = -r() * 30; while (q < N) { const w = 34 + r() * 40, v = 206 + (r() - 0.5) * 56; x.fillStyle = gr(v); x.fillRect(q + 1.5, j * 32 + 1.5, w - 3, 29); x.fillStyle = gr(v + 22); x.fillRect(q + 1.5, j * 32 + 1.5, w - 3, 3); q += w; } } manchas(x, r, 10, 0.13); });
+  T('revoco', 4, (x, r) => { x.fillStyle = gr(226); x.fillRect(0, 0, N, N); manchas(x, r, 34, 0.1); for (let i = 0; i < 5; i++) { x.fillStyle = 'rgba(40,40,46,.16)'; const a = r() * N; x.fillRect(a, 0, 2 + r() * 5, 30 + r() * 120); } x.strokeStyle = 'rgba(50,46,46,.35)'; for (let i = 0; i < 3; i++) { x.beginPath(); let a = r() * N, b = r() * N; x.moveTo(a, b); for (let k = 0; k < 6; k++) x.lineTo((a += (r() - 0.5) * 30), (b += r() * 18)); x.stroke(); } });
+  T('chapa', 4, (x, r) => { for (let i = 0; i < 32; i++) { x.fillStyle = gr(i % 2 ? 224 : 168); x.fillRect(i * 8, 0, 8, N); } for (let j = 1; j < 3; j++) { x.fillStyle = gr(120); x.fillRect(0, j * 86, N, 3); } for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(120,70,40,${0.15 + r() * 0.3})`; x.fillRect(r() * N, r() * N, 4 + r() * 14, 8 + r() * 50); } });
+  T('entarimado', 4, (x, r) => { for (let i = 0; i < 10; i++) { const v = 214 + (r() - 0.5) * 44; x.fillStyle = gr(v); x.fillRect(i * 25.6, 0, 24.4, N); x.fillStyle = gr(v - 80); x.fillRect(i * 25.6 + 24, 0, 1.8, N); for (let k = 0; k < 3; k++) { x.fillStyle = gr(v - 22); x.fillRect(i * 25.6 + 4 + r() * 16, r() * N, 1.4, 40 + r() * 60); } x.fillStyle = gr(v - 90); x.fillRect(i * 25.6, r() * N, 24, 2); } });
+  T('damero', 2, (x) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = gr((i + j) % 2 ? 236 : 86); x.fillRect(i * 64, j * 64, 64, 64); x.fillStyle = gr((i + j) % 2 ? 214 : 68); x.fillRect(i * 64, j * 64 + 61, 64, 3); } });
+  T('papel', 2, (x, r) => { x.fillStyle = gr(216); x.fillRect(0, 0, N, N); for (let i = 0; i < 8; i++) { x.fillStyle = gr(i % 2 ? 226 : 200); x.fillRect(i * 32, 0, 32, N); x.fillStyle = gr(176); for (let j = 0; j < 8; j++) { x.beginPath(); x.ellipse(i * 32 + 16, j * 32 + (i % 2) * 16, 5, 9, 0, 0, 7); x.fill(); } } });
+  T('alfombra', 2, (x) => { x.fillStyle = gr(196); x.fillRect(0, 0, N, N); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.save(); x.translate(i * 64 + 32, j * 64 + 32); x.rotate(0.785); x.fillStyle = gr(150); x.fillRect(-20, -20, 40, 40); x.fillStyle = gr(226); x.fillRect(-11, -11, 22, 22); x.fillStyle = gr(128); x.fillRect(-4, -4, 8, 8); x.restore(); } });
+}
 export function drawSign(w, h, draw) { // devuelve geometría de plano con UV del atlas
   if (ax + w + 4 > AT) { ax = 4; ay += ah + 4; ah = 0; }
   actx.save(); actx.translate(ax, ay); actx.beginPath(); actx.rect(0, 0, w, h); actx.clip(); draw(actx, w, h); actx.restore();
@@ -109,4 +138,9 @@ export function textSign(text, { v = false, bg = '#f6efdc', fg = '#26324a', size
     x.fillStyle = fg; x.font = `${size}px "${font}", serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     v ? [...text].forEach((c, i) => x.fillText(c, W / 2, pad + size * 1.04 * (i + 0.52))) : [...text].forEach((c, i) => x.fillText(c, pad + size * (i + 0.5), H / 2 + 2));
   });
+}
+
+export const LETRA = 'Special Elite';
+export function rotulo(t, { fg = '#f3e3bd', bg = '#26282c', size = 60, pad = 16, w, borde, luz, font = LETRA } = {}) { // letrero de una línea con ancho medido; devuelve [geometría, proporción]
+  actx.font = `${size}px "${font}", serif`; const W = Math.ceil(w || actx.measureText(t).width + pad * 2), H = Math.ceil(size + pad * 1.3); return [drawSign(W, H, (x) => { if (bg) { x.fillStyle = bg; x.fillRect(0, 0, W, H); } if (borde) { x.strokeStyle = borde; x.lineWidth = 5; x.strokeRect(5, 5, W - 10, H - 10); } x.font = `${size}px "${font}", serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (luz) { x.shadowColor = fg; x.shadowBlur = size * 0.3; x.fillStyle = fg; x.fillText(t, W / 2, H / 2 + size * 0.06, W - pad); x.shadowBlur = size * 0.12; } x.fillStyle = luz || fg; x.fillText(t, W / 2, H / 2 + size * 0.06, W - pad); }), W / H];
 }

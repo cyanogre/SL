@@ -1,0 +1,44 @@
+// Trabajos, encargos, cartas y llamadas: lo de todos los días.
+export const CHAPUZAS = [ // lo que se rompe en el hotel: sala, sitio, cansancio, paga
+  { s: 'hotel', x: -6.6, z: 1.8, n: 'Un radiador que tose', st: 10, p: 4, t: 'El radiador tosía. Tres toses, una pausa, dos toses. Alguien lo habría llamado un mensaje.', f: 'Le quité el aire. Suspiró. Todos los radiadores suspiran igual.' },
+  { s: 'hotel', x: 6.4, z: 2, n: 'Una lámpara que parpadea', st: 7, p: 3, t: 'La lámpara parpadeaba cuando alguien decía la verdad. Lo comprobé con dos personas. Una era yo.', f: 'Era el cable. Casi siempre es el cable. Escribí eso en un manual y me lo tacharon.' },
+  { s: 'hotel', x: 2.2, z: 2.2, n: 'Una baldosa suelta', st: 8, p: 3, t: 'La baldosa hacía clac. Todo el que entraba la pisaba y pedía perdón.', f: 'Debajo había un botón de nácar. Lo dejé donde estaba y puse la baldosa encima. Ya no hace clac. La gente sigue pidiendo perdón.' },
+  { s: 'h306', x: -3.2, z: 0.9, n: 'La persiana', st: 7, p: 3, t: 'La persiana de mi habitación se quedaba a media asta, como de luto.', f: 'Le di un tirón seco. Subió, se lo pensó y se quedó arriba.' },
+  { s: 'hotel', x: -7.2, z: -0.4, n: 'El casillero de las llaves', st: 9, p: 4, t: 'El gancho de la 112 se había caído. Clara lo tenía apuntado: «112. Se ha rendido».', f: 'Un tornillo más largo. Para no rendirse basta con tener de dónde agarrarse un poco más adentro.' },
+  { s: 'hotel', x: 4.6, z: 2.3, n: 'Una mesa coja', st: 6, p: 2.5, t: 'La mesa cojeaba. Nell le había puesto debajo un trozo de pan. Llevaba mucho tiempo allí. Ya era madera.', f: 'Lijé una pata. Luego otra. Paré a tiempo: así desaparecen las mesas.' },
+];
+export const FAENAS = {
+  taller: { q: 'sunny', si: (g) => g.S.done.includes('c3') && g.S.tools.includes('cizalla'), h: [7, 19.5], st: 15, p: 6, k: 'trabaja', sfx: 'clac', b: 'Echarle una mano a Sunny', t: 'Sunny tenía medio motor en la mesa y el otro medio en la cara. «¡Ay, qué bien, manos!», dijo.', ya: 'Sunny me echó del taller. «Mañana más. El motor también tiene que descansar de ti.»', no: 'El taller estaba cerrado. Dentro, un motor hacía ruiditos.', l: [['Lijamos un casco entero. Me enseñó a lijar en el sentido en que le gustaría a uno que lo peinaran.'], ['Desmontamos un carburador. Me hizo cerrar los ojos y decir qué pieza era cada una. Acerté cuatro. La quinta era su mano.'], ['Me puso a clasificar tornillos. Al acabar volcó la caja «sin querer». Luego vi que se reía.']] },
+  fosa: { q: 'odile', si: (g) => g.S.tools.includes('pala'), h: [7, 18.5], st: 14, p: 5, k: 'cava', sfx: 'pala', b: 'Cavar un rato', t: 'Odile había dejado una cuerda, cuatro estacas y una nota: «Cuando puedas. No hay prisa. Nunca la hay».', ya: 'Por hoy ya había cavado. La tierra también se cansa de que la abran.', no: 'No se cava de noche. Es de mala educación.', l: [['Cavamos en silencio. A mediodía sacó dos bocadillos de una caja de zapatos. Eran buenísimos.'], ['Encontré una canica. Odile la limpió con el vestido y me la puso en la palma. «De nadie —dijo—. Es decir, tuya.»'], ['Me contó de qué había muerto cada uno, por filas. Había uno que se murió de risa. «Literal», dijo.']] },
+  barra: { q: 'rox', si: (g) => g.S.done.includes('c2'), h: null, st: 13, p: 6, k: 'trabaja', sfx: 'pick', b: 'Ponerme el delantal', t: 'Rox me tiró un delantal a la cara sin dejar de hablar con otro.', ya: 'Ya había hecho mi turno. Rox me puso un vaso delante para que se notara la diferencia.', no: 'El bar estaba tranquilo.', hh: 2, l: [['Aprendí a servir una cerveza. Aprendí también a decir «claro» en siete tonos. El séptimo es el que deja propina.'], ['Una mujer me contó su matrimonio entero mientras le cortaba un limón. Al irse me dio las gracias por el consejo. No había dicho nada.'], ['Rompí un vaso. Rox aplaudió ella sola. «Ahora ya trabajas aquí», dijo.']] },
+};
+export const MANUALES = [
+  ['Tostadora Aurora, dos ranuras', '«Uno. Enchufe el aparato. Dos. Introduzca el pan. Tres. Espere.»', '«La espera forma parte del funcionamiento. Si no soporta la espera, este aparato no es para usted.»'],
+  ['Ventilador de techo Alisio', '«Tiene tres velocidades. La primera mueve el aire. La segunda mueve los papeles. No use la tercera si está pensando en alguien.»'],
+  ['Aspiradora Lince 4', '«No aspire líquidos, brasas ni anillos.»', '«Si ha aspirado un anillo, apague el aparato y siéntese. Lo encontrará. Tardará lo que tarde.»'],
+  ['Radio de mesa Halley', '«Gire el mando despacio. Entre emisora y emisora hay un ruido. No es una avería. Es lo que hay entre las cosas.»'],
+  ['Manta eléctrica Nido', '«No sustituye.»', 'Me lo quedé mirando. No sustituye, ¿a qué? Lo dejé así. Me pagaron igual.'],
+  ['Reloj despertador Gallo', '«Para apagarlo, pulse el botón. Para no necesitarlo, no conocemos el procedimiento.»'],
+];
+export const ABUELA = [
+  '~ «¿Has comido?», dijo. No dijo hola. Tiene ochenta y seis años: no pierde el tiempo.\n~ Le dije que sopa. Se quedó callada.\n~ «¿De la que sala?», dijo.',
+  '~ «Tu madre llamaba los domingos —dijo mi abuela—. A las siete. Dejaba sonar una vez y colgaba. Era para decirme que estaba bien sin gastar.»\n~ Oí cómo cambiaba el auricular de oreja.\n~ «El teléfono siguió sonando una vez, los domingos. Un tiempo. No te lo dije porque eras pequeño.»',
+  '~ «¿Hay chicas?», preguntó.\n~ Dije que había gente.\n~ «Gente», dijo. Se rió hasta que le dio la tos.',
+  '~ «Cuando eras chico enterrabas las cartas en una caja de galletas —dijo—. Decías que así llegaban hasta ella por debajo.»\n~ No me acordaba. Me acordé.',
+  '~ Le conté lo de la tumba. No dijo nada. Oí el reloj de su cocina, a doscientos kilómetros.\n~ «Bueno —dijo al final—. Ahora ya sé adónde mirar cuando rece.»',
+  '~ «¿Cuándo vuelves?»\n~ No contesté enseguida.\n~ «Ah —dijo ella. Se le notaba la sonrisa—. Pues abrígate.»',
+  '~ Hablamos del tiempo. Del suyo y del mío. El mío estaba peor y me gustaba más.',
+];
+export const CARTAS = [
+  { id: 'editor', d: 4, t: ['Estimado Marsh:', 'Su última página decía: «Si el aparato persiste, hable con él». Producción lo ha dejado. Han llamado tres clientes para dar las gracias.', 'Le mando encargos. A página por día y a cuatro dólares la página. Tiene una máquina, imagino. La gente como usted siempre tiene una máquina.', 'Editorial Práctica, S. L.'], f: (g) => { g.S.flags.encargo = 1; g.ui.toast('Ahora puedo escribir manuales en la 306, a cuatro dólares la página'); } },
+  { id: 'propaganda', d: 7, t: ['¡ENHORABUENA! Ha sido usted seleccionado.', 'No decía para qué. No volví a saber nada. De vez en cuando me lo pregunto.'] },
+  { id: 'sinremite', d: 10, si: (g) => g.cap() >= 4, t: ['Una cuartilla sin remite. Letra redonda, simpática.', '«Muchacho: los trasteros se cierran porque dentro no hay nada que le sirva a nadie. Venga a comer un día a casa. Hay ciruelas. Un amigo.»', 'No firmó. Me pareció un detalle amable. Me lo pareció bastante tiempo.'] },
+  { id: 'abuela', d: 14, t: ['Una caja de zapatos. Dentro, un jersey, seis calcetines y veinte dólares prendidos con un imperdible.', '«No digas que no te hacen falta. No es una pregunta.»'], f: (g) => { g.dinero(20); } },
+  { id: 'halcyon', d: 18, si: (g) => g.cap() >= 7 && g.S.flags.emitido, t: ['Halcyon Mutual, Seguros Marítimos.', '«Acompañamos cheque a favor de las familias del Perpetua, con doce años de intereses. El importe es ridículo. La disculpa también. D. W.»', 'Debajo, a mano: «Afine ese piano. Es un crimen, y ya hemos tenido bastantes».'] },
+  { id: 'clara', d: 20, si: (g) => g.S.flags.fin, t: ['Un sobre sin sello, metido a mano. «1», ponía en la esquina.', '«Leo: vivo a doscientos metros, así que esto es absurdo. Pero alguien tenía que empezar otra serie. Ven a cenar. Trae pan.»'] },
+];
+export const CAMPANA = ['La campana de niebla. Tardó en acabar de sonar. Creo que todavía está acabando.', 'La toqué. Abajo, en el puerto, alguien levantó la cabeza. Desde allí no podía verlo, pero lo vi.', 'Un toque: estoy aquí. Dos toques: ¿estás ahí? Lo ponía en una placa. Di dos. Me fui antes de que me contestaran.'];
+export const ENTERRADO = {
+  fijo: { 2: { t: 'A dos palmos, una caja de galletas. Dentro, once cartas de amor sin terminar. Todas a la misma. Todas se paraban en «querida».', it: 'moneda' }, 4: { t: 'Un disco envuelto en hule. «Niebla». Sin intérprete. Alguien quiso que no se oyera. Tampoco quiso romperlo.', disco: 'd3' }, 6: { t: 'Un tarro con monedas y una nota: «Para irme». No se fue. O se fue sin pagar.', money: 12 }, 9: { t: 'Una muñeca de porcelana, sentada. Le quité la tierra de los ojos. La volví a enterrar. Me pareció que me lo agradecía.' , it: 'crisantemo' }, 12: { t: 'Una pipa, unas gafas y una dentadura. Me fui andando muy deprisa.', it: 'moneda', n: 2 } },
+  azar: [['chatarra', 1], ['chatarra', 2], ['vidrio', 1], ['moneda', 1], ['clavos', 1], ['cebo', 2], ['concha', 1], ['tabla', 1]],
+};

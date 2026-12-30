@@ -1,0 +1,105 @@
+// El motor de la historia: guiones hablados, misiones por pasos, careos y disparadores.
+//
+// Un guion es texto, una línea por frase:
+//   Hola            habla la persona con la que estoy (^x delante elige el gesto)
+//   - Hola          hablo yo
+//   ~ Hola          lo pienso
+//   @iris Hola      habla otra persona
+//   ? Texto | valor | labia 2     opción (la tercera parte es la condición)
+//   =valor … ==     lo que pasa si se elige ese valor
+//   * orden dato    pista, dicho, hilo, give, take, flag, rel, sfx, money, tool, attr, st, minuto, hora
+import { NPCS, AMORES, ATTR, FISHMAP } from './data.js';
+import { PISTAS, DICHOS } from './caso.js';
+import { TRAMA } from './trama.js';
+import { HISTORIAS } from './vidas.js';
+import { PRESENTA, ENTRADA, CHARLA, SALUDO } from './charla.js';
+import { sfx } from './audio.js';
+import { clamp, angDiff } from './util.js';
+
+const FLE = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+export class Trama {
+  constructor(g) { this.g = g; this.vidas = HISTORIAS; this.map = {}; for (const q of TRAMA) this.map[q.id] = q; for (const id in HISTORIAS) HISTORIAS[id].forEach((h, i) => { h.q = id; h.i = i; this.map[h.id] = h; }); }
+  get S() { return this.g.S; }
+  esPez(k) { return !!FISHMAP[k] && this.S.inv[k] > 0; }
+  // ---------- guiones ----------
+  cond(c) { // devuelve '' si se cumple, o por qué no
+    if (!c) return ''; const [k, a, b] = c.split(/\s+/), g = this.g, S = this.S; if (ATTR[k]) return g.mover.niv(k) >= +a ? '' : `${ATTR[k].n} ${a}`; if (k === 'pista') return S.pistas.includes(a) ? '' : null; if (k === 'tiene') return (S.inv[a] || 0) >= (+b || 1) ? '' : 'No lo llevo'; if (k === 'money') return S.money >= +a ? '' : `Cuesta $${a}`; if (k === 'flag') return S.flags[a] ? '' : null; if (k === 'no') return S.flags[a] ? null : ''; return '';
+  }
+  async di(id, txt) {
+    const g = this.g, ui = g.ui, L = Array.isArray(txt) ? txt : txt.trim().split('\n').map((s) => s.trim()).filter(Boolean), nar = id === '~', con = nar ? (g.talking || null) : id; let i = 0, last;
+    while (i < L.length) {
+      const l = L[i];
+      if (l[0] === '?') { const O = []; while (L[i]?.[0] === '?') { const [t, v, c] = L[i++].slice(1).split('|').map((s) => s.trim()), no = this.cond(c); if (no !== null) O.push({ t, v: v ?? String(O.length), no }); } last = await ui.elige(O, con); if (L[i]?.[0] === '=') { let e = i; while (e < L.length && L[e] !== '==') e++; let j = i; while (j < e && L[j].slice(1).trim() !== last) j++; if (j < e) { const sub = []; for (j++; j < e && L[j][0] !== '='; j++) sub.push(L[j]); await this.di(id, sub); } i = e + 1; } continue; }
+      i++; if (l[0] === '*') { await this.orden(l.slice(1).trim()); continue; } if (l[0] === '=') continue;
+      if (l[0] === '-') await ui.linea('leo', l.slice(1).trim(), con); else if (l[0] === '~') await ui.linea('~', l.slice(1).trim(), con); else if (l[0] === '@') { const m = /^@(\w+)\s+(.*)$/.exec(l), t = g.talking; if (g.vec.list[m[1]]?.p.root.visible) g.talking = m[1]; await ui.linea(m[1], m[2], m[1]); g.talking = t; } else await ui.linea(nar ? '~' : id, l, con);
+    } return last;
+  }
+  async orden(c) {
+    const g = this.g, S = this.S, [k, a, b] = c.split(/\s+/), n = +b || 1; if (k === 'pista') { g.ui.cierra(true); await g.pista(a); } else if (k === 'dicho') { if (!S.dichos.includes(a)) { S.dichos.push(a); sfx('hoja'); g.ui.toast(`Apuntado: «${DICHOS[a].t.length > 46 ? DICHOS[a].t.slice(0, 44) + '…' : DICHOS[a].t}»`); } } else if (k === 'hilo') { if (!S.hilos.includes(a)) { S.hilos.push(a); sfx('pista'); g.ui.toast('Una cosa encaja con otra. Está en el cuaderno.'); g.sube('ojo', 6); } } else if (k === 'give') g.give(a, n); else if (k === 'take') g.take(a, n); else if (k === 'flag') S.flags[a] = b == null ? 1 : isNaN(b) ? b : +b; else if (k === 'rel') g.trato(a, +b); else if (k === 'sfx') sfx(a, b && +b); else if (k === 'money') g.dinero(+a); else if (k === 'tool') { g.ui.cierra(true); await g.herramienta(a); } else if (k === 'attr') g.sube(a, n); else if (k === 'st') g.player.st = clamp(g.player.st + +a, 1, g.maxSt()); else if (k === 'minuto') g.hora.dar(+a || 1); else if (k === 'hora') g.avanza(+a); else if (k === 'met') g.presenta(a);
+  }
+  // ---------- careos ----------
+  // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}
+  async careo(D) {
+    const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + Math.floor(g.mover.niv('labia') / 2) }; est.vida = est.max; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = new Set(); if (D.intro) await this.di(D.q, D.intro); g.musica = 'careo';
+    try { while (true) { const r = await g.ui.careo(D, est), x = D.dec[r.i]; est.i = r.i; if (r.a === 'presiona') { await this.di(D.q, est.ok.includes(r.i) ? '~ Ese hilo ya lo había sacado. Tirar más era deshacer el jersey.' : x.pr); if (!vis.has(r.i)) { vis.add(r.i); g.sube('labia', 1); } continue; }
+      if (x.p && !est.ok.includes(r.i) && [].concat(x.p).includes(r.p)) { sfx('golpe'); est.ok.push(r.i); g.sube('labia', 4); await this.di(D.q, x.ok); if (est.ok.length === hacen.length) { g.musica = null; if (D.fin) await this.di(D.q, D.fin); S.flags['careo_' + D.id] = 1; g.sube('labia', 8); return true; } continue; }
+      est.vida--; g.gasta(6); sfx('no'); await this.di(D.q, D.mal[(est.max - est.vida - 1) % D.mal.length]); if (est.vida <= 0) { await this.di(D.q, D.cae || '~ Me quedé sin crédito. Mejor dejarlo y volver con la cabeza más fría.'); S.flags['no_' + D.id] = S.day * 24 + S.hour; return false; } } } finally { g.musica = null; }
+  }
+  puedeCareo(id) { const f = this.S.flags['no_' + id]; return !f || this.S.day * 24 + this.S.hour - f > 2; }
+  // ---------- misiones ----------
+  paso(q) { const s = this.S.q[q.id]; return s && q.pasos[s.p]; }
+  activas() { return Object.keys(this.S.q).map((k) => this.map[k]).filter((q) => q && this.paso(q)).map((q) => Object.assign(Object.create(q), { paso: this.paso(q) })).sort((a, b) => !!b.main - !!a.main); }
+  principal() { const k = Object.keys(this.S.q).find((k) => this.map[k]?.main); return k ? this.map[k] : null; }
+  seguida() { const S = this.S, L = Object.keys(S.q).filter((k) => this.map[k] && !this.map[k].main); return this.map[L.includes(S.track) ? S.track : L[L.length - 1]] || null; }
+  espera(q) { const s = this.S.q[q.id], p = this.paso(q), S = this.S; if (p.dia && S.day - s.dia < p.dia) return p.esp || 'Dejarlo reposar hasta mañana.'; if (p.h && !this.enHora(p.h)) return p.esp || ''; return null; }
+  enHora([a, b]) { const h = this.S.hour; return (h >= a && h < b) || (h + 24 >= a && h + 24 < b); }
+  texto(q) { const p = this.paso(q); if (!p) return ''; const e = this.espera(q), s = this.S.q[q.id]; if (e) return e; const t = typeof p.t === 'function' ? p.t(this.g, s) : p.t; return p.n > 1 ? `${t} (${Math.min(s.n, p.n)}/${p.n})` : t; }
+  lista(q) { const p = this.paso(q); return p?.lista && !this.espera(q) ? p.lista(this.g, this.S.q[q.id]) : []; }
+  donde(q) { const p = this.paso(q), e = p?.en; if (!p) return ''; if (p.d) return typeof p.d === 'function' ? p.d(this.g) : p.d; if (e?.npc) return `${this.g.nom(e.npc)}: ${this.g.vec.dondeTxt(e.npc).toLowerCase()}`; return ''; }
+  punto(q) { const g = this.g, p = this.paso(q); if (!p) return null; if (p.a) return typeof p.a === 'function' ? p.a(g) : p.a; const e = p.en || {}; if (e.npc) return g.vec.lugar(e.npc); if (e.npcs) { const F = g.fuera(), L = e.npcs.filter((k) => !this.S.q[q.id].d?.[k]).map((k) => g.vec.lugar(k)).filter(Boolean).sort((a, b) => Math.hypot(a[0] - F[0], a[1] - F[1]) - Math.hypot(b[0] - F[0], b[1] - F[1])); return L[0] || null; } if (e.it) { const i = g.it([].concat(e.it).find((k) => !(this.S.q[q.id].d || {})[k])); if (i) { if (i.sala) { const d = g.vec.puertaDe(i.sala); return [d.x, d.z]; } return [i.x, i.z]; } } if (e.sala) { const d = g.vec.puertaDe(e.sala); return d && [d.x, d.z]; } if (e.zona) return [e.zona[0], e.zona[1]]; return null; }
+  rumbo(q) { const g = this.g, t = this.punto(q); if (!t || this.espera(q)) return ''; const P = g.fuera(), d = Math.hypot(t[0] - P[0], t[1] - P[1]), p = this.paso(q); if (g.sala) { const e = p.en || {}, aq = e.npc ? g.vec.list[e.npc]?.esp === g.sala : e.npcs ? e.npcs.some((k) => !this.S.q[q.id].d?.[k] && g.vec.list[k]?.esp === g.sala) : e.sala ? e.sala === g.sala : e.it ? [].concat(e.it).some((k) => g.it(k)?.sala === g.sala) : false; return aq ? 'Aquí mismo' : 'Fuera de aquí'; } if (d < 6) return 'Aquí mismo'; const a = angDiff(g.cam.yaw + Math.PI, Math.atan2(t[0] - P[0], t[1] - P[1])); return `${FLE[(Math.round(-a / (Math.PI / 4)) + 8) % 8]} ${Math.round(d / 10) * 10 || 5} m`; }
+  pide(k) { for (const id in this.S.q) { const q = this.map[id], p = q && this.paso(q); if (p?.en?.it && !this.espera(q) && [].concat(p.en.it).includes(k) && !this.S.q[id].d?.[k] && (!p.cond || p.cond(this.g))) return q; } return null; }
+  sitio(id) { for (const k in this.S.q) { const q = this.map[k], p = q && this.paso(q); if (p?.sitio) { const o = typeof p.sitio === 'function' ? p.sitio(this.g) : p.sitio; if (o && id in o) return o[id] === null ? [null] : o[id]; } } return undefined; }
+  pose(id) { for (const k in this.S.q) { const p = this.map[k] && this.paso(this.map[k]); if (p?.pose?.[id]) return p.pose[id]; } return null; }
+  clima(d, h) { for (const k in this.S.q) { const p = this.map[k] && this.paso(this.map[k]); if (p?.lluvia != null) return p.lluvia; } return null; }
+  async empieza(id, quieto) { const q = this.map[id], S = this.S; if (!q || S.q[id] || S.done.includes(id)) return; S.q[id] = { p: 0, n: 0, d: {}, dia: S.day }; if (q.main) { this.g.ui.cierra(true); if (q.cap) await this.g.ui.capitulo({ k: q.k, n: q.n }); } else { S.track = id; if (!quieto) { sfx('quest'); this.g.ui.toast(`Apuntado: ${q.n}`); } } await q.pasos[0].ini?.(this.g); this.g.sync(); this.g.save(); }
+  async sigue(q) { // el paso actual se ha cumplido
+    const S = this.S, s = S.q[q.id]; if (!s) return; s.p++; s.n = 0; s.d = {}; s.dia = S.day; if (s.p >= q.pasos.length) { delete S.q[q.id]; S.done.push(q.id); if (S.track === q.id) S.track = null; if (q.fin) await q.fin(this.g); if (q.q) { this.g.trato(q.q, q.pts || 6); S.rel[q.q].ult = S.day; } if (!q.main) { sfx('done'); this.g.ui.mision(q.n, q.q ? `Con ${NPCS[q.q].c}` : 'Hecho'); } if (q.sig) await this.empieza(q.sig); } else { sfx('apunte'); await q.pasos[s.p].ini?.(this.g); }
+    this.g.sync(); this.g.save();
+  }
+  async corre(q, k) { // ejecuta la escena del paso
+    const g = this.g, p = this.paso(q), s = this.S.q[q.id]; if (g.ocupado) return true; g.ocupado = 1; let r; try { const f = async () => p.run && (await p.run(g, k)); r = p.libre ? await f() : await g.conversa(f, p.en?.npc || (p.en?.npcs ? k : p.habla)); if (!p.libre) this.charlado(0.35); if (r === false) return true; const V = p.en?.npcs || p.en?.it; if (k && Array.isArray(V)) { s.d[k] = 1; if (V.some((x) => !s.d[x]) && !(p.n && Object.keys(s.d).length >= p.n)) { s.n = Object.keys(s.d).length; g.sync(); g.save(); return true; } } await this.sigue(q); } finally { g.ocupado = 0; } return true;
+  }
+  orden_() { return Object.keys(this.S.q).map((k) => this.map[k]).filter(Boolean).sort((a, b) => !!b.main - !!a.main); }
+  // ---------- disparadores ----------
+  async toca(ev, k) { let r = false; for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e) continue; const si = ev === 'sala' ? e.sala === k : ev === 'noche' ? e.noche : ev === 'manana' ? e.manana : e.ev === ev && (!e.k || [].concat(e.k).includes(k) || (e.k === '*pez' && FISHMAP[k])); if (!si || this.espera(q) || (p.cond && !p.cond(this.g))) continue; const s = this.S.q[q.id]; s.n++; if (s.n >= (p.n || 1)) { if (this.g.ocupado) { this.luego = [...(this.luego || []), [ev, k]]; s.n--; continue; } await this.corre(q); r = true; } else this.g.sync(); } return r; }
+  it(k) { const q = this.pide(k); if (!q) return null; return this.corre(q, k); }
+  tick() { // cada cuarto de segundo, si no pasa nada más
+    const g = this.g; if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
+    for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e || this.espera(q) || (p.cond && !p.cond(g))) continue; if (e.zona && !g.sala && Math.hypot(F[0] - e.zona[0], F[1] - e.zona[1]) < e.zona[2]) return void this.corre(q); if (e.ya || (e.hora && this.enHora(e.hora) && (!e.sala || g.sala === e.sala))) return void this.corre(q); if (e.sala && !e.hora && g.sala === e.sala) return void this.corre(q); if (e.tiene && g.tiene(e.tiene)) return void this.corre(q); }
+    if (!g.sala || g.sala === 'bar' || g.sala === 'hotel') this.sombra();
+  }
+  tres() { const g = this.g; if (g.ocupado || g.sala === 'h307') return; if (this.orden_().some((q) => this.paso(q)?.en?.tres && !this.espera(q))) { const q = this.orden_().find((q) => this.paso(q)?.en?.tres && !this.espera(q)); return this.corre(q); } if (this.S.inv.transistor && g.mode !== 'fish') { if (g.mode === 'sit') g.standUp(); g.hora.entrar(); } }
+  sync() {}
+  // ---------- hablar con alguien ----------
+  libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && (h.i === 0 || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
+  falta(h) { const r = this.S.rel[h.q]; if (h.i > 0 && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Que pase el tiempo. Y alguna otra cosa.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; return 'Pasar a hablar otro día.'; }
+  habla(id) {
+    const g = this.g, S = this.S, n = g.vec.list[id]; if (g.ocupado) return; g.hace('saluda', 0.7);
+    if (!S.rel[id]?.met) { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.en?.npc === id && p.pres && !this.espera(q) && (!p.cond || p.cond(g)); }); if (q) return this.corre(q); return this.bloque(async () => { await g.cine.presenta(id, ENTRADA[id], PRESENTA[id]); g.presenta(id); }, id).then(() => { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.en?.npcs?.includes(id) && !this.espera(q) && !S.q[q.id].d?.[id]; }); if (q) return this.corre(q, id); }); }
+    const r = S.rel[id]; for (const q of this.orden_()) { const p = this.paso(q); if ((p?.en?.npc !== id && !p?.en?.npcs?.includes(id)) || this.espera(q) || this.S.q[q.id].d?.[id]) continue; if (!p.cond || p.cond(g)) return this.corre(q, p.en.npcs ? id : undefined); if (p.casi && S.q[q.id].casi !== S.day + '|' + (S.hour | 0)) { S.q[q.id].casi = S.day + '|' + (S.hour | 0); return this.bloque(() => this.di(id, typeof p.casi === 'function' ? p.casi(g) : p.casi), id); } }
+    const h = (HISTORIAS[id] || []).find((h) => this.libre(h)); if (h) return this.bloque(async () => { const v = await this.di(id, h.ini); if (r.hoy !== S.day) { r.hoy = S.day; g.trato(id, 1); } if (v === 'no') { r.ult = S.day; return; } g.ui.cierra(true); await this.empieza(h.id); }, id);
+    if (r.hoy !== S.day) return this.bloque(async () => { r.hoy = S.day; g.trato(id, 2); g.sube('labia', 3); await this.charla(id); }, id);
+    const G = SALUDO[id] || ['…'], t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.8; g.ui.globo(n, t); this.toca('saluda', id);
+  }
+  charlado(h) { const S = this.S; if (S.hour > 5 && S.hour < 23) this.g.avanza(h); } // hablar también gasta día
+  async bloque(f, id) { const g = this.g; g.ocupado = 1; try { await g.conversa(f, id); this.charlado(0.2); } finally { g.ocupado = 0; } g.save(); }
+  async charla(id) { // una conversación al día: la primera que venga a cuento y no se haya tenido
+    const g = this.g, S = this.S, r = S.rel[id], C = CHARLA[id] || [], v = (r.v ||= []), ok = (c) => (!c.e || r.e >= c.e) && (!c.e2 || r.e <= c.e2) && (!c.c || g.cap() >= c.c) && (!c.c2 || g.cap() <= c.c2) && (!c.si || c.si(g)); let i = C.findIndex((c, k) => c.pri && !v.includes(k) && ok(c)); if (i < 0) i = C.findIndex((c, k) => !v.includes(k) && ok(c) && !c.rep); if (i < 0) { const R = C.map((c, k) => k).filter((k) => C[k].rep && ok(C[k])); i = R[S.day % (R.length || 1)] ?? -1; } if (i < 0) return this.di(id, 'Hoy no tengo nada nuevo. ^aY eso es una buena noticia.'); if (!C[i].rep) v.push(i); g.vec.list[id].p.smile(2); const res = await this.di(id, C[i].t); if (r.e >= 2) await this.rato(id); return res;
+  }
+  async rato(id) { // hacerse compañía sin más: pasa una hora
+    const g = this.g, S = this.S, { RATO } = await import('./charla.js'), T = RATO[id]; if (!T || S.hour > 23 || S.hour < 6) return; const v = await this.di(id, '? Quedarme un rato | si\n? Seguir con lo mío | no'); if (v !== 'si') return; const L = T[S.day % T.length]; g.ui.cierra(); await g.ui.fade(true, '', 0.6); g.avanza(1); g.player.st = Math.min(g.maxSt(), g.player.st + 7); g.trato(id, 1); await g.ui.lee(L); await g.ui.fade(false, '', 0.6);
+  }
+  // cuando quieres a alguien y no apareces, alguien aparece por ti
+  sombra() { const g = this.g, S = this.S; if (!S.flags.dorian || g.cap() < 4 || S.flags.sombraDia === S.day || S.hour < 19 || S.hour > 23.5) return; for (const id of AMORES) { const r = S.rel[id]; if (!r || r.e < 3 || S.flags['somb_' + id] || S.day - (r.hoy || 0) < 4) continue; const n = g.vec.list[id]; S.flags.sombraDia = S.day; S.flags['somb_' + id] = 1; import('./charla.js').then(({ SOMBRA }) => this.bloque(async () => { g.ui.cierra(); await g.ui.lee(SOMBRA[id]); r.p = Math.max(0, r.p - 4); r.frio = S.day; })); return; } }
+}
