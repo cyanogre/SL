@@ -9,6 +9,7 @@ export const NPCS = {
   clara: { n: 'Clara Lasalle', c: 'Clara', edad: 28, of: 'Directora del hotel', desc: 'La mujer del mostrador', color: '#4f6b3f', r: 1, voz: 233, casa: 'hotel', d: 'Lleva el hotel sola desde los veinte. Apunta en una libreta todo lo que se rompe.' },
   iris: { n: 'Iris Volkov', c: 'Iris', edad: 33, of: 'Médica y forense', desc: 'La mujer de los guantes', color: '#8f2f45', r: 1, voz: 175, casa: 'clinica', d: 'La doctora. Juega al ajedrez contra sí misma y hace trampas a favor del otro.' },
   sunny: { n: 'Sunny Baptiste', c: 'Sunny', edad: 26, of: 'Mecánica de barcos', desc: 'La chica del pañuelo amarillo', color: '#b07a14', r: 1, voz: 247, casa: 'taller', d: 'Arregla motores. Habla con ellos y, según ella, contestan mejor que la gente.' },
+  vivian: { n: 'Vivian Lasalle', c: 'Vivian', edad: 34, of: 'Cantante. Señora de Lasalle', desc: 'La mujer de los guantes negros', color: '#9c1f33', r: 1, voz: 165, casa: 'hotel', d: 'Se casó con Victor hace dos años, en la ciudad. Lleva un cigarrillo que no enciende y un secreto que tampoco.' },
   bell: { n: 'August Bell', c: 'El capitán Bell', edad: 63, of: 'Capitán del ferry', desc: 'El capitán', color: '#2f4a6b', voz: 110, casa: 'casabell', d: 'Lleva cuarenta años trayendo y llevando a todo el mundo. No hay quien no le deba un favor.' },
   gus: { n: 'Gus Harrow', c: 'Gus', edad: 74, of: 'Pescador', desc: 'El viejo del impermeable', color: '#8a7a1f', voz: 98, casa: 'casagus', d: 'Pesca donde nadie pesca. El Perpetua se llevó a su hijo.' },
   nell: { n: 'Nell Abbott', c: 'Nell', edad: 78, of: 'Cocinera del hotel', desc: 'La señora de la cocina', color: '#7a3f5f', voz: 165, casa: 'hotel', d: 'Hace la misma sopa desde 1931. No admite sugerencias.' },
@@ -18,7 +19,7 @@ export const NPCS = {
 };
 export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 82 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 140 } };
 export const TODOS = { ...NPCS, ...MUERTOS };
-export const AMORES = ['vera', 'odile', 'rox', 'clara', 'iris', 'sunny'];
+export const AMORES = ['vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'vivian'];
 export const ETAPAS = ['Desconocidos', 'Conocidos', 'Confianza', 'Amistad', 'Algo más'];
 export const ETAPA_PTS = [0, 0, 8, 20, 34]; // además hace falta haber vivido los episodios de esa persona
 
@@ -64,6 +65,7 @@ export const ITEMS = {
   petaca: { n: 'La petaca del capitán', ic: 'petaca', k: 1, d: '«Para el frío, muchacho.» Lleva grabada un ancla.' },
   // lo que alguien echa de menos
   mechero: { n: 'Mechero de plata', ic: 'mechero', k: 1, d: 'Con unas iniciales: R. Q.' },
+  etiqueta: { n: 'Un programa de club', ic: 'papel', k: 1, d: 'Noviembre de 1984. «Esta noche, Miss Vivian Vale.» Por detrás lleva pegada una etiqueta.' },
   partitura: { n: 'Partitura manchada', ic: 'papel', k: 1, d: 'Una canción sin título. En la última página alguien dejó de escribir.' },
   reina: { n: 'Reina negra', ic: 'reina', k: 1, d: 'De ajedrez. La tiró al mar alguien que iba perdiendo.' },
   cuentakm: { n: 'Cuentakilómetros', ic: 'reloj', k: 1, d: 'Marca 9 millas. Las nueve que faltaban.' },

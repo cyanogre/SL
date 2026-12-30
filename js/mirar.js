@@ -111,5 +111,6 @@ export const RESCATE = {
   gus: ['No dijo nada en todo el camino. Yo tampoco. Fue una conversación estupenda.', 'Al dejarme en la cama gruñó. En él es una manta.'],
   nell: ['—Esto es de no comer. Esto es de no comer y ya está.', 'No sé cómo subió conmigo la escalera. Tiene setenta y ocho años. Me desperté con una cuchara delante.'],
   benny: ['—¿Has bebido agua del estanque? ¿Has visto luces? ¿Te falta algún recuerdo?', 'Me llevó en el carro de la compra. Una rueda chirriaba. Me contó tres teorías. En dos de ellas yo ya estaba muerto.'],
+  vivian: ['Un guante negro me dio dos cachetes. Con mucha educación.', '—Señor Marsh, los hombres se desmayan cuando entro. No media hora después. —Me llevó del brazo hasta el hotel. A mitad de cuesta me di cuenta de que era ella la que cargaba.'],
   dorian: ['Me ofreció el brazo, como en un baile.', '—Señor Marsh, si va usted a desplomarse, hágalo cerca del bar. —Me dejó en la cama con la chaqueta doblada. La dobló mejor que yo.'],
 };

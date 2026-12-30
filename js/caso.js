@@ -29,6 +29,7 @@ export const DICHOS = {
   rox1: { t: 'El viejo Lasalle tenía un socio. Todo el mundo lo sabía y nadie decía el nombre.', q: 'rox', c: 'en la barra' },
   iris1: { t: 'La hora la ponía el reloj. Yo puse la firma.', q: 'iris', c: 'en la clínica' },
   gus1: { t: 'En este puerto, el que más ayuda es el que más debe.', q: 'gus', c: 'en el muelle' },
+  vivian1: { t: 'Estaba cerrado por dentro. Se oían dos copas. Y una risa. De esas que te quitan el abrigo.', q: 'vivian', c: 'en voz baja' },
   victor1: { t: 'Mi socio. Tenía una risa estupenda. Es lo único que no se me va.', q: 'lasalle', c: 'en su despacho' },
 };
 export const HILOS = {

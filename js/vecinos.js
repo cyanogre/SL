@@ -7,7 +7,7 @@ import { route, heightAt, PLACES } from './terrain.js';
 import { Mesher } from './mesher.js';
 import { angDiff, clamp, damp, dampAng } from './util.js';
 
-const PARAGUAS = { vera: '#2c3440', odile: '#17161a', rox: '#7c2f34', clara: '#3f5a3a', iris: '#5a2436', sunny: '#c9a12e', bell: '#2f4a6b', nell: '#6b4a5f', benny: '#2f7a72', lasalle: '#3a2c22', dorian: '#23262c', gus: null };
+const PARAGUAS = { vera: '#2c3440', odile: '#17161a', rox: '#7c2f34', clara: '#3f5a3a', iris: '#5a2436', sunny: '#c9a12e', bell: '#2f4a6b', nell: '#6b4a5f', benny: '#2f7a72', lasalle: '#3a2c22', dorian: '#23262c', vivian: '#8a1c2e', gus: null };
 export function paraguas(mats, color) { // mango en el origen: la mano lo coge por abajo
   const m = new Mesher(); m.jitter = 0; m.tube(0.013, 0.013, 1.02, '#5a4432', 0, -0.14, 0, { n: 6 }); m.tube(0.022, 0.018, 0.13, '#2b2622', 0, -0.2, 0, { n: 6 }); m.tube(0.66, 0.4, 0.13, color, 0, 0.68, 0, { n: 8 }); m.tube(0.4, 0.03, 0.1, color, 0, 0.81, 0, { n: 8 }); m.tube(0.01, 0.006, 0.09, '#c9c7bb', 0, 0.91, 0, { n: 5 }); return m.build(mats);
 }
@@ -24,7 +24,7 @@ export class Vecinos {
   // ---------- dónde toca estar ----------
   hoy(id) { const g = this.g, S = g.S, k = `${S.day}|${g.llueve}|${g.cap()}`, n = this.list[id]; if (n.rk !== k) { n.rk = k; n.rut = RUTINA[id]((S.day - 1) % 7, g.llueve, g.cap()); } return n.rut; }
   toca(id) { const g = this.g, o = g.trama?.sitio?.(id); if (o !== undefined && o !== null) return Array.isArray(o) && o.length === 1 ? [0, o[0]] : [0, o, g.trama.pose?.(id)]; const h = g.S.hour < 4.8 ? g.S.hour + 24 : g.S.hour, R = this.hoy(id); let e = null; for (const x of R) if (x[0] <= h) e = x; return e || [0, null]; }
-  esta(id) { const S = this.g.S; return id === 'dorian' ? !!S.flags.dorian : id === 'bell' ? !S.flags.sinbell : id === 'lasalle' ? this.g.cap() < 6 : true; } // Dorian no aparece hasta que la historia lo trae
+  esta(id) { const S = this.g.S; return id === 'dorian' || id === 'vivian' ? !!S.flags[id] : id === 'bell' ? !S.flags.sinbell : id === 'lasalle' ? this.g.cap() < 6 : true; } // Dorian no aparece hasta que la historia lo trae
   destino(w) { if (w == null) return null; if (typeof w === 'string') { const [s, k] = w.split(':'), q = this.g.int.punto(s, k); return { esp: s, ...q }; } return { esp: null, x: w[0], z: w[1], yaw: w[2] || 0, sit: 0 }; }
   puertaDe(s) { const W = this.g.G.world.puertas; return W[s] || W[{ despacho: 'hotel', h306: 'hotel', h307: 'hotel', bodega: 'hotel' }[s]]; }
   // un camino por tramos: salir, andar por fuera y entrar

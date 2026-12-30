@@ -4,7 +4,7 @@
 // plano de entrada de cada cual: lo que se ve antes de que nadie hable
 export const ENTRADA = {
   vera: 'Lo primero que se ve de Vera Quint es la cerilla.', odile: 'Había una chica vestida de negro hablando con alguien. No había nadie más.', rox: 'Primero la voz. El resto llegó un poco después, sin prisa, como quien sabe que la esperan.', clara: 'Una libreta verde. Un lápiz en la oreja. Una mujer que lo miraba todo como si fuera a romperse.', iris: 'Guantes blancos. Movió una pieza, giró el tablero y se miró a sí misma con desconfianza.', sunny: 'Un pañuelo amarillo, una llave del doce y una discusión con un motor. Iba ganando el motor.',
-  bell: 'Se reía como se abre una puerta.', gus: 'Un impermeable amarillo. Dentro, un hombre que miraba el agua como si le debiera algo.', nell: 'Una mujer pequeña. La cuchara era grande.', benny: 'El hombre del mostrador me miró por encima de unas gafas de sol. Estábamos dentro.', lasalle: 'Chaleco, bastón y la mirada de quien ha perdido algo en una habitación muy grande.', dorian: 'Traje gris. Tocaba el piano como quien se lava las manos.',
+  bell: 'Se reía como se abre una puerta.', gus: 'Un impermeable amarillo. Dentro, un hombre que miraba el agua como si le debiera algo.', nell: 'Una mujer pequeña. La cuchara era grande.', benny: 'El hombre del mostrador me miró por encima de unas gafas de sol. Estábamos dentro.', lasalle: 'Chaleco, bastón y la mirada de quien ha perdido algo en una habitación muy grande.', dorian: 'Traje gris. Tocaba el piano como quien se lava las manos.', vivian: 'Primero los tacones. Luego, el sombrero. Luego, un rato después, ella.',
 };
 export const PRESENTA = {
   vera: `
@@ -77,6 +77,11 @@ export const PRESENTA = {
     ^aSeñor Marsh, ¿verdad? Dorian Wells. La habitación 204. Las paredes son finas y usted ronca con mucha dignidad.
     - ¿Y usted qué hace en la isla?
     ^nDescansar. Es agotador.`,
+  vivian: `
+    ^n¿Tiene fuego?
+    ~ Busqué. No fumo.
+    ^aQué hombre tan amable. ^nVivian Lasalle.
+    - Leo Marsh.`,
 };
 export const SALUDO = {
   vera: ['Marsh.', 'Siga andando.', 'Está usted dentro de la ley. Por ahora.', 'Hoy no he detenido a nadie. Ayer tampoco.', 'Lleva un cordón desatado.'],
@@ -88,11 +93,16 @@ export const SALUDO = {
   bell: ['¡Muchacho!', '¿Necesitas algo? Lo que sea.', 'Buena mar hoy. Hay que decirlo cuando toca.', '¿Has comido? Te subo algo.', 'Aquí me tienes. Siempre.'],
   gus: ['No.', '…', 'Ya.', 'Pica poco.', 'Hm.'], nell: ['Abrígate.', 'Come.', 'Esa espalda.', 'Luego te guardo un plato.', 'Más despacio, que te vas a caer.'],
   benny: ['Baja la voz.', 'Tú no has visto nada.', 'Hoy hay siete gaviotas. Ayer, seis.', 'La hamburguesa está de oferta. No preguntes.', '¿Has oído el zumbido? Yo tampoco. Eso es lo raro.'],
-  lasalle: ['Buenas noches. ¿O días?', '¿Ha llegado ya la orquesta?', 'Ese jersey era mío, creo.', 'Salude a Ada.', 'Qué joven está usted hoy.'], dorian: ['Señor Marsh.', 'Descansando, como ve.', 'Bonita tarde para no hacer nada.', 'Le falta un botón.', '¿Sigue usted preguntando?'],
+  lasalle: ['Buenas noches. ¿O días?', '¿Ha llegado ya la orquesta?', 'Ese jersey era mío, creo.', 'Salude a Ada.', 'Qué joven está usted hoy.'], vivian: ['¿Tiene fuego?', 'Señor Marsh. Qué casualidad. Otra vez.', 'No me mire los zapatos. Míreme a la cara, que cuesta más.', 'Hoy no llueve. Qué falta de ambiente.', 'Camina usted como si se disculpara.', 'Ayer le oí escribir. Escribe despacio.'], dorian: ['Señor Marsh.', 'Descansando, como ve.', 'Bonita tarde para no hacer nada.', 'Le falta un botón.', '¿Sigue usted preguntando?'],
 };
 const R = (t) => ({ t, rep: 1 });
 export const CHARLA = {
   vera: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^pLa nueva me ha pedido fuego.
+      ~ La cerilla cambió de lado.
+      - ¿Y se lo ha dado?
+      ^nLe he dicho que no tenía. ^pSe ha quedado mirándome la boca un rato. ^aHa dicho: «Ya».
+      ^nCompruebe esa pared suya, Marsh. Y no le guarde nada que no haya abierto.` },
     { t: `- ¿No se aburre?
       ^nMucho. ^aEs el mejor indicador de que estoy haciendo bien mi trabajo.
       - ¿Y cuando no se aburre?
@@ -136,6 +146,8 @@ export const CHARLA = {
       ^nEso es lo que dicen los culpables. Y los que tienen vecinos.`),
   ],
   odile: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^aHa subido una mujer a ver las tumbas. Con tacones. ^sNo se le ha hundido ni uno. ^nEso sólo pasa con la gente que ha llorado aquí antes o con la que no pesa.
+      ^pMe ha preguntado cuál era la de Lena. Se ha quedado un rato. ^lLe ha dicho: «Perdona, que es un momento».` },
     { t: `- ¿No te da miedo?
       ^a¿Esto? Los de aquí ya han hecho lo peor que iban a hacer. ^nLos que dan miedo son los que todavía pueden mejorar.` },
     { t: `¿Sabes por qué visto de negro?
@@ -167,6 +179,9 @@ export const CHARLA = {
     R(`^aNadie nuevo. ^nNo es una queja.`), R(`~ Tarareaba algo en menor. Al verme pasó a mayor, y luego volvió, como quien se cambia de acera.`), R(`^nHoy la tierra está blanda. ^aSi necesitas decidir algo, decídelo hoy.`),
   ],
   rox: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nHe conocido a la señora de Lasalle. ^pHa entrado, ha mirado mi escenario y ha dicho: «Qué bajito». ^e¡Bajito!
+      - ¿Lo es?
+      ^aEs bajísimo. ^nLe he puesto una copa. Que nadie diga que no sé reconocer a una profesional. ^pMira los zapatos: están cosidos. Ésa ha cantado con hambre.` },
     { t: `- ¿Por qué «Medianoche»?
       ^nPorque era la hora a la que se iba el primero. ^aLuego se fue el segundo a las cuatro y no iba a cambiar el neón.` },
     { t: `^pTe voy a decir una cosa que he aprendido detrás de esto. ^nLa gente no miente cuando bebe. Miente cuando pide.` },
@@ -189,6 +204,11 @@ export const CHARLA = {
     R(`^aLo de siempre es lo de siempre porque funciona.`), R(`^nHoy tengo la voz como un cajón. ^aPero abre.`), R(`~ Me guiñó un ojo. Podía ser el humo. Ella no fuma.`),
   ],
   clara: [
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^nHe puesto a Vivian en la 305. ^pEs la que tiene la gotera.
+      - ¿A propósito?
+      ^eNo. ^v…Un poco.
+      ~ Pasó una página.
+      ^tCanta. Anoche la oí desde abajo. Le canta a mi padre y él se duerme. ^nYo llevo cuatro años dándole pastillas.` },
     { c2: 2, t: `^nSe ha roto un grifo, dos bombillas y una silla.
       - ¿En un día?
       ^pEn un martes. Los lunes se rompen cosas más grandes.` },
@@ -222,6 +242,9 @@ export const CHARLA = {
     R(`^nTodo en orden. ^pLo digo bajito, para que no se entere.`), R(`^aHoy no se ha roto nada. Estoy muy preocupada.`), R(`~ Escribía sin mirar el papel. Las eses le salían rectas igual.`),
   ],
   iris: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nHe visto a la señora Lasalle. La viva. ^pPulso perfecto, tensión perfecta. Miente de maravilla: ni una décima.
+      - ¿Sobre qué?
+      ^aMe ha dicho que duerme bien.` },
     { t: `^n¿Fuma?
       - No.
       ^n¿Bebe?
@@ -250,6 +273,8 @@ export const CHARLA = {
     R(`^nSigue usted vivo. ^aNo es mérito mío.`), R(`^pJaque. ^nNo, a usted no. A mí.`), R(`^nSaque la lengua. ^aEra broma. Guárdela.`),
   ],
   sunny: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^s¡Me ha llamado «encanto»! ¡La del sombrero! ^vLlevaba yo una biela en la mano y me ha llamado «encanto».
+      ^aAnda como si el suelo fuera suyo y nos lo estuviera prestando. ^rHe probado. ¡Me he caído al agua!` },
     { t: `¡Adivina qué es esto!
       ~ Me enseñó una pieza de metal llena de grasa.
       ? ¿Un pistón? | a
@@ -286,6 +311,8 @@ export const CHARLA = {
     R(`^a¡Todo va! ^sToca madera. ^aEsa no, esa es metal pintado.`), R(`^r¡Tengo grasa en un sitio nuevo!`), R(`~ Hablaba con un tornillo. Le pedí perdón por interrumpir. El tornillo no dijo nada.`),
   ],
   bell: [
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^aQué señora, ¿eh? ^nLe bajé yo el equipaje. Cinco bultos. ^pPesaban poquísimo. Se lo dije: «Señora, viaja usted ligera». Se me quedó mirando. ^rCuarenta años de barco y me puse colorado.
+      ^nVictor no me dijo que se hubiera casado. ^pA mí Victor me lo contaba todo.` },
     { c2: 6, t: `^aCuarenta años de ferry, muchacho. ¿Sabes qué he aprendido? ^nQue todo el que se va mira atrás a la misma altura. Justo pasado el espigón. Yo aflojo ahí un poco. No se dan cuenta. Pero me lo agradecen.` },
     { c2: 6, t: `^nMi mujer decía que yo no sabía decir que no. ^rY era verdad. Le dije que sí en la primera cita y mira. ^tDiecinueve años.` },
     { c2: 6, e: 2, t: `~ Le vi dar de comer a las gaviotas. A cada una le ponía nombre.
@@ -300,6 +327,10 @@ export const CHARLA = {
     { c2: 7, rep: 1, t: `^a¿Necesitas algo? ^nLo que sea. Aunque sea una tontería. Sobre todo si es una tontería.` }, { c2: 7, rep: 1, t: `^rBuena mar. ^nTú disfruta, que para preocuparse ya estoy yo.` },
   ],
   gus: [
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 9, t: `^n¿La has visto?
+      - ¿A quién?
+      ~ Me miró. Hay preguntas que ofenden.
+      ^nMi mujer andaba así. ^p…No. ^rNo andaba así. Pero yo la veía así.` },
     { t: `~ Pescaba. Me senté a su lado. No dije nada en media hora. Creo que fue la primera vez que le caí bien.
       ^pHoy has estado hablador.
       * rel gus 1` },
@@ -317,6 +348,8 @@ export const CHARLA = {
       ~ Era un «hm» de los buenos.`), R(`~ Me hizo sitio en el bolardo. Miramos el agua. El agua no dijo nada nuevo.`),
   ],
   nell: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nLa otra señora Lasalle me ha devuelto el plato limpio. ^sLimpio. Lo había rebañado con pan.
+      ^pAsí no come una mujer rica. ^lLe he puesto un cazo más. Y como diga alguien que es mala persona, que venga y me lo diga a la cocina.` },
     { t: `^n¿Tú sabes por qué la gente se pone triste por la tarde?
       - ¿Por qué?
       ^aPorque ha comido mal. ^pNo hay más. Yo a los filósofos les daba lentejas.` },
@@ -332,6 +365,10 @@ export const CHARLA = {
     R(`^nCome. Y luego hablas.`), R(`^aHoy hay sopa. ^nAyer también, pero la de hoy es la de hoy.`), R(`~ Me puso una patata en la mano y siguió hablando con otra persona.`),
   ],
   benny: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `^p¿Has visto a la de los guantes? ^nCompra una sola cosa cada día. Una. Hoy: una aguja. Ayer: hilo.
+      ^sAguja e hilo, Leo. ¿Tú sabes lo que se puede hacer con aguja e hilo?
+      - ¿Coser?
+      ^p…Eso es lo que quieren que pensemos.` },
     { t: `^p¿Tú sabes cuántas veces ha pasado el autobús este mes?
       - No.
       ^sExacto. ^pNadie lo sabe. Y sin embargo hay billetes.` },
@@ -351,6 +388,9 @@ export const CHARLA = {
       ^sPues eso es que son buenos.`),
   ],
   lasalle: [
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^lEsa mujer canta para mí, ¿sabe usted? ^nTodas las noches. ^pNo me atrevo a preguntarle quién es. Sería una grosería, a estas alturas.
+      ~ Se inclinó un poco. El bastón también.
+      ^aUsted, si se entera, no me lo diga delante de ella.` },
     { c2: 5, t: `^a¿Baila usted?
       - Mal.
       ^nEntonces siéntese con las señoras. Saben mucho más que la orquesta.` },
@@ -360,7 +400,49 @@ export const CHARLA = {
       ~ Miré hacia la mesa. No se había caído nada.` },
     { c2: 5, rep: 1, t: `^aUsted me suena. ^p¿Ha nacido hace poco?` }, { c2: 5, rep: 1, t: `^nLlueve. O va a llover. O llovió. ^aAlguna acierto.` },
   ],
+  vivian: [
+    { t: `^nEsta isla tiene un cine cerrado, un hotel vacío y un bar que se llama Medianoche. ^aMe siento como en casa. ^pNo sé si es un cumplido.` },
+    { t: `~ Se sacó una horquilla y volvió a ponérsela en el mismo sitio.
+      - ¿Siempre lleva sombrero?
+      ^nVendía sombreros. Antes de cantar. ^pUn sombrero es una puerta, señor Marsh. Se baja un poco, y ya no hay nadie en casa.` },
+    { c2: 5, t: `^n¿Sabe qué me ha preguntado hoy mi marido? ^aSi estaba casada.
+      - ¿Y qué le ha dicho?
+      ^lQue sí. Que con un señor encantador. ^tSe ha alegrado mucho por mí.` },
+    { c2: 5, t: `^pTodas las noches le canto. A las nueve y media. ^nLa misma, muy bajito. Si me equivoco en una palabra, se da cuenta. ^tDe la canción se acuerda entera.` },
+    { t: `^aLa niña del mostrador me ha puesto toallas de más. ^nEs una declaración de guerra o de paz. ^pEn el ramo de la hostelería son iguales.` },
+    { t: `Los hombres me abren la puerta. ^aDespués se quedan delante.
+      ~ Me aparté.
+      ^r¿Ve? Usted aprende.` },
+    { e: 2, t: `^nA Dorian lo conocí un martes y lo dejé otro martes. ^aEn medio hubo dos años y pico de jueves.
+      - ¿Por qué lo dejó?
+      ^pMe hizo un seguro. ^tContra todo. ^nYo quería que alguien corriera el riesgo.` },
+    { e: 2, t: `~ Me cogió la mano y le dio la vuelta, como quien mira el precio.
+      ^nTinta. ^aEs la primera vez que veo a un hombre con las manos sucias de algo limpio.` },
+    { e: 2, c: 5, t: `^pDicen que me parezco a la de la radio.
+      - No mucho.
+      ^tNo. ^aPero gracias por mirarlo tan despacio.` },
+    { e: 3, t: `^vAnoche dio usted cuarenta y dos vueltas en la cama. ^nLa pared es muy fina.
+      - ¿Las contó?
+      ^aNo tenía otra cosa que hacer. ^pBueno. Tenía otra. Darlas yo.` },
+    { e: 3, c: 7, t: `^nHe tirado el anillo grande. ^aMentira. Lo he llevado a que lo estrechen. ^lEra mío, resulta.` },
+    { c: 7, pri: 1, si: (g) => g.S.flags.vpoliza, t: `^nLa niña ha encontrado un papel en el mostrador.
+      - ¿Ah, sí?
+      ^aSe ha sentado en el suelo. ^lEn el suelo del vestíbulo, con el jersey ese. ^nHa venido a preguntarme si sabía algo. Le he dicho que yo de papeles no entiendo.
+      ~ Se bajó un poco el ala del sombrero.
+      ^tMe ha dicho «gracias, Vivian». ^vDos en una semana, Leo. No doy abasto.` },
+    { e: 4, t: `~ Llevaba el cigarrillo de siempre. Se lo quité, se lo encendí por el lado que no era y se lo devolví.
+      ^r¡Me lo has quemado! ^aDos años lo he tenido. ^vAhora vas a tener que hacerme compañía de otra manera.` },
+    R(`^aQué tarde tan larga. ^nHay que ir a algún sitio a que se nos haga corta.`), R(`^p¿Tiene fuego? ^aNo conteste. Me gusta que lo piense.`), R(`^nHoy no soy buena compañía. ^aQuédese un poco, y así lo comprueba.`),
+  ],
   dorian: [
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `- ¿Conoce a la señora Lasalle?
+      ~ Siguió tocando. Se saltó una nota. No se la había visto saltar a nadie nunca con tanta educación.
+      ^nNo. ^pLa conocí mucho. Es distinto.
+      - Vendía sombreros.
+      ^sSe lo ha contado ella. ^aEntonces no fue todo mentira. ^tGracias. No sabe lo que me acaba de estropear.` },
+    { pri: 1, si: (g) => g.S.flags.vpoliza, t: `^r«Beneficiaria: Lena Marlowe.» ^nDoscientos mil dólares, y lo tuve delante de las narices. Yo creía que el viejo se había equivocado.
+      - Todo el mundo lo creyó.
+      ^aHe perdido siete expedientes en mi carrera. ^lÉste es el único que pienso enmarcar.` },
     { t: `^aEl truco del piano, señor Marsh, es no tener prisa por llegar a la nota buena. ^nLos seguros son igual.` },
     { t: `~ Me ofreció un cigarrillo de una pitillera de plata. Le dije que no.
       ^aHace bien. ^nEs de chocolate. Lo dejé hace años. Pero el gesto da mucho resultado.` },
@@ -376,6 +458,7 @@ export const RATO = {
   rox: [['Secamos vasos. Ella lavaba y yo secaba. No es una metáfora de nada. Pero podría haberlo sido.'], ['Puso un disco, se quitó los zapatos detrás de la barra y siguió trabajando descalza. Cuando sonó la buena, la cantamos los dos en voz baja, mirando cada uno a su bayeta.']],
   clara: [['Doblamos sábanas. Ella por un lado y yo por el otro. Cada vez que juntábamos las puntas estábamos muy cerca, y luego otra vez lejos.', 'Hay cuarenta y dos sábanas en el hotel. Me habrían venido bien más.'], ['Revisamos la libreta. «Radiador, arreglado. Persiana, arreglada.» Llegó a mi nombre y pasó la página.']],
   iris: [['Jugamos una partida. Perdí en catorce movimientos. Me dijo cuál había sido el error: el segundo.', '—Los demás han sido consecuencias —dijo.'], ['Tomamos helado de vainilla en la sala de autopsias. Estaba limpísima. No había otra silla.']],
+  vivian: [['Se empeñó en enseñarme a llevar sombrero. No es ponérselo, dijo. Es que se note cuándo te lo vas a quitar.', 'Probé delante del escaparate de Benny. Benny bajó la persiana.'], ['Dimos la vuelta a la plaza cogidos del brazo, despacio, como si hubiera gente. Al pasar por el cine leyó los carteles que ya no están.', '—Ésta la vi —dijo delante de un hueco—. Al final ella coge un tren. —¿Y él? —Él se queda con el sombrero.'], ['Cosió un guante. Yo sujeté el hilo. No hablamos. Al terminar lo cortó con los dientes y se quedó un momento así, muy cerca de mi mano, pensando en otra cosa. O en ésa.']],
   sunny: [['Me dejó llevar el timón, con la lancha amarrada. «¡A estribor! ¡Muy bien! ¡Un iceberg!» No nos movimos ni un metro. Llegamos muy lejos.'], ['Pintamos la quilla. Ella pintaba cantando y yo repasaba en silencio. Al acabar teníamos la quilla a medias y la ropa entera.']],
 };
 export const SOMBRA = {
@@ -384,5 +467,6 @@ export const SOMBRA = {
   rox: ['El Medianoche había cerrado temprano. Dentro sonaba el piano. Tocaba él. Cantaba ella, y no era la canción de los viernes.', 'Era la otra. La que no tenía final. Se lo estaban buscando.', 'Me fui cuando dejaron de tocar. Hay silencios que se entienden desde la acera de enfrente.', 'Al día siguiente había una corbata colgada en el perchero del bar. Nadie la reclamó. Rox la usa para atar las cortinas.'],
   clara: ['En el libro de registro, la 204 llevaba dos días sin pedir toallas.', 'En recepción no había nadie. Toqué el timbre. Oí una risa arriba, cortada a medias, como cuando uno se tapa la boca. Era la risa de Lena. Es decir, la de Clara.', 'Bajó al cabo de un rato con una manga mal abrochada. Un botón más abajo.', '—Se había roto una cosa —dijo. No me miró. Lo apuntó en la libreta. Yo vi que no escribía nada.'],
   iris: ['En el tablero de la clínica había una partida empezada. Las blancas eran de ella. Las negras jugaban de una manera elegante y poco honrada. Conocía ese estilo.', 'Los guantes estaban encima de la mesa. Los dos. Doblados.', 'La puerta de dentro estaba cerrada y por debajo salía luz. Me fui sin hacer ruido. Es lo mínimo que se le puede pedir a uno.', '—Ha perdido usted por incomparecencia, señor Marsh —me dijo días después—. Es la forma más tonta.'],
+  vivian: ['La pared de la 305 es muy fina. Esa noche no se oyó nada. Ni un cajón.', 'Desde la ventana vi el pantalán. Había dos personas en la barandilla, a un palmo una de otra. Él le encendió el cigarrillo. Él sí tenía fuego.', 'No fumaron ninguno de los dos. Lo dejaron consumirse. Volvieron juntos, por la acera en sombra. La luz de la 204 no llegó a encenderse, que es peor.', '—Estaba usted ocupado —me dijo por la mañana, arreglándose un guante. Lo llevaba del revés. Era un martes.'],
   sunny: ['La lancha no estaba. Las cosas de Sunny, sí. Esperé en el banco de trabajo clasificando tornillos.', 'Volvieron al anochecer. Él traía la chaqueta en el brazo y grasa en el cuello de la camisa: cuatro dedos, muy claros. Ella cantaba. Dejó de cantar al verme.', '—¡Hola! —dijo. Era un hola de los que tienen algo detrás.', 'No dije nada. Escribo manuales: «No deje el aparato desatendido durante periodos prolongados». Lo escribí yo.'],
 };

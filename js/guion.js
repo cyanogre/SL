@@ -77,6 +77,7 @@ export class Trama {
   tick() { // cada cuarto de segundo, si no pasa nada más
     const g = this.g; if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
     for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e || this.espera(q) || (p.cond && !p.cond(g))) continue; if (e.zona && !g.sala && Math.hypot(F[0] - e.zona[0], F[1] - e.zona[1]) < e.zona[2]) return void this.corre(q); if (e.ya || (e.hora && this.enHora(e.hora) && (!e.sala || g.sala === e.sala))) return void this.corre(q); if (e.sala && !e.hora && g.sala === e.sala) return void this.corre(q); if (e.tiene && g.tiene(e.tiene)) return void this.corre(q); }
+    if (g.sala === 'hotel' && !this.S.flags.vivian && (g.cap() === 4 || g.cap() === 5) && this.S.hour >= 9 && this.S.hour < 24) return void this.escena(() => g.cine.viuda());
     if (!g.sala || g.sala === 'bar' || g.sala === 'hotel') this.sombra();
   }
   tres() { const g = this.g; if (g.ocupado || g.sala === 'h307') return; if (this.orden_().some((q) => this.paso(q)?.en?.tres && !this.espera(q))) { const q = this.orden_().find((q) => this.paso(q)?.en?.tres && !this.espera(q)); return this.corre(q); } if (this.S.inv.transistor && g.mode !== 'fish') { if (g.mode === 'sit') g.standUp(); g.hora.entrar(); } }
@@ -93,6 +94,7 @@ export class Trama {
     const G = SALUDO[id] || ['…'], t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.8; g.ui.globo(n, t); this.toca('saluda', id);
   }
   charlado(h) { const S = this.S; if (S.hour > 5 && S.hour < 23) this.g.avanza(h); } // hablar también gasta día
+  async escena(f) { const g = this.g; g.ocupado = 1; try { await f(); } finally { g.ocupado = 0; } }
   async bloque(f, id) { const g = this.g; g.ocupado = 1; try { await g.conversa(f, id); this.charlado(0.2); } finally { g.ocupado = 0; } g.save(); }
   async charla(id) { // una conversación al día: la primera que venga a cuento y no se haya tenido
     const g = this.g, S = this.S, r = S.rel[id], C = CHARLA[id] || [], v = (r.v ||= []), ok = (c) => (!c.e || r.e >= c.e) && (!c.e2 || r.e <= c.e2) && (!c.c || g.cap() >= c.c) && (!c.c2 || g.cap() <= c.c2) && (!c.si || c.si(g)); let i = C.findIndex((c, k) => c.pri && !v.includes(k) && ok(c)); if (i < 0) i = C.findIndex((c, k) => !v.includes(k) && ok(c) && !c.rep); if (i < 0) { const R = C.map((c, k) => k).filter((k) => C[k].rep && ok(C[k])); i = R[S.day % (R.length || 1)] ?? -1; } if (i < 0) return this.di(id, 'Hoy no tengo nada nuevo. ^aY eso es una buena noticia.'); if (!C[i].rep) v.push(i); g.vec.list[id].p.smile(2); const res = await this.di(id, C[i].t); if (r.e >= 2) await this.rato(id); return res;
