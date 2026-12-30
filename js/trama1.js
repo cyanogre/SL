@@ -4,61 +4,8 @@ export const T1 = [
   // ================= UNO =================
   {
     id: 'c1', main: 1, cap: 1, k: 'Capítulo uno', n: 'Habitación 306', sig: 'c2', pasos: [
-      {
-        t: 'Pedir habitación en el Hotel Lasalle', d: 'El edificio del rótulo rojo, al fondo de la plaza', en: { npc: 'clara' }, pres: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: async (g) => {
-          await g.di('clara', `
-            Buenas noches. Está cerrado.
-            - La puerta estaba abierta.
-            El hotel está abierto. La temporada está cerrada. Son dos cosas distintas y sólo una se nota en la factura.
-            ~ Tenía una libreta verde, un lápiz detrás de la oreja y la expresión de quien acaba de arreglar algo y sospecha que volverá a romperse.
-            ^p¿Cuántas noches?
-            ? Las que hagan falta | f
-            ? Una. A lo mejor dos | u
-            ? Quisiera la 307 | 7
-            =f
-            Eso no es un número. Pero lo apunto, porque es más honrado que un número.
-            =u
-            La gente que dice «una, a lo mejor dos» se queda un mes. Lo tengo comprobado. Lo apunto todo.
-            =7
-            ^sLa 307 no.
-            - ¿Está ocupada?
-            ^pEstá cerrada. Desde antes de que hubiera que explicar por qué.
-            ==
-            ^aFirme aquí. Con letra clara, que luego vienen a preguntar.
-            ~ Firmé. Leo Marsh. Giró el libro para leerlo y el lápiz se le cayó de la oreja.
-            ^s…Marsh.
-            - Marsh.
-            ^nAquí hubo una Marsh.
-            - Era mi madre.
-            ~ No dijo que lo sentía. Recogió el lápiz del suelo y comprobó la punta. Me pareció una manera muy decente de sentirlo.
-            Me llamo Clara. Llevo esto. ^nLe doy la 306. La cama es buena, la ventana cierra y la pared del fondo es más fina de lo que debería.
-            - ¿Y qué hay al otro lado?
-            ^pLa 307. ^nQue está cerrada desde 1974. No hay llave.
-            * dicho clara1
-            Seis dólares. El desayuno es una sopa. No es negociable, lo de la sopa. ^aLo de los seis dólares, según lo que sepa usted hacer con un destornillador.
-            - Escribo manuales de electrodomésticos.
-            ^r¿Los escribe? Entonces es culpa suya.
-          `); g.presenta('clara'); g.dinero(-6); g.give('llave306');
-        },
-      },
-      {
-        t: 'Cenar algo antes de subir', d: 'La ventanilla de la cocina, en el vestíbulo', en: { npc: 'nell' }, pres: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: async (g) => {
-          await g.di('nell', `
-            Siéntate donde te vea. No, ahí no. Ahí.
-            - Sólo quería…
-            Sopa. Lo que querías era sopa.
-            ~ Era una mujer pequeña con un delantal limpio y unas manos que no lo estaban por muy poco. Me miró las orejas. Mucho rato, para ser unas orejas.
-            ^sVirgen santa.
-            - ¿Pasa algo?
-            ^nQue se te enfría. ^pTienes las orejas de Ada.
-            ~ Nadie me había dicho nunca que tuviera las orejas de nadie. Me las toqué. Estaban frías y seguían donde siempre.
-            - ¿La conocía?
-            ^tCompartimos cocina dieciocho años. Una no conoce a nadie en una cocina. Una sabe cómo corta la cebolla, que es más.
-            Me llamo Nell. Y esto se come caliente. Los días en esta isla se gastan, hijo. Se gastan de verdad: subes una cuesta y se te ha ido medio martes. ^aO comes, o te sientas un rato, o te metes en la cama. No hay más remedios. He mirado.
-          `); g.presenta('nell'); g.give('sopa'); g.player.st = Math.min(g.player.st, g.maxSt() - 30);
-        },
-      },
-      { t: 'Comerme la sopa', d: 'Cuaderno, Bolsillos, Comer. Y la barra de abajo es lo que me queda de día', cond: (g) => !g.S.inv.sopa, en: { ya: 1 }, libre: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: (g) => g.piensa('~ Estaba buena. Me molestó un poco. Uno no viene a una isla así a que la sopa esté buena.') },
+      { t: 'Pedir habitación en el Hotel Lasalle', d: 'El edificio del rótulo rojo, al fondo de la plaza', en: { sala: 'hotel' }, libre: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: (g) => g.cine.entra('clara') },
+      { t: 'Subir a la 306', d: 'La escalera del vestíbulo', en: { it: 'escalera' }, pres: 'nell', libre: 1, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla', lasalle: [null] }, run: (g) => g.cine.entra('nell') },
       { t: 'Subir a la 306 y dormir', d: 'La escalera del vestíbulo', en: { it: 'cama' }, libre: 1, sitio: { clara: 'hotel:recepcion', lasalle: [null] }, run: (g) => g.cine.primeraNoche() },
       {
         t: 'Preguntar en recepción quién ha llamado', en: { npc: 'clara' }, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla' }, run: async (g) => {
@@ -80,59 +27,10 @@ export const T1 = [
           `); g.S.flags.chapuzas = 1;
         },
       },
+      { t: 'Pedir el expediente de mi madre en la comisaría', d: 'Al lado del hotel, el edificio del farol azul', en: { sala: 'poli' }, libre: 1, h: [8, 20], esp: 'La comisaría abre de día. Volver por la mañana.', sitio: { vera: 'poli:mesa' }, run: (g) => g.cine.entra('vera') },
       {
-        t: 'Pedir el expediente de mi madre en la comisaría', d: 'Al lado del hotel, el edificio del farol azul', en: { npc: 'vera' }, pres: 1, h: [8, 20], esp: 'La comisaría abre de día. Volver por la mañana.', sitio: { vera: 'poli:mesa' }, run: async (g) => {
-          await g.di('vera', `
-            ~ Tenía una cerilla en la boca. Sin encender. No la mordía, la llevaba.
-            Cierre la puerta. Se va el calor.
-            - Me han dicho que no le ofrezca fuego.
-            ^aLe han dicho bien. Lo dejé hace dos años. La cerilla es para tener algo que no hacer.
-            ^nVera Quint. Soy la policía. Toda. ¿Y usted es el que se quedó mirando el horizonte en cubierta como si le debiera dinero?
-            - ¿Me vio llegar?
-            Estaba en el muelle. Veo llegar a todo el mundo. En octubre es un pasatiempo barato.
-            - Leo Marsh.
-            ~ La cerilla cambió de lado.
-            ^pAh.
-            Marsh. ^nEntonces no viene usted por el aire puro.
-            - Vengo por mi madre.
-            Ya. ^tEste armario tiene cuarenta y seis expedientes. Cuarenta y cinco son de barcas robadas, y siempre es la misma barca. El otro lo heredé. Léalo aquí. No me lo doble.
-            ~ Era delgado. Una vida entera, o el final de dos, y no llegaba al grosor de un manual de tostadora.
-            * pista expediente
-            - Aquí pone que mi madre mató a una mujer.
-            Ahí pone que alguien escribió que su madre mató a una mujer. ^nYo entonces ni siquiera era policía. No me gustan los casos cerrados que cierran tan bien. Las puertas de verdad rozan.
-            - Entonces ayúdeme.
-            ^nNo. ^pNo puedo reabrirlo por unas orejas. Tráigame algo que roce.
-            ? Lo haré | s
-            ? ¿Y si lo que encuentro no le gusta a nadie? | n
-            =s
-            ^aCasi lo ha dicho convencido.
-            =n
-            ^aEntonces es que lo ha encontrado.
-            * rel vera 1
-            ==
-            Y Marsh. ^nEn esta isla son cuarenta y tantos y todos lo saludarán. No confunda eso con otra cosa.
-          `); g.presenta('vera');
-        },
-      },
-      {
-        t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', en: { it: 'relojpie' }, sitio: { lasalle: 'hotel:sofa', clara: 'hotel:recepcion' }, run: async (g) => {
-          if (g.player.st < 10) { await g.di('~', 'Para esto hacen falta manos. Hoy las mías estaban de visita. Mejor después de comer algo.'); return false; }
-          await g.di('lasalle', `
-            ~ En el sofá, un hombre con bastón y chaleco me observaba como se observa a un empleado.
-            Llega usted tarde. Le esperábamos en octubre.
-            - Es octubre.
-            ^s¿Todavía?
-            ~ Me lo preguntó de verdad. Miró por la ventana para comprobarlo.
-            ^pAda dice que no lo toque. Que la llave le quita el hambre al reloj. ^aYo no discuto con Ada. Es ella la que sabe dónde está todo.
-            - ¿Ada Marsh?
-            ^r¿Hay otra?
-            @clara ^tPapá. ^nEs el huésped de la 306. ^vDisculpe. Mi padre hay días que vive en otro año. Suele ser un año bueno.
-          `); g.presenta('lasalle'); g.ui.cierra(); g.hace('trabaja', 2.6); g.gasta(10, 'manos'); g.sube('manos', 8); g.ui.toast('Arreglar cansa'); await g.cine.pausa(2.7); await g.di('~', `
-            ~ No estaba roto. Estaba atascado. En la caja del péndulo, envuelto en un trapo de cocina, había un llavero de latón.
-            ~ 307.
-            * give llave307
-            ~ Quité el trapo, empujé el péndulo con un dedo y el reloj dio la hora como quien retoma una frase.
-          `); g.S.flags.reloj = 1; g.sfx('bell');
+        t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', en: { it: 'relojpie' }, libre: 1, sitio: { lasalle: [null], clara: 'hotel:recepcion' }, run: async (g) => {
+          if (g.player.st < 10) { await g.piensa('~ Para esto hacen falta manos. Hoy las mías estaban de visita. Mejor después de comer algo.'); return false; } await g.cine.entra('lasalle');
         },
       },
       { t: 'Abrir la 307', d: 'Por la escalera del vestíbulo', en: { sala: 'h307' }, libre: 1, run: (g) => g.piensa('~ Olía a cera y a jabón. Eso fue lo primero. Doce años cerrada y olía a sábado por la mañana.\n~ Lo segundo fue que aquello no era una habitación.') },
@@ -194,7 +92,7 @@ export const T1 = [
             - Busco a alguien que se acuerde de Ada Marsh.
             Cielo, aquí viene la gente a olvidarse de cosas. Te has equivocado de ventanilla.
             ~ Sirvió dos dedos de algo ámbar, me los puso delante y se quedó con la botella.
-            ^nYo tenía veinticuatro años y cantaba en el baile del hotel con un vestido prestado. Tu madre me lo cosió por detrás diez minutos antes de salir, conmigo dentro. Me dijo: «Respira poco y canta mucho». ^aEs el mejor consejo profesional que me han dado.
+            ^nYo tenía diecinueve años y cantaba en el baile del hotel con un vestido prestado. Tu madre me lo cosió por detrás diez minutos antes de salir, conmigo dentro. Me dijo: «Respira poco y canta mucho». ^aEs el mejor consejo profesional que me han dado.
             - ¿Y aquella noche?
             ^pAquella noche se fue la luz. Hubo niebla. A la vuelta faltaba gente y el viejo Lasalle pagó una ronda a todo el mundo. ^eEl viejo Lasalle no pagaba ni las suyas.
             - ¿Por qué?
@@ -209,7 +107,7 @@ export const T1 = [
             * rel rox 1
             ==`,
           iris: `
-            - Doctora Volkov. Usted examinó a Lena Marlowe.
+            - Usted examinó a Lena Marlowe.
             ~ Movió un peón negro. Giró el tablero. Lo pensó desde el otro lado con la misma cara.
             Fue mi primer cadáver en esta isla. Llevaba once días aquí. ^nNo tenía cortinas todavía.
             - En el informe pone las tres y siete.
@@ -222,26 +120,7 @@ export const T1 = [
             ^pEntonces sabrá que cuando alguien mira tanto una pieza es porque está a punto de mover otra. ^nBuenas tardes.`,
         }, run: async (g, k) => { await g.di(k, g.trama.map.c2.pasos[0].con[k]); g.trato(k, 2); g.S.rel[k].hoy = g.S.day; },
       },
-      {
-        t: 'Hablar con Gus Harrow, el del impermeable', en: { npc: 'gus' }, pres: 1, run: async (g) => {
-          await g.di('gus', `
-            - ¿Gus Harrow?
-            No.
-            - Me han dicho que usted…
-            No.
-            ~ Era grande, amarillo y olía a red. Miraba el agua como quien espera que le devuelva algo.
-            - Soy el hijo de Ada Marsh.
-            ~ El sedal se quedó quieto. Creo que hasta el agua se quedó quieta, por educación.
-            ^p…Ya.
-            ^n¿Sabes pescar?
-            - No.
-            Entonces no sabes callarte. ^eY yo no hablo con gente que no sabe callarse. Toma.
-            * tool cana
-            No es buena. Tú tampoco. Vais a llevaros bien. ^nTe pones donde esté hondo, la tiras y esperas. Cuando el corcho se hunda, tiras. Si tira él, aflojas. No es difícil. Es largo.
-            Tráeme uno. Me da igual cuál. Y luego ya veremos si hablo.
-          `); g.presenta('gus'); g.S.rel.gus.hoy = g.S.day;
-        },
-      },
+      { t: 'Hablar con Gus Harrow, el del impermeable', d: 'Al final del muelle. Es amarillo y no se mueve', en: { zona: [20, 182.6, 6.5] }, pres: 'gus', libre: 1, h: [5, 20], esp: 'De noche el muelle está vacío. Volver con luz.', sitio: { gus: [19.2, 186, 0] }, pose: { gus: 'pesca' }, run: async (g) => { await g.cine.entra('gus'); g.S.rel.gus.hoy = g.S.day; } },
       {
         t: 'Pescar algo y llevárselo a Gus', en: { npc: 'gus' }, cond: (g) => g.tiene({ '*pez': 1 }), casi: '¿Y el pez?\n~ Me miró las manos vacías con bastante detenimiento.', d: (g) => (g.tiene({ '*pez': 1 }) ? 'Ya tengo uno' : 'Con F, desde el pantalán o cualquier sitio hondo'), run: async (g) => {
           const { FISHMAP } = await import('./data.js'), k = Object.keys(g.S.inv).find((i) => FISHMAP[i]); g.take(k);
@@ -250,7 +129,7 @@ export const T1 = [
             - ¿Lo suelta?
             No era para comer. Era para ver si volvías.
             ~ Se hizo un rato de mar entre los dos.
-            ^nTu madre se sentaba ahí. En ese bolardo. Me traía sopa y no preguntaba nada, y por eso le conté yo todo. ^tMi chico iba en el Perpetua. Danny. Dijeron por la radio que había mar en calma.
+            ^nTu madre. El bolardo es de tu madre. Se sentaba ahí, me traía sopa y no preguntaba nada, y por eso le conté yo todo. ^tMi chico iba en el Perpetua. Danny. Dijeron por la radio que había mar en calma.
             - Lo siento.
             ^eNo lo sientas. Tú no leíste el parte. ^pEn este puerto, el que más ayuda es el que más debe. Apúntatelo, que tienes cara de apuntar.
             * dicho gus1
@@ -294,13 +173,8 @@ export const T1 = [
       },
       { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.di('~', '~ Las eses de Clara son muy rectas. «204. D. Wells. Motivo de la visita: descanso.»\n* pista registro\n~ Tres semanas descansando. En una isla donde no hay nada de lo que cansarse, salvo las cuestas.\n~ Por la noche toca el piano en el Medianoche. Lo hace bien. Eso me predispuso en contra.') },
       {
-        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, pres: 1, h: [8.6, 24], esp: 'A estas horas el de la 204 duerme. Como descansa tanto…', d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: 'Señor Marsh. Dos veces en una noche. La gente va a hablar.\n~ No tenía nada nuevo. Mejor dejarlo un par de horas.', run: async (g) => {
-          const { CAREOS } = await import('./careos.js'); if (!g.S.rel.dorian?.met) { await g.di('dorian', `
-            ~ Dejó de tocar en mitad de un compás, con mucha educación, como quien sujeta una puerta.
-            Señor Marsh. Dorian Wells. ^aPensaba presentarme, pero tiene usted una manera de cruzar las habitaciones que no invita.
-            - ¿A qué se dedica, señor Wells?
-            ^nA descansar. Es agotador.
-          `); g.presenta('dorian'); } if (!(await g.trama.careo(CAREOS.dorian))) return false; g.S.rel.dorian.hoy = g.S.day; g.trato('dorian', 3);
+        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, h: [19.4, 23], esp: 'De día, el de la 204 descansa por ahí y no se deja. Por la noche toca el piano.', sitio: (g) => (g.S.hour >= 19 || g.S.hour < 1 ? { dorian: 'bar:piano' } : null), d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: 'Señor Marsh. Dos veces en una noche. La gente va a hablar.\n~ No tenía nada nuevo. Mejor dejarlo un par de horas.', run: async (g) => {
+          const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.dorian))) return false; g.S.rel.dorian.hoy = g.S.day; g.trato('dorian', 3);
         },
       },
     ],
@@ -308,29 +182,7 @@ export const T1 = [
   // ================= TRES =================
   {
     id: 'c3', main: 1, cap: 3, k: 'Capítulo tres', n: 'El fa sostenido', sig: 'c4', pasos: [
-      {
-        t: 'Preguntar en el cementerio por la tumba de más', dia: 1, esp: 'Dormir. El cementerio no se va a ir a ninguna parte.', h: [7, 19], en: { npc: 'odile' }, pres: 1, sitio: { odile: [-12.4, 62.6, 2.3] }, pose: { odile: 'cava' }, run: async (g) => {
-          const met = g.S.rel.odile?.met; await g.di('odile', (met ? '' : `
-            ~ Estaba dentro de un agujero, de negro, con la pala al hombro. Tenía tierra en la mejilla y los labios pintados de un color que no viene en las cajas normales.
-            ^aNo te asomes tanto. Me haces sombra y me da por pensar que eres un cliente.
-            - Leo Marsh.
-            ^nOdile Crane. Entierro por la mañana y toco el órgano por la tarde. Es el mismo oficio: hay que dejar las cosas en su sitio y que no suenen de más.
-            `) + `
-            - Me han dicho que aquí hay una tumba de más.
-            ^s¿Quién lo ha contado?
-            - Un hombre de seguros.
-            ^r¡Alguien ha contado mis muertos! ^lNadie cuenta nunca mis muertos.
-            ~ Salió del agujero de un salto. Se limpió la mano en el vestido antes de dármela y así me la manchó del todo.
-            ^nTengo cuarenta y una tumbas y cuarenta nombres. Llegué en el ochenta y uno y ya estaba así. En el libro no pone nada. En la tierra, sí: la tierra es del setenta y cuatro. ^pLa tierra no sabe mentir. Le falta imaginación.
-            - ¿Y las flores?
-            ^aLas trae alguien. Cada semana. No lo he visto nunca, y eso que yo aquí veo a gente que ni siquiera está. Están atadas con un nudo muy raro.
-            * pista tumba41
-            ^nTe cambio una cosa por otra. Necesito una fosa para el jueves.
-            - ¿Quién se ha muerto?
-            ^pTodavía nadie. Por eso es para el jueves.
-          `); if (!met) g.presenta('odile'); g.S.rel.odile.hoy = g.S.day;
-        },
-      },
+      { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', dia: 1, esp: 'Dormir. El cementerio no se va a ir a ninguna parte.', h: [7, 19], en: { zona: [-10.4, 63.4, 7.5] }, libre: 1, sitio: { odile: [null] }, run: async (g) => { await g.cine.entra('odile'); g.S.rel.odile.hoy = g.S.day; } },
       {
         t: 'Cavar la fosa del jueves', d: 'En el cementerio, la que está a medias', en: { it: 'fosa' }, h: DIA, esp: 'No se cava de noche. Odile dice que es de mala educación.', sitio: { odile: [-12.4, 62.6, 2.3] }, run: async (g) => {
           if (g.player.st < 16) { await g.di('~', '~ Cogí la pala. La pala me cogió a mí. No iba a poder: antes tenía que comer algo o dormir.'); return false; }
@@ -403,24 +255,7 @@ export const T1 = [
   // ================= CUATRO =================
   {
     id: 'c4', main: 1, cap: 4, k: 'Capítulo cuatro', n: 'La caja B', sig: 'c5', pasos: [
-      {
-        t: 'Preguntar cómo se llega a Radio Merrow', dia: 1, esp: 'Dormir. La emisora lleva doce años esperando.', en: { npc: 'sunny' }, pres: 1, d: 'Alguien que tenga con qué cortar una verja. Hay un taller junto a la lonja', run: async (g) => {
-          const met = g.S.rel.sunny?.met; await g.di('sunny', (met ? '' : `
-            ~ Debajo de una lancha asomaban unas botas y una conversación. La conversación era con el motor.
-            …y no me mires así, que la junta te la cambié yo con estas manos. ^s¡Ay! ¿Hay alguien? ¡Dame la del doce! ¡La del doce! ¡Esa no, esa es la del diez, se le nota en la cara!
-            ~ Le di la del doce. Salió rodando, con un pañuelo amarillo y grasa hasta en las pestañas.
-            ^rSunny Baptiste. Motores, cascos y lo que flote. Perdona, estábamos discutiendo. Ella y yo. La lancha. Se llama Perdón, venía ya con el nombre, imagínate el dueño anterior.
-            - Leo.
-            ^a¡Ya sé quién eres! El de los manuales. ^rTengo uno tuyo. El de la batidora. Página once: «Si el aparato persiste». ¡Si el aparato persiste, dice! Me lo leo cuando estoy triste.
-            `) + `
-            - Quiero subir a Radio Merrow.
-            ^s¿A la emisora? Uy. ^pLa carretera del norte está cortada. Hay un derrumbe, que con una pala se pasa. Y luego está la verja, que con una pala no.
-            - ¿Y con qué?
-            ^aCon la Señorita. ^rLa cizalla. Se llama así porque es fina y no perdona. ^nTe la presto. Pero la Perdón lleva doce… bueno, cuatro días sin arrancar y me falta una bujía. Benny tiene. Yo a Benny le debo dinero y paso por delante agachada.
-            Tráemela y la Señorita es tuya hasta que se te olvide devolverla.
-          `); if (!met) g.presenta('sunny'); g.S.rel.sunny.hoy = g.S.day;
-        },
-      },
+      { t: 'Preguntar cómo se llega a Radio Merrow', d: 'Alguien que tenga con qué cortar una verja. Hay un taller junto a la lonja', dia: 1, esp: 'Dormir. La emisora lleva doce años esperando.', h: [7, 20], en: { zona: [61.6, 141.4, 5.5] }, libre: 1, sitio: { sunny: [null] }, run: async (g) => { await g.cine.entra('sunny'); g.S.rel.sunny.hoy = g.S.day; } },
       {
         t: 'Llevarle una bujía a Sunny', en: { npc: 'sunny' }, cond: (g) => g.S.inv.bujia, casi: '¿La bujía? ^a¿No? ^n…No pasa nada. Le digo que estás de camino. Se lo digo a ella, que es la que se pone nerviosa.', d: (g) => (g.S.inv.bujia ? 'La llevo en el bolsillo' : 'Se compra en Benny’s'), run: async (g) => {
           g.take('bujia'); await g.di('sunny', `

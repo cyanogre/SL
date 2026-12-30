@@ -1,87 +1,23 @@
-// Presentaciones, conversaciones del día, saludos al pasar y ratos juntos.
+// Comidas, conversaciones del día, saludos al pasar y ratos juntos.
 // CHARLA: t guion · e/e2 etapa mínima/máxima · c/c2 capítulo mínimo/máximo · si condición · pri antes que nada · rep se puede repetir
 
-// plano de entrada de cada cual: lo que se ve antes de que nadie hable
-export const ENTRADA = {
-  vera: 'Lo primero que se ve de Vera Quint es la cerilla.', odile: 'Había una chica vestida de negro hablando con alguien. No había nadie más.', rox: 'Primero la voz. El resto llegó un poco después, sin prisa, como quien sabe que la esperan.', clara: 'Una libreta verde. Un lápiz en la oreja. Una mujer que lo miraba todo como si fuera a romperse.', iris: 'Guantes blancos. Movió una pieza, giró el tablero y se miró a sí misma con desconfianza.', sunny: 'Un pañuelo amarillo, una llave del doce y una discusión con un motor. Iba ganando el motor.',
-  bell: 'Se reía como se abre una puerta.', gus: 'Un impermeable amarillo. Dentro, un hombre que miraba el agua como si le debiera algo.', nell: 'Una mujer pequeña. La cuchara era grande.', benny: 'El hombre del mostrador me miró por encima de unas gafas de sol. Estábamos dentro.', lasalle: 'Chaleco, bastón y la mirada de quien ha perdido algo en una habitación muy grande.', dorian: 'Traje gris. Tocaba el piano como quien se lava las manos.', vivian: 'Primero los tacones. Luego, el sombrero. Luego, un rato después, ella.',
+// la sopa de cada mañana, con Nell delante o con su nota
+export const SOPAS = {
+  nell: ['«Hoy tiene puerro», dijo Nell, como quien da una noticia de la familia.', 'Dejó el plato y esperó a la primera cucharada. Con la segunda ya se fue tranquila.', '«Más despacio, que no te la va a quitar nadie.» Miró alrededor. «Y si te la quitan, me avisas.»', 'Me puso pan sin que yo lo pidiera. Me quitó un hilo del hombro. No comentó ninguna de las dos cosas.', '«Tu madre soplaba igual», dijo. Me quemé con la siguiente.', '«Tiene zanahoria. No la apartes, que te veo desde aquí.»', 'Me preguntó si había dormido. Le dije que sí. Me puso dos cucharones más.'],
+  sola: ['Había un plato tapado con otro plato. Encima, un papel: *«306. CALIENTE»*. Era verdad las dos cosas.', 'La nota decía: *«Hoy pica. Aguántate.»* Picaba. Me aguanté.', 'Alguien había doblado la servilleta en forma de barco. O de sombrero. Me la puse en las rodillas con mucho cuidado.', 'Comí solo en un comedor para cuarenta. El reloj de pie me hizo compañía, a su manera: contándome lo que quedaba.', '*«Come aunque no tengas ganas. N.»* No las tenía. A la tercera cucharada, sí.'],
 };
-export const PRESENTA = {
-  vera: `
-    Usted es el del ferry de ayer.
-    - Leo Marsh.
-    ~ La cerilla cambió de lado. No dijo nada más durante un tiempo que me pareció intencionado.
-    ^nVera Quint. Policía. Si busca la comisaría, soy yo. Si busca otra cosa, también me lo van a contar a mí.`,
-  odile: `
-    ^aNo pises ahí. Es Harold.
-    ~ Miré al suelo. Hierba.
-    - Perdón, Harold.
-    ^sTe ha salido natural. ^aA casi nadie le sale. Odile Crane. Entierro por la mañana y toco el órgano por la tarde.
-    - Leo Marsh.
-    ^p¿Marsh de Marsh? ^nHm. No, nada. Es que hay apellidos que suenan mejor en piedra.`,
-  rox: `
-    ~ Siguió secando el vaso. Llevaba un rato seco.
-    ^nEl que se sienta en la barra bebe. El que se queda de pie, o se va o pregunta. ^a¿Cuál eres tú, forastero?
-    - Leo.
-    ^aRox Doyle. El Medianoche es mío. El piano también. Los clientes, a ratos.
-    ~ Me miró como se mira una etiqueta para ver el año.
-    ^pTreinta y tres. Mala añada. ^rLuego mejora.`,
-  clara: `
-    ^nClara Lasalle. Llevo el hotel.
-    - Leo Marsh. Me alojo en él.
-    ^aYa. Lo apunté.`,
-  iris: `
-    ~ No levantó la vista del tablero.
-    ^nSi se está muriendo, siéntese. Si no, espere a que mueva.
-    - No me estoy muriendo.
-    ^pEso lo diré yo.
-    ~ Movió un peón. Giró el tablero. Suspiró desde el otro lado.
-    ^nIris Volkov. Soy la doctora. También hago autopsias. Se lo digo para que cuide usted los horarios.
-    - Leo Marsh.
-    ~ El guante se quedó quieto encima del alfil.
-    ^p…Encantada. Creo.`,
-  sunny: `
-    ^s¡Ay! ¡Que no te había visto! ¿Llevas mucho ahí? ¿Me has oído cantarle?
-    - Un poco.
-    ^vBueno. ^aSe lo cantaba a ella.
-    ~ Señaló un motor con la barbilla. El motor goteó.
-    ^rSunny Baptiste. Te daría la mano, pero no sé cuál es la limpia.
-    - Leo.
-    ^a¡Leo! Cortito. Me gusta. No se atasca.`,
-  bell: `
-    ^a¡Muchacho! August Bell. Ya nos conocemos, pero a mí me gusta empezar bien los días.`,
-  gus: `
-    - Buenos días.
-    No.
-    ~ Miraba el agua. Esperé. El agua también.
-    ^p…Harrow. ^nY no estoy de humor.
-    - Leo Marsh.
-    ~ Se le movió un poco el impermeable. No había viento.`,
-  nell: `
-    ^sPero si eres piel y gabardina.
-    - Leo. Leo Marsh.
-    ^nNell Abbott. Cocino en el hotel desde antes de que se inventara el hambre. ^aSiéntate. No era una pregunta.`,
-  benny: `
-    ^pNo te muevas. ^n¿Eres de los de los impuestos?
-    - No.
-    ^p¿De los otros?
-    - ¿Qué otros?
-    ^aBuena respuesta. Benny Cho. Vendo de todo. Menos información: ésa la regalo.
-    - Leo Marsh.
-    ^s…Marsh. ^p¿Tú sabes que hay un hilo entero con tu apellido?`,
-  lasalle: `
-    ^a¡Ah! Usted viene por lo de la caldera.
-    - Me alojo aquí. Leo Marsh.
-    ^nVictor Lasalle. Este hotel es mío. O lo fue. Pregúntele a mi hija, lo tiene apuntado.`,
-  dorian: `
-    ^aSeñor Marsh, ¿verdad? Dorian Wells. La habitación 204. Las paredes son finas y usted ronca con mucha dignidad.
-    - ¿Y usted qué hace en la isla?
-    ^nDescansar. Es agotador.`,
-  vivian: `
-    ^n¿Tiene fuego?
-    ~ Busqué. No fumo.
-    ^aQué hombre tan amable. ^nVivian Lasalle.
-    - Leo Marsh.`,
+// lo que se come en la barra de Benny y lo que sale de la libreta de Ada
+export const PLATOS = {
+  hamburguesa: ['«No preguntes de qué es», dijo Benny. No había preguntado. Ahora quería preguntar.', 'Goteaba por los dos lados. Benny me dio una servilleta y luego, tras pensarlo, otras cuatro.', '«La lechuga es de verdad», dijo Benny. Lo dijo como una confidencia.', 'Estaba espantosa. Me la comí entera. Hay amistades así.'],
+  tarta: ['Tarta de calabaza. Le quité la esquina primero, como hay que hacer con los problemas.', 'La nata aguantaba de pie ella sola. Me pareció un ejemplo.', '«La hace Nell. Yo digo que la hago yo. Ella lo sabe», dijo Benny. Era el secreto mejor repartido de la isla.'],
+  guiso: ['La letra de mi madre decía: *«Fuego lento. Más. Más lento que eso.»* Le hice caso. Sabía a que tenía razón.', 'Comí en su mesa, en su silla, con su cuchara. No me sentí un intruso. Tampoco me sentí del todo yo.', 'El guiso empañó la ventana. Escribí una L con el dedo. No sé si por Leo.'],
+  asado: ['Un pescado, un limón, un plato. *«Si le pones algo más, no es por el pescado, es por ti»*, decía la libreta.', 'Lo había pescado yo, lo había asado yo y me lo comía yo. A los treinta y tres años, me pareció un buen dato.'],
+  revuelto: ['*«Las setas marrones, sí. Las bonitas, no.»* Mi madre también hablaba así de la gente.', 'Olía a bosque y a mantequilla. Afuera se levantó aire. Adentro, no.'],
+  compota: ['Canela. No había puesto canela. Ada la guardaba en el mismo tarro que las manzanas, para que se fueran conociendo.', 'Dulce y tibia. La comí a cucharadas pequeñas, como se lee una carta que uno no quiere acabar.'],
+};
+export const TRAGOS = {
+  copa: ['Bourbon. Sabía a madera, a humo y a que mañana.', 'Bebí despacio. Nadie me esperaba en ningún sitio, y por primera vez no sonaba mal.', 'El hielo hizo un ruido como de alguien cambiando de opinión.', 'Dejé que se aguara un poco. Hay copas que se piden para tener algo delante.'],
+  cafe: ['Café de bar a deshoras. Esta noche iba a durar un poco más.', 'Me lo puso con el asa mirando a mi mano. Hay gente que se fija en el asa.', 'Quemaba. Soplé. En el espejo, un hombre de mi edad soplaba también.'],
 };
 export const SALUDO = {
   vera: ['Marsh.', 'Siga andando.', 'Está usted dentro de la ley. Por ahora.', 'Hoy no he detenido a nadie. Ayer tampoco.', 'Lleva un cordón desatado.'],

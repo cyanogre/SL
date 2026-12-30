@@ -28,10 +28,9 @@ export const ITEMS = {
   // comer
   cafe: { n: 'Café para llevar', v: 1, st: 8, ic: 'cafe', d: 'Aguado. Pero caliente, y en vaso de cartón.' },
   bocadillo: { n: 'Bocadillo de atún', v: 2, st: 18, ic: 'bocadillo', d: 'Pan de ayer, atún de siempre.' },
-  hamburguesa: { n: 'Hamburguesa de Benny', v: 4, st: 32, ic: 'hamburguesa', d: 'Benny jura que lleva carne. Lo jura mucho.' },
-  tarta: { n: 'Tarta de calabaza', v: 3, st: 26, ic: 'tarta', d: 'Una porción triangular, como las esquinas.' },
+  hamburguesa: { n: 'Hamburguesa de Benny', v: 4, st: 32, barra: 1, ic: 'hamburguesa', d: 'Benny jura que lleva carne. Lo jura mucho.' },
+  tarta: { n: 'Tarta de calabaza', v: 3, st: 26, barra: 1, ic: 'tarta', d: 'Una porción triangular, como las esquinas.' },
   chocolate: { n: 'Chocolatina', v: 1, st: 10, ic: 'choco', d: 'Se dobla antes de partirse.' },
-  sopa: { n: 'Sopa de Nell', p: 3, st: 36, ic: 'sopa', d: 'En un termo. Pesa como una frase de tu madre.' },
   manzana: { n: 'Manzana', p: 0.4, st: 6, ic: 'manzana', d: 'De los árboles de Harrow. Agria.' },
   setas: { n: 'Setas', p: 1.2, st: 4, ic: 'seta', d: 'De las que se comen. Creo.' },
   moras: { n: 'Moras', p: 0.6, st: 5, ic: 'mora', d: 'Las últimas del año.' },

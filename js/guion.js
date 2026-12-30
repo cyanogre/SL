@@ -12,7 +12,8 @@ import { NPCS, AMORES, ATTR, FISHMAP } from './data.js';
 import { PISTAS, DICHOS } from './caso.js';
 import { TRAMA } from './trama.js';
 import { HISTORIAS } from './vidas.js';
-import { PRESENTA, ENTRADA, CHARLA, SALUDO } from './charla.js';
+import { CHARLA, SALUDO } from './charla.js';
+import { AQUI, AJENO, OIDO } from './entradas.js';
 import { sfx } from './audio.js';
 import { clamp, angDiff } from './util.js';
 
@@ -35,7 +36,7 @@ export class Trama {
     } return last;
   }
   async orden(c) {
-    const g = this.g, S = this.S, [k, a, b] = c.split(/\s+/), n = +b || 1; if (k === 'pista') { g.ui.cierra(true); await g.pista(a); } else if (k === 'dicho') { if (!S.dichos.includes(a)) { S.dichos.push(a); sfx('hoja'); g.ui.toast(`Apuntado: «${DICHOS[a].t.length > 46 ? DICHOS[a].t.slice(0, 44) + '…' : DICHOS[a].t}»`); } } else if (k === 'hilo') { if (!S.hilos.includes(a)) { S.hilos.push(a); sfx('pista'); g.ui.toast('Una cosa encaja con otra. Está en el cuaderno.'); g.sube('ojo', 6); } } else if (k === 'give') g.give(a, n); else if (k === 'take') g.take(a, n); else if (k === 'flag') S.flags[a] = b == null ? 1 : isNaN(b) ? b : +b; else if (k === 'rel') g.trato(a, +b); else if (k === 'sfx') sfx(a, b && +b); else if (k === 'money') g.dinero(+a); else if (k === 'tool') { g.ui.cierra(true); await g.herramienta(a); } else if (k === 'attr') g.sube(a, n); else if (k === 'st') g.player.st = clamp(g.player.st + +a, 1, g.maxSt()); else if (k === 'minuto') g.hora.dar(+a || 1); else if (k === 'hora') g.avanza(+a); else if (k === 'met') g.presenta(a);
+    const g = this.g, S = this.S, [k, a, b] = c.split(/\s+/), n = +b || 1; if (k === 'pista') { g.ui.cierra(true); await g.pista(a); } else if (k === 'dicho') { if (!S.dichos.includes(a)) { S.dichos.push(a); sfx('hoja'); g.ui.toast(`Apuntado: «${DICHOS[a].t.length > 46 ? DICHOS[a].t.slice(0, 44) + '…' : DICHOS[a].t}»`); } } else if (k === 'hilo') { if (!S.hilos.includes(a)) { S.hilos.push(a); sfx('pista'); g.ui.toast('Una cosa encaja con otra. Está en el cuaderno.'); g.sube('ojo', 6); } } else if (k === 'give') g.give(a, n); else if (k === 'take') g.take(a, n); else if (k === 'flag') S.flags[a] = b == null ? 1 : isNaN(b) ? b : +b; else if (k === 'rel') g.trato(a, +b); else if (k === 'sfx') sfx(a, b && +b); else if (k === 'money') g.dinero(+a); else if (k === 'tool') { g.ui.cierra(true); await g.herramienta(a); } else if (k === 'attr') g.sube(a, n); else if (k === 'st') g.player.st = clamp(g.player.st + +a, 1, g.maxSt()); else if (k === 'minuto') g.hora.dar(+a || 1); else if (k === 'hora') g.avanza(+a); else if (k === 'met') g.presenta(a); else if (k === 'rotulo') void g.ui.rotulo(a);
   }
   // ---------- careos ----------
   // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}
@@ -77,6 +78,7 @@ export class Trama {
   tick() { // cada cuarto de segundo, si no pasa nada más
     const g = this.g; if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
     for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e || this.espera(q) || (p.cond && !p.cond(g))) continue; if (e.zona && !g.sala && Math.hypot(F[0] - e.zona[0], F[1] - e.zona[1]) < e.zona[2]) return void this.corre(q); if (e.ya || (e.hora && this.enHora(e.hora) && (!e.sala || g.sala === e.sala))) return void this.corre(q); if (e.sala && !e.hora && g.sala === e.sala) return void this.corre(q); if (e.tiene && g.tiene(e.tiene)) return void this.corre(q); }
+    if (g.sala) for (const id in AQUI) if (this.aqui(id) && !g.vec.list[id].legs.length) return void this.conoce(id); this.oye();
     if (g.sala === 'hotel' && !this.S.flags.vivian && (g.cap() === 4 || g.cap() === 5) && this.S.hour >= 9 && this.S.hour < 24) return void this.escena(() => g.cine.viuda());
     if (!g.sala || g.sala === 'bar' || g.sala === 'hotel') this.sombra();
   }
@@ -87,12 +89,17 @@ export class Trama {
   falta(h) { const r = this.S.rel[h.q]; if (h.i > 0 && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Que pase el tiempo. Y alguna otra cosa.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; return 'Pasar a hablar otro día.'; }
   habla(id) {
     const g = this.g, S = this.S, n = g.vec.list[id]; if (g.ocupado) return; g.hace('saluda', 0.7);
-    if (!S.rel[id]?.met) { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.en?.npc === id && p.pres && !this.espera(q) && (!p.cond || p.cond(g)); }); if (q) return this.corre(q); return this.bloque(async () => { await g.cine.presenta(id, ENTRADA[id], PRESENTA[id]); g.presenta(id); }, id).then(() => { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.en?.npcs?.includes(id) && !this.espera(q) && !S.q[q.id].d?.[id]; }); if (q) return this.corre(q, id); }); }
+    if (!S.rel[id]?.met) { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.pres === id && !this.espera(q) && (!p.cond || p.cond(g)); }); if (q) return this.corre(q); if (this.aqui(id)) return this.conoce(id); return this.ajeno(id); }
     const r = S.rel[id]; for (const q of this.orden_()) { const p = this.paso(q); if ((p?.en?.npc !== id && !p?.en?.npcs?.includes(id)) || this.espera(q) || this.S.q[q.id].d?.[id]) continue; if (!p.cond || p.cond(g)) return this.corre(q, p.en.npcs ? id : undefined); if (p.casi && S.q[q.id].casi !== S.day + '|' + (S.hour | 0)) { S.q[q.id].casi = S.day + '|' + (S.hour | 0); return this.bloque(() => this.di(id, typeof p.casi === 'function' ? p.casi(g) : p.casi), id); } }
     const h = (HISTORIAS[id] || []).find((h) => this.libre(h)); if (h) return this.bloque(async () => { const v = await this.di(id, h.ini); if (r.hoy !== S.day) { r.hoy = S.day; g.trato(id, 1); } if (v === 'no') { r.ult = S.day; return; } g.ui.cierra(true); await this.empieza(h.id); }, id);
     if (r.hoy !== S.day) return this.bloque(async () => { r.hoy = S.day; g.trato(id, 2); g.sube('labia', 3); await this.charla(id); }, id);
     const G = SALUDO[id] || ['…'], t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.8; g.ui.globo(n, t); this.toca('saluda', id);
   }
+  // nadie se presenta porque sí: o hay una escena esperando, o se le ve pasar
+  aqui(id) { const A = AQUI[id], g = this.g, n = g.vec.list[id]; return !!A && !this.S.rel[id]?.met && g.sala === A.sala && n.esp === A.sala && !n.home && !g.hora.on && A.si(g); }
+  async conoce(id) { const g = this.g; await this.escena(() => g.cine.entra(id)); g.save(); const q = this.orden_().find((q) => { const p = this.paso(q); return (p?.en?.npc === id || p?.en?.npcs?.includes(id)) && !this.espera(q) && !this.S.q[q.id].d?.[id] && (!p.cond || p.cond(g)); }); if (q) return this.corre(q, this.paso(q).en.npcs ? id : undefined); }
+  async ajeno(id) { const g = this.g, F = this.S.flags, L = AJENO[id] || ['~ No parecía el momento.'], k = F['aj_' + id] || 0; F['aj_' + id] = k + 1; this.g.vec.list[id].saluda = 0; g.ocupado = 1; try { await g.conversa(() => this.di('~', L[k % L.length])); } finally { g.ocupado = 0; } }
+  oye() { const g = this.g, F = this.S.flags, P = g.player.pos; if (g.hora.on || this.oyT > g.time) return; for (const o of OIDO) { if (F['oi_' + o.id] || (o.sala ? g.sala !== o.sala : g.sala || Math.hypot(P.x - o.z[0], P.z - o.z[1]) > o.z[2]) || !o.si(g)) continue; F['oi_' + o.id] = this.S.day; this.oyT = g.time + 25; if (o.s) sfx(o.s, o.a); if (o.n) g.sfxn?.(o.n); g.ui.susurro(o.t, 6500, 'oido'); return; } }
   charlado(h) { const S = this.S; if (S.hour > 5 && S.hour < 23) this.g.avanza(h); } // hablar también gasta día
   async escena(f) { const g = this.g; g.ocupado = 1; try { await f(); } finally { g.ocupado = 0; } }
   async bloque(f, id) { const g = this.g; g.ocupado = 1; try { await g.conversa(f, id); this.charlado(0.2); } finally { g.ocupado = 0; } g.save(); }
