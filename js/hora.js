@@ -5,6 +5,8 @@ import { Mesher } from './mesher.js';
 import { heightAt, route } from './terrain.js';
 import { waterLevel } from './fishing.js';
 import { MINUTOS, MEJORAS, SERENO, ESCENAS, EPILOGO } from './historia.js';
+import { AKI2 } from './amor.js';
+import { PEAK } from './momentos.js';
 import * as audio from './audio.js';
 import { clamp, lerp, damp, dampAng, angDiff, rng } from './util.js';
 
@@ -92,8 +94,9 @@ export class Hora {
     if (juega && !this.pr) {
       this.T -= dt; if (this.T < 20 && !this.avisos) { this.avisos = 1; g.ui.toast('Van a dar las cuatro'); sfx('tic'); } if (this.T <= 0) return void this.salir('aqui');
       for (const m of this.lista) if (Math.hypot(m.x - P.pos.x, m.z - P.pos.z) < 1.35 && Math.abs(m.y - P.pos.y) < 2.4) { this.coger(m); break; }
-      const paso = this.paso(); if (paso === 'roca' && Math.hypot(P.pos.x + 97, P.pos.z + 18) < 12) return void this.roca();
+      if (g.paso('roca') && Math.hypot(P.pos.x + 97, P.pos.z + 18) < 12) return void this.roca();
     }
+    if (juega && !this.pr && !this.oyo && g.S.done.includes('pilas') && !g.S.q.parte && !g.S.done.includes('parte') && this.T < this.T0 - 14 && this.s.st !== 'persigue' && !g.ui.keys.length) { this.oyo = 1; return void g.esc.radio(); }
     if (juega) this.sereno(dt); else if (['dialog', 'cut', 'sit'].includes(g.mode) && this.s.st !== 'fuera') this.pinta(dt, { sit: this.s.st === 'banco', talk: g.talking === 'sereno' && g.mouth && !g.narrating });
     this.sintoniza(dt, juega); if (this.dos[0].root.visible) for (const q of this.dos) q.update(dt, {});
   }
@@ -102,29 +105,32 @@ export class Hora {
   sintoniza(dt, on) { // antena direccional: sube al apuntar la cámara hacia el minuto más próximo
     const g = this.g, P = g.player.pos, R = this.mejora(5) ? 125 : 62; let b = null, bd = 1e9; for (const m of this.lista) { const d = Math.hypot(m.x - P.x, m.z - P.z); if (d < bd) { bd = d; b = m; } } let s = 0; if (b && on) { const a = Math.abs(angDiff(g.cam.yaw + Math.PI, Math.atan2(b.x - P.x, b.z - P.z))); s = clamp(1.12 - bd / R) * (bd < 5 ? 1 : 0.35 + 0.65 * clamp(1.15 - a / 1.5)); } this.sig = damp(this.sig || 0, s, 7, dt); audio.radio(on ? 0.35 + this.sig : 0, this.sig); this.cerca = b; this.cd = bd;
   }
-  paso() { for (const id in this.g.S.q) { const s = this.g.stepOf(this.g.qmap[id]); if (s?.hora) return s.do; } return null; }
   silencio() { audio.radio(0, 0); }
 
   // ---------- la parada, la cabina, la barca ----------
   async parada(e) {
-    const g = this.g, S = g.S, P = g.player, s = this.s, paso = this.paso(); g.apear?.(true); g.mode = 'dialog'; g.sit = { x: e.sx - 0.55, z: e.sz, y: e.y - 0.02, ry: e.ry, out: [e.x, e.z] }; P.pos.set(g.sit.x, g.sit.y, g.sit.z); P.yaw = e.ry; g.cam.yaw = e.ry + 0.5; g.cam.pitch = 0.12; g.cam.snap = 1; s.st = 'banco'; s.path = null; s.ve = 0; s.pos.set(e.sx + 0.6, e.y - 0.02, e.sz); this.ser.yaw = e.ry; this.foco.intensity = 2.5; await wait(350);
+    const g = this.g, S = g.S, P = g.player, s = this.s; g.apear?.(true); g.mode = 'dialog'; g.sit = { x: e.sx - 0.55, z: e.sz, y: e.y - 0.02, ry: e.ry, out: [e.x, e.z] }; P.pos.set(g.sit.x, g.sit.y, g.sit.z); P.yaw = e.ry; g.cam.yaw = e.ry + 0.5; g.cam.pitch = 0.12; g.cam.snap = 1; s.st = 'banco'; s.path = null; s.ve = 0; s.pos.set(e.sx + 0.6, e.y - 0.02, e.sz); this.ser.yaw = e.ry; this.foco.intensity = 2.5; await wait(350);
     const di = (l) => g.ui.say('sereno', l);
-    if (paso === 'firma') { await di(ESCENAS.firma); const r = await g.ui.say(null, 'Dos casillas. El lápiz estaba atado con una cuerda, como en los bancos.', [{ t: 'Devolver la hora', v: 'devolver' }, { t: 'Quedármela', v: 'quedar' }, { t: 'Todavía no', v: 0 }]); if (r) { S.flags.fin = r; await di(ESCENAS[r]); this.guardar(true); g.sit = null; await g.event('firma'); return g.epilogo(r); } }
-    else if (paso === 'parada') { await di(SERENO.parada); g.event('parada'); } else if (S.flags.fin === 'quedar' && !S.flags.tras) { S.flags.tras = 1; await di(SERENO.tras); } else { const i = (S.flags.banco = (S.flags.banco || 0) + 1) - 1; if (this.bn !== S.day || !this.bolsa.length) await di(SERENO.banco[i % SERENO.banco.length]); this.bn = S.day; }
+    if (g.paso('firma')) { await di(ESCENAS.firma); const r = await g.ui.say(null, 'Dos casillas. El lápiz estaba atado con una cuerda, como en los bancos.', [{ t: 'Devolver la hora', v: 'devolver' }, { t: 'Quedármela', v: 'quedar' }, { t: 'Todavía no', v: 0 }]); if (r) { S.flags.fin = r; await di(ESCENAS[r]); await this.firma(r, e); this.guardar(true); g.sit = null; await g.event('firma'); return g.epilogo(r); } }
+    else if (g.paso('parada')) { await di(SERENO.parada); g.event('parada'); } else if (S.flags.fin === 'quedar' && !S.flags.tras) { S.flags.tras = 1; await di(SERENO.tras); } else { const i = (S.flags.banco = (S.flags.banco || 0) + 1) - 1; if (this.bn !== S.day || !this.bolsa.length) await di(SERENO.banco[i % SERENO.banco.length]); this.bn = S.day; }
     const n = this.guardar(); if (n) await wait(500); if (S.min.length >= 60 && !S.flags.aki) return this.aki();
     const r = await g.ui.say(null, `Quedaba${Math.round(this.T) === 1 ? '' : 'n'} ${Math.floor(this.T / 60) ? `${Math.floor(this.T / 60)} min y ` : ''}${Math.max(0, Math.round(this.T % 60))} s de una hora que no existe.`, [{ t: 'Volver a salir', v: 0 }, { t: 'Irme a la cama', v: 1 }]); g.sit = null; P.pos.set(e.x, heightAt(e.x, e.z) + 0.2, e.z); g.cam.snap = 1; if (r) return this.salir('cama', ESCENAS.cuatro); s.st = 'patrulla'; s.pos.set(e.sx + 9, heightAt(e.sx + 9, 111), 111); s.path = route(s.pos.x, s.pos.z, 98, 56); g.mode = 'play';
   }
-  async aki() { const g = this.g; g.S.flags.aki = 1; g.sit = null; g.mode = 'cut'; await g.ui.fade(true, ''); await this.leer(EPILOGO.aki, { fin: 1 }); await this.salir('cama'); }
+  async firma(r, e) { // lo que queda en el banco
+    const g = this.g, x = e.sx, z = e.sz, y = e.y; g.mode = 'cut'; if (r === 'devolver') { audio.calla(1); this.poner('fuera'); sfx('clac'); } const a0 = e.ry + 0.7; g.cut = (t) => { const a = a0 - t * 0.008, d = 5.2 + t * 0.05; return [x + Math.sin(a) * d, y + 1.6 + t * 0.02, z + Math.cos(a) * d, x, y + 0.9, z]; }; g.cutT = 0; await wait(900); if (r === 'devolver') { audio.calla(0); audio.tema({ voz: 'vibra', g: 0.1, silba: 1 }); await g.ui.leer(PEAK.devolver, { op: 1 }); } else for (let i = 0; i < PEAK.quedar.length; i++) { sfx('tel', 0.5); await wait(900); await g.ui.leer([PEAK.quedar[i]], { op: 1 }); }
+    await wait(900); audio.tema(null); g.cut = null;
+  }
+  async aki() { const g = this.g; g.S.flags.aki = 1; g.sit = null; g.mode = 'cut'; await g.ui.fade(true, ''); await this.leer(g.S.done.includes('filtros') ? AKI2 : EPILOGO.aki, { fin: 1 }); await this.salir('cama'); }
   async cabina() {
-    const g = this.g, S = g.S, paso = this.paso();
-    if (paso === 'cabina') { this.tel = 0; await g.narr(ESCENAS.cabina); const P = g.player.pos, s = this.s; s.pos.set(P.x + 2.6, P.y, P.z + 0.6); this.poner('habla'); s.pos.y = P.y; this.ser.yaw = Math.atan2(P.x - s.pos.x, P.z - s.pos.z); await this.habla(SERENO.primera); this.pr = false; g.mode = 'cut'; await g.ui.fade(true, ''); await this.leer(ESCENAS.cuatro); await g.event('cabina'); return this.salir('cama'); }
-    if (paso === 'llamada' && this.min.length + this.bolsa.length >= 7) { this.guardar(true); return this.llamada(); } if (paso === 'llamada') return g.narr('El reloj de la plaza marcaba las tres y poco. Aquí no sonaba nada. Todavía no eran y siete.');
+    const g = this.g, S = g.S;
+    if (g.paso('cabina')) { this.tel = 0; await g.narr(ESCENAS.cabina); const P = g.player.pos, s = this.s; s.pos.set(P.x + 2.6, P.y, P.z + 0.6); this.poner('habla'); s.pos.y = P.y; this.ser.yaw = Math.atan2(P.x - s.pos.x, P.z - s.pos.z); await this.habla(SERENO.primera); this.pr = false; g.mode = 'cut'; await g.ui.fade(true, ''); await this.leer(ESCENAS.cuatro); await g.event('cabina'); return this.salir('cama'); }
+    if (g.paso('llamada') && this.min.length + this.bolsa.length >= 7) { this.guardar(true); return this.llamada(); } if (g.paso('llamada')) return g.narr('El reloj de la plaza marcaba las tres y poco. Aquí no sonaba nada. Todavía no eran y siete.');
     if (S.flags.fin === 'quedar') { const r = await g.narr('Sonaba. La misma llamada de todas las noches.', [{ t: 'Descolgar', v: 1 }, { t: 'Dejarlo sonar', v: 0 }]); if (r) return this.llamada(true); sfx('tel', 1); return g.narr('Lo escuché entero. Once tonos. Después el silencio volvió a sentarse donde estaba.'); }
     return g.narr('Descolgué. Había tono. Un tono larguísimo, de los que no esperan a nadie.');
   }
   async llamada(otra) {
     const g = this.g, ui = g.ui, P = g.player.pos, m = (t) => ui.leer(t, { op: 1 }); g.mode = 'cut'; this.poner('fuera'); const x = -8.8, z = 136; g.cut = (t) => { const a = 0.5 + t * 0.012; return [x + Math.sin(a) * (5.4 - Math.min(1.6, t * 0.03)), 3.6, z + Math.cos(a) * (5.4 - Math.min(1.6, t * 0.03)), x + 0.4, 3.5, z]; }; g.cutT = 0; P.set(x + 1.25, 2.2, z); g.player.yaw = -Math.PI / 2; sfx('tel', 1); await wait(1700); sfx('tel', 1); await wait(1500);
-    await m(ESCENAS.llamada1); let r = await ui.leer([], { op: 1, o: [{ t: '«No. Estoy aquí.»', v: 'aqui' }, { t: '«No salgas.»', v: 'salgas' }, { t: '«Perdona que no lo cogiera.»', v: 'perdon' }] }); g.S.flags.llam = r; await m(ESCENAS.llamadaR[r]); await m(ESCENAS.llamada2); r = await ui.leer([], { op: 1, o: [{ t: '«Una y cuarto.»', v: 'cuarto' }, { t: '«Una y media.»', v: 'media' }] }); await m(ESCENAS.llamadaA[r]); sfx('coin'); await m(ESCENAS.llamada3); if (otra) { g.cut = null; g.cam.snap = 1; g.mode = 'play'; return; } await g.event('llamada'); g.cut = null; await this.salir('cama', ESCENAS.cuatro);
+    await m(ESCENAS.llamada1); let r = await ui.leer([], { op: 1, o: [{ t: '«No. Estoy aquí.»', v: 'aqui' }, { t: '«No salgas.»', v: 'salgas' }, { t: '«Perdona que no lo cogiera.»', v: 'perdon' }] }); g.S.flags.llam = r; await m(ESCENAS.llamadaR[r]); await m(ESCENAS.llamada2); r = await ui.leer([], { op: 1, o: [{ t: '«Una y cuarto.»', v: 'cuarto' }, { t: '«Una y media.»', v: 'media' }] }); await m(ESCENAS.llamadaA[r]); sfx('coin'); await m(ESCENAS.llamada3); await g.esc.colgar(); if (!otra) await m(ESCENAS.llamada4); if (otra) { g.cut = null; g.cam.snap = 1; g.mode = 'play'; return; } await g.event('llamada'); g.cut = null; await this.salir('cama', ESCENAS.cuatro);
   }
   async mar() { // la salida en barca: la cámara sigue al «Haruko» por un mar sin olas
     const g = this.g, h = g.G.world.haruko, o = h.position.clone(), ry = h.rotation.y, P = g.player; g.mode = 'cut'; this.guardar(true); this.poner('fuera'); await g.ui.fade(true, ''); P.pos.set(o.x, 0, o.z); this.barca = 1; const t0 = g.time, pos = (t) => { const k = clamp(t / 46), e = k * k * (3 - 2 * k); return [lerp(57, -40, e) + Math.sin(e * 3.1) * 40, lerp(166, 214, Math.sin(e * Math.PI * 0.5))]; }; this.navega = () => { const t = g.time - t0, [x, z] = pos(t), [x1, z1] = pos(t + 0.5); h.position.set(x, -0.2, z); if (Math.hypot(x1 - x, z1 - z) > 0.01) h.rotation.y = Math.atan2(x1 - x, z1 - z); const p = P.p; P.pos.set(x, 0.28, z); P.yaw = h.rotation.y; };

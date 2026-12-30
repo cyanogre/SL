@@ -6,7 +6,7 @@ import { route, heightAt } from './terrain.js';
 import { angDiff, clamp, damp, dampAng } from './util.js';
 import { Mesher } from './mesher.js';
 
-const FEST = { gen: [28.5, 131, 1.9], isamu: [27, 121.5, 1.1], tadashi: [34, 121.6, 0], sachi: [25.5, 126.5, 1.57] }, DANCE = ['nao', 'mio', 'riku', 'hana', 'chiyo', 'emi'];
+const FEST = { gen: [28.5, 131, 1.9], isamu: [27, 121.5, 1.1], tadashi: [34, 121.6, 0], sachi: [25.5, 126.5, 1.57], shun: [40, 131, -1.9] }, DANCE = ['nao', 'mio', 'riku', 'hana', 'chiyo', 'emi'];
 export class Villagers {
   constructor(g) {
     this.g = g; this.list = {}; const mk = document.createElement('canvas'); mk.width = mk.height = 64; const x = mk.getContext('2d'); x.fillStyle = '#d3412c'; x.beginPath(); x.arc(32, 32, 29, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.fillStyle = '#fff'; x.font = '700 42px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', 32, 34); const tex = new THREE.CanvasTexture(mk); tex.colorSpace = THREE.SRGBColorSpace; const sm = new THREE.SpriteMaterial({ map: tex, depthTest: true, fog: false });
@@ -18,7 +18,7 @@ export class Villagers {
   }
   entry(n, hour) { const h = hour < 5 ? hour + 24 : hour, P = n.N.plan; let e = null, k = -1; P.forEach((p, i) => { if (p[0] <= h) { e = p; k = i; } }); if (k < 0) return [[0, null], -1]; return [e, k]; }
   override(id) { const S = this.g.S; if (this.g.fest) return FEST[id] || null; if (id === 'sachi' && S.q.llegada?.s === 0) return [21.5, 128, 0]; if (id === 'sachi' && S.q.llegada) return [16, 119, 0.5]; if (id === 'gen' && S.q.llegada) return [19.4, 180, 0.2]; return null; }
-  place(id) { const n = this.list[id]; return n.home ? null : [n.pos.x, n.pos.z]; }
+  place(id) { const n = this.list[id]; if (!this.g.esta(id)) return n.N.door; return n.home ? null : [n.pos.x, n.pos.z]; }
   reset() { for (const id in this.list) { const n = this.list[id]; n.k = -9; n.path = null; } this.snap = true; this.update(0, true); this.snap = false; }
   // en la hora que falta no hay nadie: sólo Mochi, que va delante como si supiera el camino
   oculta(dt) {
@@ -28,7 +28,7 @@ export class Villagers {
   update(dt) {
     const g = this.g, S = g.S, P = g.player.pos, rain = g.rain > 0.35;
     for (const id in this.list) {
-      const n = this.list[id], o = this.override(id), dance = g.fest && DANCE.includes(id) && g.quieto !== id; if (g.quieto === id) { n.home = false; n.path = null; n.k = -5; n.dest = null; n.p.root.visible = true; n.p.root.position.copy(n.pos); n.p.update(dt, { talk: false, look: [0, 0], ...g.pose }); continue; } let mv = 0, d = Math.hypot(P.x - n.pos.x, P.z - n.pos.z);
+      const n = this.list[id], ac = g.actores?.[id]; if (ac || g.actores) { const A = typeof ac === 'function' ? ac() : ac; if (A) { const y = A.y ?? Math.max(heightAt(A.x, A.z), g.G.col.ground(A.x, A.z, heightAt(A.x, A.z) + 1.6, 1)); n.home = false; n.path = null; n.k = -5; n.dest = null; n.pos.set(A.x, y, A.z); n.p.yaw = A.yaw || 0; n.p.root.visible = true; n.mark.visible = n.umb.visible = false; n.p.root.position.copy(n.pos); n.p.detail(!A.lejos); n.p.update(dt, { look: [0, 0], talk: g.talking === id && g.mouth && !g.narrating, ...(typeof A.pose === 'object' ? A.pose : null) }); continue; } if (g.quieto !== id) { n.p.root.visible = false; continue; } } if (!g.esta(id)) { n.home = true; n.path = null; n.k = -9; n.p.root.visible = false; continue; } const o = this.override(id), dance = g.fest && DANCE.includes(id) && g.quieto !== id; if (g.quieto === id) { n.home = false; n.path = null; n.k = -5; n.dest = null; n.p.root.visible = true; n.p.root.position.copy(n.pos); n.p.update(dt, { talk: false, look: [0, 0], ...g.pose }); continue; } let mv = 0, d = Math.hypot(P.x - n.pos.x, P.z - n.pos.z);
       if (dance) { const a = (DANCE.indexOf(id) / 6) * 6.283 - g.time * 0.1, R = 4.7, x = 34 + Math.cos(a) * R, z = 127 + Math.sin(a) * R; n.home = false; n.path = null; n.k = -5; if (g.talking !== id) { n.pos.set(x, 2.2, z); n.p.yaw = -a + Math.PI / 2 + Math.PI / 2 + (Math.sin(g.time * 1.9) > 0 ? 0.6 : 0); n.p.yaw = Math.atan2(Math.sin(a), -Math.cos(a)) + Math.sin(g.time * 1.9) * 0.7; mv = 0.7; } }
       else if (o) { n.k = -3; n.home = false; if (!n.dest || n.dest[0] !== o[0] || n.dest[1] !== o[1]) this.go(n, o[0], o[1], o[2], n.home || this.snap || d > 90); }
       else { const [e, k] = this.entry(n, S.hour); if (k !== n.k) { const first = n.k === -9 || this.snap; n.k = k; if (e[1] == null) { n.leave = true; if (first) { n.home = true; n.leave = false; n.path = null; n.pos.set(n.N.door[0], heightAt(...n.N.door), n.N.door[1]); } else this.go(n, n.N.door[0], n.N.door[1], 0); } else { n.leave = false; if (n.home) { n.home = false; n.pos.set(n.N.door[0], heightAt(...n.N.door) + 0.5, n.N.door[1]); } this.go(n, e[1], e[2], e[3], first); } } }

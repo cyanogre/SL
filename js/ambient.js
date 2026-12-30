@@ -40,7 +40,7 @@ export class Ambient {
   burst(x, y, z) {
     const pal = [['#ff5a4a', '#ffd36b'], ['#5ac8ff', '#ffffff'], ['#ff8fd0', '#ffe3f3'], ['#8dff9a', '#ffe98a'], ['#ffb03a', '#fff0b8'], ['#b58cff', '#7fe0ff']][(Math.random() * 6) | 0].map(C), N = this.q ? 210 : 120, ty = (Math.random() * 3) | 0, V = 17 + Math.random() * 10;
     for (let i = 0; i < N; i++) { const u = 1 - (2 * (i + 0.5)) / N, a = i * 2.39996, q = Math.sqrt(1 - u * u), v = ty === 1 ? (i % 2 ? V : V * 0.5) : ty === 2 ? V * (0.88 + Math.random() * 0.12) : V * (0.3 + 0.7 * Math.random()); this.glow.emit(x, y, z, Math.cos(a) * q * v, u * v, Math.sin(a) * q * v, 1.7 + Math.random() * 1.1, 1.7, pal[ty === 1 ? i % 2 : i % 5 === 0 ? 1 : 0], { g: 3.4, d: 1.15 }); }
-    this.fl.color.copy(pal[0]); this.fl.position.set(x, y, z); this.fl.intensity = 260; sfx('boom', 0.75);
+    this.fl.color.copy(pal[0]); this.fl.position.set(x, y, z); this.fl.intensity = 70; sfx('boom', 0.75);
   }
   update(dt, cam, focus, S) {
     this.t += dt; const t = this.t, H = S.h, n = S.night; this.soft.update(dt, H); this.glow.update(dt, H); this.halo.material.uniforms.h.value = H; this.halo.material.uniforms.k.value = n; this.halo.visible = n > 0.02; this.ff.material.uniforms.h.value = H; this.ff.material.uniforms.k.value = clamp(n * 1.2 - 0.2) * (1 - S.rain); this.ff.visible = n > 0.2 && S.rain < 0.9; this.rainM.visible = S.rain > 0.03; this.rainM.material.uniforms.k.value = S.rain; this.rainM.material.uniforms.l.value = lerp(1, 0.4, n);

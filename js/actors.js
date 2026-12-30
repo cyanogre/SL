@@ -18,6 +18,8 @@ const UP = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 9, 3, 11, 12, 13, 14, 0, 16, 17, 18, 
 // Hechuras: separación de los brazos en reposo, zancada (falda) y balanceo de la cabeza
 const HECHURA = { tadashi: { ab: 0.42, paso: 0.75 }, chiyo: { ab: 0.4, paso: 0.4 }, sachi: { ab: 0.3, paso: 0.5 }, emi: { ab: 0.24, paso: 0.62, giro: 0.55 }, isamu: { ab: 0.24, paso: 0.8 }, gen: { ab: 0.26, paso: 0.8 }, nao: { ab: 0.17, paso: 0.85 }, riku: { ab: 0.2 }, mio: { ab: 0.17 } };
 export const GENTE = ['haru', 'aoi', 'sora', 'ren', 'sachi', 'gen', 'nao', 'mio', 'riku', 'tadashi', 'hana', 'isamu', 'chiyo', 'emi'];
+// comparten hechura con otra persona y sólo cambian de textura (tools/variantes.py)
+const COMO = { locutora: 'emi', aki: 'haru', shun: 'riku' };
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -31,12 +33,12 @@ function unpack(d) {
   const local = (g) => { g.translate(-J[5].x, -J[5].y, -J[5].z); return g; }; body.boundingSphere = new THREE.Sphere(V3(0, 0.9, 0), 1.5);
   let top = 0; for (let i = 1, a = body.attributes.position.array; i < a.length; i += 3) top = Math.max(top, a[i]); return { body, main, top, all: ni, eyes: local(eyes), mouth: local(mouth), eU: cells(eyes, 0), mU: cells(mouth, 2), J };
 }
-export async function loadPeople(on) { let k = 0; const at = (f) => new URL('../gente/' + f, import.meta.url).href; await Promise.all(GENTE.map(async (id) => { const [m, t, f] = await Promise.all([import(at(id + '.js')), picture(at(id + '.png'), true), picture(at(id + '-cara.png'))]); on?.(++k / GENTE.length); DATA[id] = Object.assign(unpack(m.default), { t, f }); })); }
+export async function loadPeople(on) { let k = 0; const at = (f) => new URL('../gente/' + f, import.meta.url).href; await Promise.all(GENTE.map(async (id) => { const [m, t, f] = await Promise.all([import(at(id + '.js')), picture(at(id + '.png'), true), picture(at(id + '-cara.png'))]); on?.(++k / GENTE.length); DATA[id] = Object.assign(unpack(m.default), { t, f }); })); await Promise.all(Object.entries(COMO).map(async ([id, de]) => { DATA[id] = { ...DATA[de], t: await picture(at(id + '.png'), true) }; })); }
 const e_ = new THREE.Euler(), q_ = Q4();
 
 export class Person {
   constructor(o) {
-    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, ...HECHURA[o.id] }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
+    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, ...HECHURA[COMO[o.id] || o.id] }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
     if (!hull) { hull = new THREE.MeshBasicMaterial({ color: '#2a1a22', side: THREE.BackSide }); hull.onBeforeCompile = (s) => { s.uniforms.uPx = px.uPx; s.vertexShader = 'uniform vec2 uPx;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 on=projectionMatrix*vec4(transformedNormal,0.); gl_Position.xy+=normalize(on.xy+1e-5)*uPx*.8*gl_Position.w; gl_Position.z+=.0016*gl_Position.w;'); }; }
     const gradientMap = mats.base.gradientMap; D.skin ||= new THREE.MeshToonMaterial({ map: D.t, gradientMap, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }); if (!D.decal) { D.decal = new THREE.MeshToonMaterial({ map: D.f, gradientMap, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); D.decal.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 dc = texture2D(map, vMapUv, -.9); diffuseColor *= vec4(dc.rgb * dc.rgb * (1.7 - .7 * dc.rgb), smoothstep(.12, .7, dc.a));'); }; } // rasgos más nítidos y con más tinta de lejos
     // esqueleto: los huesos nacen en la postura de la lámina y cada uno guarda el giro que lo lleva al reposo

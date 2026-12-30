@@ -1,4 +1,6 @@
-// Contenido del juego: objetos, peces y vecinos. Los textos de la historia están en historia.js.
+// Contenido del juego: objetos, peces y vecinos. Los textos están en historia.js, amor.js y momentos.js.
+import { QUESTS as ENCARGOS, CHAT as CH, FESTCHAT as FC } from './historia.js';
+import { ASUNTOS, CHAT_AMOR, FEST_AMOR } from './amor.js';
 
 export const ITEMS = {
   onigiri: { n: 'Onigiri', d: 'Bola de arroz con umeboshi. Recupera 50 de energía.', st: 50, p: 120, ic: ['onigiri'] },
@@ -109,8 +111,16 @@ export const NPCS = {
   emi: { n: 'Emi', rol: 'Pintora', tag: 'Vino un fin de semana, hace tres años. Busca un azul.', likes: ['vidrio', 'lirio', 'mikan'], voice: 255,
     look: { id: 'emi', h: 0.98 },
     plan: [[7.5, -109.2, 66.9, 2.5], [16.5, 9, 141, 0], [20, 17, 106.6, 0.9], [22, null]], door: [21, 106] },
+  // gente que viene en el ferry: sólo están mientras se cumpla «si»
+  shun: { n: 'Shun', rol: 'Fontanero de Imabari', tag: 'Hace las cosas bien, pero en mal orden.', likes: ['ramune', 'brasa', 'cafe'], voice: 160, si: (S) => !!S.q.goteo || S.done.includes('goteo'),
+    look: { id: 'shun', h: 1.03 },
+    plan: [[7, 34.8, 108.2, 0.5], [12, -55.6, -80.6, -0.6], [17, 30.4, 109.4, 0.2], [22.5, null]], door: [37, 106] },
+  aki: { n: 'Aki', rol: 'Alguien de antes', tag: 'Salió a por filtros de café un martes de marzo.', likes: ['cafe', 'te', 'lirio'], voice: 225, si: (S) => !!S.q.filtros,
+    look: { id: 'aki', h: 0.96 },
+    plan: [[5, 24.5, 139, 0.2], [17, -57.6, -81.4, 0.3]], door: [-62, -86] },
 };
 
 // Conversación cotidiana
 
-export { CHAT, GIFT, QUESTS, QMAP, STAMPS, STAMP_NOTE, OMIKUJI, EMA } from './historia.js';
+export { GIFT, STAMPS, STAMP_NOTE, OMIKUJI, EMA } from './historia.js';
+export const QUESTS = [...ENCARGOS, ...ASUNTOS], QMAP = Object.fromEntries(QUESTS.map((q) => [q.id, q])), CHAT = { ...CH, ...CHAT_AMOR }, FESTCHAT = { ...FC, ...FEST_AMOR };
