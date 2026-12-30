@@ -7,6 +7,7 @@ import { angDiff, clamp, damp, dampAng } from './util.js';
 import { Mesher } from './mesher.js';
 
 const FEST = { gen: [28.5, 131, 1.9], isamu: [27, 121.5, 1.1], tadashi: [34, 121.6, 0], sachi: [25.5, 126.5, 1.57], shun: [40, 131, -1.9] }, DANCE = ['nao', 'mio', 'riku', 'hana', 'chiyo', 'emi'];
+const REV = new Set(['sachi', 'tadashi', 'chiyo', 'isamu', 'aki', 'hana']); // saludan inclinándose
 export class Villagers {
   constructor(g) {
     this.g = g; this.list = {}; const mk = document.createElement('canvas'); mk.width = mk.height = 64; const x = mk.getContext('2d'); x.fillStyle = '#d3412c'; x.beginPath(); x.arc(32, 32, 29, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.stroke(); x.fillStyle = '#fff'; x.font = '700 42px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', 32, 34); const tex = new THREE.CanvasTexture(mk); tex.colorSpace = THREE.SRGBColorSpace; const sm = new THREE.SpriteMaterial({ map: tex, depthTest: true, fog: false });
@@ -39,7 +40,7 @@ export class Villagers {
       if (n.path || dt === 0) n.pos.y = this.snap ? n.pos.y : damp(n.pos.y, g.G.col.ground(n.pos.x, n.pos.z, n.pos.y + 0.6, 0.7), 14, dt || 1); else if (!dance) n.pos.y = damp(n.pos.y, g.G.col.ground(n.pos.x, n.pos.z, n.pos.y + 0.6, 0.7), 14, dt || 1);
       const vis = !n.home && d < 150; n.p.root.visible = vis; if (!vis) continue; n.p.root.position.copy(n.pos); n.p.detail(d < 26); let look = [0, 0]; const near = d < 4.5; if (near && !dance) { const a = angDiff(n.p.yaw, Math.atan2(P.x - n.pos.x, P.z - n.pos.z)); if (g.talking === id) n.p.yaw += a * Math.min(1, dt * 6); if (Math.abs(a) < 1.7) look = [clamp(a, -0.9, 0.9), 0]; }
       n.umb.visible = rain && !g.fest; n.mark.visible = n.has && !g.fest && g.mode !== 'dialog' && g.mode !== 'cut'; n.mark.position.y = 2.2 + Math.sin(g.time * 3) * 0.05 + (n.umb.visible ? 0.5 : 0);
-      const beat = Math.sin(g.time * 1.9); if (d < 75) n.p.update(dt, { speed: mv, talk: g.talking === id && g.mouth && !g.narrating, look, wave: (dance && beat < -0.2) || (near && n.greet > 0), show: dance && beat > 0.2, sweep: id === 'tadashi' && !n.path && !near && !g.fest && S.hour < 12, fish: false }); n.greet = near ? (n.greet ?? 1.6) - dt : d > 12 ? 1.6 : n.greet;
+      const beat = Math.sin(g.time * 1.9); if (d < 75) n.p.update(dt, { speed: mv, talk: g.talking === id && g.mouth && !g.narrating, look, wave: (dance && beat < -0.2) || (near && n.greet > 0 && !REV.has(id)), bow: near && n.greet > 0 && REV.has(id) ? Math.sin(clamp(1 - n.greet / 1.6) * Math.PI) : 0, show: dance && beat > 0.2, sweep: id === 'tadashi' && !n.path && !near && !g.fest && S.hour < 12, fish: false }); n.greet = near ? (n.greet ?? 1.6) - dt : d > 12 ? 1.6 : n.greet;
     }
     const mq = S.q.mochi, gone = mq && mq.s < 2;
     for (const c of this.cats) {

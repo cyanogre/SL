@@ -6,8 +6,24 @@ const cache = new Map(), rnd = rng(77);
 const geo = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
 const M = new THREE.Matrix4(), M2 = new THREE.Matrix4(), NM = new THREE.Matrix3(), V = new THREE.Vector3(), E = new THREE.Euler(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), C = new THREE.Color();
 
+// Dos caras en el mismo plano parpadean. Al construir, la pieza que se puso después se adelanta unos milímetros en ese lado.
+const EJES = [[0, 1, 2], [1, 2, 0], [2, 0, 1]], JUNTO = 0.0065, PASO = 0.009, hondo = (a, b) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+function separa(cajas) {
+  const G = new Map(), ve = (e, i) => [e[i * 4], e[i * 4 + 1], e[i * 4 + 2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sat = (A, B) => { for (const [e, X, Y] of [[A.u, A, B], [A.v, A, B], [B.u, B, A], [B.v, B, A]]) { const r = Math.abs(dot(X.u, e)) * X.a + Math.abs(dot(X.v, e)) * X.b + Math.abs(dot(Y.u, e)) * Y.a + Math.abs(dot(Y.v, e)) * Y.b, d = Math.abs(dot([Y.c[0] - X.c[0], Y.c[1] - X.c[1], Y.c[2] - X.c[2]], e)); if (d > r - 0.004) return false; } return true; };
+  for (const q of cajas) {
+    const e = q.m, L = [0, 1, 2].map((i) => Math.hypot(e[i * 4], e[i * 4 + 1], e[i * 4 + 2])); if (Math.min(...L) < 0.004) continue; const U = [0, 1, 2].map((i) => ve(e, i).map((v) => v / L[i])), c = [e[12] + e[4] / 2, e[13] + e[5] / 2, e[14] + e[6] / 2];
+    for (const [i, j, k] of EJES) for (const s of [1, -1]) {
+      const n = U[i].map((v) => v * s); if (n[1] < -0.9) continue; const F = { n, u: U[j], v: U[k], a: L[j] / 2, b: L[k] / 2, c: c.map((v, t) => v + (n[t] * L[i]) / 2), q, col: q.col }; let d = dot(F.c, n), mas = 0; const kn = n.map((v) => Math.round(v * 50)).join(), di = d;
+      for (let w = 0; w < 9; w++) { let ch = null; const b0 = Math.floor(d / 0.05); for (const b of [b0 - 1, b0, b0 + 1]) { const l = G.get(kn + '|' + b); if (l) for (const O of l) if (Math.abs(O.d - d) < JUNTO && O.q !== q && (hondo(O.col, F.col) > 0.03 || O.q.k !== q.k) && dot(O.n, n) > 0.9995 && sat(O, F) && (!ch || O.d > ch.d)) ch = O; } if (!ch) break; d = ch.d + PASO; }
+      F.d = d; mas = d - di; const kk = kn + '|' + Math.floor(d / 0.05); let l = G.get(kk); if (!l) G.set(kk, (l = [])); l.push(F);
+      if (mas) for (let t = 0; t < 24; t++) { const g = i === 0 ? CAJA.x[t] : i === 1 ? CAJA.y[t] : CAJA.z[t]; if (g === s) { const o = (q.b + t) * 3; q.p.pos[o] += n[0] * mas; q.p.pos[o + 1] += n[1] * mas; q.p.pos[o + 2] += n[2] * mas; } }
+    }
+  }
+}
+const CAJA = { x: [], y: [], z: [] }; { const g = new THREE.BoxGeometry(1, 1, 1).attributes.position; for (let i = 0; i < 24; i++) { CAJA.x.push(Math.sign(g.getX(i))); CAJA.y.push(Math.sign(g.getY(i))); CAJA.z.push(Math.sign(g.getZ(i))); } }
+
 export class Mesher {
-  constructor(cell = 0) { this.cell = cell; this.stack = [new THREE.Matrix4()]; this.parts = new Map(); this.jitter = 0.05; this.mat = 'base'; }
+  constructor(cell = 0) { this.cell = cell; this.stack = [new THREE.Matrix4()]; this.parts = new Map(); this.jitter = 0.05; this.mat = 'base'; this.cajas = []; }
   get top() { return this.stack[this.stack.length - 1]; }
   at(x, y, z, ry, fn, rx = 0, rz = 0, sc = 1) {
     const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(sc, sc, sc));
@@ -19,7 +35,7 @@ export class Mesher {
     const e = M2.elements, key = (o.mat || this.mat) + (this.cell ? `|${Math.floor(e[12] / this.cell)},${Math.floor(e[14] / this.cell)}` : '');
     let p = this.parts.get(key); if (!p) this.parts.set(key, (p = { pos: [], nor: [], col: [], uv: [], idx: [] }));
     const base = p.pos.length / 3, a = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv, j = 1 + (rnd() - 0.5) * 2 * (o.j ?? this.jitter), vc = g.attributes.color;
-    C.set(color);
+    C.set(color); if (this.caja) { this.caja = 0; this.cajas.push({ p, b: base, m: M2.elements.slice(), col: [C.r, C.g, C.b], k: key }); }
     for (let i = 0; i < a.count; i++) {
       V.fromBufferAttribute(a, i).applyMatrix4(M2); p.pos.push(V.x, V.y, V.z);
       V.fromBufferAttribute(n, i).applyMatrix3(NM).normalize(); p.nor.push(V.x, V.y, V.z);
@@ -30,7 +46,7 @@ export class Mesher {
     return this;
   }
   // y = base de la pieza
-  box(w, h, d, c, x = 0, y = 0, z = 0, o) { return this.add(geo('box', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), c, x, y, z, { ...o, s: [w, h, d] }); }
+  box(w, h, d, c, x = 0, y = 0, z = 0, o) { this.caja = 1; return this.add(geo('box', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), c, x, y, z, { ...o, s: [w, h, d] }); }
   tube(rb, rt, h, c, x = 0, y = 0, z = 0, o = {}) { const n = o.n || 8; return this.add(geo(`tube${rb.toFixed(3)},${rt.toFixed(3)},${n}`, () => new THREE.CylinderGeometry(rt, rb, 1, n).translate(0, 0.5, 0)), c, x, y, z, { ...o, s: [1, h, 1] }); }
   sph(r, c, x = 0, y = 0, z = 0, o = {}) { const n = o.n || 10, s = o.s || [1, 1, 1]; return this.add(geo('sph' + n, () => new THREE.SphereGeometry(1, n, Math.max(5, (n * 0.7) | 0))), c, x, y, z, { ...o, s: s.map((v) => v * r) }); }
   rock(r, c, x, y, z, o = {}) {
@@ -66,7 +82,7 @@ export class Mesher {
     return this.add(g, c, x, y, z, { r: [0, ry, 0], s: [1, 1, t / 0.1] });
   }
   build(mats, { cast = true, receive = true } = {}) {
-    const g = new THREE.Group();
+    const g = new THREE.Group(); separa(this.cajas); this.cajas = [];
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);

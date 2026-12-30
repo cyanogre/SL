@@ -21,7 +21,7 @@ export class Ui {
     this.clock.innerHTML = '<span class="i"></span><div><b></b><span class="d"></span></div>'; this.topr.innerHTML = `<div class="yen"></div><button class="ib" data-t="mapa" aria-label="Mapa">${UI.map}</button><button class="ib" data-t="mochila" aria-label="Mochila">${UI.bag}</button>`; this.toasts.setAttribute('aria-live', 'polite');
     this.topr.onclick = (e) => { const b = e.target.closest('[data-t]'); if (b && g.mode === 'play') this.menu(b.dataset.t); }; this.quest.onclick = () => g.mode === 'play' && this.menu('historia'); this.sta.innerHTML = '<i class="v"></i>'; this.sv = $('.v', this.sta); this.keys = [];
   }
-  fade(on, text = '') { const f = $('#fade'); f.innerHTML = text; f.classList.toggle('on', on); return new Promise((r) => setTimeout(r, on ? 580 : 420)); }
+  fade(on, text = '', s = 0.7) { const f = $('#fade'); if (on || text) f.innerHTML = text; f.style.transitionDuration = s + 's'; void f.offsetWidth; f.classList.toggle('on', on); if (on) setTimeout(() => (this.negro = f.classList.contains('on')), s * 700); else this.negro = false; return new Promise((r) => setTimeout(r, s * 1000 * (on ? 1.05 : 0.8))); }
   // ---------- HUD ----------
   tick() {
     const g = this.g, S = g.S, h = Math.floor(S.hour) % 24, m = Math.floor(((S.hour % 1) * 60) / 10) * 10, ho = g.hora, ck = ho.on ? `h${S.min.length}` : `${h}:${m}:${S.day}:${g.rain > 0.4}`;
