@@ -32,14 +32,20 @@ def manchas(al):  # quita motas sueltas: se queda con la mancha grande de cada c
     g = int(np.argmax(tam)); keep = Image.fromarray(((vis == g) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5)).resize((al.shape[1], al.shape[0]), Image.BILINEAR); return al * (np.asarray(keep) > 40)
 
 
-def hoja(p):
+def encaja(o, x0, y0, L, W):  # casilla RGBA → N×N con el alfa premultiplicado al reducir
+    pm = np.asarray(o).astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255; lienzo = Image.new('RGBA', (W * 2, W * 2)); lienzo.paste(Image.fromarray(pm.astype(np.uint8)), (W // 2, W // 2))
+    t = lienzo.resize((N, N), Image.LANCZOS, box=(x0 + W // 2, y0 + W // 2, x0 + W // 2 + L, y0 + W // 2 + L)); q = np.asarray(t).astype(np.float32); q[..., :3] = np.where(q[..., 3:] > 0, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), 0); return Image.fromarray(q.clip(0, 255).astype(np.uint8))
+
+
+def hoja(p, marcos=None):  # marcos: si se pasa una lista, recibe el encuadre de cada casilla (lo usa bocas.py)
     im = Image.open(p).convert('RGB'); W = im.width // 3; out = Image.new('RGBA', (N * 3, N * 3)); C = []
     for k in range(9):
         j, i = divmod(k, 3); c, al = alfa(im.crop((i * W, j * W, (i + 1) * W, (j + 1) * W))); C.append((c, manchas(al)))
     fila = lambda al: np.where((al > .5).sum(1) > 6)[0]; top = min(fila(al)[0] for _, al in C); bot = max(fila(al)[-1] for _, al in C); esc = N / (bot - top - 5)
     for k, (c, al) in enumerate(C):
-        j, i = divmod(k, 3); xs = np.where((al > .5).sum(0) > 3)[0]; mid = (xs[0] + xs[-1]) / 2; bajo = fila(al)[-1]; L = N / esc; o = Image.fromarray(np.dstack([c, (al * 255).astype(np.uint8)])); pm = np.asarray(o).astype(np.float32); pm[..., :3] *= pm[..., 3:] / 255; o = Image.fromarray(pm.astype(np.uint8))
-        x0 = mid - L / 2; y0 = bajo - 5 - L; lienzo = Image.new('RGBA', (W * 2, W * 2)); lienzo.paste(o, (W // 2, W // 2)); t = lienzo.resize((N, N), Image.LANCZOS, box=(x0 + W // 2, y0 + W // 2, x0 + W // 2 + L, y0 + W // 2 + L)); q = np.asarray(t).astype(np.float32); q[..., :3] = np.where(q[..., 3:] > 0, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), 0); out.paste(Image.fromarray(q.clip(0, 255).astype(np.uint8)), (i * N, j * N))
+        j, i = divmod(k, 3); xs = np.where((al > .5).sum(0) > 3)[0]; mid = (xs[0] + xs[-1]) / 2; bajo = fila(al)[-1]; L = N / esc; o = Image.fromarray(np.dstack([c, (al * 255).astype(np.uint8)])); x0 = mid - L / 2; y0 = bajo - 5 - L
+        if marcos is not None: marcos.append((x0, y0, L, W))
+        out.paste(encaja(o, x0, y0, L, W), (i * N, j * N))
     return out
 
 
