@@ -1,12 +1,12 @@
 // El caso: pistas, frases que alguien dijo y conclusiones. Todo acaba en el cuaderno.
 export const PISTAS = {
-  carta: { n: 'La carta 107', d: 'De mi madre, numerada, como todas. Matasellos de octubre de 1974. Llegó hace once días. «Coge el ferry de la tarde. Pide el Noroeste.»' },
+  carta: { n: 'La carta 107', d: 'De mi madre, numerada, como todas. Matasellos de octubre de 1974. Llegó hace once días. «Coge el ferry de la tarde. Pide la 307.»' },
   expediente: { n: 'El expediente Marlowe', d: 'Lena Marlowe, locutora. Muerta en la emisora a las 3:07 del 19 de octubre de 1974. La hora la da el reloj de la pared, roto en el forcejeo. Única sospechosa: Ada Marsh, desaparecida.' },
-  centralita: { n: 'El parte de la centralita', d: 'De puño y letra de mi madre, 19 de octubre: «2:50. Del Norte al faro. Conecto yo. Hablan tres minutos». A las tres menos diez estaba sentada en el hotel.' },
-  escuchas: { n: 'La mesa de escucha', d: 'El Noroeste no era un dormitorio: era un oído. Mi madre grababa las llamadas del hotel. Falta la última cinta.' },
+  centralita: { n: 'El parte de la centralita', d: 'De puño y letra de mi madre, 19 de octubre: «2:50. De la 101 al faro. Conecto yo. Hablan tres minutos». A las tres menos diez estaba sentada en el hotel.' },
+  escuchas: { n: 'La mesa de escucha', d: 'La 307 no era una habitación: era un oído. Mi madre grababa las llamadas del hotel. Falta la última cinta.' },
   silencio: { n: 'La cinta del padre de Benny', d: 'Grababa la radio todas las noches. El 19 de octubre, a las tres en punto, Lena tenía que hablar. Hay cuatro minutos de nada. Y nada más.' },
   tarjeta: { n: 'Una tarjeta de Halcyon Mutual', d: 'Seguros marítimos. Estaba debajo de la mesa de la cabaña, sin polvo encima, en una casa donde hasta el polvo tenía polvo.' },
-  registro: { n: 'El libro de registro', d: 'Levante: D. Wells. Motivo de la visita: «descanso». Entró el 15 de septiembre. Lleva tres semanas descansando.' },
+  registro: { n: 'El libro de registro', d: 'Habitación 204: D. Wells. Motivo de la visita: «descanso». Entró el 15 de septiembre. Lleva tres semanas descansando.' },
   poliza: { n: 'La póliza del Perpetua', d: 'El pesquero se hundió el 11 de octubre de 1974 con cinco hombres. El seguro se cobró tres días después, a nombre de una sociedad: «L. y B.».' },
   tumba41: { n: 'La tumba cuarenta y uno', d: 'Sin nombre. La tierra es de octubre del 74. Siempre hay flores frescas, atadas con un nudo de pescador.' },
   bobinaA: { n: 'La bobina A', d: 'Lena ensayando lo que iba a decir: que el boletín de «mar en calma» que leyó el 11 de octubre era falso y que se lo dieron escrito. Una risa de hombre al fondo. «La otra mitad está en la caja B.»' },
@@ -24,7 +24,7 @@ export const PISTAS = {
 export const DICHOS = {
   bell1: { t: 'Aquella noche yo estaba en el continente, durmiendo como un bendito.', q: 'bell', c: 'en el ferry' },
   bell2: { t: 'Cuarenta minutos de niebla, ni uno más, y al irse faltaban dos mujeres.', q: 'bell', c: 'en el ferry' },
-  clara1: { t: 'El Noroeste está cerrado desde 1974. No hay llave.', q: 'clara', c: 'en recepción' },
+  clara1: { t: 'La 307 está cerrada desde 1974. No hay llave.', q: 'clara', c: 'en recepción' },
   nell1: { t: 'Ada no quemaba una tostada. ¿Cómo iba a matar a nadie?', q: 'nell', c: 'en la cocina' },
   rox1: { t: 'El viejo Lasalle tenía un socio. Todo el mundo lo sabía y nadie decía el nombre.', q: 'rox', c: 'en la barra' },
   iris1: { t: 'La hora la ponía el reloj. Yo puse la firma.', q: 'iris', c: 'en la clínica' },
@@ -34,7 +34,7 @@ export const DICHOS = {
 };
 export const HILOS = {
   inocente: 'A las tres menos diez mi madre estaba en la centralita. A esa hora Lena ya se estaba muriendo. No fue ella.',
-  hora: 'Mi madre paró el reloj a propósito. Tres, cero, siete: en tierra es una hora, en el mar es un rumbo. Noroeste. Me estaba diciendo a qué puerta llamar.',
+  hora: 'Mi madre paró el reloj a propósito. La hora de la muerte no era una hora. Era una dirección.',
   clara: 'Clara es hija de Lena y de Victor. No somos hermanos. No somos nada. Es la mejor noticia de la semana y no sé qué hacer con ella.',
   continente: 'El capitán dijo que estaba en el continente. Pero sabía cuánto duró una niebla que en el continente no existió.',
   socio: 'L. y B. Lasalle y Bell. El hombre de la ciruela.',

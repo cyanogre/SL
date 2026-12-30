@@ -3,8 +3,8 @@ export const CHAPUZAS = [ // lo que se rompe en el hotel: sala, sitio, cansancio
   { s: 'hotel', x: -6.6, z: 1.8, n: 'Un radiador que tose', st: 10, p: 4, t: 'El radiador tosía. Tres toses, una pausa, dos toses. Alguien lo habría llamado un mensaje.', f: 'Le quité el aire. Suspiró. Todos los radiadores suspiran igual.' },
   { s: 'hotel', x: 6.4, z: 2, n: 'Una lámpara que parpadea', st: 7, p: 3, t: 'La lámpara parpadeaba cuando alguien decía la verdad. Lo comprobé con dos personas. Una era yo.', f: 'Era el cable. Casi siempre es el cable. Escribí eso en un manual y me lo tacharon.' },
   { s: 'hotel', x: 2.2, z: 2.2, n: 'Una baldosa suelta', st: 8, p: 3, t: 'La baldosa hacía clac. Todo el que entraba la pisaba y pedía perdón.', f: 'Debajo había un botón de nácar. Lo dejé donde estaba y puse la baldosa encima. Ya no hace clac. La gente sigue pidiendo perdón.' },
-  { s: 'hpon', x: -3.2, z: 0.9, n: 'La persiana', st: 7, p: 3, t: 'La persiana de mi habitación se quedaba a media asta, como de luto.', f: 'Le di un tirón seco. Subió, se lo pensó y se quedó arriba.' },
-  { s: 'hotel', x: -7.2, z: -0.4, n: 'La rosa de las llaves', st: 9, p: 4, t: 'El gancho del Sur se había caído. Clara lo tenía apuntado: «Sur. Se ha rendido».', f: 'Un tornillo más largo. Para no rendirse basta con tener de dónde agarrarse un poco más adentro.' },
+  { s: 'h306', x: -3.2, z: 0.9, n: 'La persiana', st: 7, p: 3, t: 'La persiana de mi habitación se quedaba a media asta, como de luto.', f: 'Le di un tirón seco. Subió, se lo pensó y se quedó arriba.' },
+  { s: 'hotel', x: -7.2, z: -0.4, n: 'El casillero de las llaves', st: 9, p: 4, t: 'El gancho de la 112 se había caído. Clara lo tenía apuntado: «112. Se ha rendido».', f: 'Un tornillo más largo. Para no rendirse basta con tener de dónde agarrarse un poco más adentro.' },
   { s: 'hotel', x: 4.6, z: 2.3, n: 'Una mesa coja', st: 6, p: 2.5, t: 'La mesa cojeaba. Nell le había puesto debajo un trozo de pan. Llevaba mucho tiempo allí. Ya era madera.', f: 'Lijé una pata. Luego otra. Paré a tiempo: así desaparecen las mesas.' },
 ];
 export const FAENAS = {
@@ -30,7 +30,7 @@ export const ABUELA = [
   '~ Hablamos del tiempo. Del suyo y del mío. El mío estaba peor y me gustaba más.',
 ];
 export const CARTAS = [
-  { id: 'editor', d: 4, t: ['Estimado Marsh:', 'Su última página decía: «Si el aparato persiste, hable con él». Producción lo ha dejado. Han llamado tres clientes para dar las gracias.', 'Le mando encargos. A página por día y a cuatro dólares la página. Tiene una máquina, imagino. La gente como usted siempre tiene una máquina.', 'Editorial Práctica, S. L.'], f: (g) => { g.S.flags.encargo = 1; g.ui.toast('Ahora puedo escribir manuales en Poniente, a cuatro dólares la página'); } },
+  { id: 'editor', d: 4, t: ['Estimado Marsh:', 'Su última página decía: «Si el aparato persiste, hable con él». Producción lo ha dejado. Han llamado tres clientes para dar las gracias.', 'Le mando encargos. A página por día y a cuatro dólares la página. Tiene una máquina, imagino. La gente como usted siempre tiene una máquina.', 'Editorial Práctica, S. L.'], f: (g) => { g.S.flags.encargo = 1; g.ui.toast('Ahora puedo escribir manuales en la 306, a cuatro dólares la página'); } },
   { id: 'propaganda', d: 7, t: ['¡ENHORABUENA! Ha sido usted seleccionado.', 'No decía para qué. No volví a saber nada. De vez en cuando me lo pregunto.'] },
   { id: 'sinremite', d: 10, si: (g) => g.cap() >= 4, t: ['Una cuartilla sin remite. Letra redonda, simpática.', '«Muchacho: los trasteros se cierran porque dentro no hay nada que le sirva a nadie. Venga a comer un día a casa. Hay ciruelas. Un amigo.»', 'No firmó. Me pareció un detalle amable. Me lo pareció bastante tiempo.'] },
   { id: 'abuela', d: 14, t: ['Una caja de zapatos. Dentro, un jersey, seis calcetines y veinte dólares prendidos con un imperdible.', '«No digas que no te hacen falta. No es una pregunta.»'], f: (g) => { g.dinero(20); } },

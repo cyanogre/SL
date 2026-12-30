@@ -8,7 +8,7 @@ disco = lambda r: np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r + .3
 class Vistas:
     """Máscaras de pelo por vista en un marco común: columnas −R..R alrededor del eje, filas 0..H de la lámina. En la espalda x va invertida."""
     R = 170
-    def __init__(s, L, y1, colores, otros=(), fuera=(), bordes=None, tinta=78, lejos=9, dentro=(), limpia=(), claro=0):
+    def __init__(s, L, y1, colores, otros=(), fuera=(), bordes=None, tinta=78, lejos=9, dentro=(), limpia=(), claro=0, linea=(), rojo=999):
         s.L = L; H = s.H = int(y1); s.y1 = y1; hc = np.array([hx(c) for c in colores]); oc = np.array([hx(c) for c in ('#ffcc99', '#e9a877', '#d98e60', '#ffffff', '#f3b88a', '#c97a50') + tuple(otros)]); s.m = {}; s.tex = {}; s.sil = {}; s.rgb = {}
         for v, o in (('f', L.x0), ('s', L.sx), ('b', L.b0)):
             o = int(round(o)); a, b = L.xs['fsb'.index(v)]; x0, x1 = max(a, o - s.R), min(b, o + s.R + 1); A = np.full((H, 2 * s.R + 1, 3), 205.); M = np.zeros(A.shape[:2], bool); sl = slice(x0 - o + s.R, x1 - o + s.R); A[:, sl] = L.a[:H, x0:x1]; M[:, sl] = L.m[:H, x0:x1]
@@ -24,6 +24,12 @@ class Vistas:
                 if w == v: s.tex[v][ya:yb, xa + s.R:xb + s.R] = False
             hu, n = label(~h & M)
             if n: c = np.bincount(hu.ravel()); c[0] = 9999; h |= (c < 160)[hu]
+            for w, *q in linea:  # nacimiento del pelo dibujado a mano: v de la vista, polígonos (px desde el eje, fila); 'e' vale para los dos lados de la cara
+                for m_ in ((1, -1) if w == 'e' else (1,)):
+                    if v != ('f' if w == 'e' else w): continue
+                    from skimage.draw import polygon
+                    yy, xx = polygon([p[1] for p in q], [m_ * p[0] + s.R for p in q], h.shape); z = np.zeros_like(h); z[yy, xx] = True; z &= M; h |= z; s.tex[v] &= ~z | (dh < do * .7); s.tex[v] |= z & (dh < do * .6) & (lum < 215) & (lum > claro)
+            s.tex[v] &= (A[..., 0] - A[..., 2] < rojo) & ~binary_dilation(M & ~h, iterations=2)  # el borde con la piel viene teñido: no sirve de color de pelo
             s.m[v] = h; s.sil[v] = M; s.rgb[v] = A
     def parte(s, f=None, s_=None, b=None, espejo=None, fondo=None, suave=0, todo=False):
         """Copia con las máscaras recortadas a un polígono [(x o z, fila)…] por vista; None deja esa vista sin datos."""
@@ -48,6 +54,16 @@ class Vistas:
         return o
     def hoja(s): return np.concatenate([np.where(s.m[v][..., None], s.rgb[v] * .35 + np.array([40, 90, 230]) * .65, s.rgb[v]) for v in 'fsb'], 1).astype('uint8')
 
+def vistas_por_cara(p, lado=.8, junta=.4):
+    """Qué dibujo (0 frente, 1 perfil, 2 espalda) viste cada cara: el que la mira más de frente, pactado con sus vecinas para que no haya mezclas a rayas."""
+    n = len(p.F); c = p.V[np.array([list(f)[:3] for f in p.F])]; q = np.cross(c[:, 1] - c[:, 0], c[:, 2] - c[:, 0]); q /= np.linalg.norm(q, axis=1)[:, None] + 1e-12; D = np.stack([np.clip(q[:, 2], 0, 1), np.abs(q[:, 0]) * lado, np.clip(-q[:, 2], 0, 1)], 1); D[:, 1] = np.where(D.max(1) < .2, 0, D[:, 1]); ar = {}
+    for i, f in enumerate(p.F):
+        for a, b in zip(f, (*f[1:], f[0])): ar.setdefault((min(a, b), max(a, b)), []).append(i)
+    e = np.array([(g[0], g[1]) for g in ar.values() if len(g) == 2]); e = np.concatenate([e, e[:, ::-1]]); P = D.copy()
+    for _ in range(10): a = P.copy(); np.add.at(a, e[:, 0], P[e[:, 1]]); P = a / 4
+    v = (P + .5 * D).argmax(1)
+    for _ in range(30): a = np.zeros((n, 3)); np.add.at(a, (e[:, 0], v[e[:, 1]]), 1.); v = (D + P * .5 + junta * a).argmax(1)
+    return v
 def sd2(m): return gaussian_filter(np.where(m, .5 - edt(m), edt(~m) - .5), .7)
 class Volumen:
     """Campo en píxeles de lámina sobre una rejilla (u: x, v: fila, w: z). V: Vistas; R: Rostro."""
@@ -113,7 +129,7 @@ class Volumen:
         p.smooth(3, .5, pin=False); n0 = len(p.F); p = decimar2(p, min(1, caras / n0)); idx = lambda V: [(V[:, 0] / k - o[0]) / s.h, ((s.L.sole - V[:, 1] / k) - o[1]) / s.h, (V[:, 2] / k - o[2]) / s.h]; Fs = gaussian_filter(s.F, 1.6); G = np.stack([map_coordinates(g, idx(p.V), order=1, mode='nearest') for g in np.gradient(Fs)], 1) * [1, -1, 1]; ng = G / (np.linalg.norm(G, axis=1)[:, None] + 1e-9); nn = p.normals(); nn = nn * .5 + ng * .5; p.nm = nn / (np.linalg.norm(nn, axis=1)[:, None] + 1e-9)
         sk = map_coordinates(s.SK, idx(p.V), order=1, mode='nearest'); p.F = [f for f in p.F if sk[list(f)].max() > -.8]; p.W = np.zeros((len(p.V), len(BONES))); p.W[:, B[hueso]] = 1; ok = np.zeros(s.L.m.shape, bool)
         for v, o_ in (('f', s.L.x0), ('s', s.L.sx), ('b', s.L.b0)): a = int(round(o_)) - s.V.R; fo = erode(s.V.sil[v], 4); fo[:, :6] = fo[:, -6:] = False; m = fo & s.V.tex[v] & (s.V.m[v] if v not in getattr(s.V, 'sin', ()) else True); x0, x1 = max(0, -a), min(m.shape[1], s.L.m.shape[1] - a); ok[:s.V.H, a + x0:a + x1] |= m[:, x0:x1]
-        tin = ok & ~binary_dilation(s.L.a.max(2) < 46, iterations=1); r_ = spread(s.L.a, tin if tin.sum() > 60 else ok, 9999); p.clean = np.where(ok[..., None], s.L.a, r_); p.nitidez = 10; print(nombre, 'caras', n0, '->', len(p.F), 'puntas', len(s.tufos)); return p
+        tin = ok & ~binary_dilation(s.L.a.max(2) < 46, iterations=1); r_ = spread(s.L.a, tin if tin.sum() > 60 else ok, 9999); p.clean = np.where(ok[..., None], s.L.a, r_); p.nitidez = 10; p.vista = vistas_por_cara(p); print(nombre, 'caras', n0, '->', len(p.F), 'puntas', len(s.tufos)); return p
 def bajo_gorro(s, F, g, hol=3.):
     """Quita todo el pelo que quede por encima del ala del gorro, salvo lo que está bien metido dentro de él."""
     ins = g.F < 0; alg = ins.any(1); low = np.where(alg, g.Y[ins.shape[1] - 1 - ins[:, ::-1].argmax(1)], 0.); i = edt(~alg, return_indices=True)[1]; low = gaussian_filter(low[tuple(i)], 1.5); UU, WW = np.meshgrid(s.U, s.Z, indexing='ij'); L_ = map_coordinates(low, [(UU - g.U[0]) / g.h, (WW - g.Z[0]) / g.h], order=1, mode='nearest')

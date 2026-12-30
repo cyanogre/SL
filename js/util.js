@@ -1,4 +1,6 @@
 // Utilidades matemáticas y ruido determinista.
+// asientos del mundo: { x, y, z, ry, w, h, e, r } → centro, giro (+z es el frente), ancho, altura del cojín, cara del respaldo y cuánto invita a recostarse
+export const ASIENTOS = [];
 export const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };

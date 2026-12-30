@@ -12,6 +12,7 @@ def desplegar(ps, W_, H_, x0=0, y0=0, reserva=None):
         else: s[:, [1, 3]] *= getattr(p, 'lado', 1.) ** .4
         k = s.argmax(1); top = np.abs(fn[:, 1]) > .97; k[top] = 0 if 'f' in p.views else k[top]
         k[k == 3] = 1
+        if hasattr(p, 'vista'): k = p.vista.copy()  # mismo reparto que al pintar: dos caras sólo comparten texel si comparten dibujo
         for d_ in (0, 1, 2):  # las caras con la misma proyección comparten isla: el color sólo depende de (x, y)
             c = np.nonzero(k == d_)[0]
             if not len(c): continue

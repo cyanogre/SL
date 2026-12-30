@@ -25,6 +25,8 @@ const CAJA = { x: [], y: [], z: [] }; { const g = new THREE.BoxGeometry(1, 1, 1)
 export class Mesher {
   constructor(cell = 0) { this.cell = cell; this.stack = [new THREE.Matrix4()]; this.parts = new Map(); this.jitter = 0.05; this.mat = 'base'; this.cajas = []; }
   get top() { return this.stack[this.stack.length - 1]; }
+  // apunta un asiento en la postura actual; quien construye la malla lo pasa a coordenadas del mundo
+  asiento(w, h, e = null, r = 0, x = 0, z = 0, ry = 0) { const m = this.top.elements, a = Math.atan2(m[8], m[10]); (this.as ||= []).push({ x: m[12] + m[0] * x + m[8] * z, y: m[13], z: m[14] + m[2] * x + m[10] * z, ry: a + ry, w, h, e, r }); }
   at(x, y, z, ry, fn, rx = 0, rz = 0, sc = 1) {
     const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(sc, sc, sc));
     this.stack.push(this.top.clone().multiply(m)); fn(this); this.stack.pop(); return this;

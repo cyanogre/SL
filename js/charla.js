@@ -74,7 +74,7 @@ export const PRESENTA = {
     - Me alojo aquí. Leo Marsh.
     ^nVictor Lasalle. Este hotel es mío. O lo fue. Pregúntele a mi hija, lo tiene apuntado.`,
   dorian: `
-    ^aSeñor Marsh, ¿verdad? Dorian Wells. Duermo en Levante, en la otra punta de la casa. ^nAun así: ronca usted con mucha dignidad.
+    ^aSeñor Marsh, ¿verdad? Dorian Wells. La habitación 204. Las paredes son finas y usted ronca con mucha dignidad.
     - ¿Y usted qué hace en la isla?
     ^nDescansar. Es agotador.`,
   vivian: `
@@ -204,7 +204,7 @@ export const CHARLA = {
     R(`^aLo de siempre es lo de siempre porque funciona.`), R(`^nHoy tengo la voz como un cajón. ^aPero abre.`), R(`~ Me guiñó un ojo. Podía ser el humo. Ella no fuma.`),
   ],
   clara: [
-    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^nHe puesto a Vivian en el Suroeste. ^pEs el que tiene la gotera.
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^nHe puesto a Vivian en la 305. ^pEs la que tiene la gotera.
       - ¿A propósito?
       ^eNo. ^v…Un poco.
       ~ Pasó una página.
@@ -465,8 +465,8 @@ export const SOMBRA = {
   vera: ['Pasé por la comisaría y vi dos sombras en la persiana. Una era la de Vera. La otra llevaba sombrero.', 'Me quedé debajo de la farola sin saber qué hacer con los brazos. Al rato se apagó la luz. No fue rápido. Fue con cuidado.', 'Él salió por la mañana. Llevaba una cerilla en la boca. Estaba quemada.', 'No podía enfadarme. Llevaba días sin pasar por allí. Me enfadé igual. Vera me saludó con la cabeza, como siempre. «Marsh», dijo. No «Leo».'],
   odile: ['El órgano sonaba a cuatro manos.', 'Subí los ciento siete escalones para comprobarlo y a mitad de camino ya lo sabía. Hay cosas que se oyen: dos personas respirando al mismo compás.', 'La música paró antes de que se acabara la canción. Esperé a que siguiera. No siguió.', 'Bajé contando. Me salieron ciento seis. Odile me dijo otro día que no me preocupase. «Es que uno se ha ido contigo», dijo.'],
   rox: ['El Medianoche había cerrado temprano. Dentro sonaba el piano. Tocaba él. Cantaba ella, y no era la canción de los viernes.', 'Era la otra. La que no tenía final. Se lo estaban buscando.', 'Me fui cuando dejaron de tocar. Hay silencios que se entienden desde la acera de enfrente.', 'Al día siguiente había una corbata colgada en el perchero del bar. Nadie la reclamó. Rox la usa para atar las cortinas.'],
-  clara: ['En el libro de registro, Levante llevaba dos días sin pedir toallas.', 'En recepción no había nadie. Toqué el timbre. Oí una risa arriba, cortada a medias, como cuando uno se tapa la boca. Era la risa de Lena. Es decir, la de Clara.', 'Bajó al cabo de un rato con una manga mal abrochada. Un botón más abajo.', '—Se había roto una cosa —dijo. No me miró. Lo apuntó en la libreta. Yo vi que no escribía nada.'],
+  clara: ['En el libro de registro, la 204 llevaba dos días sin pedir toallas.', 'En recepción no había nadie. Toqué el timbre. Oí una risa arriba, cortada a medias, como cuando uno se tapa la boca. Era la risa de Lena. Es decir, la de Clara.', 'Bajó al cabo de un rato con una manga mal abrochada. Un botón más abajo.', '—Se había roto una cosa —dijo. No me miró. Lo apuntó en la libreta. Yo vi que no escribía nada.'],
   iris: ['En el tablero de la clínica había una partida empezada. Las blancas eran de ella. Las negras jugaban de una manera elegante y poco honrada. Conocía ese estilo.', 'Los guantes estaban encima de la mesa. Los dos. Doblados.', 'La puerta de dentro estaba cerrada y por debajo salía luz. Me fui sin hacer ruido. Es lo mínimo que se le puede pedir a uno.', '—Ha perdido usted por incomparecencia, señor Marsh —me dijo días después—. Es la forma más tonta.'],
-  vivian: ['La pared del Suroeste es muy fina. Esa noche no se oyó nada. Ni un cajón.', 'Desde la ventana vi el pantalán. Había dos personas en la barandilla, a un palmo una de otra. Él le encendió el cigarrillo. Él sí tenía fuego.', 'No fumaron ninguno de los dos. Lo dejaron consumirse. Volvieron juntos, por la acera en sombra. La luz de Levante no llegó a encenderse, que es peor.', '—Estaba usted ocupado —me dijo por la mañana, arreglándose un guante. Lo llevaba del revés. Era un martes.'],
+  vivian: ['La pared de la 305 es muy fina. Esa noche no se oyó nada. Ni un cajón.', 'Desde la ventana vi el pantalán. Había dos personas en la barandilla, a un palmo una de otra. Él le encendió el cigarrillo. Él sí tenía fuego.', 'No fumaron ninguno de los dos. Lo dejaron consumirse. Volvieron juntos, por la acera en sombra. La luz de la 204 no llegó a encenderse, que es peor.', '—Estaba usted ocupado —me dijo por la mañana, arreglándose un guante. Lo llevaba del revés. Era un martes.'],
   sunny: ['La lancha no estaba. Las cosas de Sunny, sí. Esperé en el banco de trabajo clasificando tornillos.', 'Volvieron al anochecer. Él traía la chaqueta en el brazo y grasa en el cuello de la camisa: cuatro dedos, muy claros. Ella cantaba. Dejó de cantar al verme.', '—¡Hola! —dijo. Era un hola de los que tienen algo detrás.', 'No dije nada. Escribo manuales: «No deje el aparato desatendido durante periodos prolongados». Lo escribí yo.'],
 };

@@ -18,7 +18,7 @@ const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.
 export const PADDIES = TERRACES;
 
 export const PLACES = {
-  puerto: { x: 20, z: 122, name: 'Puerto Merrow', k: 'Fin del trayecto' }, hotel: { x: 30, z: 107, name: 'La Rosa de los Vientos', k: 'Casa de huéspedes' },
+  puerto: { x: 20, z: 122, name: 'Puerto Merrow', k: 'Fin del trayecto' }, hotel: { x: 30, z: 107, name: 'Hotel Lasalle', k: 'Habitaciones con vistas' },
   cabana: { x: -30, z: 103, name: 'La cabaña de Ada', k: 'Doce años cerrada' }, capilla: { x: 12, z: 50, name: 'Santa Cecilia', k: 'Patrona de los músicos' },
   playa: { x: -110, z: 74, name: 'Playa de la Feria', k: 'Cerrada por temporada' }, abedules: { x: -62, z: 21, name: 'Los abedules', k: 'Camino de abajo' },
   estanque: { x: 68, z: 5, name: 'Estanque Negro', k: 'Prohibido bañarse' }, faro: { x: 138, z: 18, name: 'Faro de Punta Merrow', k: 'Doce millas' },

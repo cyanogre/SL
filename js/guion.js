@@ -80,7 +80,7 @@ export class Trama {
     if (g.sala === 'hotel' && !this.S.flags.vivian && (g.cap() === 4 || g.cap() === 5) && this.S.hour >= 9 && this.S.hour < 24) return void this.escena(() => g.cine.viuda());
     if (!g.sala || g.sala === 'bar' || g.sala === 'hotel') this.sombra();
   }
-  tres() { const g = this.g; if (g.ocupado || g.sala === 'hnor') return; if (this.orden_().some((q) => this.paso(q)?.en?.tres && !this.espera(q))) { const q = this.orden_().find((q) => this.paso(q)?.en?.tres && !this.espera(q)); return this.corre(q); } if (this.S.inv.transistor && g.mode !== 'fish') { if (g.mode === 'sit') g.standUp(); g.hora.entrar(); } }
+  tres() { const g = this.g; if (g.ocupado || g.sala === 'h307') return; if (this.orden_().some((q) => this.paso(q)?.en?.tres && !this.espera(q))) { const q = this.orden_().find((q) => this.paso(q)?.en?.tres && !this.espera(q)); return this.corre(q); } if (this.S.inv.transistor && g.mode !== 'fish') { if (g.mode === 'sit') g.standUp(); g.hora.entrar(); } }
   sync() {}
   // ---------- hablar con alguien ----------
   libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && (h.i === 0 || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
