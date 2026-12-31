@@ -60,7 +60,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
-| Voces | `sonidos/voces.mp3`: saludos, risas, suspiros y toses, una voz de ElevenLabs por persona; qué trozo es cada uno y cuándo se oye, en `js/voces.js`. Iris, Benny y el sereno aún no tienen. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
+| Voces | `sonidos/voces.mp3`: saludos, risas, suspiros y toses, una voz de ElevenLabs por persona; qué trozo es cada uno y cuándo se oye, en `js/voces.js`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
 | Decorado de salas y fachadas | `js/decorado/`, hecho por ChatGPT; `js/decorado.js` lo reparte. La cuarta pared y el techo sólo se dibujan cuando la cámara está dentro |
 | Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/`; carteles, escaparates y estanterías, con `hoja_decorado.py` |
 | Comer y beber | `js/mesa.js` |

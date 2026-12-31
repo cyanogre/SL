@@ -66,8 +66,8 @@ export function silaba(f, c = 'a', k = 1, t = C?.currentTime + 0.005) {
 }
 export function parrafada(f, texto) { let i = 0; if (C) for (const [c] of texto.matchAll(/[aeiouáéíóú]/gi)) { if (i > 8) break; silaba(f, c, 1 + 0.08 * Math.sin(i * 1.7), C.currentTime + 0.01 + i++ * 0.088); } } // para los bocadillos, sin máquina de escribir
 let VBUF = null; const ultV = {};
-export function frase(id, q, g = 1, quien = 1) { // una palabra, una risa o una tos grabadas. Devuelve lo que dura; mientras tanto el sonidito se calla
-  const L = VBUF && VOCES[id]?.[q]; if (!L || !C || C.state !== 'running') return 0; const k = id + q, i = L.length > 1 ? ((ultV[k] ?? -1) + 1) % L.length : 0, s = C.createBufferSource(), a = C.createGain(); ultV[k] = i; s.buffer = VBUF; s.playbackRate.value = 0.98 + Math.random() * 0.04; a.gain.value = g * 0.68; s.connect(a).connect(busV); s.start(0, ...L[i]); if (quien) callaH = C.currentTime + L[i][1] * 0.85; return L[i][1];
+export function frase(id, q, g = 1, quien = 1, cual) { // una palabra, una risa o una tos grabadas. Devuelve lo que dura; mientras tanto el sonidito se calla
+  const L = VBUF && VOCES[id]?.[q]; if (!L || !C || C.state !== 'running') return 0; const k = id + q, i = cual ?? (L.length > 1 ? ((ultV[k] ?? -1) + 1) % L.length : 0), s = C.createBufferSource(), a = C.createGain(); ultV[k] = i; s.buffer = VBUF; s.playbackRate.value = 0.98 + Math.random() * 0.04; a.gain.value = g * 0.68; s.connect(a).connect(busV); s.start(0, ...L[i]); if (quien) callaH = C.currentTime + L[i][1] * 0.85; return L[i][1];
 }
 export function sfx(n, a) { if (!C || C.state !== 'running') return; try { const k = n === 'step' ? 'step_' + a : n; if (BUF && CINTA[k]) grabado(k); else SFX[n]?.(C.currentTime + 0.005, a); } catch {} }
 
