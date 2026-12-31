@@ -56,6 +56,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Cuerpos, caras y animación | `js/actors.js`, `js/retratos.js` |
 | Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js` |
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
+| Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/` |
 | Comer y beber | `js/mesa.js` |
