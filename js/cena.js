@@ -115,9 +115,9 @@ export async function rox(c, g) {
     K = null; if (g.ui.negro) await g.ui.fade(false, '', 0.4); const w = (e) => Object.assign(c.A.rox, e); w({ pose: { arms: [null, 0, 0, 0, -0.12, 0.13, -0.4, 0, 0, 0.12], look: [-0.3, 0.1] } });
     c.corta((u) => [...q(-1.05 - u * 0.02, 1.5, 0.75), ...q(-2.75, 1.25, -0.15)]); await c.pausa(1.4); await c.voz(['Tardaron en aplaudir. El del gorro me dio con el codo. «Ahora.»']); fin = 1; audio.sfx('aplauso'); c.corta((u) => [...q(5.4 - u * 0.1, 2.0, -2.75), ...q(0.4, 1.0, 1.2)]); await c.pausa(3.4); c.corta((u) => [...q(4.5, 1.6, 0.4), ...q(3.5, 1.5, -1.75)]); await c.pausa(1.2); fin = 0;
     await c.habla('rox', `
-      ~ «¡La otra, Rox!», gritaron desde los reservados.
+      ~ [Uno del fondo] ¡La otra, Rox!
       ^aLa otra no está terminada.
-      ~ «¡Da igual!»
+      ~ [El mismo de antes] ¡Da igual!
       ^nA mí no.`);
     for (const [m, d, s] of [[57, 0.6, 0.45], [60, 0.5, 0.4], [64, 1.1, 0.85], [62, 0.8, 0.8]]) { if (g.auto) break; audio.voz('vibra', m, d, 0.2); w({ pose: { boca: 5, arms: [null, 0, 0, 0, -0.12, 0.13, -0.4, 0, 0, 0.12], look: [0, -0.05] } }); await c.pausa(s); }
     w({ pose: { arms: [null, 0, 0, 0, -0.12, 0.13, -0.4, 0, 0, 0.12], look: [0.2, 0.12] } }); await c.voz(['Cantó cuatro notas para que se callaran y se paró en seco. «Hasta ahí llega», dijo, y dejó el micrófono en su sitio.']);

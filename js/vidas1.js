@@ -589,7 +589,7 @@ export const VIDAS1 = {
           - Sí.
           ^vPues deja la escoba un momento.
           ~ Cantó sin acompañamiento. Me sabía tan bien el sitio donde se paraba que cogí aire para seguir yo.
-          ~ «¿A qué hora vuelves, Leo?»
+          ^l¿A qué hora vuelves, Leo?
           ~ Había cantado mi nombre en las dos notas que yo le había sacado al piano.
           ^vPara el disco puedo cambiarlo. ^pSi no quieres que se sepa.
           ? Besarla | si
