@@ -30,7 +30,9 @@ const HECHURA = {
 };
 export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'lena', 'bell', 'gus', 'nell', 'benny', 'lasalle', 'dorian', 'vivian'];
 // quien no tiene modelo propio comparte cuerpo con otro (y textura propia si está en PROPIA)
-export const COMO = { sereno: 'lasalle' }, PROPIA = [];
+export const COMO = { sereno: 'lasalle', mateo: 'dorian', noemi: 'iris', aldo: 'lasalle', celia: 'clara', pilar: 'nell', hugo: 'gus' }, PROPIA = ['mateo', 'noemi', 'aldo', 'celia', 'pilar', 'hugo'];
+// el público del Medianoche y el vestido de actuar de Rox: se cargan aparte, cuando hacen falta
+export const PUBLICO = ['pilar', 'noemi', 'tom', 'celia', 'mateo', 'aldo', 'hugo'], GALA = 'roxgala'; const DE = { tom: 'leo', roxgala: 'rox' };
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -44,7 +46,10 @@ function unpack(d) {
   const local = (g) => { g.translate(-J[5].x, -J[5].y, -J[5].z); return g; }; body.boundingSphere = new THREE.Sphere(V3(0, 0.9, 0), 1.5);
   let top = 0; for (let i = 1, a = body.attributes.position.array; i < a.length; i += 3) top = Math.max(top, a[i]); return { body, main, top, all: ni, eyes: local(eyes), mouth: local(mouth), eU: cells(eyes, 0), mU: cells(mouth, 2), J, M };
 }
-export async function loadPeople(on) { let k = 0; const at = (f) => new URL('../gente/' + f, import.meta.url).href; await Promise.all(GENTE.map(async (id) => { const [m, t, f] = await Promise.all([import(at(id + '.js')), picture(at(id + '.png'), true), picture(at(id + '-cara.png'))]); on?.(++k / GENTE.length); DATA[id] = Object.assign(unpack(m.default), { t, f }); })); await Promise.all(Object.entries(COMO).map(async ([id, de]) => { DATA[id] = PROPIA.includes(id) ? { ...DATA[de], t: await picture(at(id + '.png'), true) } : DATA[de]; })); }
+const at_ = (f) => new URL('../gente/' + f, import.meta.url).href;
+async function carga(id) { if (DATA[id]) return; const de = PROPIA.includes(id) && COMO[id], [m, t, f] = await Promise.all([de ? null : import(at_(id + '.js')), picture(at_(id + '.png'), true), picture(at_(id + '-cara.png'))]); if (de) { const { body, main, top, all, eyes, mouth, eU, mU, J, M, tr } = DATA[de]; DATA[id] = { body, main, top, all, eyes, mouth, eU, mU, J, M, tr, t, f }; } else DATA[id] = Object.assign(unpack(m.default), { t, f }); }
+export async function loadPeople(on) { let k = 0; await Promise.all(GENTE.map(async (id) => { await carga(id); on?.(++k / GENTE.length); })); for (const id in COMO) if (!PROPIA.includes(id)) DATA[id] = DATA[COMO[id]]; }
+let PUB = null; export const cargaPublico = () => (PUB ||= Promise.all([...PUBLICO, GALA].map(carga)).then(() => true, () => { PUB = null; return false; })), hayPublico = () => [...PUBLICO, GALA].every((k) => DATA[k]);
 const e_ = new THREE.Euler(), q_ = Q4(), q2_ = Q4(), v1_ = V3(0, 0, 0), EX = V3(1, 0, 0);
 // cabeceo del pie según el tramo: hasta 1 es apoyo (talón, planta, despegue) y de 1 a 2, vuelo
 const CABEZ_A = [[0, -0.34], [0.12, 0], [0.55, 0], [0.8, 0.3], [1, 0.86], [1.18, 0.95], [1.5, 0.35], [1.75, -0.16], [2, -0.34]], CABEZ_C = [[0, -0.12], [0.2, 0], [0.5, 0.05], [0.75, 0.4], [1, 0.95], [1.3, 1.5], [1.6, 0.75], [1.85, 0], [2, -0.12]];
@@ -53,7 +58,7 @@ function tabla(f, T, ap) { const x = f < ap ? f / ap : 1 + (f - ap) / (1 - ap); 
 const Ar_ = (a) => a.arms || a.mano || a.bath;
 export class Person {
   constructor(o) {
-    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, cad: 1, hom: 1, ...(HECHURA[o.id] || HECHURA[COMO[o.id]]) }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.faseM = Math.random() * 51; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
+    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, cad: 1, hom: 1, ...(HECHURA[o.id] || HECHURA[COMO[o.id] || DE[o.id]]) }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.faseM = Math.random() * 51; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
     D.as ||= { value: [new THREE.Vector4(), new THREE.Vector4()] }; if (!D.hull) { const hull = (D.hull = new THREE.MeshBasicMaterial({ color: '#2a1a22', side: THREE.BackSide })); hull.onBeforeCompile = (s) => { apoya(s, D); s.uniforms.uPx = px.uPx; s.vertexShader = 'uniform vec2 uPx;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 on=projectionMatrix*vec4(transformedNormal,0.); gl_Position.xy+=normalize(on.xy+1e-5)*uPx*.8*gl_Position.w; gl_Position.z+=.0016*gl_Position.w;'); }; }
     const gradientMap = mats.base.gradientMap; if (!D.skin) { D.skin = new THREE.MeshToonMaterial({ map: D.t, gradientMap, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }); D.skin.onBeforeCompile = (s) => apoya(s, D); } if (!D.decal) { D.decal = new THREE.MeshToonMaterial({ map: D.f, gradientMap, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); D.decal.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 dc = texture2D(map, vMapUv, -.9); diffuseColor *= vec4(dc.rgb * dc.rgb * (1.7 - .7 * dc.rgb), smoothstep(.12, .7, dc.a));'); }; } // rasgos más nítidos y con más tinta de lejos
     // esqueleto: los huesos nacen en la postura de la lámina y cada uno guarda el giro que lo lleva al reposo
@@ -171,7 +176,7 @@ export class Person {
     for (const l of ['R', 'L']) cierra(this, l, cierre[l], -0.18, clamp(vidaM[l] + pcier[l]) * (1 - clamp((cierre[l] - 0.75) / 0.3)));
     // --- cara
     this.blink -= dt; this.moodT -= dt; if (this.blink < -0.15) this.blink = Math.random() < 0.18 ? 0.12 : 1.4 + Math.random() * 3.4; const gl = a.look?.[0] || 0, happy = this.moodT > 0;
-    this.face(a.ojos ?? (happy ? 3 : this.blink < 0 ? (this.blink < -0.035 && this.blink > -0.115 ? 2 : 1) : a.pull > 0.6 || (air > 0.7 && sube < -0.3) ? 6 : Math.abs(gl + mir) > 0.5 && Math.abs(gl + mir) > Math.abs(hy) + 0.12 ? (gl + mir > 0 ? 5 : 4) : 0), a.boca ?? (a.abre ? 6 : a.talk ? [1, 2, 4, 5, 1, 6, 0, 2][Math.floor(t * 9) % 8] : happy ? 5 : a.pull > 0.6 || est > 0.6 ? 3 : air > 0.7 ? 6 : 0));
+    this.face(a.ojos ?? (happy ? 3 : this.blink < 0 ? (this.blink < -0.035 && this.blink > -0.115 ? 2 : 1) : a.pull > 0.6 || (air > 0.7 && sube < -0.3) ? 6 : Math.abs(gl + mir) > 0.5 && Math.abs(gl + mir) > Math.abs(hy) + 0.12 ? (gl + mir > 0 ? 5 : 4) : 0), a.boca ?? (a.abre ? 6 : a.talk ? [1, 5, 4, 1, 3, 2, 0, 5][Math.floor(t * 9) % 8] : happy ? 5 : a.pull > 0.6 || est > 0.6 ? 3 : air > 0.7 ? 6 : 0));
     if (this.pack) { const n = this.o.ligero || a.swim || a.bath || a.sit ? D.main : Infinity; for (const m of [this.mesh, this.lines[0]]) m.geometry.setDrawRange(0, n); }
   }
   // lleva la palma a un punto del mundo: el codo cae hacia abajo y hacia fuera, y el brazo se dobla lo justo

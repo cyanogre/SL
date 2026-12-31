@@ -69,7 +69,7 @@ export const T1 = [
     id: 'c2', main: 1, cap: 2, k: 'Capítulo dos', n: 'Gente que se acuerda', sig: 'c3', pasos: [
       {
         t: 'Preguntar por Ada a quien la conoció', n: 4, ini: (g) => { g.S.flags.dorian = 1; }, d: 'De uno en uno. Cada cual tiene sus horas y sus sitios',
-        en: { npcs: ['nell', 'benny', 'rox', 'iris'] }, lista: (g, s) => [['nell', 'Nell, en la cocina del hotel'], ['benny', 'Benny, el de la tienda'], ['rox', 'Rox, la dueña del Medianoche'], ['iris', 'La doctora Volkov']].map(([k, t]) => [t, !!s.d[k]]),
+        en: { npcs: ['nell', 'benny', 'rox', 'iris'] }, lista: (g, s) => [['nell', 'Nell, en la cocina del hotel'], ['benny', 'Benny, el de la tienda'], ['rox', g.S.rel.rox?.met ? 'Rox, la dueña del Medianoche' : 'La que canta en el Medianoche, a las ocho'], ['iris', 'La doctora Volkov']].map(([k, t]) => [t, !!s.d[k]]),
         con: {
           nell: `
             - Nell, ¿mi madre se peleaba mucho con Lena?
@@ -99,11 +99,11 @@ export const T1 = [
             ~ Metió la cinta en su caja. Antes de salir me hizo agacharme para mirar por el escaparate.
             ^pEl de la 204, el que toca el piano. Si te pregunta, tú no has oído nada. ^nMe compra el periódico todos los días y lo tira ahí mismo, en esa papelera.`,
           rox: `
-            - ¿Puedo preguntártelo hoy?
+            - ¿Puedo preguntarte por el vestido?
             ^pDepende, cielo. ^n¿Vas a querer que te cuente lo del baile o lo de después?
             - No sabía que había un baile.
             ^aPues allí debuté yo. Diecinueve años. Con el vestido que me arregló tu madre. ^pMe puso un imperdible aquí atrás y me dijo que a la vuelta me lo quitaba ella.
-            ~ Se tocó un sitio entre los omóplatos al que apenas llegaba con la punta del dedo.
+            ~ Se tocó un sitio en mitad de la espalda al que apenas llegaba con la punta del dedo.
             ^tAl final tuve que dormir con él puesto.
             - ¿Hasta qué hora estuviste en el hotel?
             ^nHasta que volvió la luz. Con aquella niebla no se podía salir. ^pVictor nos hizo pasar al bar y nos invitó a todos a una copa.

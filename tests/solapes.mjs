@@ -22,7 +22,7 @@ if (!w) {
 
 // ---------- frases y opciones de todo el juego, sacadas del texto fuente ----------
 const JS = AQUI.replace(/tests\/solapes\.mjs$/, 'js/'), frases = { leo: new Set(), otro: new Set(), nar: new Set() }, grupos = [];
-for (const f of fs.readdirSync(JS)) {
+for (const f of fs.readdirSync(JS).filter((f) => f.endsWith('.js'))) {
   let G = []; const cierra = () => { if (G.length > 1) grupos.push(G); G = []; };
   for (const s of fs.readFileSync(JS + f, 'utf8').split(/\n|\\n|`/)) {
     const l = s.trim(), m = l.match(/^\?\s+([^|]{3,140})\|\s*\w+/); if (m) { G.push(m[1].trim()); continue; } cierra();

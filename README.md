@@ -58,7 +58,10 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
 | Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
-| Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/` |
+| La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
+| Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
+| Decorado de salas y fachadas | `js/decorado/`, hecho por ChatGPT; `js/decorado.js` lo reparte. La cuarta pared y el techo sólo se dibujan cuando la cámara está dentro |
+| Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/`; carteles, escaparates y estanterías, con `hoja_decorado.py` |
 | Comer y beber | `js/mesa.js` |
 | Interfaz y palabras en color | `js/ui.js`, `js/claves.js`, `css/style.css` |
 
@@ -66,7 +69,7 @@ En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` camb
 
 ### Rehacer los personajes
 
-`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
+`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `publico.py` viste al público del bar sobre los cuerpos que ya hay y `labios.py <id>` saca todas las bocas del modelo de la boca cerrada de su propia cara, para que no se mezclen estilos. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
 
 ## Pruebas
 
@@ -80,9 +83,10 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/rutinas.mjs` | Que nadie ocupe el sitio de otro, una semana entera |
 | `node tests/solapes.mjs` | Que nada se pise en las conversaciones, en cinco pantallas |
 | `node tests/caras.mjs` | Que no haya dos superficies peleándose por el mismo sitio |
+| `node tests/cimientos.mjs` | Que ningún edificio flote ni asome por debajo |
 | `node tests/objetos.mjs` | Abre cada objeto de cerca y pulsa todos sus sitios, con ratón y con el dedo |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js`, menos los cuatro de `js/piezas_gpt.js`, que modeló ChatGPT. Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js`, menos los cuatro de `js/piezas_gpt.js` y el decorado de `js/decorado/`, que modeló ChatGPT. Los efectos de `sonidos/` se generaron con ElevenLabs. Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.

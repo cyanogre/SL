@@ -15,9 +15,9 @@ def limpia(L, colores, tol=46, cache={}):
                 if isinstance(c, tuple): v, x0, y0, x1, y1 = c; o = {'f': L.x0, 's': L.sx, 'b': L.b0}[v]; fu[y0:y1, int(o + x0):int(o + x1)] = True; continue
                 h, _, t = c.partition(':'); fu |= np.abs(L.a - hexa(h)).max(2) <= (float(t) if t else tol)
             fu = erode(~erode(~fu, 1), 2); ok &= ~dil(fu, iterations=3) & ~(dil(fu, iterations=8) & (L.a.max(2) < 95))
-        liso = ok & ~dil(L.a.max(2) < 54, iterations=2); r = spread(L.a, liso, 400).astype(float); v = r.copy()
+        liso = ok & ~dil(L.a.max(2) < 54, iterations=2); T = getattr(L, 'otra', L.a); r = spread(T, liso, 400).astype(float); v = r.copy()
         for c in range(3): v[..., c] = gf2(r[..., c], 2.5)
-        cache[k] = np.where(ok[..., None], L.a, v)
+        cache[k] = np.where(ok[..., None], T, v)
     return cache[k]
 def terminar(s, pelo=None):
     hornear.RES = RES; L = s.L; uvs = hornear.desplegar(s.ps, RES, RES, reserva=RESV); A = np.zeros((RES, RES, 3)); ok = np.zeros((RES, RES), bool); O = dict(P=[], N=[], U=[], W=[], I=[]); nm = {}; fi = 0; lin = []

@@ -92,7 +92,7 @@ export class Mesher {
   }
   // cuadro o foto de la lámina, centrado en x y apoyado en y; mira hacia +z
   lamina(k, w, h, x = 0, y = 0, z = 0, c = '#ffffff') {
-    const [a, b, p, q] = LAMINA[k], e = 2; return this.add(geo('lam' + k, () => { const g = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (a + e + u.getX(i) * (p - 2 * e)) / 1024, 1 - (b + e + (1 - u.getY(i)) * (q - 2 * e)) / 1024); return g; }), c, x, y, z, { mat: 'lamina', j: 0, s: [w, h, 1] });
+    const [a, b, p, q, hoja] = LAMINA[k], e = 2, T = hoja ? 2048 : 1024; return this.add(geo('lam' + k, () => { const g = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (a + e + u.getX(i) * (p - 2 * e)) / T, 1 - (b + e + (1 - u.getY(i)) * (q - 2 * e)) / T); return g; }), c, x, y, z, { mat: hoja ? 'lamina2' : 'lamina', j: 0, s: [w, h, 1] });
   }
   // caja con las cuatro caras texturadas y un alma ciega que da sombra
   bloque(tx, w, h, d, c, x = 0, y = 0, z = 0, o = {}) {
@@ -108,7 +108,7 @@ export class Mesher {
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);
-      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'lamina' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'lamina' && k !== 'lamina2' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
     }
     return g;
   }
@@ -116,10 +116,13 @@ export class Mesher {
 
 // Atlas de carteles pintados
 const AT = 2048; let actx, ax = 4, ay = 4, ah = 0;
-export let signTex, lamTex;
+export let signTex, lamTex, lam2Tex;
 // lo pintado para las paredes (cuadros/lamina.webp): x, y, ancho, alto en una hoja de 1024
-export const LAMINA = { retrato: [768, 256, 192, 252], mar1: [0, 512, 256, 186], mar2: [256, 512, 256, 183], mar3: [512, 512, 256, 183], fotosbar: [768, 512, 252, 222], retratoclara: [0, 712, 236, 256], lena: [256, 712, 204, 256], funda: [512, 712, 256, 256] };
+export const LAMINA = { retrato: [768, 256, 192, 252], mar1: [0, 512, 256, 186], mar2: [256, 512, 256, 183], mar3: [512, 512, 256, 183], fotosbar: [768, 512, 252, 222], retratoclara: [0, 712, 236, 256], lena: [256, 712, 204, 256], funda: [512, 712, 256, 256],
+  // cuadros/decorado.webp, hoja de 2048: carteles, papeles, estanterías y escaparates
+  ferry: [0, 0, 256, 340, 2], jazz: [256, 0, 256, 340, 2], feria: [512, 0, 256, 340, 2], cine: [768, 0, 256, 340, 2], faroc: [1024, 0, 256, 340, 2], boxeo: [1280, 0, 256, 340, 2], radioc: [1536, 0, 256, 340, 2], cafe: [1792, 0, 256, 340, 2], calendario: [0, 340, 256, 340, 2], optotipo: [256, 340, 256, 340, 2], menu: [512, 340, 256, 340, 2], corcho: [768, 340, 256, 340, 2], anatomia: [1024, 340, 256, 340, 2], partitura: [1280, 340, 256, 340, 2], mareas: [1536, 340, 256, 340, 2], santa: [1792, 340, 256, 340, 2], tormenta: [0, 680, 340, 340, 2], puertoc: [340, 680, 340, 340, 2], boda: [680, 680, 340, 340, 2], tripulacion: [1020, 680, 340, 340, 2], carta: [1360, 680, 340, 340, 2], bodegon: [1700, 680, 340, 340, 2], vidriera: [0, 1020, 340, 340, 2], libros: [340, 1020, 340, 340, 2], discos: [680, 1020, 340, 340, 2], persa: [1020, 1020, 340, 340, 2], colcha: [1360, 1020, 340, 340, 2], tienda: [1700, 1020, 340, 340, 2], nacar: [0, 1360, 340, 340, 2], escaparate: [340, 1360, 340, 340, 2], sombreros: [680, 1360, 340, 340, 2], redes: [1020, 1360, 340, 340, 2], azulejo: [1360, 1360, 340, 340, 2], rasgados: [1700, 1360, 340, 340, 2] };
 export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; for (const k in texturas) delete texturas[k]; pintaTexturas();
+  lam2Tex = new THREE.TextureLoader().load(new URL('../cuadros/decorado.webp', import.meta.url).href); lam2Tex.colorSpace = THREE.SRGBColorSpace; lam2Tex.anisotropy = 4;
   lamTex = new THREE.TextureLoader().load(new URL('../cuadros/lamina.webp', import.meta.url).href); lamTex.colorSpace = THREE.SRGBColorSpace; lamTex.anisotropy = 4; for (const [k, m, a, b, l] of [['papel', 2, 0, 0, 512], ['tapiz', 0.9, 512, 0, 256], ['madera', 2.2, 768, 0, 256], ['corredor', 1.1, 512, 256, 256]]) texturas[k] = { m, lam: 1, u0: (a + 16) / 1024, u1: (a + l - 16) / 1024, v1: 1 - (b + 16) / 1024, v0: 1 - (b + l - 16) / 1024 }; }
 export const texturas = {}; // fragmentos del atlas que se repiten: claros y neutros, para teñirlos con el color del vértice
 function pintaTexturas() {

@@ -15,6 +15,8 @@ const PADS = {
   escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 7, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
 };
 const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
+// casas en cuesta: el terreno se allana bajo la planta y delante de la puerta, a la altura de la calle [x, z, giro, ancho, fondo]
+const SOLARES = [[86, 96.6, -0.35, 9, 7], [-52, 96, 0, 7, 6], [-55.5, 84, 0.4, 6, 5.4], [-36, 84, -0.2, 6, 5.4], [-47.6, 62.5, 1.3, 6, 5.4], [-32, 57.6, 0.55, 6.4, 5.6], [136, 7, 0, 6.5, 5], [60, -83.5, 0, 11, 6]];
 export const PADDIES = TERRACES;
 
 export const PLACES = {
@@ -134,6 +136,14 @@ export function buildTerrainData() {
     return { ...t, pts };
   });
   region(POND.x - 24, POND.x + 24, POND.z - 24, POND.z + 24, (x, z, c) => { const d = Math.hypot(x - POND.x, (z - POND.z) * 1.12) + 2.4 * (noise(x * 0.2, z * 0.2) - 0.5); return Math.min(c, lerp(16.2, 20, smooth(5, 18, d))) * (d < 18 ? 1 : 0) + (d < 18 ? 0 : c); });
+  for (const [x, z, ry, w, d] of SOLARES) {
+    const c = Math.cos(ry), n = Math.sin(ry), h = heightAt(x + n * (d / 2 + 2.4), z + c * (d / 2 + 2.4)), R = Math.hypot(w, d) / 2 + 7;
+    region(x - R, x + R, z - R, z + R, (px, pz, a) => {
+      const dx = px - x, dz = pz - z, u = dx * c - dz * n, v = dx * n + dz * c, q = Math.hypot(Math.max(0, Math.abs(u) - w / 2 - 1.6), Math.max(0, -d / 2 - 1.6 - v, v - d / 2 - 2.6)); let k = 1 - smooth(0, 3.4, q);
+      for (const t of TRAILS) for (let i = 0; i < t.pts.length - 1 && k > 0; i++) k *= smooth(t.w, t.w + 1.8, distSeg(px, pz, ...t.pts[i], ...t.pts[i + 1]));
+      return lerp(a, h, k);
+    });
+  }
   buildSplat(); buildGraph();
 }
 

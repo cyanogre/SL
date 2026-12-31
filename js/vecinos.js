@@ -1,16 +1,21 @@
 // Los vecinos: van de un sitio a otro según su rutina, entran y salen de las casas, y se fijan en quien pasa.
 import * as THREE from '../vendor/three.module.min.js';
-import { Person, Cat, makeRod } from './actors.js';
+import { Person, Cat, makeRod, PUBLICO, GALA, cargaPublico, hayPublico } from './actors.js';
 import { NPCS, GATOS } from './data.js';
 import { RUTINA, CASA, DONDE, SALA_EN } from './rutinas.js';
 import { route, heightAt, PLACES } from './terrain.js';
 import { Mesher } from './mesher.js';
 import { angDiff, clamp, damp, dampAng } from './util.js';
 
+const PI = Math.PI;
+
 const PARAGUAS = { vera: '#2c3440', odile: '#17161a', rox: '#7c2f34', clara: '#3f5a3a', iris: '#5a2436', sunny: '#c9a12e', bell: '#2f4a6b', nell: '#6b4a5f', benny: '#2f7a72', lasalle: '#3a2c22', dorian: '#23262c', vivian: '#8a1c2e', gus: null };
 export function paraguas(mats, color) { // mango en el origen: la mano lo coge por abajo
   const m = new Mesher(); m.jitter = 0; m.tube(0.013, 0.013, 1.02, '#5a4432', 0, -0.14, 0, { n: 6 }); m.tube(0.022, 0.018, 0.13, '#2b2622', 0, -0.2, 0, { n: 6 }); m.tube(0.66, 0.4, 0.13, color, 0, 0.68, 0, { n: 8 }); m.tube(0.4, 0.03, 0.1, color, 0, 0.81, 0, { n: 8 }); m.tube(0.01, 0.006, 0.09, '#c9c7bb', 0, 0.91, 0, { n: 5 }); return m.build(mats);
 }
+// el público de las noches que canta Rox: sala, [x, z, giro, sentado]. Ningún vecino usa estos sitios
+const BUTACA = { pilar: [0.62, 1.76, PI / 2, 1], noemi: [0.62, 2.46, PI / 2, 1], tom: [4.02, 2.46, PI / 2, 1], celia: [4.02, 1.76, PI / 2, 1], mateo: [-2.9, 2.75, 2.1, 0], aldo: [-4.3, 2.3, 1.95, 0], hugo: [-2.95, 0.55, 1.75, 0] };
+const DICHO = { pilar: ['«Le puse una vela a esa chica el día que debutó. Y mira.»', '«¿Tú eres el de Ada? Tienes sus orejas.»'], noemi: ['«Vengo en el ferry sólo por esto. Luego no hay barco y me quedo a dormir en el banco.»', '«Chist.»'], tom: ['«Se lo voy a pedir esta noche. Llevo diciéndolo desde agosto.»', '«¿Se me nota?»'], celia: ['«Tiene algo que decirme. Lleva así desde agosto.»', '«No le digas que lo sé.»'], mateo: ['«A la ronda invito yo. A la primera, ¿eh?»', '«En la mar no hay piano. Aquí me resarzo.»'], aldo: ['«La acompañé una temporada. Me echó por lento. Tenía razón.»', '«Escuche la mano izquierda, joven. Ahí está todo.»'], hugo: ['«Te lo dije. Hay un trozo que parece el final.»', '«Yo ya no me siento. De pie se oye mejor.»'] };
 export class Vecinos {
   constructor(g) {
     this.g = g; this.list = {}; const W = g.G.world;
@@ -18,9 +23,25 @@ export class Vecinos {
       const p = new Person({ id }), n = (this.list[id] = { id, p, pos: new THREE.Vector3(), esp: undefined, sitio: null, legs: [], k: -9, home: true, vel: 1.4, pose: null, idle: 0 }); g.G.scene.add(p.root); p.root.visible = false;
       if (PARAGUAS[id]) { n.par = paraguas(g.G.mats, PARAGUAS[id]); n.par.visible = false; n.par.traverse((m) => (m.userData.sinCaras = 1)); p.hand.add(n.par); n.par.position.set(0, -0.02, 0.02); } const c = CASA[id]; n.casa = typeof c === 'string' ? c : null; n.puerta = typeof c === 'string' ? [W.puertas[c].x, W.puertas[c].z] : c;
     }
-    const v = this.list.gus; v.cana = makeRod(); v.cana.visible = false; v.p.hand.add(v.cana);
+    this.pub = {}; const v = this.list.gus; v.cana = makeRod(); v.cana.visible = false; v.p.hand.add(v.cana);
     this.cats = GATOS.map(([name, a, b, c, h]) => { const cat = new Cat(a, b, c); g.G.scene.add(cat.root); return { name, cat, h, x: h[0], z: h[1], tx: h[0], tz: h[1], w: 2, happy: 0, run: 1.2, y: heightAt(h[0], h[1]) + 1 }; });
   }
+  // ---------- el público y el vestido ----------
+  async traePublico() { if (!(await cargaPublico())) return; for (const id of PUBLICO) if (!this.pub[id]) { const p = new Person({ id }); this.g.G.scene.add(p.root); p.root.visible = false; this.pub[id] = { id, p, pos: new THREE.Vector3(), esp: 'bar', legs: [], sent: 0 }; } }
+  butacas() { return Object.fromEntries(Object.keys(this.pub).map((id) => { const [x, z, yaw, sit] = BUTACA[id]; return [id, { x, z, yaw, sit }]; })); }
+  oye(id, i) { const t = this.g.time + i * 3.1, b = BUTACA[id], s = Math.sin(t * 0.5); return { look: [b ? (b[3] ? 0.85 : 0.1) + 0.04 * s : 0.12 + 0.05 * s, 0.02 * s], bow: 0.03 + 0.025 * Math.sin(t * 1.65), ...(b && !b[3] ? { arms: [-0.3, 0.3, -1.5, 0.45, -0.25, 0.32, -1.6, 0.45, 0.5, 0.5] } : null) }; }
+  noche() { const S = this.g.S, h = S.hour < 5 ? S.hour + 24 : S.hour; return h >= 19.5 && h < 26.4 && (S.flags.gala === S.day - (S.hour < 5 ? 1 : 0) || (S.rel.rox?.met && (S.day - 1) % 7 === 4 && h >= 20 && h < 23.6)); } // la noche que se la conoce, y los viernes
+  viste(id, gala) { // cambia de ropa: es otra persona encima del mismo sitio
+    const n = this.list[id]; if (!!n.gala === !!gala || (gala && !hayPublico())) return; n.calle ||= n.p; if (gala && !n.pg) { const p = (n.pg = new Person({ id: GALA })), m = new Mesher(); m.jitter = 0; m.tube(0.0045, 0.0045, 0.058, '#e9dcae', 0, 0, 0, { n: 5, r: [0, 0, 0.5] }); m.tube(0.0045, 0.0045, 0.052, '#e9dcae', -0.008, 0.008, -0.009, { n: 5, r: [0, 0, 0.62] }); m.sph(0.009, '#f2e6bd', -0.026, 0.05, -0.004, { n: 6 }); const a = m.build(this.g.G.mats); const j = p.D.J, y = 1.06, pz = this.atras(p.D, y); a.position.set(0.02 - j[2].x, y - j[2].y, pz - 0.006 - j[2].z); a.scale.setScalar(1.3); p.B.spine2.add(a); this.g.G.scene.add(p.root); p.root.visible = false; }
+    const v = n.p, p = gala ? n.pg : n.calle; n.gala = !!gala; p.root.visible = v.root.visible; p.root.position.copy(v.root.position); p.yaw = v.yaw; v.root.visible = false; n.p = p; if (n.par) p.hand.add(n.par);
+  }
+  atras(D, y) { const P = D.body.attributes.position; let z = 0; for (let i = 0; i < P.count; i++) if (Math.abs(P.getY(i) - y) < 0.05 && Math.abs(P.getX(i)) < 0.06) z = Math.min(z, P.getZ(i)); return z; } // hasta dónde llega la espalda a esa altura
+  publico(dt) {
+    const g = this.g, hay = this.noche(); if (g.sala !== 'bar') { if (!this.pidio && ((g.S.flags.chapuzas && !g.S.rel.rox?.met) || hay) && g.started) { this.pidio = 1; setTimeout(() => this.traePublico(), 2500); } } else if (hay && !hayPublico()) { if (!this.pidio2) { this.pidio2 = 1; this.traePublico(); } }
+    if (!g.actores) { const quiere = hay && hayPublico(), r = this.list.rox; if (!!r.gala !== quiere && (!r.p.root.visible || this.snap || g.ui.negro)) this.viste('rox', quiere); } let i = 0;
+    for (const id in this.pub) { const n = this.pub[id], A = g.actores?.[id]; i++; if (A) { this.actor(n, A, dt); continue; } const v = hay && g.sala === 'bar' && !g.hora.on && (!g.actores || g.actores.resto); n.p.root.visible = v; if (!v) continue; const b = BUTACA[id], q = g.int.S.bar; n.pos.set(q.cx + b[0], 80, q.cz + b[1]); n.sent = b[3]; n.p.root.position.copy(n.pos); n.p.yaw = n.p.root.rotation.y = b[2]; n.p.detail(true); if (n.saluda > 0) n.saluda -= dt; const a = angDiff(b[2], this.mira(n)), o = this.oye(id, i); if (n.saluda > 0) o.look = [clamp(a, -1.1, 1.1), 0]; n.p.update(dt, { ...o, sit: b[3], talk: n.saluda > 0.6 }); }
+  }
+  dice(id) { const n = this.pub[id], L = DICHO[id]; n.saluda = 2.8; n.i = ((n.i ?? -1) + 1) % L.length; this.g.ui.globo(n, L[n.i].slice(1, -1)); }
   // ---------- dónde toca estar ----------
   hoy(id) { const g = this.g, S = g.S, k = `${S.day}|${g.llueve}|${g.cap()}`, n = this.list[id]; if (n.rk !== k) { n.rk = k; n.rut = RUTINA[id]((S.day - 1) % 7, g.llueve, g.cap()); } return n.rut; }
   toca(id) { const g = this.g, o = g.trama?.sitio?.(id); if (o !== undefined && o !== null) return Array.isArray(o) && o.length === 1 ? [0, o[0]] : [0, o, g.trama.pose?.(id)]; const h = g.S.hour < 4.8 ? g.S.hour + 24 : g.S.hour, R = this.hoy(id); let e = null; for (const x of R) if (x[0] <= h) e = x; return e || [0, null]; }
@@ -43,7 +64,7 @@ export class Vecinos {
   // la gente ocupa sitio: Leo no pasa a través de nadie, lo rodea. Si se queda encajado contra algo, al rato se le deja pasar
   topa(P, dt, r = 0.7, empuja = false) {
     const g = this.g; let toca = null; this.empuja = empuja;
-    for (const id in this.list) { const n = this.list[id], q = n.p.root.position; if (!n.p.root.visible || Math.abs(q.y - P.pos.y) > 1.3) continue; const dx = P.pos.x - q.x, dz = P.pos.z - q.z, d = Math.hypot(dx, dz), R = n.sent > 0.5 ? r - 0.24 : r; if (d >= R) { if (n.paso && d > R + 0.15) n.paso = 0; continue; } if (n.paso) continue;
+    for (const n of [...Object.values(this.list), ...Object.values(this.pub)]) { const q = n.p.root.position; if (!n.p.root.visible || Math.abs(q.y - P.pos.y) > 1.3) continue; const dx = P.pos.x - q.x, dz = P.pos.z - q.z, d = Math.hypot(dx, dz), R = n.sent > 0.5 ? r - 0.24 : r; if (d >= R) { if (n.paso && d > R + 0.15) n.paso = 0; continue; } if (n.paso) continue;
       const k = Math.min(R - d, 9 * dt) / (d || 1); P.pos.x += (d ? dx : 1) * k; P.pos.z += dz * k; toca = n; }
     if (!toca) { this.tope = 0; this.tope0 = null; return false; } g.G.col.resolve(P.pos, 0.3); const x = P.pos.x, z = P.pos.z; this.tope = Math.hypot(x - (this.tx ?? x), z - (this.tz ?? z)) < 0.35 * dt ? (this.tope || 0) + dt : 0; this.tx = x; this.tz = z; // de frente: se rodea por un lado, y si por ahí no se cabe, por el otro
     if (this.empuja && this.tope0 !== toca) { this.tope0 = toca; this.lado = 0; this.nl = 0; } if (this.empuja) { const q = toca.p.root.position, dx = P.pos.x - q.x, dz = P.pos.z - q.z, d = Math.hypot(dx, dz) || 1, s = Math.sin(P.md ?? P.yaw), c = Math.cos(P.md ?? P.yaw), l = (this.lado ||= dx * c - dz * s >= 0 ? 1 : -1), a = P.pos.x, b = P.pos.z, v = 1.7 * dt * l; if (dx * s + dz * c < 0) { P.pos.x += (c * v * Math.abs(dx * s + dz * c)) / d; P.pos.z -= (s * v * Math.abs(dx * s + dz * c)) / d; g.G.col.resolve(P.pos, 0.3); if (Math.hypot(P.pos.x - a, P.pos.z - b) < 0.3 * dt && this.tope > 0.4) { this.lado = -l; this.tope = 0; if (++this.nl > 3) { toca.paso = 1; this.nl = 0; } } } } return true;
@@ -56,7 +77,7 @@ export class Vecinos {
   aLaVista(n) { return n.esp ? this.g.sala === n.esp : !this.g.sala && !n.home; }
   // ---------- cada fotograma ----------
   update(dt) {
-    const g = this.g, S = g.S, P = g.player.pos, ll = g.rain > 0.35;
+    const g = this.g, S = g.S, P = g.player.pos, ll = g.rain > 0.35; this.publico(dt);
     for (const id in this.list) {
       const n = this.list[id], A = g.actores?.[id]; if (g.actores) { if (A) this.actor(n, A, dt); else if (!g.actores.resto) n.p.root.visible = false; if (A || !g.actores.resto) continue; } if (!this.esta(id) || g.hora.on) { n.p.root.visible = false; n.k = null; continue; }
       const T = this.toca(id), kk = JSON.stringify(T[1]); if (kk !== n.k && g.talking !== id) { const pri = n.k == null || (this.snap && !n.queda); n.k = kk; n.pose = T[2] || null; const D = this.destino(T[1]); if (pri || (n.home && !D)) this.pon(n, D); else { if (n.home) { n.home = false; n.esp = n.casa && D?.esp === n.casa ? n.casa : null; if (n.esp) { const q = g.int.entrada(n.esp); n.pos.set(q.x, q.y, q.z); } } n.legs = this.camino(n, D); n.D = D; } } if (n.pose !== (T[2] || null)) n.pose = T[2] || null;

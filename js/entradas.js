@@ -4,6 +4,7 @@ import { heightAt } from './terrain.js';
 import * as audio from './audio.js';
 import { clamp, lerp } from './util.js';
 import { viaje } from './camara.js';
+import { rox, abierto } from './cena.js';
 
 const sfx = audio.sfx, PI = Math.PI, suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
 const I = (c, s) => ({ q: (x, y, z) => c.sala(s, x, y, z), en: (x, z, yaw, o) => ({ ...c.enSala(s, { x, z, yaw }), ...o }), leo: (x, z, yaw) => { const p = c.sala(s, x, 0, z), P = c.g.player; P.pos.set(...p); P.yaw = P.p.yaw = yaw; P.speed = 0; }, va: (x, z, v) => { const p = c.sala(s, x, 0, z); return c.leo(p[0], p[2], v); } });
@@ -267,42 +268,8 @@ export const ESCENA = {
     }); leo(1.3, -1.3, 0);
   },
 
-  // ---------- Rox: una canción a la que le falta la última nota, y un trapo ----------
-  async rox(c, g) {
-    const { q, en, leo, va } = I(c, 'bar'), P = g.player, S = g.S, N = [[57, 0.9], [60, 0.45], [64, 1.2], [62, 0.5], [60, 0.5], [59, 0.5], [60, 1.3], [64, 0.9], [67, 0.45], [65, 1.1], [64, 0.5], [62, 0.5], [59, 1.8]];
-    await c.rueda(async () => {
-      g.musica = 'nada'; await g.ui.fade(true, '', 0.25); const lleno = S.hour >= 17.4 || S.hour < 5, V = g.vec.list, pian = lleno && V.dorian.k === 'bar:piano', fuera = Object.keys(V).filter((k) => /tab[45]|res/.test(V[k].k || '')), A = c.pone({ rox: en(3.6, -1.75, 0.1, { y: 80.26 }), ...(pian ? { dorian: { ...g.int.punto('bar', 'piano'), esp: 'bar', sin: 1, pose: { arms: [-0.4, -0.05, -0.75, 0, -0.4, -0.05, -0.75, 0, 0.4, 0.4], look: [0.5, 0] } } } : {}) }); if (lleno) { g.actores.resto = 1; for (const k of fuera) g.actores[k] = () => null; } A.rox.y = 80.26; leo(0.1, 2.75, PI - 0.6); andando(g);
-      let i = 0, t0 = 0.3; c.cada = (dt) => { t0 -= dt; if (t0 <= 0 && i < N.length) { audio.voz('vibra', N[i][0], N[i][1], 0.2); t0 = N[i][1] * 0.82; i++; } }; A.rox.pose = null; let ft = 0; const canta = () => { ft += g.dtf; return { talk: i < N.length, look: [0.15 * Math.sin(ft * 0.7), -0.08], arms: [-0.55, 0.12, -1.75, 0.1, -0.1 - 0.1 * Math.sin(ft * 1.1), 0.14 + 0.1 * Math.sin(ft), -0.35, 0, 0.9, 0.15] }; }; Object.defineProperty(A.rox, 'pose', { get: () => canta(), configurable: true });
-      await g.ui.lee([lleno ? `La oí desde la puerta. Cantaba sola, sin acompañamiento. ${pian ? 'El pianista había levantado las manos de las teclas y el' : 'El'} bar entero se había callado para oírla.` : 'La oí desde la puerta. El bar estaba vacío, sin luces, y ella cantaba en el escenario como si hubiera gente.']); c.corta((t) => [...q(5.3 - t * 0.05, 1.75, 1.0 - t * 0.02), ...q(3.6, 1.55, -1.75)]); await g.ui.fade(false, '', 1.2); await c.pausa(2.6);
-      c.corta((t) => [...q(-1.9 + t * 0.03, 1.9, 3.4), ...q(3.0, 1.15, -1.3)]); await va(0.4, 0.6, 1.0); P.yaw = 2.2; if (!g.auto) for (let k = 0; i < N.length && k < 40; k++) await c.pausa(0.25); await c.pausa(0.9);
-      await c.voz(['Se paró justo antes de la última frase. No se había equivocado. Se quedó callada y dejó el micrófono en su sitio.']); Object.defineProperty(A.rox, 'pose', { value: { arms: [null, 0, 0, 0, -0.1, 0.5, -1.35, 0.4, 0, 0.8] }, writable: true, configurable: true }); A.rox.gira = -0.95;
-      await c.habla('rox', `
-        - Le falta el final.
-        ^p¿Tú también te la sabes?
-        - No.
-        ^aAh, bueno.
-        ~ Bajó del escenario. El escalón apenas le llegaba al tobillo.
-        ${lleno ? '^pMesa no hay, ya lo ves. ^nLo que me falta es un camarero.' : '^pEstá cerrado, cielo. ^nPero ya que has entrado…'} ^n¿Tienes prisa?
-        - No.
-        ^aPues coge esto.`); sfx('cast'); await c.pausa(0.35); sfx('hoja');
-      // corte: él detrás de la barra, ella en el taburete del cliente
-      leo(-2.3, -2.42, 0); g.pposa = () => { const s = Math.sin(g.time * 7); return { look: [0, 0.22], arms: [-0.72 + 0.05 * s, 0.22, -1.35 - 0.08 * s, 0.35, -0.72, 0.1, -1.35, -0.2, 1.1, 1.2] }; }; Object.assign(A.rox, { ...en(-2.3, -0.7, PI), y: 80, sit: 1, gira: null }); A.rox.pose = { arms: [-0.9, 0.16, -1.5, 0.3, -0.72, -0.2, -0.9, 0.2, 0.4, 0.4] }; c.vaso(1); c.corta((t) => [...q(-0.25 - t * 0.02, 1.62, -0.3), ...q(-2.55, 1.2, -1.65)]); await c.pausa(0.9);
-      await c.voz(['Era un trapo. Cuando me quise dar cuenta estaba detrás de la barra, secando vasos, y ella se había sentado en un taburete, en el lado de los clientes.']); void g.ui.rotulo('rox');
-      await c.habla('rox', `
-        ^nPor dentro también, cielo. ^p¿Me dejas sentarme cinco minutos?
-        - Claro.
-        ^r¡Mira que pedirte permiso! ^aSoy Rox. El bar es mío.
-        - Leo Marsh.
-        ~ Estiró la mano para que le devolviera el trapo. Se lo di.
-        ^pTú eres de Ada.
-        - Sí. Me han dicho que le hizo un vestido.
-        ^nMe lo arregló. ^aMe lo cogió de aquí, conmigo dentro. Me daba unos pinchazos…
-        ~ Se llevó la mano al costado. Se quedó así un momento.
-        - Me gustaría saber…
-        ^nYa. ^p¿Te importa acabar tú? Son sólo los de esa bandeja.
-        ~ Me devolvió el trapo. Esta vez se quedó de pie a mi lado.`); g.presenta('rox'); c.vaso(0);
-    }); leo(-3.4, 0.35, PI);
-  },
+  // ---------- Rox: cantando, con el bar lleno (cena.js) ----------
+  rox,
 
   // ---------- Iris: no da la mano, toma el pulso ----------
   async iris(c, g) {
@@ -501,7 +468,7 @@ export const ESCENA = {
 
 // las que no dependen de un paso concreto: basta con entrar donde están, si ya hay un motivo
 export const AQUI = {
-  benny: { sala: 'benny', si: (g) => g.S.flags.chapuzas }, rox: { sala: 'bar', si: (g) => g.S.flags.chapuzas }, iris: { sala: 'clinica', si: (g) => g.S.pistas.includes('expediente') },
+  benny: { sala: 'benny', si: (g) => g.S.flags.chapuzas }, rox: { sala: 'bar', si: (g) => g.S.flags.chapuzas && abierto(g) }, iris: { sala: 'clinica', si: (g) => g.S.pistas.includes('expediente') },
   dorian: { sala: 'bar', si: (g) => g.S.pistas.includes('registro') && g.S.hour >= 19.4 && g.S.hour < 23 },
 };
 
@@ -527,7 +494,7 @@ export const OIDO = [
   { id: 'flash', z: [63.6, 108.6, 11], si: (g) => libre(g, 'benny') && h(g, 7, 21), s: 'clac', t: 'Un fogonazo blanco detrás del escaparate. Luego bajaron una persiana, muy despacio.' },
   { id: 'botas', z: [60, 141, 17], si: (g) => libre(g, 'sunny') && h(g, 7, 19), s: 'boom', a: 0.35, t: 'Algo explotó en el taller. «¡Estoy bien!», gritó una voz de mujer. Nadie había preguntado.' },
   { id: 'himno', z: [9, 56, 17], si: (g) => libre(g, 'odile') && h(g, 14.5, 18.4), s: 'organo', t: 'En la capilla alguien tocaba un himno. Faltaba una nota, siempre la misma.' },
-  { id: 'cancion', z: [0.6, 108, 9], si: (g) => libre(g, 'rox') && h(g, 18.5, 26), t: 'En el Medianoche cantaba una mujer. Se paró antes del final. Esperé un rato, pero no siguió.', n: [57, 60, 64, 62, 60, 59] },
+  { id: 'cancion', z: [0.6, 108, 9], si: (g) => libre(g, 'rox') && h(g, 17.5, 19.5), t: 'En el Medianoche ensayaba una mujer. Se paraba siempre en la misma nota y volvía a empezar.', n: [57, 60, 64, 62, 60, 59] },
   { id: 'tablero', z: [86, 100, 12], si: (g) => libre(g, 'iris') && h(g, 19, 25), t: 'En una ventana de la clínica, una mujer movió una pieza de ajedrez, se levantó, dio la vuelta a la mesa y se sentó en la otra silla.' },
   { id: 'camello', z: [30, 111, 9], si: (g) => libre(g, 'dorian') && g.S.day > 1 && h(g, 8, 19), t: 'Un hombre con abrigo de camello salió del hotel, miró el reloj, se subió el cuello y volvió a entrar.' },
   { id: 'amarillo', z: [20, 152, 9], si: (g) => libre(g, 'gus') && h(g, 5, 18), s: 'gull', t: 'Al final del muelle había alguien pescando con un impermeable amarillo. No llovía.' },

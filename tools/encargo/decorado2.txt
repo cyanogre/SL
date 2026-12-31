@@ -1,0 +1,7 @@
+
+
+SECOND ROUND. Your file is already in this directory and in the game; the screenshots attached now show the RESULT (-frontal is the normal game camera, the others are cutscene cameras). Look at every screenshot carefully as an art director, compare with the brief above, and EDIT your file in place to raise the level. Keep what works. Specific notes:
+ - In the normal camera there is NO ceiling: whatever hangs from it more than 0.5 m away from a wall seems to float in black. Move fans, drying racks, hanging shelves, tracks and everything hung from the ceiling into a new function `techo:(m,o)=>{…}` beside `pon` and `frente` (same room space): it is only drawn, together with the ceiling, when the camera is inside.
+ - Rooms still have an empty middle and empty lower corners in the frontal view. Add 2 or 3 bigger floor pieces per room with character and correct colliders in `cajas` (respect the free zones): big silhouettes beat small trinkets.
+ - Pictures read too dark: use fewer and larger, tint them '#fff6e4', and give the important ones a brass picture lamp with a small glow bulb.
+ - Shapes must be recognisable at 800x450 with chunky pixels: exaggerate thickness and contrast, drop details below 0.03 m.
