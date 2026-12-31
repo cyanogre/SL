@@ -87,7 +87,7 @@ export const ESCENA = {
   async nell(c, g) {
     const P = g.player, S = g.S, { q, en, leo, va } = I(c, 'hotel'), rec = { ...g.int.punto('hotel', 'recepcion'), esp: 'hotel' };
     await c.rueda(async () => {
-      g.musica = 'nada'; const A = c.pone({ nell: en(7.05, -3.02, PI), clara: rec }); leo(0.7, 0.9, PI); andando(g); c.corta((t) => [...q(3.3, 1.35, 1.2 - t * 0.02), ...q(0.7, 0.85, -0.9)]); await c.pausa(0.3); await va(0.85, -0.42, 1.2); sfx('step', 'wood'); await c.pausa(0.7); for (let i = 0; i < 3; i++) { sfx('cazo'); await c.pausa(0.32); }
+      g.musica = 'nada'; const A = c.pone({ nell: en(7.05, -3.02, PI), clara: rec }); leo(0.7, 0.9, PI); andando(g); c.corta((t) => [...q(3.3, 1.35, 1.2 - t * 0.02), ...q(0.7, 0.85, -0.9)]); await c.pausa(0.3); await va(0.88, -0.93, 1.2); sfx('step', 'wood'); await c.pausa(0.7); for (let i = 0; i < 3; i++) { sfx('cazo'); await c.pausa(0.32); }
       await c.voz(['Pisé el primer escalón y crujió. En la otra punta del vestíbulo, alguien dio tres golpes con un cucharón en el borde de una olla.']);
       P.yaw = 2.1; A.nell.pose = { arms: [null, 0, 0, 0, -1.25, 0.95, -0.12, 0, 0, 1.5] }; oculta(g, 'nell', 'Una espalda'); c.corta((t) => [...q(4.7 + t * 0.015, 1.5, -0.6), ...q(7, 1.12, -3.1)]); await c.pausa(0.5);
       await c.habla('nell', `
