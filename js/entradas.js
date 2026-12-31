@@ -221,10 +221,10 @@ export const ESCENA = {
         @clara ^nEl señor Lasalle eres tú.
         ^s¿Yo? ^pEntonces el que falta es mi socio. ¿Cómo se llama este hombre, por el amor de Dios?
         @clara ^nVen. Te he dejado el desayuno arriba.
-        ^nUn momento, hija. ^pJoven, antes de cerrar, saque la llave, que le va a dar al péndulo.
+        ^nUn momento, hija. ^pJoven, antes de darle cuerda, saque la llave, que le va a dar al péndulo.
         - ¿Qué llave?
         ^nLa de Ada. ^p¿Cómo se llamaba, Clara? El que venía a verla por lo de la bodega.`); g.presenta('lasalle'); void g.ui.rotulo('lasalle'); await c.pausa(2.2); A.lasalle.no = 1; A.clara.gira = 0.4; for (let i = 0; i < 6; i++) setTimeout(() => (i % 3 < 2 ? sfx('baston') : sfx('step', 'wood')), g.auto ? 0 : 300 + i * 420); leo(-1.42, -3.02, PI); g.pposa = () => ({ crouch: 0.75, bow: 0.3, arms: [-1.1 - 0.12 * Math.sin(g.time * 5), 0, -0.6, 0, -0.95, 0, -0.75, 0, 1, 1] }); c.corta((t) => [...q(-0.5 - t * 0.015, 1.3, -1.7), ...q(-1.4, 0.85, -3.5)]); for (let i = 0; i < 3; i++) { sfx('clac'); await c.pausa(0.8); } g.gasta(10, 'manos'); g.sube('manos', 8);
-      await g.lupa.abre('relojpie', { fijo: 1, nec: ['trapo', 'pendulo'] }); g.ui.cierra(); S.flags.reloj = 1; await c.pausa(0.8);
+      await g.lupa.abre('relojpie', { fijo: 1, nec: ['trapo', 'cuna', 'cuerda', 'pendulo'] }); g.ui.cierra(); S.flags.reloj = 1; await c.pausa(0.8);
     }); leo(-0.7, -2.2, 0.3);
   },
 
