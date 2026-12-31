@@ -1,5 +1,6 @@
 // Los vecinos: van de un sitio a otro según su rutina, entran y salen de las casas, y se fijan en quien pasa.
 import * as THREE from '../vendor/three.module.min.js';
+import { TRAJE } from './retratos.js';
 import { Person, Cat, makeRod, PUBLICO, GALA, cargaPublico, hayPublico } from './actors.js';
 import { NPCS, GATOS } from './data.js';
 import { RUTINA, CASA, DONDE, SALA_EN } from './rutinas.js';
@@ -33,7 +34,7 @@ export class Vecinos {
   noche() { const S = this.g.S, h = S.hour < 5 ? S.hour + 24 : S.hour; return h >= 19.5 && h < 26.4 && (S.flags.gala === S.day - (S.hour < 5 ? 1 : 0) || (S.rel.rox?.met && (S.day - 1) % 7 === 4 && h >= 20 && h < 23.6)); } // la noche que se la conoce, y los viernes
   viste(id, gala) { // cambia de ropa: es otra persona encima del mismo sitio
     const n = this.list[id]; if (!!n.gala === !!gala || (gala && !hayPublico())) return; n.calle ||= n.p; if (gala && !n.pg) { const p = (n.pg = new Person({ id: GALA })), m = new Mesher(); m.jitter = 0; m.tube(0.0045, 0.0045, 0.058, '#e9dcae', 0, 0, 0, { n: 5, r: [0, 0, 0.5] }); m.tube(0.0045, 0.0045, 0.052, '#e9dcae', -0.008, 0.008, -0.009, { n: 5, r: [0, 0, 0.62] }); m.sph(0.009, '#f2e6bd', -0.026, 0.05, -0.004, { n: 6 }); const a = m.build(this.g.G.mats); const j = p.D.J, y = 1.06, pz = this.atras(p.D, y); a.position.set(0.02 - j[2].x, y - j[2].y, pz - 0.006 - j[2].z); a.scale.setScalar(1.3); p.B.spine2.add(a); this.g.G.scene.add(p.root); p.root.visible = false; }
-    const v = n.p, p = gala ? n.pg : n.calle; n.gala = !!gala; p.root.visible = v.root.visible; p.root.position.copy(v.root.position); p.yaw = v.yaw; v.root.visible = false; n.p = p; if (n.par) p.hand.add(n.par);
+    const v = n.p, p = gala ? n.pg : n.calle; n.gala = !!gala; TRAJE[id] = gala ? id + 'gala' : null; p.root.visible = v.root.visible; p.root.position.copy(v.root.position); p.yaw = v.yaw; v.root.visible = false; n.p = p; if (n.par) p.hand.add(n.par);
   }
   atras(D, y) { const P = D.body.attributes.position; let z = 0; for (let i = 0; i < P.count; i++) if (Math.abs(P.getY(i) - y) < 0.05 && Math.abs(P.getX(i)) < 0.06) z = Math.min(z, P.getZ(i)); return z; } // hasta dónde llega la espalda a esa altura
   publico(dt) {
