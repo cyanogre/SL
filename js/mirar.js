@@ -93,6 +93,7 @@ export const MIRAR = {
   cuadroluz: '~ Abrí el cuadro de la luz para ver si se había aflojado la tuerca que puse. La única nueva. Intenté moverla con los dedos y aguantó.',
   mesavictor: (g) => (c(g) > 5 ? '~ Clara había dejado las etiquetas en el escritorio de su padre. La de la silla se estaba despegando por una punta. «Silla (tuya).»\n~ La apreté un rato con el pulgar.' : '~ En el escritorio de Victor hasta la pluma llevaba una etiqueta con su nombre. La del teléfono era algo más larga. «Descolgar y esperar. Contesta Clara.»'),
   librosvictor: '~ Entre tanto lomo dorado encontré un libro de bolsillo, *Cómo hablar con las hijas*. Victor había doblado la esquina de una página entera de preguntas para hacer a la salida del colegio.',
+  metronomo: '~ Un metrónomo de caoba, parado. Lo habían dejado al alcance de la silla del micrófono.',
   maqueta: '~ La maqueta de un barco, con su placa de latón. No tenía ni una mota de polvo.',
   retratoclara: (g) => (c(g) > 5 ? '~ Clara había puesto en el marco la foto de Lena riéndose delante del micrófono. A la señora Lasalle la había pasado a la pared de enfrente, donde da el sol por las mañanas.' : '~ La señora del retrato tenía los labios muy apretados. En el borde derecho del marco, a la altura de mi mano, se había gastado el barniz. Metí los dedos por detrás.'),
 };

@@ -55,7 +55,8 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Rutinas de los vecinos | `js/rutinas.js`, `js/vecinos.js` |
 | Cuerpos, caras y animación | `js/actors.js`, `js/retratos.js` |
 | Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js` |
-| Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/taller.js` (materiales) |
+| Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
+| Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/` |
 | Comer y beber | `js/mesa.js` |
 | Interfaz y palabras en color | `js/ui.js`, `js/claves.js`, `css/style.css` |
 
@@ -82,4 +83,4 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js`. Las láminas de diseño y los retratos se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js`, menos los cuatro de `js/piezas_gpt.js`, que modeló ChatGPT. Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.

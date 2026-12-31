@@ -3,9 +3,11 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { modelo, imagen } from './lupa.js';
 import { CARTA107 } from './caso.js';
+import { MODELOS } from './piezas_gpt.js';
 import { PI, V, liso, metal, LATON, PLATA, cristal, lienzo, azar, siembra, papel, veta, madera, tela, mano, letra, malla, grupo, en, redondo, caja, plano, torno, cil, bola, aro, tubo, perfil, disco, trapo } from './taller.js';
 
 const T = (g, k) => g.S.pistas?.includes?.(k) || !!g.S.pistas?.[k], hecho = (g, id) => g.S.done.includes(id), nombra = (G, o) => { G.userData.pz = { ...G.userData.pz, ...o }; return G; };
+const PESO60 = 11.9; // altura de la pesa en el sesenta de la escala
 const foto = (n) => 'cuadros/' + n + '.webp', TINTA = '#26314a', LAPIZ = '#5a554e';
 // ---------- libros: tapas, taco de hojas y dos páginas pintadas ----------
 function libro(o) {
@@ -138,6 +140,47 @@ export const PIEZAS = {
     ],
   },
   // ================= la petaca del capitán =================
+  maqueta: {
+    n: 'La maqueta', r: [-0.5, 0.25], libre: 1, m: () => {
+      const G = MODELOS.perpetua(); siembra(5); G.add(en(plano(7.6, 1.5, lienzo(608, 120, (x, w, h) => { papel(x, w, h, '#e9dfc4', 1); mano(x, 'Barco de Clara. No regalar.', 24, 82, 56, TINTA, { r: -0.01 }); }, { roughness: 0.95, emissive: '#3a3226' })), 3, -4.3, -5.46, 0, PI, 0.02)); return G;
+    }, puntos: [
+      { id: 'placa', t: 'La placa', p: [0, -4.3, 5.6], z: 2.4, extra: 1, f: (L) => L.di('~ «Santa Brígida». Un vapor de cabotaje, de los que traían el correo y los pianos.') },
+      { id: 'ancla', t: 'El ancla', p: [25.5, 6, 3.4], z: 2.6, extra: 1, f: (L) => L.di('~ El ancla bajaba de verdad. Habían usado un eslabón de cadena de reloj.') },
+      { id: 'etiqueta', t: 'La peana, por detrás', p: [-3, -4.3, -5.6], n: [0, 0, -1], z: 2.4, extra: 1, f: (L) => L.di('~ Una de las etiquetas de Victor. Ésta la había pegado con más cola que las demás.') },
+      { id: 'cubierta', t: 'La escotilla de popa', p: [-18, 8.8, 0], n: [-0.1, 0.8, 0.6], z: 2.5, mant: { d: 1.2, s: 'clac', f: (L, k) => { const o = L.pz.cubierta; if (o && !L.v.has('cubierta')) { o.position.y = 7.55 + k * 1.2; o.rotation.z = k * 0.12; } } }, f: async (L) => {
+        await L.mueve('cubierta', { y: 12, x: -21, z: 6.5, rz: 0.35 }, 0.7); await L.di('~ La escotilla se levantaba. Dentro había un papel enrollado y atado con un hilo.'); await L.mueve('papel', { y: 11.5, z: 2.5 }, 0.8); L.sfx('hoja');
+        await L.di('~ «Pasaje de ida y vuelta para mi padre. Capitana: Clara Lasalle, 7 años.»\n~ Había dibujado una silla en la cubierta. Era grande y tenía brazos.\n~ Lo enrollé otra vez y lo dejé donde estaba.'); await L.mueve('papel', { y: 5.96, z: -0.1 }, 0.7); await L.mueve('cubierta', { x: -18, y: 7.55, z: 0, rz: 0 }, 0.7); L.sfx('clac'); } },
+    ],
+  },
+  transistor: {
+    n: 'El transistor', r: [-0.35, 0.12], libre: 1, tope: [9, 1.2], m: () => {
+      const G = MODELOS.transistor(); siembra(9); const n = G.userData.pz.nota; n.add(en(plano(4.5, 3.2, lienzo(720, 512, (x) => { x.clearRect(0, 0, 720, 512); mano(x, 'Si se oye mal,', 70, 190, 88, TINTA, { r: -0.03 }); mano(x, 'gírala hacia el mar.', 70, 310, 88, TINTA, { r: -0.03 }); }, { transparent: true, roughness: 0.95 })), 0, 0, 0.03, 0, 0, PI)); return G;
+    }, puntos: [
+      { id: 'dial', t: 'El dial', p: [0, 3.5, 2.4], z: 1.9, mant: { d: 1.6, s: 'tic', f: (L, k) => { const a = L.pz.aguja, r = L.pz.rueda; if (a) a.rotation.z = 0.78 - Math.sin(k * PI) * 1.9; if (r) r.rotation.y = -k * 5; } }, vuelve: 1, f: (L) => L.di('~ Le di la vuelta entera a la rueda y no cogí nada. La dejé donde estaba. La aguja marcaba un hueco entre dos números.') },
+      { id: 'antena', t: 'La antena', p: [-2.89, 11.5, 0], z: 1.8, extra: 1, f: (L) => L.di('~ La punta estaba doblada hacia un lado. Hacia el lado del mar, si uno se sentaba en la cama.') },
+      { id: 'tapa', t: 'La tapa de detrás', p: [0, 5.4, -2.2], n: [0, 0.15, -1], z: 1.4, f: async (L) => { L.sfx('clac'); L.zt = 1; await L.mueve('tapa', { rx: -2.15 }, 0.8); await L.di('~ La pila era de una marca que ya no se vende. Funcionaba.\n~ Por dentro de la tapa habían pegado una nota. La letra, otra vez, era la de las cartas.'); } },
+      { id: 'nota', t: 'La nota', p: [0, -10.2, -7.8], n: [0, 0.8, -0.6], z: 1.7, si: (L) => L.v.has('tapa'), f: (L) => L.di('~ «Si se oye mal, gírala hacia el mar.»') },
+    ],
+  },
+  metronomo: {
+    n: 'El metrónomo', r: [-0.4, 0.12], libre: 1, m: () => {
+      const G = MODELOS.metronomo(), c = G.userData.pz.cajon, h = metal('#3a3634', { roughness: 0.4 }), o = liso('#e9efe6', { roughness: 0.3 }); G.userData.pz.peso.position.y = PESO60; c.add(en(tubo([[-0.9, 0, 0], [0.7, 0, 0.05], [0.95, 0, 0.18], [0.7, 0, 0.32], [-0.2, 0, 0.3], [-0.45, 0.08, 0.36], [-0.9, 0, 0.32]].map((p) => V(...p)), 0.045, h), -1.2, 1.36, 3.6, 0, 0.5, 0), en(cil(0.42, 0.42, 0.22, o, 28), 1.1, 1.43, 3.5)); return G;
+    }, ini: (L) => { L.anda = 0; L.osc = 0; L.tic = 0; }, cada: (L, dt) => { const p = L.pz.pendulo; if (!p || !L.anda) return; const a = Math.floor(L.osc); L.osc += dt; p.rotation.z = Math.cos(L.osc * PI) * 0.14; if (Math.floor(L.osc) > a) L.sfx('tic'); },
+    puntos: [
+      { id: 'peso', t: 'La pesa', p: [0, PESO60 + 2, 3], z: 2, f: (L) => L.di('~ La pesa estaba en el sesenta. No es un compás para ninguna canción de baile.') },
+      { id: 'tapa', t: 'La tapa', p: [0, 4, 5.3], z: 1.5, f: async (L) => { L.sfx('clac'); await L.mueve('frente', { z: 5, y: 0.6 }, 0.5); await L.mueve('frente', { x: -13, z: 3, ry: 0.7 }, 0.6); L.ver('frente', false); await L.di('~ La tapa salía tirando de abajo.'); } },
+      { id: 'pendulo', t: 'La varilla', p: [0, 9, 2], z: 1.2, si: (L) => L.v.has('tapa'), mant: { d: 0.8, s: 'clac', f: (L, k) => { if (L.pz.pendulo && !L.anda) L.pz.pendulo.rotation.z = 0.14 * k; } }, f: async (L) => { L.anda = 1; L.osc = 0; L.sfx('tic'); await L.pausa(3.2); await L.di('~ Un golpe por segundo.\n~ Conté con él sin darme cuenta. Me paré en el cuarenta y uno porque se me había puesto un nudo en la garganta.'); } },
+      { id: 'cajon', t: 'La peana', p: [0, 1.6, 5.4], z: 1.9, extra: 1, f: async (L) => { L.sfx('puerta'); L.pt = 0.6; await L.mueve('cajon', { z: 4.6 }, 0.7); await L.di('~ La peana tenía un cajoncito. Dentro había una horquilla y un caramelo de menta para la voz.'); await L.mueve('cajon', { z: 0 }, 0.6); } },
+    ],
+  },
+  reina: {
+    n: 'La reina negra', r: [0.3, 0.15], libre: 1, m: () => MODELOS.reina(), puntos: [
+      { id: 'corona', t: 'La corona', p: [0.8, 8.4, 0.9], n: [0.6, 0.3, 0.75], z: 2.2, f: (L) => L.di('~ Le faltaba un trozo de la corona. Por la rotura la madera era roja.') },
+      { id: 'fieltro', t: 'La base', p: [0, -0.1, 0], n: [0, -1, 0.15], z: 1.8, mant: { d: 1.2, s: 'hoja', f: (L, k) => { if (L.pz.fieltro && !L.v.has('fieltro')) L.pz.fieltro.rotation.x = k * 0.5; } }, vuelve: 0, f: async (L) => {
+        await L.mueve('fieltro', { rx: 2.6 }, 0.6); await L.di('~ El mar había despegado el fieltro. Debajo habían hecho un agujero con un taladro muy fino.'); await L.mueve('papel', { y: -1.6 }, 0.7);
+        await L.di('~ Era un papelito enrollado. La tinta se había ido casi toda con el agua. Quedaban dos palabras: «te toca».\n~ Lo volví a meter y apreté el fieltro con el pulgar.'); await L.mueve('papel', { y: 0.84 }, 0.5); await L.mueve('fieltro', { rx: 0 }, 0.5); } },
+    ],
+  },
   petaca: {
     n: 'La petaca del capitán', r: [-0.35, 0.12], centro: [0, 0.18, 0], radio: 1.55, m: () => {
       const P = PLATA(), G = new THREE.Group(), s = redondo(1.62, 0.44, 0.22), g = new THREE.ExtrudeGeometry(s, { depth: 2.02, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.07, bevelSegments: 5, curveSegments: 14 }); g.translate(0, 0, -1.01); g.rotateX(-PI / 2); G.add(malla(g, P)); G.add(en(cil(0.17, 0.2, 0.12, P), 0, 1.15, 0));
