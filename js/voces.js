@@ -1,95 +1,95 @@
 // Voces de la gente: palabras sueltas, risas, suspiros y toses, grabadas con ElevenLabs. Una voz por persona.
 // Todas van en sonidos/voces.mp3, una detrás de otra: [segundo, duración]. Quien no está aquí sólo tiene el sonidito al hablar.
-// Lo de Leo suena desde sonidos/leo.mp3, con los mismos segundos (ver tools/voz_leo.py).
+// Van tal como se grabaron, sólo recortadas y niveladas: cambiarles el tono las deforma. Es el sonidito (voz, en data.js) el que se ajusta a ellas.
 export const VOCES = {
   gus: {hola:[[0,0.663]],adios:[[0.783,0.553]],mmm:[[1.456,0.727]],ya:[[2.303,0.381]],risa:[[2.804,0.359]],suspiro:[[3.283,0.68]],eh:[[4.084,0.31]],no:[[4.513,0.358]],tos:[[4.991,0.311]]},
-  leo: {hola:[[5.422,0.398]],adios:[[5.94,0.641]],mmm:[[6.7,0.794]],ya:[[7.614,0.434]],risa:[[8.168,0.71]],suspiro:[[8.998,0.697]],ejem:[[11.256,0.574]],bostezo:[[11.95,0.703]],jadeo:[[12.773,0.781]]},
-  vera: {hola:[[27.726,0.871]],adios:[[28.717,0.822]],mmm:[[29.66,0.58]],ya:[[30.359,0.652]],risa:[[31.132,0.385]],suspiro:[[31.637,0.684]],eh:[[32.441,0.697]],no:[[33.258,0.586]],aire:[[33.964,0.672]]},
-  clara: {hola:[[49.581,0.527]],adios:[[50.228,0.72]],mmm:[[51.068,0.757]],ya:[[51.945,0.702]],risa:[[52.767,0.839]],suspiro:[[53.726,0.672]],eh:[[54.518,0.524]],no:[[55.162,1.017]],aire:[[56.298,0.76]]},
-  vivian: {hola:[[74.013,1.569]],adios:[[75.702,0.694]],mmm:[[76.516,0.605]],ya:[[77.242,0.403]],risa:[[77.764,0.265]],suspiro:[[78.149,0.527]],eh:[[78.796,0.783]],no:[[79.699,0.927]],aire:[[80.746,0.599]]},
-  nell: {hola:[[81.465,1.067]],adios:[[82.652,1.024]],mmm:[[83.796,0.832]],ya:[[84.748,0.861]],risa:[[85.73,0.489]],suspiro:[[86.339,0.625]],eh:[[87.084,0.495]],no:[[87.699,0.766]],tos:[[88.586,0.708]]},
-  bell: {hola:[[89.413,1.266]],adios:[[90.799,0.861]],mmm:[[91.779,0.787]],ya:[[92.686,0.565]],risa:[[93.371,1.034]],suspiro:[[94.525,0.73]],eh:[[95.375,0.358]],no:[[95.853,0.47]],tos:[[96.443,0.855]]},
-  dorian: {hola:[[118.088,1.283]],adios:[[119.491,0.788]],mmm:[[120.399,0.717]],ya:[[121.236,0.754]],risa:[[122.11,0.359]],suspiro:[[122.589,0.628]],eh:[[123.337,1.033]],no:[[124.489,0.659]],ejem:[[125.268,0.51]]},
-  odile: {hola:[[125.898,0.421]],adios:[[126.44,0.716]],mmm:[[127.276,0.759]],ya:[[128.155,0.421]],risa:[[128.696,0.491]],suspiro:[[129.307,0.611]],eh:[[130.037,0.393]],no:[[130.55,1.028]],aire:[[131.698,1.051]]},
-  rox: {hola:[[150.609,0.898]],adios:[[151.627,1.125]],mmm:[[152.872,0.642]],ya:[[153.634,0.379]],risa:[[154.133,0.565]],suspiro:[[154.818,0.627]],eh:[[155.565,0.506]],no:[[156.192,0.896]],ejem:[[157.207,0.56]]},
-  sunny: {hola:[[172.958,0.779]],adios:[[173.856,0.781]],mmm:[[174.758,0.564]],ya:[[175.442,0.86]],risa:[[176.421,0.552]],suspiro:[[177.093,0.531]],eh:[[177.744,0.533]],no:[[178.397,0.405]],aire:[[178.923,0.608]]},
-  lasalle: {hola:[[193.038,1.698]],adios:[[194.855,1.141]],mmm:[[196.116,0.804]],ya:[[197.04,0.801]],risa:[[197.961,0.514]],suspiro:[[198.596,0.771]],eh:[[199.486,0.273]],no:[[199.88,0.687]],tos:[[200.687,0.515]]},
-  iris: {hola:[[201.322,1.389]],adios:[[202.831,0.611]],mmm:[[203.562,0.674]],ya:[[204.356,0.461]],risa:[[204.936,0.439]],suspiro:[[205.495,0.527]],eh:[[206.142,0.651]],no:[[206.913,0.945]],aire:[[207.978,0.535]]},
-  benny: {hola:[[208.633,0.699]],adios:[[209.452,1.228]],mmm:[[210.799,0.742]],ya:[[211.661,0.772]],risa:[[212.553,0.645]],suspiro:[[213.319,0.557]],eh:[[213.996,0.312]],no:[[214.428,0.628]],ejem:[[215.175,0.354]]},
-  sereno: {hola:[[215.649,0.684]],adios:[[216.453,0.957]],mmm:[[217.53,0.555]],ya:[[218.205,0.391]],suspiro:[[218.716,1.055]],alto:[[219.891,1.337],[221.348,1.787],[223.255,1.262]]},
-  gente: {tos_viejo:[[224.637,0.736]],tos_mujer:[[225.492,0.643],[226.256,0.96]],tos_hondo:[[227.336,1.454]],gato:[[233.974,0.808],[234.902,0.789]]}
+  leo: {hola:[[5.422,0.39]],adios:[[5.932,0.649]],mmm:[[6.701,0.793]],ya:[[7.614,0.464]],risa:[[8.198,0.724]],suspiro:[[9.042,0.693]],ejem:[[11.332,0.559]],jadeo:[[12.877,0.77]]},
+  vera: {hola:[[27.805,0.896]],adios:[[28.821,0.847]],mmm:[[29.788,0.591]],ya:[[30.498,0.648]],risa:[[31.267,0.38]],suspiro:[[31.767,0.665]],eh:[[32.552,0.691]],no:[[33.363,0.584]],aire:[[34.067,0.669]]},
+  clara: {hola:[[49.821,0.527]],adios:[[50.467,0.72]],mmm:[[51.307,0.873]],ya:[[52.301,0.725]],risa:[[53.146,0.861]],suspiro:[[54.127,0.657]],eh:[[54.904,0.531]],no:[[55.555,0.997]],aire:[[56.672,0.75]]},
+  vivian: {hola:[[74.411,1.566]],adios:[[76.098,0.69]],mmm:[[76.908,0.605]],ya:[[77.633,0.438]],risa:[[78.191,0.297]],suspiro:[[78.608,0.522]],eh:[[79.249,0.786]],no:[[80.156,0.928]],aire:[[81.203,0.597]]},
+  nell: {hola:[[81.92,1.06]],adios:[[83.1,1.042]],mmm:[[84.262,0.935]],ya:[[85.317,0.872]],risa:[[86.309,0.503]],suspiro:[[86.932,0.646]],eh:[[87.698,0.487]],no:[[88.305,0.76]],tos:[[89.185,0.701]]},
+  bell: {hola:[[90.006,1.265]],adios:[[91.391,0.873]],mmm:[[92.384,0.823]],ya:[[93.327,0.603]],risa:[[94.05,1.035]],suspiro:[[95.205,0.75]],eh:[[96.075,0.355]],no:[[96.55,0.471]],tos:[[97.141,0.846]]},
+  dorian: {hola:[[118.885,1.305]],adios:[[120.309,0.792]],mmm:[[121.221,0.767]],ya:[[122.108,0.758]],risa:[[122.986,0.342]],suspiro:[[123.448,0.64]],eh:[[124.208,1.036]],no:[[125.364,0.686]],ejem:[[126.17,0.548]]},
+  odile: {hola:[[126.839,0.433]],adios:[[127.391,0.739]],mmm:[[128.25,0.744]],ya:[[129.114,0.406]],risa:[[129.64,0.478]],suspiro:[[130.238,0.649]],eh:[[131.007,0.414]],no:[[131.541,1.028]],aire:[[132.689,1.064]]},
+  rox: {hola:[[151.692,0.896]],adios:[[152.708,1.165]],mmm:[[153.993,0.648]],ya:[[154.76,0.386]],risa:[[155.267,0.556]],suspiro:[[155.943,0.655]],eh:[[156.718,0.52]],no:[[157.357,0.9]],ejem:[[158.377,0.559]]},
+  sunny: {hola:[[174.118,0.777]],adios:[[175.015,0.78]],mmm:[[175.915,0.599]],ya:[[176.634,0.855]],risa:[[177.609,0.556]],suspiro:[[178.285,0.527]],eh:[[178.931,0.532]],no:[[179.583,0.413]],aire:[[180.116,0.602]]},
+  lasalle: {hola:[[194.265,1.701]],adios:[[196.086,1.156]],mmm:[[197.362,0.834]],ya:[[198.316,0.836]],risa:[[199.271,0.521]],suspiro:[[199.912,0.783]],eh:[[200.816,0.282]],no:[[201.218,0.691]],tos:[[202.029,0.494]]},
+  iris: {hola:[[202.643,1.39]],adios:[[204.153,0.609]],mmm:[[204.882,0.709]],ya:[[205.711,0.467]],risa:[[206.297,0.432]],suspiro:[[206.849,0.528]],eh:[[207.497,0.643]],no:[[208.26,0.943]],aire:[[209.323,0.535]]},
+  benny: {hola:[[209.978,0.71]],adios:[[210.808,1.23]],mmm:[[212.157,0.783]],ya:[[213.061,0.781]],risa:[[213.961,0.691]],suspiro:[[214.773,0.581]],eh:[[215.473,0.301]],no:[[215.894,0.614]],ejem:[[216.628,0.358]]},
+  sereno: {hola:[[217.106,0.698]],adios:[[217.924,0.967]],mmm:[[219.011,0.54]],ya:[[219.671,0.4]],suspiro:[[220.191,1.14]],alto:[[221.451,1.355],[222.926,1.8],[224.846,1.278]]},
+  gente: {tos_viejo:[[226.244,0.736]],tos_mujer:[[227.1,0.643],[227.863,0.96]],tos_hondo:[[228.943,1.454]],gato:[[235.581,0.808],[236.509,0.789]]}
 };
 // Frases enteras de la historia, tal como salen escritas: [texto, segundo, duración]. Para añadir una basta con grabarla y apuntarla aquí
 export const FRASES = {
   leo: [
-    ["Me llamo Leo Marsh. Tengo treinta y tres años y escribo manuales de electrodomésticos.", 13.674, 5.377],
-    ["Llevo once días intentando acordarme de qué le pregunté.", 19.171, 3.505],
-    ["Nunca he conseguido acordarme de qué fue lo que pregunté.", 22.796, 2.856],
-    ["No lo sé. Lo que me cuenten.", 25.771, 1.835]
+    ["Me llamo Leo Marsh. Tengo treinta y tres años y escribo manuales de electrodomésticos.", 13.768, 5.366],
+    ["Llevo once días intentando acordarme de qué le pregunté.", 19.254, 3.501],
+    ["Nunca he conseguido acordarme de qué fue lo que pregunté.", 22.875, 2.85],
+    ["No lo sé. Lo que me cuenten.", 25.845, 1.84]
   ],
   vera: [
-    ["Vera Quint. ¿De quién es la carta?", 34.756, 2.406],
-    ["Lo siento. Creía que venía por eso.", 37.282, 2.356],
-    ["Ha cortado usted un candado municipal, Marsh.", 39.758, 2.373],
-    ["¿A quién le dijo que venía a la isla?", 42.251, 1.798],
-    ["Que nadie toque nada. Marsh, ¿qué ha tocado?", 44.169, 2.81],
-    ["Cierre la puerta. He detenido al señor Wells.", 47.099, 2.362]
+    ["Vera Quint. ¿De quién es la carta?", 34.856, 2.408],
+    ["Lo siento. Creía que venía por eso.", 37.384, 2.376],
+    ["Ha cortado usted un candado municipal, Marsh.", 39.88, 2.376],
+    ["¿A quién le dijo que venía a la isla?", 42.375, 1.781],
+    ["Que nadie toque nada. Marsh, ¿qué ha tocado?", 44.276, 2.81],
+    ["Cierre la puerta. He detenido al señor Wells.", 47.207, 2.494]
   ],
   clara: [
-    ["¿Ha tocado usted el timbre?", 57.178, 1.335],
-    ["Buenas noches. Perdone el recibimiento.", 58.633, 2.598],
-    ["¿La trescientos siete?", 61.351, 1.352],
-    ["Ese teléfono está desconectado.", 62.823, 1.765],
-    ["Espera. Si mi madre era Lena, tú y yo…", 64.708, 3.374],
-    ["Ada. Que ya está la cena.", 68.202, 1.678],
-    ["Entonces soy tu hermana.", 70.0, 1.493],
-    ["Hazme sitio. Está mojado por ese lado.", 71.613, 2.28]
+    ["¿Ha tocado usted el timbre?", 57.542, 1.338],
+    ["Buenas noches. Perdone el recibimiento.", 59, 2.608],
+    ["¿La trescientos siete?", 61.728, 1.355],
+    ["Ese teléfono está desconectado.", 63.203, 1.775],
+    ["Espera. Si mi madre era Lena, tú y yo…", 65.098, 3.382],
+    ["Ada. Que ya está la cena.", 68.6, 1.673],
+    ["Entonces soy tu hermana.", 70.392, 1.496],
+    ["Hazme sitio. Está mojado por ese lado.", 72.008, 2.283]
   ],
   bell: [
-    ["Sujete bien el sobre, que en cuanto doblemos viene el aire de frente.", 97.418, 4.626],
-    ["August Bell. Llevo este barco desde el cuarenta y seis.", 102.164, 4.097],
-    ["Pues pregunte despacio. Aquello nos dolió a todos.", 106.381, 3.898],
-    ["Lo pensé. Pero hoy toca el pan.", 110.399, 3.004],
-    ["Anda, hijo. Respira por la nariz, que por la boca te vas a ahogar.", 113.523, 4.445]
+    ["Sujete bien el sobre, que en cuanto doblemos viene el aire de frente.", 98.107, 4.625],
+    ["August Bell. Llevo este barco desde el cuarenta y seis.", 102.852, 4.109],
+    ["Pues pregunte despacio. Aquello nos dolió a todos.", 107.081, 3.915],
+    ["Lo pensé. Pero hoy toca el pan.", 111.116, 3.069],
+    ["Anda, hijo. Respira por la nariz, que por la boca te vas a ahogar.", 114.305, 4.459]
   ],
   odile: [
-    ["¿Te importa apartarte un poco? Es que me tapas la luz.", 132.869, 3.59],
-    ["Y estás pisando a Harold.", 136.579, 1.609],
-    ["Los entierro y luego les toco el órgano.", 138.308, 2.616],
-    ["Ada Marsh. A los demás les digo el nombre cuando paso.", 141.044, 3.514],
-    ["Ya puedes salir. ¡Uy, qué bien!", 144.678, 2.336],
-    ["Todavía nadie. El señor Ames está muy malo.", 147.134, 3.355]
+    ["¿Te importa apartarte un poco? Es que me tapas la luz.", 133.873, 3.632],
+    ["Y estás pisando a Harold.", 137.625, 1.609],
+    ["Los entierro y luego les toco el órgano.", 139.354, 2.622],
+    ["Ada Marsh. A los demás les digo el nombre cuando paso.", 142.096, 3.534],
+    ["Ya puedes salir. ¡Uy, qué bien!", 145.749, 2.335],
+    ["Todavía nadie. El señor Ames está muy malo.", 148.204, 3.368]
   ],
   rox: [
-    ["La otra no está terminada.", 157.887, 2.043],
-    ["Que si has cenado, cielo.", 160.05, 1.539],
-    ["Eso no es cenar. Espera ahí.", 161.709, 1.769],
-    ["¡Mira que pedirte permiso! Soy Rox. El bar es mío.", 163.598, 3.731],
-    ["Y come, que se te enfría.", 167.449, 1.564],
-    ["Eran de mi primer marido. Dame la mano. No, la derecha.", 169.133, 3.705]
+    ["La otra no está terminada.", 159.056, 2.061],
+    ["Que si has cenado, cielo.", 161.237, 1.525],
+    ["Eso no es cenar. Espera ahí.", 162.881, 1.757],
+    ["¡Mira que pedirte permiso! Soy Rox. El bar es mío.", 164.759, 3.738],
+    ["Y come, que se te enfría.", 168.616, 1.547],
+    ["Eran de mi primer marido. Dame la mano. No, la derecha.", 170.283, 3.715]
   ],
   sunny: [
-    ["¡Ésa es la del diez! ¡La otra, la otra!", 179.65, 2.519],
-    ["Oye. Seas quien seas: échate un poquito para atrás.", 182.289, 3.516],
-    ["¿Leo… Marsh? ¿El de la batidora?", 185.925, 2.869],
-    ["Te presento a la Señorita.", 188.914, 1.64],
-    ["Clara, cariño. Buenas noches.", 190.674, 2.244]
+    ["¡Ésa es la del diez! ¡La otra, la otra!", 180.838, 2.532],
+    ["Oye. Seas quien seas: échate un poquito para atrás.", 183.49, 3.525],
+    ["¿Leo… Marsh? ¿El de la batidora?", 187.135, 2.874],
+    ["Te presento a la Señorita.", 190.129, 1.648],
+    ["Clara, cariño. Buenas noches.", 191.897, 2.248]
   ]
 };
 // Lo que se repite a diario (saludos, gracias, síes y noes): suena siempre que esté escrito tal cual, suelto entre signos, aunque ya se haya oído.
 // 'hola', 'ya'... es la toma de VOCES donde se dice; un par de números, otro trozo de la cinta.
 export const DIARIO = {
-  leo: { 'Hola': 'hola', 'Hasta luego': 'adios', 'Vale': 'ya', 'No lo sé': [25.771, 0.58] },
-  vera: { 'Usted dirá': 'hola', 'Tenga cuidado': 'adios', 'Ya veo': 'ya', '¿Cómo dice': 'eh', 'Pues no': 'no', 'Lo siento': [37.282, 0.78] },
-  clara: { 'Dígame': 'hola', 'Que descanse': 'adios', 'De acuerdo': 'ya', '¿Perdón': 'eh', 'Ay, no': 'no', 'Buenas noches': [58.633, 0.96], 'Espera': [64.708, 0.52] },
+  leo: { 'Hola': 'hola', 'Hasta luego': 'adios', 'Vale': 'ya', 'No lo sé': [25.845, 0.58] },
+  vera: { 'Usted dirá': 'hola', 'Tenga cuidado': 'adios', 'Ya veo': 'ya', '¿Cómo dice': 'eh', 'Pues no': 'no', 'Lo siento': [37.384, 0.78] },
+  clara: { 'Dígame': 'hola', 'Que descanse': 'adios', 'De acuerdo': 'ya', '¿Perdón': 'eh', 'Ay, no': 'no', 'Buenas noches': [59, 0.96], 'Espera': [65.098, 0.52] },
   vivian: { 'Vaya, usted': 'hola', 'Hasta otra': 'adios', 'Ya': 'ya', '¿De veras': 'eh', 'Por favor': 'no' },
-  nell: { 'Hola, hijo': [232.18, 0.731], 'Buenos días': [229.03, 0.882], 'Buenas tardes': [230.032, 0.945], 'Buenas noches': [231.097, 0.963], 'Gracias': [233.031, 0.823], 'Bueno, bueno': 'ya', 'Ay': 'eh', 'Anda ya': 'no' },
-  bell: { 'Buenas, muchacho': 'hola', 'Buena mar': 'adios', 'Ajá': 'ya', '¿Eh': 'eh', 'Quia': 'no', 'Lo pensé': [110.399, 0.86] },
+  nell: { 'Hola, hijo': [233.788, 0.731], 'Buenos días': [230.637, 0.882], 'Buenas tardes': [231.639, 0.945], 'Buenas noches': [232.704, 0.963], 'Gracias': [234.639, 0.823], 'Bueno, bueno': 'ya', 'Ay': 'eh', 'Anda ya': 'no' },
+  bell: { 'Buenas, muchacho': 'hola', 'Buena mar': 'adios', 'Ajá': 'ya', '¿Eh': 'eh', 'Quia': 'no', 'Lo pensé': [111.116, 0.86] },
   gus: { 'Buenas': 'hola', 'Bueno': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'Bah': 'no' },
   dorian: { 'Hombre, Marsh': 'hola', 'Nos vemos': 'adios', 'Entiendo': 'ya', '¿No me diga': 'eh', 'Qué va': 'no' },
   odile: { 'Hola': 'hola', 'Hasta pronto': 'adios', 'Claro': 'ya', '¿Sí': 'eh', 'No, no': 'no' },
   rox: { 'Hola, cielo': 'hola', 'Hasta luego, cielo': 'adios', 'Ya': 'ya', 'Anda': 'eh', 'Quita, quita': 'no' },
-  sunny: { 'Hola, hola': 'hola', 'Hasta luego': 'adios', 'Vale, vale': 'ya', 'Hala': 'eh', 'Jo': 'no', 'Buenas noches': [192.05, 0.868] },
+  sunny: { 'Hola, hola': 'hola', 'Hasta luego': 'adios', 'Vale, vale': 'ya', 'Hala': 'eh', 'Jo': 'no', 'Buenas noches': [193.273, 0.868] },
   lasalle: { 'Ah… buenas': 'hola', 'Vaya con cuidado': 'adios', 'Sí, sí': 'ya', '¿Cómo': 'eh', 'No, hombre': 'no' },
   iris: { 'Ah. Usted': 'hola', 'Cuídese': 'adios', 'Bien': 'ya', '¿Ah, sí': 'eh', 'En absoluto': 'no' },
   benny: { 'Buenas': 'hola', 'Yo no he dicho nada': 'adios', 'Ya, ya': 'ya', '¿Qué': 'eh', 'Que no': 'no' },
