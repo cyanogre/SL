@@ -69,7 +69,7 @@ export class Hora {
 
   // ---------- la parada y la cabina ----------
   async parada() {
-    const g = this.g, S = g.S; if (S.min.length + this.bolsa.length >= 40 && !S.flags.cuarenta) { this.guardar(true); S.flags.cuarenta = 1; this.poner('fuera'); g.musica = 'nada'; await g.conversa(() => g.ui.lee(CUARENTA, { cine: 1 })); g.musica = null; return this.salir('cama'); }
+    const g = this.g, S = g.S; if (S.min.length + this.bolsa.length >= 40 && !S.flags.cuarenta) { this.guardar(true); S.flags.cuarenta = 1; this.poner('fuera'); g.musica = 'nada'; audio.cajita(0.09); await g.conversa(() => g.ui.lee(CUARENTA, { cine: 1 })); g.musica = null; return this.salir('cama'); }
     const i = (S.flags.banco = (S.flags.banco || 0) + 1) - 1; if (this.s.st !== 'fuera') this.poner('fuera'); await g.conversa(async () => { if (this.bn !== S.day) { await g.di('~', SERENO.banco[i % SERENO.banco.length]); this.bn = S.day; } this.guardar(); const v = await g.di('~', `~ Quedaban ${Math.max(1, Math.ceil(this.T / 60))} minutos para que se fuera la niebla.\n? Volver a salir | no\n? Irme a la cama | si`); this.fuera = v === 'si'; }); if (this.fuera) return this.salir('cama'); this.poner('patrulla');
   }
   async cabina() { // suena una vez por noche

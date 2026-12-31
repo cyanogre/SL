@@ -161,7 +161,7 @@ export class Person {
     if (a.mano || this.ik) { const K = (this.ik ||= { R: 0, L: 0 }), M = a.mano ? (this.root.updateMatrixWorld(true), a.mano(this)) : {}; for (const l of ['R', 'L']) { if (M[l]) (K['t' + l] ||= V3(0, 0, 0)).copy(M[l]); K[l] = damp(K[l], M[l] ? 1 : 0, 9, dt); if (K[l] > 0.01) this.alcanza(l, K['t' + l], M.ya ? 1 : K[l], M.codo, M['g' + l]); } if (!a.mano && K.R + K.L < 0.02) this.ik = null; }
     // --- cara
     this.blink -= dt; this.moodT -= dt; if (this.blink < -0.15) this.blink = Math.random() < 0.18 ? 0.12 : 1.4 + Math.random() * 3.4; const gl = a.look?.[0] || 0, happy = this.moodT > 0;
-    this.face(happy ? 3 : this.blink < 0 ? (this.blink < -0.035 && this.blink > -0.115 ? 2 : 1) : a.pull > 0.6 || (air > 0.7 && sube < -0.3) ? 6 : Math.abs(gl + mir) > 0.5 && Math.abs(gl + mir) > Math.abs(hy) + 0.12 ? (gl + mir > 0 ? 5 : 4) : 0, a.abre ? 6 : a.talk ? [1, 2, 4, 5, 1, 6, 0, 2][Math.floor(t * 9) % 8] : happy ? 5 : a.pull > 0.6 || est > 0.6 ? 3 : air > 0.7 ? 6 : 0);
+    this.face(a.ojos ?? (happy ? 3 : this.blink < 0 ? (this.blink < -0.035 && this.blink > -0.115 ? 2 : 1) : a.pull > 0.6 || (air > 0.7 && sube < -0.3) ? 6 : Math.abs(gl + mir) > 0.5 && Math.abs(gl + mir) > Math.abs(hy) + 0.12 ? (gl + mir > 0 ? 5 : 4) : 0), a.boca ?? (a.abre ? 6 : a.talk ? [1, 2, 4, 5, 1, 6, 0, 2][Math.floor(t * 9) % 8] : happy ? 5 : a.pull > 0.6 || est > 0.6 ? 3 : air > 0.7 ? 6 : 0));
     if (this.pack) { const n = this.o.ligero || a.swim || a.bath || a.sit ? D.main : Infinity; for (const m of [this.mesh, this.lines[0]]) m.geometry.setDrawRange(0, n); }
   }
   // lleva la palma a un punto del mundo: el codo cae hacia abajo y hacia fuera, y el brazo se dobla lo justo

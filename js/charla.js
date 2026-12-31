@@ -265,6 +265,13 @@ export const CHARLA = {
       ^nNo. En cuanto se vuelve, lo quito. ^lHoy ha sido el gato el que ha llegado antes.
       ~ Se rio un poco. Le acerqué la silla.` },
     R(`^nYa está todo. ^pUn momento, ¿he cerrado la puerta de atrás?`), R(`^aDe momento funciona todo. ^nHasta el ascensor.`), R(`~ Clara me dio los buenos días sin dejar de sumar. Le oí repetir en voz baja la última cifra.`),
+    { pri: 1, si: (g) => g.S.flags.nana === 'a' && g.S.flags.cabana, t: `
+      ^pLa otra noche no te lo dije. ^nLo de la canción.
+      - Te la cantaba ella.
+      ^tCuando me preguntaste dónde la había aprendido, por poco te digo que en casa de tu madre. ^vY luego no te lo dije.
+      - Yo creía que se la había inventado para mí.
+      ^tYo también lo creía.
+      ~ Dobló una servilleta en cuatro. Me di cuenta de que la estaba tarareando otra vez, y de que paraba donde paraba mi madre a coger aire.` },
   ],
   iris: [
     { pri: 1, si: (g) => g.S.flags.vivian, t: `

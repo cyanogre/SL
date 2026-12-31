@@ -14,6 +14,7 @@ import { TRAMA } from './trama.js';
 import { HISTORIAS } from './vidas.js';
 import { CHARLA, SALUDO } from './charla.js';
 import { AQUI, AJENO, OIDO } from './entradas.js';
+import { nana, puede } from './nana.js';
 import { sfx } from './audio.js';
 import { clamp, angDiff } from './util.js';
 
@@ -79,6 +80,7 @@ export class Trama {
     const g = this.g; if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
     for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e || this.espera(q) || (p.cond && !p.cond(g))) continue; if (e.zona && !g.sala && Math.hypot(F[0] - e.zona[0], F[1] - e.zona[1]) < e.zona[2]) return void this.corre(q); if (e.ya || (e.hora && this.enHora(e.hora) && (!e.sala || g.sala === e.sala))) return void this.corre(q); if (e.sala && !e.hora && g.sala === e.sala) return void this.corre(q); if (e.tiene && g.tiene(e.tiene)) return void this.corre(q); }
     if (g.sala) for (const id in AQUI) if (this.aqui(id) && !g.vec.list[id].legs.length) return void this.conoce(id); this.oye();
+    if (g.mode === 'play' && puede(g)) return void this.escena(() => nana(g));
     if (g.sala === 'hotel' && !this.S.flags.vivian && (g.cap() === 4 || g.cap() === 5) && this.S.hour >= 9 && this.S.hour < 24) return void this.escena(() => g.cine.viuda());
     if (!g.sala || g.sala === 'bar' || g.sala === 'hotel') this.sombra();
   }

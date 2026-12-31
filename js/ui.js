@@ -81,6 +81,12 @@ export class Ui {
     for (const t of L) { const p = el('p', t[0] === '|' ? 'lap' : ''); h.append(p); d.classList.remove('fin'); const f = this.escribe(p, t.replace(/^\|/, ''), 0, (x) => (K = x), () => d.classList.add('fin')); h.scrollTo({ top: h.scrollHeight, behavior: 'smooth' }); await f; }
     this.pop(key); d.classList.remove('on'); setTimeout(() => d.remove(), 350);
   }
+  // la letra de lo que se canta, a su ritmo: en pequeño, como suena; debajo, lo que dice
+  canto(V, t, salta) {
+    const d = el('div', 'canto', '<p></p><button>Saltar</button>'), p = $('p', d), key = (k) => (k === 'esc' && salta(), true); let i = -1; this.layer.append(d); this.push(key); $('button', d).onclick = salta;
+    const tic = setInterval(() => { const u = t(), n = V.findIndex(([a, b]) => u >= a && u < b); if (n === i) return; i = n; if (n < 0) return d.classList.remove('on'); p.innerHTML = `<i lang="en">${esc(V[n][2])}</i>${esc(V[n][3])}`; d.classList.add('on'); document.body.style.setProperty('--bv', p.offsetHeight + 26 + 'px'); document.body.classList.add('voz'); }, 50);
+    return { quita: () => { clearInterval(tic); this.pop(key); document.body.classList.remove('voz'); d.remove(); } };
+  }
   // el nombre de cada cual, escrito donde lo escribiría su dueño
   rotulo(id) { const R = ROTULO[id]; if (!R) return Promise.resolve(); sfx(R[1] || 'apunte'); const e = el('div', 'rot rot-' + id, R[0]); this.layer.append(e); return wait(this.g.auto ? 10 : 3600).then(() => { e.classList.add('out'); setTimeout(() => e.remove(), 500); }); }
   capitulo(c) { sfx('capitulo'); return new Promise((done) => { const d = el('div', 'capi', `<i>${esc(c.k)}</i><h2>${esc(c.n)}</h2><u></u>`); this.layer.append(d); let f = false; const end = () => { if (f) return; f = true; this.pop(key); d.classList.add('out'); setTimeout(() => { d.remove(); done(); }, 450); }, t = performance.now(), key = (k) => (k === 'ok' && performance.now() - t > 500 && end(), true); this.push(key); d.onclick = () => key('ok'); setTimeout(end, this.g.auto ? 10 : 3900); }); }
