@@ -9,10 +9,6 @@ const sfx = audio.sfx, PI = Math.PI, suave = (u) => { u = clamp(u); return u * u
 const I = (c, s) => ({ q: (x, y, z) => c.sala(s, x, y, z), en: (x, z, yaw, o) => ({ ...c.enSala(s, { x, z, yaw }), ...o }), leo: (x, z, yaw) => { const p = c.sala(s, x, 0, z), P = c.g.player; P.pos.set(...p); P.yaw = P.p.yaw = yaw; P.speed = 0; }, va: (x, z, v) => { const p = c.sala(s, x, 0, z); return c.leo(p[0], p[2], v); } });
 const andando = (g) => (g.pposa = () => ({ speed: g.player.speed }));
 const oculta = (g, id, n) => { (g.apodo ||= {})[id] = n; document.body.classList.add('sil'); }, descubre = (g, id) => { if (g.apodo) delete g.apodo[id]; document.body.classList.remove('sil'); };
-// una cucharada cada dos segundos y pico: del plato a la boca
-// la hamburguesa se come con las dos manos y mirando al plato
-export const bocado = (t) => { const u = (t % 2.5) / 2.5, k = suave(u / 0.3) * suave((0.86 - u) / 0.32), a = lerp(-0.86, -1.2, k), b = lerp(-1.0, -2.0, k); return { sit: 1, arms: [a, lerp(0.02, 0.16, k), b, lerp(0.3, 0.55, k), a, lerp(0.02, 0.16, k), b, lerp(0.3, 0.55, k), 0.8, 0.8], look: [0, lerp(0.3, 0.08, k)], bow: 0.2 * (1 - k * 0.3) }; };
-export const cuchara = (t) => { const u = (t % 2.5) / 2.5, k = suave(u / 0.3) * suave((0.86 - u) / 0.32); return { sit: 1, arms: [lerp(-0.78, -1.02, k), lerp(-0.02, 0.1, k), lerp(-0.82, -2.02, k), lerp(0.25, 0.62, k), -0.7, -0.16, -0.92, 0.2, 1.25, 0.7], look: [0, lerp(0.34, 0.12, k)], bow: 0.16 * (1 - k * 0.6) }; };
 
 export const ESCENA = {
   // ---------- Clara: a oscuras. Primero la voz, luego las manos, y la cara al volver la luz ----------
@@ -106,7 +102,7 @@ export const ESCENA = {
         =b
         ^aMás me molestas ahí de pie.
         ==`); descubre(g, 'nell');
-      sfx('clac'); leo(4.8, -0.8, PI / 2); g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.2, 0] }); c.corta((t) => [...q(5.3, 1.42, 1.75 - t * 0.02), ...q(5.4, 0.88, -0.95)]); c.plato(1, ...q(5.3, 0.79, -0.8)); c.bol.visible = false; c.cub.visible = true; Object.assign(A.nell, en(6.75, -2.7, -0.7), { pose: { carry: 1 } }); await c.pausa(0.7);
+      sfx('clac'); leo(4.8, -0.8, PI / 2); g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.2, 0] }); c.corta((t) => [...q(5.3, 1.42, 1.75 - t * 0.02), ...q(5.4, 0.88, -0.95)]); c.plato(1, ...q(5.3, 0.79, -0.8)); c.bol.visible = false; Object.assign(A.nell, en(6.75, -2.7, -0.7), { pose: { carry: 1 } }); await c.pausa(0.7);
       await c.voz(['Aparté la máquina de escribir de la silla y me senté.']);
       c.cada = () => { const n = g.vec.list.nell.p, a = A.nell.yaw; c.bol.visible = true; c.bol.position.set(A.nell.x + Math.sin(a) * 0.4, 80 + 0.98 * (n.s || 1), A.nell.z + Math.cos(a) * 0.4); }; g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.7, 0] }); const z = q(5.62, 0, -1.62); await c.va('nell', z[0], z[2], 0.95); A.nell.gira = -0.35; A.nell.pose = { carry: 1, bow: 0.55 }; await c.pausa(0.5); c.cada = null; c.bol.position.set(...q(5.3, 0.79, -0.8)); sfx('plato'); A.nell.pose = null; c.humo = q(5.3, 0.88, -0.8); await c.pausa(0.7);
       c.corta((t) => [...q(4.35 + t * 0.01, 1.42, 0.35), ...q(5.35, 1.12, -1.35)]); await c.habla('nell', `
@@ -117,7 +113,7 @@ export const ESCENA = {
         ~ Me toqué una. Mi madre se las tapaba siempre con el pelo.
         - Soy Leo.
         ^nYa sé que eres Leo. ^tSopla, hijo, que te vas a quemar.`); g.presenta('nell');
-      g.pposa = () => cuchara(c.tc = (c.tc || 0) + 0.0001 + g.dtf); c.tc = 0; c.cub.visible = false; c.enmano(1); c.corta((t) => [...q(6.35 - t * 0.02, 1.34, 0.75), ...q(5.12, 1.06, -1.0)]); const s0 = P.st = Math.min(P.st, g.maxSt() - 34); for (let i = 0; i < 2; i++) { await c.pausa(1); sfx('sorbo'); await c.pausa(1.5); P.st = s0 + 12 * (i + 1); }
+      c.mesa.empieza(); g.pposa = () => c.mesa.cucharada(g.dtf); c.corta((t) => [...q(6.35 - t * 0.02, 1.34, 0.75), ...q(5.12, 1.06, -1.0)]); const s0 = P.st = Math.min(P.st, g.maxSt() - 34); for (let i = 0; i < 2; i++) { await c.pausa(1.95); sfx('sorbo'); await c.pausa(1.35); P.st = s0 + 12 * (i + 1); }
       await c.voz(['Estaba buenísima y tenía demasiada sal. Me la comí entera.']); P.st = Math.min(g.maxSt(), s0 + 36);
       Object.assign(A.nell, en(6.4, -0.8, -PI / 2), { sit: 1, gira: null, pose: { arms: [-0.72, -0.1, -1.0, 0, -0.72, -0.1, -1.0, 0, 0.5, 0.5] } }); c.corta((t) => [...q(5.6 + t * 0.01, 1.5, 1.7), ...q(5.6, 0.92, -0.85)]); void g.ui.rotulo('nell'); await c.pausa(0.8);
       await c.habla('nell', `
@@ -225,11 +221,7 @@ export const ESCENA = {
         ^nUn momento, hija. ^pJoven, antes de cerrar, saque la llave, que le va a dar al péndulo.
         - ¿Qué llave?
         ^nLa de Ada. ^p¿Cómo se llamaba, Clara? El que venía a verla por lo de la bodega.`); g.presenta('lasalle'); void g.ui.rotulo('lasalle'); await c.pausa(2.2); A.lasalle.no = 1; A.clara.gira = 0.4; for (let i = 0; i < 6; i++) setTimeout(() => (i % 3 < 2 ? sfx('baston') : sfx('step', 'wood')), g.auto ? 0 : 300 + i * 420); leo(-1.42, -3.02, PI); g.pposa = () => ({ crouch: 0.75, bow: 0.3, arms: [-1.1 - 0.12 * Math.sin(g.time * 5), 0, -0.6, 0, -0.95, 0, -0.75, 0, 1, 1] }); c.corta((t) => [...q(-0.5 - t * 0.015, 1.3, -1.7), ...q(-1.4, 0.85, -3.5)]); for (let i = 0; i < 3; i++) { sfx('clac'); await c.pausa(0.8); } g.gasta(10, 'manos'); g.sube('manos', 8);
-      await g.di('~', `
-        ~ Había un trapo de cocina en el fondo de la caja. Una punta se había enganchado en el péndulo. Lo desenvolví.
-        ~ Una llave de latón con la chapa del hotel. 307.
-        * give llave307
-        ~ El reloj tenía toda la cuerda dada. Me bastó con apartar el trapo y empujar un poco el péndulo.`); g.ui.cierra(); S.flags.reloj = 1; sfx('bell'); await c.pausa(1.6);
+      await g.lupa.abre('relojpie', { fijo: 1, nec: ['trapo', 'pendulo'] }); g.ui.cierra(); S.flags.reloj = 1; await c.pausa(0.8);
     }); leo(-0.7, -2.2, 0.3);
   },
 

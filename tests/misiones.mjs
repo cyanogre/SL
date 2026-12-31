@@ -8,6 +8,8 @@ if (!arg) {
 const HASTA = { c0: 'c2', c3: 'c4', c5: 'c8' };
 await play(async (p, ok) => {
   await p.evaluate(bot); await p.evaluate(prepara); await p.evaluate(vidas);
+  // nadie se sienta donde no hay asiento
+  await p.evaluate(() => { const g = game, L = (window.AIRE = {}); g.player.p.constructor.aire = (q, dt) => { const r = q.root.position, s = g.sala && g.int.S[g.sala], id = q === g.player.p ? 'leo' : Object.keys(g.vec.list).find((k) => g.vec.list[k].p === q) || '?'; const k = `${id} · ${g.sala || 'calle'} · ${(r.x - (s ? s.cx : 0)).toFixed(1)}, ${(r.z - (s ? s.cz : 0)).toFixed(1)}`; L[k] = (L[k] || 0) + dt; }; });
   if (arg[0] === 'c') {
     const r = await p.evaluate(async ({ save, fin }) => {
       const g = game, T = window.T, t0 = performance.now(); if (save) await T.carga(save); else { document.querySelector('[data-a=n]').click(); for (let i = 0; i < 60 && g.mode === 'title'; i++) await new Promise((r) => setTimeout(r, 50)); }
@@ -20,4 +22,5 @@ await play(async (p, ok) => {
     await p.evaluate((s) => T.carga(s), lee(5)); const antes = await p.evaluate((L) => L.filter((k) => { const h = game.trama.map[k]; return h.si && h.si(game); }), mias); await p.evaluate((s) => T.carga(s), lee(8)); const pronto = await p.evaluate((L) => L.filter((k) => !game.trama.map[k].si(game)), antes); // las de quien se va antes del final se juegan con la partida del capítulo cinco
     for (const id of [...mias.filter((k) => !pronto.includes(k)), ...pronto]) { if (id === pronto[0]) await p.evaluate((s) => T.carga(s), lee(5)); const r = await p.evaluate((id) => T.vida1(id), id); ok(!r.e, `${id} · ${r.n}`); if (r.e) console.log(r.l.join('\n'), '\n', r.d, r.e); }
   }
+  const aire = await p.evaluate(() => Object.entries(window.AIRE).filter((e) => e[1] > 0.6).map((e) => e[0])); ok(!aire.length, aire.length ? 'sentados en el aire: ' + aire.join(' | ') : 'todo el mundo se sienta en algo');
 }, { fast: 12 });

@@ -1,0 +1,2 @@
+FILE: mesa.png, square, 1024 or larger.
+A flat, evenly lit, top-down TEXTURE photograph: an old dark walnut desk top with fine grain, a few scratches, one pale ring left by a glass near a corner and slightly worn varnish. No objects, no perspective, no vignette, low contrast, suitable as a background.

@@ -5,7 +5,7 @@ export const PISTAS = {
   centralita: { n: 'El parte de la centralita', d: 'De puño y letra de mi madre, 19 de octubre: «2:50. De la 101 al faro. Hablan tres minutos». A las tres menos diez estaba sentada en el hotel, no en la emisora.' },
   escuchas: { n: 'La mesa de escucha', d: 'Desde la 307 se oían todas las llamadas del hotel, y mi madre las grababa. Falta la última cinta.' },
   silencio: { n: 'La cinta del padre de Benny', d: 'Grababa la radio todas las noches. El 19 de octubre, a las tres en punto, tenía que hablar Lena. Se oye la sala, una silla que se arrastra y nadie que hable.' },
-  tarjeta: { n: 'Una tarjeta de Halcyon Mutual', d: 'Seguros marítimos. Estaba debajo de la mesa de la cabaña y no tenía polvo. Todo lo demás sí.' },
+  tarjeta: { n: 'La tarjeta de la cabaña', d: 'Dorian Wells. Seguros marítimos. Estaba debajo de la mesa de la cabaña y no tenía polvo. Todo lo demás sí.' },
   registro: { n: 'El libro de registro', d: 'Habitación 204: D. Wells. Motivo de la visita: «descanso». Entró el 15 de septiembre.' },
   poliza: { n: 'La póliza del Perpetua', d: 'El pesquero se hundió el 11 de octubre de 1974 con cinco hombres. El seguro se cobró tres días después, a nombre de una sociedad: «L. y B.».' },
   tumba41: { n: 'La tumba cuarenta y uno', d: 'Sin nombre. La tierra es de octubre del 74. Todas las semanas alguien deja flores frescas, atadas con un nudo de pescador.' },
@@ -14,9 +14,9 @@ export const PISTAS = {
   partida: { n: 'Una partida de nacimiento', d: '«Clara, nacida el 2 de marzo de 1958. Madre: Ada Marsh. Padre: no consta.»' },
   reloj: { n: 'El reloj de la emisora', d: 'No se rompió en ningún forcejeo. Lo pararon por detrás, a mano, con una horquilla del pelo.' },
   cajaB: { n: 'La caja B', d: 'Vacía. El polvo de la estantería dibuja un hueco limpio: se la han llevado este mes. Huele un poco a ciruela.' },
-  faro: { n: 'El diario del faro', d: '«19 oct. 74. Niebla de 2:31 a 3:11. Cuarenta minutos. Nada en el parte del continente. 3:20: la barca de Harrow sale hacia el norte sin luces.» Nadie más lo apuntó.' },
+  faro: { n: 'El diario del faro', d: '«19 oct. 1974. Niebla, 40 minutos. Al despejar se ve la barca de Harrow junto a las rocas.» Al margen: «2:50. Llama L. desde el hotel. Pregunta si hay niebla». Nadie más lo apuntó.' },
   partida2: { n: 'La partida verdadera', d: '«Clara, nacida el 2 de marzo de 1958. Madre: Lena Marlowe. Padre: Victor Lasalle.» Mi madre dijo que era suya para que Lena no perdiera el trabajo.' },
-  copas: { n: 'Dos copas', d: 'En la mesa de Victor. Una con sus huellas. La otra, fregada, sin ninguna. Las dos huelen a aguardiente de ciruela.' },
+  copas: { n: 'Dos copas', d: 'En la mesa de Victor. La suya, con sus huellas y un resto de aguardiente de ciruela. La otra, fregada, sin ninguna. Huele a jabón.' },
   manifiesto: { n: 'Los papeles de la bodega', d: 'Diez años de cajas que nunca pasaron por la aduana. Cada entrega lleva dos iniciales: V. L. y A. B. La letra es redonda, muy clara.' },
   petaca: { n: 'La petaca del capitán', d: 'Me la dio en el barco, el primer día. Aguardiente de ciruela. «El aguardiente lo hago yo. No hay otro en toda la isla.»' },
   amarre: { n: 'El libro de amarres', d: '«Del 18 al 20 de octubre de 1974: ferry amarrado en Merrow por avería.» Firmado: A. Bell. Tres renglones más abajo: «Lunes 21: A. Marsh, ida. Pagado. No se presentó».' },
@@ -39,3 +39,5 @@ export const HILOS = {
   continente: 'El capitán dijo que aquella noche estaba en el continente. Pero sabía cuánto duró la niebla, y en el continente no hubo.',
   socio: 'L. y B. Lasalle y Bell. El hombre del aguardiente de ciruela.',
 };
+// la carta que trae a Leo a la isla
+export const CARTA107 = { t: ['Leo: ésta no la voy a echar al buzón. Es para ensayar lo del lunes. Ya tengo el billete.', 'Buenos días, Leo. __Soy mamá.__ Soy mamá. ¿Me dejas pasar?', 'Me dices que te explique por qué me fui o que no te escriba más. Me fui por el sueldo. En cuanto tuve casa te traje conmigo. Tenías siete años. Nos duró dos semanas.', 'Un día, en la cocina del hotel, me hiciste una pregunta con la boca llena. A la mañana siguiente te subí al barco. Tu abuela te diría que dabas guerra. No dabas ninguna. Es que habías acertado.', '¿Te acuerdas de qué era? Te debo la respuesta desde entonces. A partir de esta noche, a las tres, ya te la puedo dar.', '|Uno. El lunes no voy a poder. Ven tú.', '|Dos. Pide la 307. Está todo allí.', '|Tres.'], c: '<span>107</span><span>Viernes, 18 de octubre de 1974</span>' };

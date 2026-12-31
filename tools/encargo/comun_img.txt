@@ -1,0 +1,2 @@
+Use your image generation tool to create ONE image and save the final PNG in the current directory with the exact file name given below. Do not write code to draw it. No frame, no border, no watermark, no signature, no caption, no text unless asked. Fill the whole canvas edge to edge.
+It is a prop for an original murder mystery for adults set on a small, foggy, off-season island in October 1986. Everything is sober, melancholic and elegant, autumn colours: walnut, ochre, bottle green, brick red, faded teal, cream. Everybody shown is an adult and fully dressed.
