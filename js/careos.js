@@ -207,7 +207,7 @@ export const CAREOS = {
       - Ahora.
       ^l«Que me perdone. Pero que no se dé prisa.»
       ~ Se puso a recoger la red, aunque no la había terminado.
-      ^tEstá arriba, con las demás. La cuarenta y uno. ^nYo aviso a Nell y a la chica. Al caer la tarde.
+      ^tEstá arriba, con las demás. La cuarenta y uno. ^nYo aviso a Nell y a la chica. ^pMañana. Al caer la tarde.
       ~ Estuve un rato intentando encajar la tapa. Al final me la cerró él.`,
   },
   bell: {

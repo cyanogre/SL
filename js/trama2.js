@@ -3,12 +3,12 @@ export const T2 = [
   // ================= CINCO =================
   {
     id: 'c5', main: 1, cap: 5, k: 'Capítulo cinco', n: 'Cuarenta minutos de niebla', sig: 'c6', pasos: [
-      { t: 'Subir al faro de Punta Merrow', dia: 1, esp: 'Dormir para subir al faro de día', d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero se dejó la gorra en el perchero y un tarro de café a medias.\n~ Mi madre había apuntado la llamada de las 2:50. Quería saber si el farero hacía lo mismo. Del teléfono colgaba un lápiz atado con un cordel.') },
+      { t: 'Subir al faro de Punta Merrow', dia: 2, espd: 'El técnico del faro viene dentro de un par de días', av: '~ El faro estaba cerrado con llave. La tenía el técnico que cambiaba la bombilla, y no venía hasta dentro de dos días.\n~ «Abre y se va a desayunar —me dijo Nell—. Una hora larga. Aprovecha.»', d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero se dejó la gorra en el perchero y un tarro de café a medias.\n~ Mi madre había apuntado la llamada de las 2:50. Quería saber si el farero hacía lo mismo. Del teléfono colgaba un lápiz atado con un cordel.') },
       {
         t: 'Leer el diario del faro', en: { it: 'diariofaro' }, run: async (g) => { if (!(await g.lupa.mira('diariofaro', ['niebla', 'margen']))) return false; await g.di('~', '~ Copié el renglón de la barca para enseñárselo a Gus. En la isla sólo hay una barca de Harrow.'); } },
       {
         t: 'Hablar con Gus de aquella noche', en: { npc: 'gus' }, cond: (g) => g.trama.puedeCareo('gus'), casi: '^nNo.\n~ Lo dijo antes de que yo abriera la boca. Necesitaba algo que enseñarle.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.gus))) return false; g.S.rel.gus.hoy = g.S.day; g.trato('gus', 6); } },
-      { t: 'Ir a la tumba cuarenta y uno al caer la tarde', d: 'En el cementerio. Gus ha dicho que avisaría', h: [16.4, 20], esp: 'Gus me ha pedido que espere a que caiga la tarde. A partir de las cuatro y media.', en: { zona: [-22.6, 50, 6] }, libre: 1, sitio: { gus: [-20.6, 49.6, -2.2], odile: [-24.4, 49.4, 2.2], nell: [-20.2, 51.6, -2.4], clara: [-24.8, 51.8, 2.4] }, run: (g) => g.cine.nombre() },
+      { t: 'Ir a la tumba cuarenta y uno al caer la tarde', d: 'En el cementerio. Gus ha dicho que avisaría', h: [16.4, 20], esp: 'Gus me ha pedido que espere a que caiga la tarde. A partir de las cuatro y media.', dia: 1, espd: 'Gus ha quedado conmigo mañana, al caer la tarde', en: { zona: [-22.6, 50, 6] }, libre: 1, sitio: { gus: [-20.6, 49.6, -2.2], odile: [-24.4, 49.4, 2.2], nell: [-20.2, 51.6, -2.4], clara: [-24.8, 51.8, 2.4] }, run: (g) => g.cine.nombre() },
       {
         t: 'Pasar por la clínica. Iris quiere verme', dia: 1, esp: 'Dormir. Mañana, a la clínica', en: { npc: 'iris' }, run: async (g) => {
           await g.di('iris', `
@@ -131,7 +131,7 @@ export const T2 = [
   // ================= SIETE =================
   {
     id: 'c7', main: 1, cap: 7, k: 'Capítulo siete', n: 'Las tres y siete', sig: 'c8', pasos: [
-      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 1, esp: 'Dormir. El viento afloja.', d: 'La caseta de los billetes. Cuando el capitán no esté', en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ A la tercera cedió la cerradura. Lo noté en la yema del índice.'); g.ui.cierra(); if (!(await g.lupa.mira('amarres', ['averia', 'pasaje']))) return false; await g.di('~', '~ «Me pilló en el continente, durmiendo como un bendito.» Me lo dijo poco antes de darme la petaca.\n* pista petaca'); } },
+      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 2, espd: 'El viento tarda un par de días en aflojar', av: '~ El viento aún tenía el ferry amarrado. Vera me pidió dos días. «Ni una palabra al capitán. Y haga vida normal, si se acuerda de cómo era.»', d: 'La caseta de los billetes. Cuando el capitán no esté', en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ A la tercera cedió la cerradura. Lo noté en la yema del índice.'); g.ui.cierra(); if (!(await g.lupa.mira('amarres', ['averia', 'pasaje']))) return false; await g.di('~', '~ «Me pilló en el continente, durmiendo como un bendito.» Me lo dijo poco antes de darme la petaca.\n* pista petaca'); } },
       {
         t: 'Juntarlo todo en la pared de la 307', d: 'Con todos los papeles delante', en: { it: 'papeles307' }, run: async (g) => {
           await g.di('~', '~ Descolgué los partes de mi madre. Al colgar los míos procuré no hacer más agujeros en la pared.\n~ Anoté las tres preguntas que iba a hacerme Vera.');
@@ -145,7 +145,7 @@ export const T2 = [
         },
       },
       {
-        t: 'Reunir a quien haga falta para volver a emitir', n: 3, en: { npcs: ['sunny', 'benny', 'odile'] }, lista: (g, s) => [['sunny', 'Sunny: el generador'], ['benny', 'Benny: la antena'], ['odile', 'Odile: la caja B']].map(([k, t]) => [t, !!s.d[k]]),
+        t: 'Reunir a quien haga falta para volver a emitir', n: 3, cada: 2, espd: 'Falta uno. Mañana, con calma', en: { npcs: ['sunny', 'benny', 'odile'] }, lista: (g, s) => [['sunny', 'Sunny: el generador'], ['benny', 'Benny: la antena'], ['odile', 'Odile: la caja B']].map(([k, t]) => [t, !!s.d[k]]),
         con: {
           sunny: `
             - ¿Aguantará una hora el generador de la emisora?

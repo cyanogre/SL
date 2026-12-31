@@ -112,8 +112,10 @@ export const ESCENA = {
         - ¿Pasa algo?
         ^sAy, Dios mío. ^lSi tienes hasta las orejas de Ada.
         ~ Me toqué una. Mi madre se las tapaba siempre con el pelo.
-        - Soy Leo.
-        ^nYa sé que eres Leo. ^tSopla, hijo, que te vas a quemar.`); g.presenta('nell');
+        - Soy Leo. ¿Nos conocemos?
+        ^nDos semanas, cuando tenías siete años. No te acabaste ni un plato. ^tLo demás me lo contó ella. Dieciocho años oyendo hablar de ti en esta cocina.
+        ~ Yo no me acordaba de su cara. Me acordaba del delantal.
+        ^lPerdona si te hablo como si te hubiera criado. ^nSopla, hijo, que te vas a quemar.`); g.presenta('nell');
       c.mesa.empieza(); g.pposa = () => c.mesa.cucharada(g.dtf); c.corta((t) => [...q(6.35 - t * 0.02, 1.34, 0.75), ...q(5.12, 1.06, -1.0)]); const s0 = P.st = Math.min(P.st, g.maxSt() - 34); for (let i = 0; i < 2; i++) { await c.pausa(1.95); sfx('sorbo'); await c.pausa(1.35); P.st = s0 + 12 * (i + 1); }
       await c.voz(['Estaba buenísima y tenía demasiada sal. Me la comí entera.']); P.st = Math.min(g.maxSt(), s0 + 36);
       Object.assign(A.nell, en(6.4, -0.8, -PI / 2), { sit: 1, gira: null, pose: { arms: [-0.72, -0.1, -1.0, 0, -0.72, -0.1, -1.0, 0, 0.5, 0.5] } }); c.corta((t) => [...q(5.6 + t * 0.01, 1.5, 1.7), ...q(5.6, 0.92, -0.85)]); void g.ui.rotulo('nell'); await c.pausa(0.8);
@@ -348,7 +350,7 @@ export const ESCENA = {
         ^pLuego hablamos.
         ~ Iba ya por la mitad del pantalán cuando me llamó.
         ^n¡Leo!
-        ~ Me volví.
+        ~ Me volví. No le había dicho cómo me llamaba.
         ^vHarrow. Soy yo.`); delete g.apodo.gus; g.presenta('gus'); void g.ui.rotulo('gus'); c.corta(viaje([23, 3.6, 189], [30, 4.4, 196], [20.2, 3.2, 185], [20.4, 3.6, 184.6], 6)); await c.pausa(2.6);
     }); W(19.7, 180.6, PI);
   },

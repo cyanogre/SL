@@ -137,7 +137,9 @@ export class Cine {
         - Leo Marsh.
         ^s¿El hijo de Ada?
         ~ Me quité el guante para darle la mano. Él ya se había quitado el suyo.
-        ^lPero, hombre, si a usted lo he traído yo de pequeño. ^aSe pasó el viaje en el puente. Quería saber hasta lo que ganaba yo.
+        ^nMarsh sólo ha habido una en la isla. ^lY a usted lo traje yo una vez, de pequeño. ^aSe pasó el viaje en el puente. Quería saber hasta lo que ganaba yo.
+        - De eso hace veintiséis años.
+        ^nDe los que preguntan me acuerdo siempre.
         ~ Hacía mucho que nadie me acusaba de preguntar. Tenía una voz agradable. Me quedé pensando a quién me recordaba.
         - Me dijeron que mi madre se había ahogado. Pensé que a lo mejor estaba usted allí.
         ^tNo, hijo. Esa noche me pilló en el continente, durmiendo como un bendito. Me enteré por la mañana, cuando llegué con el pan.

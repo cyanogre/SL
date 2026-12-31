@@ -13,7 +13,7 @@ const O = 6, A = 1, I = 4, U = 2, M = 0;
 const BOCA = [[0, M], [6.0, O], [7.4, U], [8.44, I], [9.05, M], [9.15, I], [9.75, M], [10.35, U], [10.62, O], [11.66, A], [12.5, M], [13.32, A], [13.45, O], [14.2, M], [14.28, I], [15.16, U], [15.8, I], [16.46, I], [17.2, M], [17.4, I], [18.4, M], [19.75, O], [20.3, M], [20.45, I], [21.1, I], [21.9, M], [22.45, A], [23.12, A], [23.9, O], [24.35, M], [24.5, O], [25.4, M], [25.72, A], [26.72, A], [27.4, O], [27.75, A], [28.55, M], [28.8, O], [29.8, I], [30.2, M], [30.35, I], [31.6, M]];
 const boca = (t) => { let b = M; for (const [q, v] of BOCA) { if (q > t) break; b = v; } return b; };
 
-export const puede = (g) => { const S = g.S, h = S.hour, f = S.flags; return !f.nana && g.sala === 'hotel' && (h >= 20.4 || h < 1) && S.pistas.includes('centralita') && g.cap() < 8 && g.cap() !== 6 && !f.apagon && !g.hora.on; };
+export const puede = (g) => { const S = g.S, h = S.hour, f = S.flags; return !f.nana && S.day - (S.rel.rox?.met || 99) >= 6 && S.day - (f.gala || 0) >= 6 && g.sala === 'hotel' && (h >= 20.4 || h < 1) && S.pistas.includes('centralita') && g.cap() < 8 && g.cap() !== 6 && !f.apagon && !g.hora.on; };
 
 export async function nana(g) {
   const c = g.cine, S = g.S, P = g.player, q = (x, y, z) => c.sala('hotel', x, y, z), tu = !!S.flags.cabana; S.flags.nana = tu ? 'b' : 'a';

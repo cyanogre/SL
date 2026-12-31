@@ -48,6 +48,11 @@ export const ITEMS = {
   tela: { n: 'Tela de cortina', v: 6, ic: 'tela', d: 'Tres metros. Benny no me ha preguntado para qué.' },
   bujia: { n: 'Bujía', v: 4, ic: 'bujia', d: 'Para un motor que lleva cuatro días sin arrancar.' },
   bota: { n: 'Una bota', p: 0.1, ic: 'botas', d: 'La izquierda.' },
+  sedal: { n: 'Sedal trenzado', v: 12, ic: 'sedal', k: 1, uno: 1, d: 'Aguanta más tirón antes de romperse.' },
+  farol: { n: 'Farol de pesca', v: 18, ic: 'farol', k: 1, uno: 1, d: 'De noche los peces pican antes, y se acercan los que de día no se ven.' },
+  nasa: { n: 'Nasa', v: 14, ic: 'nasa', k: 1, uno: 1, d: 'Se echa en la argolla del pantalán y pesca sola mientras se duerme.' },
+  termo: { n: 'Termo', v: 9, ic: 'termo', k: 1, uno: 1, d: 'Sentado en un banco se descansa mucho más.' },
+  forro: { n: 'Forro para el abrigo', v: 26, ic: 'tela', k: 1, uno: 1, d: 'De lana. Con él puesto, la lluvia deja de cansar.' },
   cebo: { n: 'Cebo', v: 0.5, ic: 'cebo', d: 'Los peces pican antes.' },
   // tesoros menudos
   vidrio: { n: 'Vidrio de mar', p: 1.5, ic: 'vidrio', d: 'Verde. Era una botella.' },
@@ -125,7 +130,7 @@ export const FISHMAP = Object.fromEntries(FISH.map((f) => [f.id, f]));
 export const ZONES = { puerto: 'Puerto', playa: 'Playa de la Feria', cabo: 'Costa y faro', estanque: 'Estanque Negro' };
 
 // ---------- comprar y cocinar ----------
-export const TIENDA = ['cafe', 'bocadillo', 'hamburguesa', 'tarta', 'chocolate', 'cebo', 'tabla', 'clavos', 'pintura', 'tela', 'bujia'];
+export const TIENDA = ['cafe', 'bocadillo', 'hamburguesa', 'tarta', 'chocolate', 'cebo', 'tabla', 'clavos', 'pintura', 'tela', 'bujia', 'sedal', 'farol', 'nasa', 'termo', 'forro'];
 export const RECETAS = [
   { id: 'asado', in: { '*pez': 1, lena: 1 } }, { id: 'revuelto', in: { setas: 2, lena: 1 } }, { id: 'compota', in: { manzana: 3, lena: 1 } }, { id: 'guiso', in: { '*pez': 2, setas: 1, lena: 2 } },
 ];

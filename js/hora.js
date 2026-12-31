@@ -1,4 +1,5 @@
 // La hora de las tres: cuarenta minutos de niebla que nadie apuntó. Minutos perdidos, transistor y sereno.
+import { extra } from './locales.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { Person } from './actors.js';
 import { Mesher } from './mesher.js';
@@ -23,7 +24,7 @@ export class Hora {
   }
   get min() { return this.g.S.min; }
   mejora(n) { return this.min.length >= n; }
-  dura() { return 150 + (this.mejora(20) ? 60 : 0) + (this.g.S.flags.cafe === this.g.S.day ? 25 : 0); }
+  dura() { return 150 + (this.mejora(20) ? 60 : 0) + (this.g.S.flags.cafe === this.g.S.day ? 25 : 0) + (this.g.S.day - (this.g.S.flags.pescado ?? -9) <= 1 ? 30 : 0) + extra(this.g.S); }
   texto(i) { return { h: HM(i), t: MINUTOS[i][2] }; }
   meta() { if (this.T < 35 || this.bolsa.length >= 6 || !this.lista.length) return PARADA; const P = this.g.player.pos; return this.lista.map((m) => [m.x, m.z]).sort((a, b) => Math.hypot(a[0] - P.x, a[1] - P.z) - Math.hypot(b[0] - P.x, b[1] - P.z))[0]; } // hacia dónde tira la gata
   dar(n) { const L = MINUTOS.map((_, i) => i).filter((i) => !this.min.includes(i)); for (let k = 0; k < n && L.length; k++) this.min.push(L.splice((Math.random() * L.length) | 0, 1)[0]); sfx('minuto'); this.g.ui.toast('Un minuto que no era mío'); this.sube(); }

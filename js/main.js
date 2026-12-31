@@ -17,6 +17,7 @@ import { ITEMS, FISHMAP, NPCS, TODOS, AMORES, ETAPA_PTS, TMAP, NIV, DISCOS, POST
 import { cargaTodos, hierve } from './retratos.js';
 import { Trama } from './guion.js';
 import { Cosas } from './cosas.js';
+import { repone } from './encargos.js';
 import { Cine } from './cine.js';
 import { Hora } from './hora.js';
 import { Juegos } from './juegos.js';
@@ -63,7 +64,7 @@ class Juego {
   // la relación sube de etapa con los puntos y con lo vivido, nunca sólo hablando
   trato(id, n) { const r = this.S.rel[id]; if (!r?.met) return; r.p += n; this.etapa(id); }
   etapa(id) { const r = this.S.rel[id], H = this.trama.vidas[id] || [], v = H.filter((h) => this.S.done.includes(h.id)).length, mx = AMORES.includes(id) ? 4 : 3; let e = 1; for (let i = 2; i <= mx; i++) if (r.p >= ETAPA_PTS[i] && v >= (i === 4 ? (this.S.flags['amor_' + id] ? 0 : 99) : i - 1)) e = i; if (e > r.e) { r.e = e; (this.avisos ||= []).push(() => this.ui.relacion(id, e)); } }
-  presenta(id) { const r = (this.S.rel[id] ||= { p: 0, e: 0 }); if (r.met) return; r.met = this.S.day; r.e = 1; r.hoy = this.S.day; this.sube('labia', 4); this.vec.list[id].sal = this.S.day; }
+  presenta(id) { const r = (this.S.rel[id] ||= { p: 0, e: 0 }); if (r.met) return; r.met = this.S.day; r.e = 1; r.hoy = this.S.day; this.sube('labia', 4); this.vec.list[id].sal = this.S.day; this.sync(); }
   async comer(k) { // sin prisa: se saca, se come y luego se sigue
     const it = ITEMS[k], P = this.player; if (!it?.st || !this.S.inv[k] || this.comiendo) return; if (P.st >= this.maxSt() - 2) { this.ui.toast('Ahora mismo no me entra nada'); return; } this.take(k); this.comiendo = 1; const fin = Math.min(this.maxSt(), P.st + it.st), d = (fin - P.st) / 3; if (this.sala || !P.swim) this.hace('come', 2.4, this.bocado(k)); for (let i = 0; i < 3; i++) { await this.cine.pausa(0.62); sfx(k === 'cafe' ? 'sorbo' : 'eat'); P.st = Math.min(fin, P.st + d); } P.st = Math.min(this.maxSt(), Math.max(P.st, fin)); await this.cine.pausa(0.4); this.comiendo = 0; P.p.smile(2); this.sync(); this.save();
   }
@@ -114,6 +115,7 @@ class Juego {
   // ---------- entrar, salir, dormir ----------
   async entra(id, o = {}) { // o: {sitio, txt, quieto}
     this.juegos.apear(true); const m = this.mode; this.mode = 'cut'; if (!o.quieto) sfx('puerta'); await this.ui.fade(true, o.txt || '', 0.28); const E = o.sitio ? this.int.punto(id, o.sitio) : this.int.entrada(id), P = this.player; this.sala = id; this.int.mete(id); P.pos.set(E.x, E.y, E.z); P.yaw = E.yaw; P.md = E.yaw; P.speed = 0; P.vy = 0; P.off.set(0, 0, 0); this.camara.corta(); this.sale0 = o.de || null; this.pl = null; this.vec.update(0.016);
+    if (m !== 'cut' && m !== 'dialog') this.ocupado = 0; // la puerta ya se ha usado: si dentro espera una escena, tiene que montarse ahora, a oscuras
     const pasa = m === 'cut' || m === 'dialog' ? null : this.trama.alEntrar(id); let va = null; if (pasa) { this.mode = 'play'; const n = this.ui.nfade; va = pasa(); await wait(this.auto ? 1 : 90); if (this.ui.nfade === n) await this.ui.fade(false, '', 0.6); } else await this.ui.fade(false, '', 0.35);
     if (!pasa) this.mode = m === 'cut' || m === 'dialog' ? m : 'play'; if (!this.S.flags['v_' + id]) { this.S.flags['v_' + id] = 1; this.ui.lugar(this.int.S[id].n, ''); } if (va) await va; else await this.trama.toca('sala', id); if (id === 'cabana' && this.sala === id && this.mode === 'play') await this.int.casa.llega(); this.save();
   }
@@ -123,7 +125,7 @@ class Juego {
   async duerme(o = {}) {
     const S = this.S, m = this.mode; this.mode = 'cut'; const tras = S.hour; await this.ui.fade(true, '', 1); if (await this.trama.toca('noche', '')) { this.mode = 'play'; return; } const dia = tras >= 5 ? 1 : 0; S.day += dia; S.hour = o.h ?? 7.5; const tarde = tras < 5 ? clamp((tras - 0.5) / 4, 0, 0.4) : 0; this.player.st = this.maxSt() * clamp((o.st ?? (this.sala === 'cabana' ? 1.12 : 1)) - tarde, 0.45, 1.12); S.st = this.player.st = Math.min(this.maxSt() * 1.12, this.player.st); this.rain = this.llueve ? 1 : 0; this.nuevoDia(); if (o.despierta) await o.despierta(); this.vec.reset(); const F = fecha(S.day); this.ui.negroTxt(''); $('#fade').innerHTML = `<p><i style="color:#c98a55">${F.s[0].toUpperCase() + F.s.slice(1)}, ${F.n} de ${F.m}</i></p>`; await wait(this.auto ? 10 : 1300); $('#fade').innerHTML = ''; this.camara.corta(); this.save(); await this.ui.fade(false, '', 1); this.mode = m === 'cut' ? 'play' : m === 'sit' ? 'play' : m; await this.trama.toca('manana', ''); this.save();
   }
-  nuevoDia() { this.cosas.dia(); this.vec.hoyK = null; this.sync(); }
+  nuevoDia() { this.cosas.dia(); repone(this); this.vec.hoyK = null; this.sync(); }
   // no puedo más: alguien me encuentra y me lleva a la cama
   async cae() {
     if (this.cayendo) return; this.cayendo = 1; const S = this.S, P = this.player; this.juegos.apear(true); this.mode = 'cut'; this.ui.prompt([]); this.hace('suelo', 3); sfx('suspiro', 1); await wait(this.auto ? 5 : 1100); await this.ui.fade(true, '', 1.2);
@@ -147,8 +149,8 @@ class Juego {
   lluviaEn(d = this.S.day, h = this.S.hour) { const f = this.trama?.clima?.(d, h); if (f != null) return f; const r = rng(this.S.seed + d * 77), p = r(); if (d < 3 || p > 0.36) return 0; const a = 6 + r() * 12, b = a + 3 + r() * 9; return h >= a && h < b ? 1 : 0; }
   avanza(h) { const S = this.S; S.hour += h; if (S.hour >= 24) { S.hour -= 24; S.day++; this.nuevoDia(); } this.sync(); } // pasa el tiempo de golpe
   step(dt) { Person.serio = this.mode !== 'play';
-    this.time += dt; this.dtf = dt; const S = this.S, P = this.player, H = this.hora, vivo = ['play', 'fish', 'sit'].includes(this.mode); if (!H.on) shared.uTime.value = this.wt = (this.wt || 0) + dt; if (this.hudM !== this.mode) { this.hudM = this.mode; document.body.dataset.m = this.mode; } if (this.lupa.on) { this.lupa.update(dt); return hierve(dt, this.mouth || this.boca); } this.fastT = this.mode === 'sit' && !H.on ? (this.sit.bath ? 12 : 16) : 1;
-    if (vivo && this.started) { if (!H.on) { const h0 = S.hour; S.hour += (dt / HOUR) * this.fastT; if ((h0 | 0) !== (S.hour | 0)) { this.sync(); if (S.hour >= 1 && S.hour < 5 && this.mode === 'sit') this.standUp(); } if (S.hour >= 24) { S.hour -= 24; S.day++; this.nuevoDia(); } if (h0 < 3 && S.hour >= 3 && S.hour < 4) this.trama.tres(); if (h0 < 4.4 && S.hour >= 4.4 && S.hour < 5 && this.mode === 'play') this.cae(); } if ((this.saveT += dt) > 15) { this.saveT = 0; this.save(); } }
+    this.time += dt; this.dtf = dt; const S = this.S, P = this.player, H = this.hora, vivo = ['play', 'fish', 'sit'].includes(this.mode); if (!H.on) shared.uTime.value = this.wt = (this.wt || 0) + dt; if (this.hudM !== this.mode) { this.hudM = this.mode; document.body.dataset.m = this.mode; } if (this.lupa.on) { this.lupa.update(dt); return hierve(dt, this.mouth || this.boca); } this.fastT = this.mode === 'sit' && !H.on ? (this.sit.left > 0 ? Math.min(this.sit.v, (this.sit.left / dt) * HOUR) : this.sit.bath ? 12 : 16) : 1;
+    if (vivo && this.started) { if (!H.on) { const h0 = S.hour; S.hour += (dt / HOUR) * this.fastT; const s = this.sit; if (s?.left > 0 && (s.left -= (dt / HOUR) * this.fastT) <= 1e-4) { s.left = 0; s.acaba?.(); } if ((h0 | 0) !== (S.hour | 0)) { this.sync(); if (S.hour >= 1 && S.hour < 5 && this.mode === 'sit' && !(this.sit.left > 0) && !this.ocupado) this.standUp(); } if (S.hour >= 24) { S.hour -= 24; S.day++; this.nuevoDia(); } if (h0 < 3 && S.hour >= 3 && S.hour < 4) this.trama.tres(); if (h0 < 4.4 && S.hour >= 4.4 && S.hour < 5 && this.mode === 'play') this.cae(); } if ((this.saveT += dt) > 15) { this.saveT = 0; this.save(); } }
     this.llueve = this.lluviaEn() > 0; this.rain = damp(this.rain, this.lluviaEn(), 0.35 * Math.min(4, this.fastT), dt); shared.uWind.value = H.on ? 0 : 0.8 + 0.35 * Math.sin(this.time * 0.13) + this.rain * 0.9; shared.uWet.value = damp(shared.uWet.value, this.rain > 0.3 ? 1 : 0, 0.25, dt);
     this.par = vivo && this.rain > 0.35 && !this.sala && !this.bici && this.mode === 'play' && !P.swim && S.flags.paraguas && !this.ge; this.par0.visible = !!this.par || !!this.pposa?.().para; if (P.p.root.visible === !!P.oculto) P.p.root.visible = !P.oculto; if (this.girar != null) { P.yaw = dampAng(P.yaw, this.girar, 14, dt); if (Math.abs(angDiff(P.yaw, this.girar)) < 0.05) this.girar = null; }
     if (vivo) this.mover.update(dt); else if (this.mode !== 'title') P.p.update(dt, this.pposa ? { look: [0, 0], talk: this.boca, ...this.pposa() } : { sit: this.sit ? 1 : 0, bike: this.bici, talk: this.boca, look: [0, 0], ...this.gesto(dt) }); this.juegos.vuelan?.(dt); const tn = this.talking && this.vec.list[this.talking]; if (tn && this.mode === 'dialog' && !this.cut && !this.sit) P.yaw = dampAng(P.yaw, Math.atan2(tn.pos.x - P.pos.x, tn.pos.z - P.pos.z), 7, dt);

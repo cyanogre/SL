@@ -145,8 +145,9 @@ export async function rox(c, g) {
       ^r¡Mira que pedirte permiso! ^aSoy Rox. El bar es mío.
       - Leo Marsh.
       ~ Estiró la mano para que le devolviera el trapo. Se lo di.
-      ^pTú eres de Ada.
-      - Sí. Me han dicho que le hizo un vestido.
+      ^s¿Marsh? ^pEntonces es verdad. Nell anda diciendo por ahí que ha vuelto el chico de Ada.
+      - Volver es mucho decir. Estuve dos semanas.
+      - Me han dicho que mi madre le hizo un vestido.
       ^nMe lo arregló. ^aÉste. Me lo cogió de aquí, conmigo dentro. Me daba unos pinchazos…
       ~ Se llevó la mano al costado. Se quedó así un momento.
       - ¿Y el imperdible?
