@@ -18,7 +18,7 @@ export const fecha = (d) => { let n = 5 + d, m = 0; for (const k of [31, 30, 31]
 export { din };
 
 const ROTULO = {
-  clara: ['<i>oct. 86</i><s>cerrado</s><b>Clara Lasalle</b><u>(lleva esto)</u>'], nell: ['<b>306.<br>CALIENTE.</b><i>Nell Abbott</i>', 'hoja'], vera: ['<i>FICHA Nº 1</i><b>QUINT, V.</b><span>Policía (toda)</span><em>ARCHIVAR</em>', 'tecla'], lasalle: ['<b>Victor Lasalle</b><i>Propietario</i>', 'timbre'],
+  clara: ['<i>oct. 86</i><s>cerrado</s><b>Clara Lasalle</b><u>(lleva esto)</u>'], nell: ['<b>Nell Abbott</b><i>Cocina. (Le he echado sal.)</i>', 'hoja'], vera: ['<i>FICHA Nº 1</i><b>QUINT, V.</b><span>Policía (toda)</span><em>ARCHIVAR</em>', 'tecla'], lasalle: ['<b>Victor Lasalle</b><i>Propietario</i>', 'timbre'],
   benny: ['<b>BENNY</b><i>$0,75</i>', 'clac'], rox: ['<b>Rox Doyle</b><i>los viernes</i>', 'neon'], iris: ['<i>Rp.</i><b>Dra. I. Volkov</b><span>72 · 74 · —</span>'], gus: ['<b>Gus Harrow</b><i>No.</i>'], dorian: ['<b>Dorian Wells</b><i>Seguros marítimos</i>', 'hoja'], sunny: ['<b>SU<q>N</q>NY</b>', 'pick'], foto: ['<span></span><i>¿FARO?</i><b>¿RUSIA?</b>', 'clac'],
 };
 export class Ui {
