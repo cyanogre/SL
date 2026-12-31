@@ -65,9 +65,16 @@ export function silaba(f, c = 'a', k = 1, t = C?.currentTime + 0.005) {
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.012); g.gain.setValueAtTime(1, t + 0.035); g.gain.linearRampToValueAtTime(0, t + d); v.forEach((w, i) => { const b = C.createBiquadFilter(), a = C.createGain(); b.type = 'bandpass'; b.frequency.value = w * y; b.Q.value = i ? 7 : 4.5; a.gain.value = i ? 0.48 : 0.62; s.connect(b).connect(a).connect(g); }); g.connect(busV); s.start(t); s.stop(t + d + 0.02);
 }
 export function parrafada(f, texto) { let i = 0; if (C) for (const [c] of texto.matchAll(/[aeiouáéíóú]/gi)) { if (i > 8) break; silaba(f, c, 1 + 0.08 * Math.sin(i * 1.7), C.currentTime + 0.01 + i++ * 0.088); } } // para los bocadillos, sin máquina de escribir
-let VBUF = null; const ultV = {};
+let VBUF = null, frs = null; const ultV = {}, hace = {}, CADA = { alto: 0, tos: 45, tos_viejo: 45, tos_mujer: 45, tos_hondo: 45, bostezo: 45, jadeo: 30 }; // segundos hasta que se puede volver a oír lo mismo
+export function dice(f) { // una frase entera de la historia
+  if (!VBUF || !C || C.state !== 'running') return 0; corta(); const s = C.createBufferSource(), a = C.createGain(); s.buffer = VBUF; a.gain.value = 0.72; s.connect(a).connect(busV); s.start(0, f.s, f.d); callaH = C.currentTime + f.d; frs = { s, a, h: callaH }; return f.d;
+}
+export function corta() { if (!frs) return; const t = C.currentTime; if (t < frs.h) { frs.a.gain.setTargetAtTime(0, t, 0.035); frs.s.stop(t + 0.2); callaH = t; } frs = null; } // al pasar de línea, se calla
 export function frase(id, q, g = 1, quien = 1, cual) { // una palabra, una risa o una tos grabadas. Devuelve lo que dura; mientras tanto el sonidito se calla
-  const L = VBUF && VOCES[id]?.[q]; if (!L || !C || C.state !== 'running') return 0; const k = id + q, i = cual ?? (L.length > 1 ? ((ultV[k] ?? -1) + 1) % L.length : 0), s = C.createBufferSource(), a = C.createGain(); ultV[k] = i; s.buffer = VBUF; s.playbackRate.value = 0.98 + Math.random() * 0.04; a.gain.value = g * 0.68; s.connect(a).connect(busV); s.start(0, ...L[i]); if (quien) callaH = C.currentTime + L[i][1] * 0.85; return L[i][1];
+  const L = VBUF && VOCES[id]?.[q]; if (!L || !C || C.state !== 'running') return 0; const k = id + q; if (cual == null && C.currentTime - (hace[k] ?? -1e9) < (CADA[q] ?? 240)) return 0; hace[k] = C.currentTime; const i = cual ?? (L.length > 1 ? ((ultV[k] ?? -1) + 1) % L.length : 0), s = C.createBufferSource(), a = C.createGain(); ultV[k] = i; s.buffer = VBUF; s.playbackRate.value = 0.98 + Math.random() * 0.04; a.gain.value = g * 0.68; s.connect(a).connect(busV); s.start(0, ...L[i]); if (quien) callaH = C.currentTime + L[i][1] * 0.85; return L[i][1];
+}
+export function maulla(v = 1, tono = 1) { // tono: cada gato, el suyo
+  const L = VOCES.gente.gato; if (!C || C.state !== 'running') return; if (!VBUF) return void SFX.meow(C.currentTime + 0.005); const s = C.createBufferSource(), a = C.createGain(); s.buffer = VBUF; s.playbackRate.value = tono * (0.95 + Math.random() * 0.1); a.gain.value = 0.42 * v; s.connect(a).connect(busS); s.start(0, ...L[(Math.random() * L.length) | 0]);
 }
 export function sfx(n, a) { if (!C || C.state !== 'running') return; try { const k = n === 'step' ? 'step_' + a : n; if (BUF && CINTA[k]) grabado(k); else SFX[n]?.(C.currentTime + 0.005, a); } catch {} }
 

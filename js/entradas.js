@@ -103,9 +103,9 @@ export const ESCENA = {
         =b
         ^aMás me molestas ahí de pie.
         ==`); descubre(g, 'nell');
-      sfx('clac'); leo(4.8, -0.8, PI / 2); g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.2, 0] }); c.corta((t) => [...q(5.3, 1.42, 1.75 - t * 0.02), ...q(5.4, 0.88, -0.95)]); c.plato(1, ...q(5.3, 0.79, -0.8)); c.bol.visible = false; Object.assign(A.nell, en(6.75, -2.7, -0.7), { pose: { carry: 1 } }); await c.pausa(0.7);
+      sfx('clac'); leo(4.8, -0.8, PI / 2); g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.2, 0] }); c.corta((t) => [...q(5.3, 1.42, 1.75 - t * 0.02), ...q(5.4, 0.88, -0.95)]); c.plato(1, ...q(5.3, 0.79, -0.8)); c.bol.visible = false; Object.assign(A.nell, en(6.75, -2.7, -0.7), { pose: null }); c.lleva('nell'); await c.pausa(0.7);
       await c.voz(['Aparté la máquina de escribir de la silla y me senté.']);
-      c.cada = () => { const n = g.vec.list.nell.p, a = A.nell.yaw; c.bol.visible = true; c.bol.position.set(A.nell.x + Math.sin(a) * 0.4, 80 + 0.98 * (n.s || 1), A.nell.z + Math.cos(a) * 0.4); }; g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.7, 0] }); const z = q(5.62, 0, -1.62); await c.va('nell', z[0], z[2], 0.95); A.nell.gira = -0.35; A.nell.pose = { carry: 1, bow: 0.55 }; await c.pausa(0.5); c.cada = null; c.bol.position.set(...q(5.3, 0.79, -0.8)); sfx('plato'); A.nell.pose = null; c.humo = q(5.3, 0.88, -0.8); await c.pausa(0.7);
+      c.lleva('nell'); g.pposa = () => ({ sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0.7, 0] }); const z = q(5.38, 0, -1.47); await c.va('nell', z[0], z[2], 0.95); A.nell.gira = -0.1; await c.pausa(0.45); await c.deja('nell', ...q(5.3, 0.79, -0.8)); c.humo = q(5.3, 0.88, -0.8); await c.pausa(0.7);
       c.corta((t) => [...q(4.35 + t * 0.01, 1.42, 0.35), ...q(5.35, 1.12, -1.35)]); await c.habla('nell', `
         ~ Al dejar el plato me vio la cara. Se inclinó un poco más.
         ^pVuélvete hacia la luz.

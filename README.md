@@ -60,7 +60,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
-| Voces | `sonidos/voces.mp3`: saludos, risas, suspiros y toses, una voz de ElevenLabs por persona; qué trozo es cada uno y cuándo se oye, en `js/voces.js`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
+| Voces | `sonidos/voces.mp3`: saludos, risas, suspiros, toses y frases enteras del guion, una voz de ElevenLabs por persona. En `js/voces.js`: `VOCES` son los ruidos y `FRASES`, las frases (el texto tiene que ser igual, letra por letra, al del guion; cada una suena una vez por partida abierta); `DIARIO` son los saludos y muletillas, que se repiten con un descanso. Los maullidos van en `gente.gato`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
 | Decorado de salas y fachadas | `js/decorado/`, hecho por ChatGPT; `js/decorado.js` lo reparte. La cuarta pared y el techo sólo se dibujan cuando la cámara está dentro |
 | Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/`; carteles, escaparates y estanterías, con `hoja_decorado.py` |
 | Comer y beber | `js/mesa.js` |
@@ -70,7 +70,7 @@ En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` camb
 
 ### Rehacer los personajes
 
-`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `publico.py` viste al público del bar sobre los cuerpos que ya hay y `labios.py <id>` saca todas las bocas del modelo de la boca cerrada de su propia cara, para que no se mezclen estilos. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
+`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `publico.py` pinta las texturas de partida del público del bar y `mezcla.py` hace con ellas a cada parroquiano: su cráneo, su pelo, su ropa y su talla. `moldea.py` retoca a mano la malla de Nell. `labios.py <id>` saca todas las bocas del modelo de la boca cerrada de su propia cara, para que no se mezclen estilos. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
 
 ## Pruebas
 

@@ -39,6 +39,10 @@ const trasera = (W, H, z, et) => {
 };
 const etiqueta = (x, X, Y, w, h, L, o = {}) => { x.save(); x.translate(X, Y); x.rotate(o.r || 0); x.shadowColor = 'rgba(40,25,10,.4)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.fillStyle = '#e8dcbc'; x.fillRect(-w / 2, -h / 2, w, h); x.shadowColor = 'transparent'; x.strokeStyle = 'rgba(90,50,30,.45)'; x.lineWidth = 2; x.strokeRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16); L.forEach((t, i) => mano(x, t, -w / 2 + 26, -h / 2 + (o.y0 || 52) + i * (o.dy || 42), o.s || 38, '#3a3a52')); x.restore(); };
 
+const DOBLADO = { p: [0, 0.602, 0.0], r: [-PI / 2, 0, 0], s: [0.84, 0.54, 0.6] };
+function dobla(o, u) { // el trapo, doblado y puesto en el suelo de la caja del reloj
+  const d = (o.userData.de ||= [o.position.toArray(), [o.rotation.x, o.rotation.y, o.rotation.z], o.scale.toArray()]), m = (a, b) => a.map((v, i) => v + (b[i] - v) * u); o.position.fromArray(m(d[0], DOBLADO.p)); o.position.z += Math.sin(u * PI) * 0.1; o.rotation.set(...m(d[1], DOBLADO.r)); o.scale.fromArray(m(d[2], DOBLADO.s));
+}
 export const PIEZAS = {
   // ================= los cuadros =================
   retrato: {
@@ -123,13 +127,13 @@ export const PIEZAS = {
       // puerta de cristal, abierta
       const pu = new THREE.Group(); for (const s of [0.02, 0.38]) pu.add(en(caja(0.045, 1.0, 0.024, W2, 0.006), s, 0, 0)); for (const s of [-0.48, 0.48]) pu.add(en(caja(0.4, 0.05, 0.024, W2, 0.006), 0.2, s, 0)); pu.add(en(plano(0.34, 0.92, cristal()), 0.2, 0, 0), en(bola(0.014, L), 0.38, 0, 0.02)); en(pu, -0.2, 1.08, 0.18, 0, -2.0, 0); G.add(pu);
       const tr = trapo(0.42, lienzo(256, 256, (x, w, h) => tela(x, w, h, '#e6dfcb', '#a93d2e', 5), { roughness: 0.95 }), 0.085); en(tr, 0.04, 0.69, 0.05, -PI / 2 + 0.25, 0, 0.3); tr.scale.setScalar(1.05); G.add(tr); const ll = llave('307'); ll.scale.setScalar(0.1); en(ll, 0.02, 0.66, 0.13, -1.25, 0, 0.7); ll.visible = false; G.add(ll); return nombra(G, { pend: pe, puerta: pu, trapo: tr, llave: ll, min: h2, hora: h1 });
-    }, ini: (L) => { L.osc = 0; }, cada: (L, dt) => { const p = L.pz.pend; if (!p) return; if (L.anda) { L.osc = (L.osc || 0) + dt; p.rotation.z = Math.sin(L.osc * PI) * 0.085 * Math.min(1, L.osc); if ((L.tic = (L.tic || 0) + dt) > 1) { L.tic -= 1; L.sfx('tic'); } } else if (!L.v.has('trapo') && !L.suelto) p.rotation.z = 0.028; },
+    }, ini: (L) => { L.osc = 0; if (L.v.has('trapo') && L.pz.trapo) { L.pz.trapo.userData.nivel(1); dobla(L.pz.trapo, 1); } }, cada: (L, dt) => { const p = L.pz.pend; if (!p) return; if (L.anda) { L.osc = (L.osc || 0) + dt; p.rotation.z = Math.sin(L.osc * PI) * 0.085 * Math.min(1, L.osc); if ((L.tic = (L.tic || 0) + dt) > 1) { L.tic -= 1; L.sfx('tic'); } } else if (!L.v.has('trapo') && !L.suelto) p.rotation.z = 0.028; },
     puntos: [
       { id: 'esfera', t: 'La esfera', p: [0, 1.94, 0.22], z: 2.2, extra: 1, f: async (L) => { await L.di('~ Las tres y siete. Empujé el minutero con la yema.'); await L.mueve('min', { rz: -0.95 }, 0.5); await L.pausa(0.3); await L.mueve('min', { rz: -(7 / 60) * PI * 2 }, 0.9); await L.di('~ Volvió él solo a su sitio.'); } },
       { id: 'pesas', t: 'Las pesas', p: [-0.13, 1.4, 0.0], z: 2, extra: 1, f: (L) => L.di('~ Las pesas estaban arriba del todo. Alguien le había dado cuerda hasta el final y se había ido sin mirar si andaba.') },
       { id: 'trapo', t: 'El fondo de la caja', p: [0.04, 0.74, 0.12], n: [0, 0.35, 0.9], z: 2.2, vuelve: 0, f: async (L) => {
         await L.di('~ Había un trapo de cocina en el fondo de la caja, atado por las puntas. Una se había enganchado en el péndulo.'); L.sfx('hoja'); L.suelto = 1; await Promise.all([L.mueve('trapo', { x: 0.0, z: 0.2, y: 0.72 }, 0.5), L.mueve('pend', { rz: 0 }, 0.5)]); const t = L.pz?.trapo; if (t && !L.g.auto) { L.ver('llave'); await new Promise((r) => L.tw.push({ t: 0, d: 1.1, r, f: (u) => t.userData.nivel(u * u * (3 - 2 * u)) })); await L.mueve('llave', { y: 0.86, z: 0.3, rx: -0.25, rz: 0.1, s: 0.15 }, 0.7); }
-        L.g.sfx('pick'); await L.di('~ Lo desaté. Dentro había una llave de latón con la chapa del hotel. 307.\n* give llave307'); await L.mueve('llave', { s: 0.001, y: 0.6 }, 0.4); L.ver('llave', false); } },
+        L.g.sfx('pick'); await L.di('~ Lo desaté. Dentro había una llave de latón con la chapa del hotel. 307.\n* give llave307'); await L.mueve('llave', { s: 0.001, y: 0.6 }, 0.4); L.ver('llave', false); if (L.pz?.trapo && !L.g.auto) { L.sfx('hoja'); await new Promise((r) => L.tw.push({ t: 0, d: 0.9, r, f: (u) => dobla(L.pz.trapo, u * u * (3 - 2 * u)) })); } } },
       { id: 'pendulo', t: 'El péndulo', p: [0, 0.78, 0.07], z: 1.7, si: (L) => L.v.has('trapo'), mant: { d: 1, s: 'clac', f: (L, k) => { if (L.pz.pend && !L.anda) L.pz.pend.rotation.z = -0.1 * k; } }, vuelve: 1, f: async (L) => { L.anda = 1; L.osc = 0; L.sfx('bell'); L.zt = 1.0; await L.pausa(1.4); await L.di('~ El reloj tenía toda la cuerda dada. Me había bastado con apartar el trapo y empujar un poco el péndulo.'); } },
     ],
   },

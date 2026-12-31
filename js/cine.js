@@ -6,14 +6,14 @@ import { AMORES, NPCS, NIV, ITEMS } from './data.js';
 import { CARTA107 } from './caso.js';
 import { HM } from './minutos.js';
 import * as audio from './audio.js';
-import { clamp, lerp, dampAng } from './util.js';
+import { clamp, lerp, damp, dampAng } from './util.js';
 import { CREDITOS, epilogo as textoEpilogo } from './final.js';
 import { ESCENA } from './entradas.js';
 import { Mesa } from './mesa.js';
 import { SOPAS, TRAGOS, PLATOS } from './charla.js';
 
 const sfx = audio.sfx, PI = Math.PI;
-const CODOS = { arms: [-0.72, -0.12, -1.0, 0, -0.72, -0.12, -1.0, 0, 0.5, 0.5], bow: 0.12 }, LEE = { arms: [-0.62, 0.12, -1.35, 0, -0.62, 0.12, -1.35, 0, 0.5, 0.5], look: [0, 0.38] };
+const LEE = { arms: [-0.62, 0.12, -1.35, 0, -0.62, 0.12, -1.35, 0, 0.5, 0.5], look: [0, 0.38] };
 export class Cine {
   constructor(g) {
     this.g = g; this.esp = []; this.A = {}; this.barco = null; const m = new Mesher(); m.jitter = 0; m.box(0.17, 0.004, 0.23, '#efe4c8', 0, 0, 0.06, { j: 0 }); for (let i = 0; i < 6; i++) m.box(0.12, 0.006, 0.008, '#6b5a48', -0.01, 0, -0.02 + i * 0.028, { j: 0 }); this.papel = m.build(g.G.mats); this.papel.visible = false; g.player.p.handR.add(this.papel); this.papel.rotation.set(-0.5, 0, 0.2); this.atrezo();
@@ -29,6 +29,10 @@ export class Cine {
     const B = (o) => new THREE.MeshBasicMaterial({ color: '#ffe2a0', transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }); this.rayo = new THREE.Group(); const k = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.42, 1, 20, 1, true), B(0.12)); k.position.y = -0.5; const l = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.24, 1, 20, 1, true), B(0.13)); l.position.y = -0.5; this.rayo.add(k, l); this.rayo.visible = false; g.scene.add(this.rayo); this.foco = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24), B(0.3)); this.foco.visible = false; g.scene.add(this.foco);
   }
   plato(on, x, y, z, k = 'bol', yaw = PI / 2) { for (const q in this.platos) this.platos[q].visible = !!on && q === k; if (on) { const o = this.platos[k]; o.position.set(x, y, z); o.rotation.y = yaw + (k === 'bol' ? 0 : PI); if (k !== 'vacio') this.mesa.nivel(1); this.mesa.pone([x, y, z], k); } else { this.humo = null; this.pan.visible = false; this.mesa.quita(); } }
+  // alguien trae el plato: una mano a cada lado, por debajo del borde, y no se suelta hasta que toca la mesa
+  asas(yaw, b = this.bol) { const o = b.position, m = (l) => { const x = l * Math.cos(yaw), z = -l * Math.sin(yaw); return { T: new THREE.Vector3(o.x + x * 0.15, o.y + 0.004, o.z + z * 0.15), up: new THREE.Vector3(x * 0.75, -0.66, z * 0.75), dir: new THREE.Vector3(Math.sin(yaw) - x * 0.35, 0.1, Math.cos(yaw) - z * 0.35), suelo: null }; }; return { pL: m(1), pR: m(-1) }; }
+  lleva(id) { const a = this.A[id], n = this.g.vec.list[id].p, f = () => { this.bol.visible = true; this.bol.rotation.y = a.yaw; this.bol.position.set(a.x + Math.sin(a.yaw) * 0.37, (a.y ?? 80) + 0.93 * (n.s || 1), a.z + Math.cos(a.yaw) * 0.37); }; a.pose = { mano: () => this.asas(n.yaw), look: [0, 0.12] }; f(); this.cada = f; }
+  async deja(id, x, y, z, bow = 1.05) { const a = this.A[id], n = this.g.vec.list[id].p, o = this.bol.position.clone(), T = new THREE.Vector3(x, y, z); a.pose = { bow, mano: () => this.asas(n.yaw), look: [0, -0.3] }; if (!this.g.auto) { let t = 0; await new Promise((r) => (this.cada = (dt) => { t = Math.min(1, t + dt / 1.05); const k = t * t * (3 - 2 * t); this.bol.position.lerpVectors(o, T, k); this.bol.position.y += Math.sin(Math.PI * k) * 0.03; if (t >= 1) r(); })); } this.cada = null; this.bol.position.copy(T); sfx('plato'); await this.pausa(0.3); a.pose = { bow: bow * 0.5 }; }
   vaso(on) { this.copa.visible = this.trapo.visible = !!on; }
   haz(on) { this.luzon = on; this.rayo.visible = this.foco.visible = !!on; }
   recoge() { this.plato(0); this.vaso(0); this.haz(0); this.cada = null; const g = this.g; g.apodo = null; document.body.classList.remove('sil'); document.querySelectorAll('.rot').forEach((e) => e.classList.add('out')); }
@@ -42,6 +46,14 @@ export class Cine {
     const w = this.anda; if (w) { const P = g.player, dx = w.x - P.pos.x, dz = w.z - P.pos.z, d = Math.hypot(dx, dz); if (d < w.v * dt * 1.5) { this.anda = null; P.speed = 0; w.r(); } else { P.speed = w.v; P.pos.x += (dx / d) * w.v * dt; P.pos.z += (dz / d) * w.v * dt; P.yaw = dampAng(P.yaw, Math.atan2(dx, dz), 8, dt); const y = g.G.col.ground(P.pos.x, P.pos.z, P.pos.y + 0.4, 0.4); P.pos.y = lerp(P.pos.y, y, 0.4); } }
   }
   bor(x, y, z) { const b = this.barco, s = Math.sin(b.ry), c = Math.cos(b.ry); return [b.x + x * c + z * s, b.y + y, b.z - x * s + z * c]; } // de la cubierta al mundo
+  borda(una) { // en la proa, con las manos puestas de verdad en la barandilla: las dos, o la derecha si está hablando con alguien
+    const f = this.g.G.world.ferry, b = this.barco, x0 = b?.leo?.[0] ?? 0.35, en = (x) => { f.updateMatrixWorld(true); const q = f.localToWorld(new THREE.Vector3(x, 2.65, 13.17 - 0.08 * x * x)); return { T: q, up: new THREE.Vector3(0, 1, 0), dir: new THREE.Vector3(Math.sin(b.ry), 0, Math.cos(b.ry)) }; };
+    return { bow: una ? 0.03 : 0.13, mano: () => (una ? { pR: en(x0 - 0.3) } : { pR: en(x0 - 0.25), pL: en(x0 + 0.25) }) };
+  }
+  alborde() { // sentado al borde de la cama, medio dormido: espalda vencida, codos en los muslos y las manos colgando entre las rodillas. Si oye algo, levanta la cabeza
+    const oye = clamp((this.oi = damp(this.oi || 0, this.mir ? 1 : 0, 3, this.g.dtf || 0.016)));
+    return { sit: 1, piernas: [0.1, 0.05, -0.05, 0.42], bow: lerp(0.62, 0.42, oye), look: [this.mir || 0, lerp(0.22, -0.12, oye)], mano: (yo) => { const k = (l) => yo.B['calf' + l].getWorldPosition(new THREE.Vector3()), a = k('L'), b = k('R'), Y = yo.yaw, f = new THREE.Vector3(Math.sin(Y), 0, Math.cos(Y)), m = a.clone().add(b).multiplyScalar(0.5), u = b.sub(a).normalize(); return { L: m.clone().addScaledVector(f, 0.02).addScaledVector(u, -0.02).setY(m.y - 0.05), R: m.clone().addScaledVector(f, 0.08).addScaledVector(u, 0.015).setY(m.y - 0.07), codo: 0.75, gL: 0.5, gR: 0.7 }; } };
+  }
   sala(id, x, y, z) { const s = this.g.int.S[id]; return [s.cx + x, 80 + y, s.cz + z]; }
   pone(o) { this.A = {}; for (const id in o) this.A[id] = { ...o[id] }; const L = (this.g.actores = {}); for (const id in this.A) L[id] = () => this.A[id]; return this.A; }
   enSala(id, e) { const p = this.sala(id, e.x, e.y || 0, e.z); return { x: p[0], y: p[1], z: p[2], yaw: e.yaw || 0, esp: id }; }
@@ -66,7 +78,7 @@ export class Cine {
   async sopa() { // la sopa de cada día: se sienta uno, y llega
     const g = this.g, P = g.player, S = g.S, [k, mx, mz] = this.libreEn([['mesa1', 5.3, -0.8], ['mesa2', 7.1, 1], ['mesa3', 7.7, 1], ['mesa1b', 5.9, -0.8]]), s = g.int.punto('hotel', k), q = (x, y, z) => this.sala('hotel', x, y, z), n = g.vec.list.nell, esta = n.esp === 'hotel' && /ventanilla/.test(n.k || ''), sg = Math.cos(s.yaw - PI / 2) > 0 ? 1 : -1;
     await this.rueda(async () => {
-      await g.ui.fade(true, '', 0.35); P.pos.set(s.x, 80, s.z); P.yaw = P.p.yaw = s.yaw; const est = { sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0, 0.1] }; g.pposa = () => est; if (esta) { const A = this.pone({ nell: { ...this.enSala('hotel', { x: mx + 0.25, z: mz - 0.82, yaw: -0.3 }), pose: { bow: 0.5, carry: 1 } } }); g.actores.resto = 1; setTimeout(() => { A.nell.pose = null; }, 900); } this.plato(1, ...q(mx, 0.79, mz)); this.humo = q(mx, 0.88, mz); const x0 = mx + sg * 0.55; this.corta((t) => [...q(x0 + t * 0.012, 1.4, mz + 1.35), ...q(mx - sg * 0.2, 0.94, mz - 0.1)]); await g.ui.fade(false, '', 0.35); sfx('plato'); await this.pausa(0.7);
+      await g.ui.fade(true, '', 0.35); P.pos.set(s.x, 80, s.z); P.yaw = P.p.yaw = s.yaw; const est = { sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0, 0.1] }; g.pposa = () => est; if (esta) { const A = this.pone({ nell: { ...this.enSala('hotel', { x: mx + 0.08, z: mz - 0.67, yaw: -0.1 }), pose: { bow: 1.05, look: [0, -0.3], mano: () => this.asas(g.vec.list.nell.p.yaw) } } }); g.actores.resto = 1; setTimeout(() => { A.nell.pose = null; }, 1300); } this.plato(1, ...q(mx, 0.79, mz)); this.humo = q(mx, 0.88, mz); const x0 = mx + sg * 0.55; this.corta((t) => [...q(x0 + t * 0.012, 1.4, mz + 1.35), ...q(mx - sg * 0.2, 0.94, mz - 0.1)]); await g.ui.fade(false, '', 0.35); sfx('plato'); await this.pausa(0.7);
       const L = esta ? SOPAS.nell : SOPAS.sola; await this.voz([L[(S.day * 3 + (S.flags.nsopa = (S.flags.nsopa || 0) + 1)) % L.length]]); this.mesa.empieza(); g.pposa = () => this.mesa.cucharada(g.dtf); const st = P.st; for (let i = 0; i < 3; i++) { await this.pausa(1.95); sfx('sorbo'); await this.pausa(1.35); P.st = Math.min(g.maxSt(), st + 12 * (i + 1)); } P.st = Math.min(g.maxSt(), st + 36); await g.ui.fade(true, '', 0.4); g.avanza(0.4);
     }); P.pos.set(s.x + Math.sin(s.yaw + PI) * 0.1, 80, s.z + 0.75); P.yaw = P.md = 0; g.camara.corta(); await g.ui.fade(false, '', 0.4);
   }
@@ -75,7 +87,7 @@ export class Cine {
     const g = this.g, P = g.player, S = g.S, it = ITEMS[k], cab = g.sala === 'cabana', id = g.sala, manos = k === 'hamburguesa', bol = /guiso|compota/.test(k), q = (x, y, z) => this.sala(id, x, y, z), o = g.int.S[id]; let s, x, B = null, ay = 0;
     if (cab) s = g.int.punto(id, 'mesab'); else { s = g.int.punto(id, this.libreEn([['tab2'], ['tab3'], ['tab1'], ['tab4']])?.[0] || 'tab2'); ay = 1; } x = s.x - o.cx; const n = g.vec.list.benny, esta = !cab && n.esp === 'benny' && !n.home, L = PLATOS[k], C = cab ? (t) => [...q(2.35 - t * 0.012, 1.42, 1.3), ...q(1.62, 0.95, -0.24)] : (t) => [...q(x + 1.6 - t * 0.015, 1.62, 0.75), ...q(x - 0.12, 1.2, -0.72)];
     await this.rueda(async () => {
-      await g.ui.fade(true, '', 0.35); P.pos.set(s.x, 80, s.z); P.yaw = P.p.yaw = s.yaw; const est = { sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0, 0.1] }; g.pposa = () => est; if (esta) { B = this.pone({ benny: { ...this.enSala(id, { x: x - 0.1, z: -1.9, yaw: 0 }), pose: { bow: 0.4, carry: 1 } } }).benny; setTimeout(() => { B.pose = { look: [0, 0.1] }; }, 900); } else g.actores = {}; g.actores.resto = 1;
+      await g.ui.fade(true, '', 0.35); P.pos.set(s.x, 80, s.z); P.yaw = P.p.yaw = s.yaw; const est = { sit: 1, arms: [-0.55, -0.1, -0.95, 0, -0.55, -0.1, -0.95, 0, 0.4, 0.4], look: [0, 0.1] }; g.pposa = () => est; if (esta) { B = this.pone({ benny: { ...this.enSala(id, { x: x - 0.1, z: -1.9, yaw: 0 }), pose: { bow: 0.9, look: [0, -0.25], mano: () => this.asas(g.vec.list.benny.p.yaw, this.platos[bol ? 'bol' : k] || this.bol) } } }).benny; setTimeout(() => { B.pose = { look: [0, 0.1] }; }, 900); } else g.actores = {}; g.actores.resto = 1;
       const px = cab ? x + 0.25 : x, pz = cab ? -0.2 : -0.8, py = ay ? 1.075 : 0.765; this.plato(1, ...q(px, py, pz), bol ? 'bol' : k, s.yaw); if (k !== 'tarta') this.humo = q(px, py + 0.09, pz); this.corta(C); await g.ui.fade(false, '', 0.35); sfx('plato'); await this.pausa(0.7); if (L) await this.voz([L[(S.day + (S.flags.nplato = (S.flags.nplato || 0) + 1)) % L.length]]);
       this.mesa.empieza({ tarta: '#d0762b', asado: '#e9dfc8', revuelto: '#e8c25a' }[k]); if (manos) { this.platos[k].visible = false; this.plato(1, ...q(px, py, pz), 'vacio', s.yaw); this.mesa.serv.visible = false; this.mesa.tene.visible = false; this.pan.visible = true; g.pposa = () => this.mesa.bocado(g.dtf, this.pan); } else g.pposa = () => this.mesa.cucharada(g.dtf);
       const st = P.st, d = Math.min(g.maxSt(), st + it.st) - st; for (let i = 0; i < 3; i++) { await this.pausa(manos ? 1.5 : 1.95); sfx(bol ? 'sorbo' : 'eat'); await this.pausa(manos ? 1.8 : 1.35); P.st = st + (d * (i + 1)) / 3; } await g.ui.fade(true, '', 0.4); g.avanza(0.3);
@@ -102,8 +114,8 @@ export class Cine {
       await g.ui.carta(CARTA107.t, CARTA107.c);
       await this.voz(['Lo último está a lápiz, deprisa, y se le sale del renglón. Después del tres no hay nada.', 'Llevo once días intentando acordarme de qué le pregunté.']);
       // el capitán
-      this.A.bell.no = 0; this.papel.visible = false; g.pposa = () => ({ ...CODOS }); this.corta((t) => { const p = this.bor(-2.7, 3.1, 14.9), q = this.bor(0.1, 2.75, 9.6); return [...p, ...q]; }); sfx('puerta'); const go = this.va('bell', -0.95, 12.1, 1.5); await this.pausa(1.3); await go; this.A.bell.gira = 0.35; await this.pausa(0.5);
-      this.corta((t) => { const p = this.bor(-0.35 + t * 0.004, 3.2, 14.7), q = this.bor(-0.32, 3.05, 11.7); return [...p, ...q]; }); this.A.bell.gira = 1.15; b.leoY = -0.35;
+      this.A.bell.no = 0; this.papel.visible = false; b.leo = [0.35, 1.65, 12.9]; g.pposa = () => this.borda(); this.corta((t) => { const p = this.bor(-2.7, 3.1, 14.9), q = this.bor(0.1, 2.75, 9.6); return [...p, ...q]; }); sfx('puerta'); const go = this.va('bell', -0.95, 12.1, 1.5); await this.pausa(1.3); await go; this.A.bell.gira = 0.35; await this.pausa(0.5);
+      this.corta((t) => { const p = this.bor(-0.35 + t * 0.004, 3.2, 14.7), q = this.bor(-0.32, 3.05, 11.7); return [...p, ...q]; }); this.A.bell.gira = 1.15; b.leoY = -0.5; g.pposa = () => this.borda(1);
       await this.habla('bell', `
         ^aSujete bien el sobre, que en cuanto doblemos viene el aire de frente.
         ~ Me lo guardé en el bolsillo de dentro. El capitán me hizo sitio a su lado, al socaire de la cabina.
@@ -157,7 +169,7 @@ export class Cine {
         ^nPues pregunte despacio. Aquello nos dolió a todos. ^aEspere, que le ayudo a bajar.
         - Gracias, puedo solo.`);
       // entrando en el puerto
-      b.tope = null; b.z = 262; b.v = 9; b.fin = 178; this.A.bell.no = 1; g.pposa = () => ({ ...CODOS, look: [0.2, 0] }); b.leoY = 0; const lle = new Promise((r) => (b.llega = r)); this.corta((t) => [11 - t * 0.12, 4.4 + t * 0.06, 150 - t * 0.35, b.x - 1, 3.6, b.z - 6]); S.hour = 17.1; await this.pausa(0.8); sfx('horn');
+      b.tope = null; b.z = 262; b.v = 9; b.fin = 178; this.A.bell.no = 1; g.pposa = () => ({ ...this.borda(), look: [0.2, 0] }); b.leoY = 0; const lle = new Promise((r) => (b.llega = r)); this.corta((t) => [11 - t * 0.12, 4.4 + t * 0.06, 150 - t * 0.35, b.x - 1, 3.6, b.z - 6]); S.hour = 17.1; await this.pausa(0.8); sfx('horn');
       await this.voz(['La primera vez que vi esta isla tenía siete años y llevaba un cubo rojo. Iba a pasar el verano entero con mi madre. Duré dos semanas.', 'Una tarde pregunté algo en la cocina del hotel y al día siguiente estaba otra vez en el barco. No me riñó. Me abrochó el abrigo con los botones cambiados, y era agosto.', 'Se quedó en el muelle con la mano levantada, sin moverla, hasta que dejé de verla. Nunca he conseguido acordarme de qué fue lo que pregunté.']);
       if (!g.auto) await lle; b.v = 0; b.z = 178; await g.ui.fade(true, '', 0.6);
       // en el pantalán
@@ -173,7 +185,7 @@ export class Cine {
   // ================= UNO: el teléfono de la 307 =================
   async primeraNoche() {
     const g = this.g, P = g.player, S = g.S, q = (x, y, z) => this.sala('h306', x, y, z); await this.rueda(async () => {
-      g.musica = 'nada'; await g.ui.fade(true, '', 1); await g.ui.lee(['Me dormí vestido, con la carta en la mano. Antes de acostarme había probado la llave de la 306 en la puerta de al lado.', 'A las tres y seis me despertó una radio. Se oía tan baja que tuve que arrimar la oreja a la pared.']); if (S.hour >= 5) S.day++; S.hour = 3.1; const c = q(-1.35, 0, -1.3); P.pos.set(c[0], 80, c[2]); P.yaw = PI / 2; g.pposa = () => ({ sit: 1, look: [this.mir || 0, 0.1] }); this.corta((t) => [...q(1.9 - t * 0.02, 1.65, 1.9), ...q(-1.1, 0.95, -1.6)]); await g.ui.fade(false, '', 1.4); await this.pausa(1.2);
+      g.musica = 'nada'; await g.ui.fade(true, '', 1); await g.ui.lee(['Me dormí vestido, con la carta en la mano. Antes de acostarme había probado la llave de la 306 en la puerta de al lado.', 'A las tres y seis me despertó una radio. Se oía tan baja que tuve que arrimar la oreja a la pared.']); if (S.hour >= 5) S.day++; S.hour = 3.1; const c = q(-1.35, 0, -1.3); P.pos.set(c[0], 80, c[2]); P.yaw = PI / 2; g.pposa = () => this.alborde(); this.corta((t) => [...q(1.9 - t * 0.02, 1.65, 1.9), ...q(-1.1, 0.95, -1.6)]); await g.ui.fade(false, '', 1.4); await this.pausa(1.2);
       audio.radio(0.4, 0.3); await this.pausa(0.7); audio.radio(0, 0); this.mir = 0.6; await g.ui.susurro('…son las tres y siete. Aquí, Radio Merrow…', g.auto ? 5 : 2600); await this.voz(['Una mujer. Hablaba desde la 307.', 'En el plano que me habían dado en el barco venía una foto de la emisora. La habían cerrado en el setenta y cuatro.']);
       for (let i = 0; i < 2; i++) { sfx('tel', 0.55); await this.pausa(1.7); } g.pposa = () => ({ speed: P.speed }); const w = this.leo(q(3.35, 0, -0.95)[0], q(0, 0, -0.95)[2], 1.3); this.corta((t) => [...q(1.4, 1.75, 1.6), ...q(3.5, 1.3, -1.6)]); for (let i = 0; i < 3; i++) { sfx('tel', 0.7); await this.pausa(1.7); } await w; P.yaw = 1.9; g.pposa = () => ({ look: [0.3, 0], arms: [-0.9, 0.2, -1.2, 0, 0, 0.05, -0.1, 0, 0, 0] });
       await this.voz(['Entonces empezó a sonar un teléfono. En la 307, que llevaba doce años cerrada.', 'Conté los tonos. Al quinto ya estaba de pie. Al sexto tenía la mano puesta en la pared, y la pared estaba templada.']); sfx('clac'); await this.pausa(0.6); await this.voz(['Al séptimo, alguien descolgó.']); await g.ui.susurro('¿Leo?', g.auto ? 5 : 2200); await g.ui.fade(true, '', 1.2); await g.ui.lee(['Acerqué la boca a la pared y dije «Soy Leo». Esperé un poco y lo repetí más alto.', 'Al amanecer seguía allí, sentado en el suelo. Tenía la mejilla marcada con el dibujo del papel.']); this.mir = 0; const s = q(1.4, 0, 1.2); P.pos.set(s[0], 80, s[2]);
