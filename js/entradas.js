@@ -131,7 +131,7 @@ export const ESCENA = {
         ^tTodavía no has leído lo que pone.
         ~ Me retiró el plato. Debajo había un papel doblado en cuatro. «306. CALIENTE».
         ^nTrae eso mañana y te doy el desayuno. ^aY si no bajas, subo yo. Con lo mal que tengo las rodillas.`); await g.ui.fade(true, '', 0.6); g.avanza(0.6);
-    }); leo(0.9, 0.35, PI); g.camara.corta(); await g.ui.fade(false, '', 0.6); g.ui.toast('La barra de abajo es lo que me queda de día. Comer, sentarse y dormir la devuelven');
+    }); leo(0.9, 0.35, PI); g.camara.corta(); await g.ui.fade(false, '', 0.6); g.ui.toast('La barra de abajo son las fuerzas del día. Vuelven solas al parar un rato, y mejor comiendo o durmiendo. La línea fina es el aliento');
   },
 
   // ---------- Vera: antes de conocerla ya he leído lo que piensa de mí ----------
@@ -160,7 +160,7 @@ export const ESCENA = {
         ^s¿Me permite?
         ~ Le di sólo el sobre. Lo acercó a la lámpara.
         ^nVeintidós de septiembre del ochenta y seis. Aquí, en Merrow. ^pO sea que quien la ha echado me da los buenos días. ^n¿Me deja hacer una copia?
-        - Del sobre.`); g.presenta('vera'); leo(-1.6, -0.25, PI); g.pposa = () => ({ sit: 1, arms: [-0.7, 0.05, -1.0, 0, -0.7, 0.05, -1.0, 0, 0.5, 0.5], look: [0, 0.3] }); c.corta((t) => [...q(0.65 - t * 0.012, 1.5, -0.35), ...q(-1.7, 1.02, -1.15)]); sfx('cajon'); await c.pausa(0.5);
+        - Del sobre.`); g.presenta('vera'); leo(-1.6, -0.41, PI); g.pposa = () => ({ sit: 1, arms: [-0.7, 0.05, -1.0, 0, -0.7, 0.05, -1.0, 0, 0.5, 0.5], look: [0, 0.3] }); c.corta((t) => [...q(0.65 - t * 0.012, 1.5, -0.35), ...q(-1.7, 1.02, -1.15)]); sfx('cajon'); await c.pausa(0.5);
       await c.habla('vera', `
         ^nDel sobre, entonces. ^pLea esto mientras tanto. Aquí, por favor, que no puede salir.
         ~ Sacó una carpeta del cajón. Cuatro folios. En el tercero tuve que volver atrás, porque creí que me había saltado una línea.

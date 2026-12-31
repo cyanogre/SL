@@ -75,6 +75,8 @@ export class Trama {
   orden_() { return Object.keys(this.S.q).map((k) => this.map[k]).filter(Boolean).sort((a, b) => !!b.main - !!a.main); }
   // ---------- disparadores ----------
   async toca(ev, k) { let r = false; for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e) continue; const si = ev === 'sala' ? e.sala === k : ev === 'noche' ? e.noche : ev === 'manana' ? e.manana : e.ev === ev && (!e.k || [].concat(e.k).includes(k) || (e.k === '*pez' && FISHMAP[k])); if (!si || this.espera(q) || (p.cond && !p.cond(this.g))) continue; const s = this.S.q[q.id]; s.n++; if (s.n >= (p.n || 1)) { if (this.g.ocupado) { this.luego = [...(this.luego || []), [ev, k]]; s.n--; continue; } await this.corre(q); r = true; } else this.g.sync(); } return r; }
+  // lo que va a pasar nada más entrar en una sala: se empieza a oscuras, para que nadie cambie de sitio a la vista
+  alEntrar(k) { const g = this.g; if (g.ocupado) return null; for (const q of this.orden_()) { const p = this.paso(q); if (p?.en?.sala === k && !p.en.hora && !this.espera(q) && (!p.cond || p.cond(g)) && this.S.q[q.id].n + 1 >= (p.n || 1)) return () => this.toca('sala', k); } for (const id in AQUI) if (this.aqui(id)) return () => this.conoce(id); return null; }
   it(k) { const q = this.pide(k); if (!q) return null; return this.corre(q, k); }
   tick() { // cada cuarto de segundo, si no pasa nada más
     const g = this.g; if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();

@@ -49,7 +49,16 @@ export class Cine {
   leo(x, z, v = 1.6) { const P = this.g.player; if (this.g.auto) { P.pos.x = x; P.pos.z = z; P.pos.y = this.g.G.col.ground(x, z, P.pos.y + 1, 1); return Promise.resolve(); } return new Promise((r) => (this.anda = { x, z, v, r })); }
   corta(f) { this.g.cut = f; if (this.g.ui.negro) this.g.camara.corta(); } // a oscuras no hay barrido: se abre ya encuadrado
   async rueda(f, o = {}) { // envuelve una escena: bandas de cine, sin marcador, y todo en su sitio al acabar
-    const g = this.g; g.ui.cierra(true); g.juegos.apear(true); g.mode = 'cut'; document.body.classList.add('cine'); g.ui.bandas(true); try { return await f(); } finally { document.body.classList.remove('cine'); g.ui.bandas(false); g.cut = null; g.pposa = null; g.musica = null; if (!o.quedan) { g.actores = null; this.A = {}; } this.anda = null; this.papel.visible = false; this.recoge(); if (g.mode === 'cut') g.mode = 'play'; g.vec.reset(); g.camara.corta(); g.player.speed = 0; }
+    const g = this.g; g.ui.cierra(true); g.juegos.apear(true); g.mode = 'cut'; document.body.classList.add('cine'); g.ui.bandas(true); try { return await f(); } finally { const quedan = g.auto ? [] : Object.keys(this.A).filter((id) => { const a = this.A[id], n = g.vec.list[id]; return n && !a.no && a.lx == null && !a.rx && n.p.root.visible && n.esp === (g.sala ?? null) && !g.ui.negro; }); for (const id of quedan) g.vec.list[id].sent = this.A[id].sit ? 1 : 0; document.body.classList.remove('cine'); g.ui.bandas(false); g.cut = null; g.pposa = null; g.musica = null; if (!o.quedan) { g.actores = null; this.A = {}; } this.anda = null; this.papel.visible = false; this.recoge(); if (g.mode === 'cut') g.mode = 'play'; g.vec.reset(quedan); g.camara.corta(); g.player.speed = 0; }
+  }
+  // subir al tercer piso: el tramo, el rellano, y se pierde por la izquierda
+  async escalera() {
+    const g = this.g, P = g.player; if (g.auto) return; const s = g.int.S.hotel, R = [[1.05, -0.45], [1.05, -4.45], [0.75, -4.8], [-1.2, -4.8]], alto = (x, z) => (z > -0.74 ? 0 : z > -3.84 ? 0.19 * (Math.floor((-0.74 - z) / 0.31) + 1) : x > 0.46 ? 1.9 : 1.9 + 0.19 * (Math.floor((0.46 - x) / 0.3) + 1)); let i = 0, fin; const ya = new Promise((r) => (fin = r));
+    await this.rueda(async () => {
+      g.pposa = () => ({ speed: P.speed }); const cx = P.pos.x - s.cx; this.corta((t) => [...this.sala('hotel', 0.9 + (cx - 0.9) * 0.3, 2.35 + Math.min(0.5, t * 0.16), 2.2 - Math.min(0.9, t * 0.3)), ...this.sala('hotel', 0.95, 1.3 + Math.min(1.35, t * 0.5), -3.4)]);
+      this.cada = (dt) => { const [x, z] = R[i], dx = s.cx + x - P.pos.x, dz = s.cz + z - P.pos.z, d = Math.hypot(dx, dz), v = (P.speed = lerp(P.speed, 1.75, Math.min(1, dt * 6))); P.pos.x += (dx / d) * Math.min(d, v * dt); P.pos.z += (dz / d) * Math.min(d, v * dt); P.yaw = dampAng(P.yaw, Math.atan2(dx, dz), 9, dt); P.md = P.yaw; const y = 80 + alto(P.pos.x - s.cx, P.pos.z - s.cz), y0 = P.pos.y; P.pos.y = lerp(y0, y, 1 - Math.exp(-11 * dt)); const f = Math.floor(P.p.ph / Math.PI); if (f !== P.sf) { P.sf = f; sfx('step', 'wood'); } if (d < 0.12 && ++i === R.length - 1) fin(); if (i >= R.length) i = R.length - 1; };
+      await ya; await this.pausa(0.35); await g.ui.fade(true, '', 0.4);
+    }); this.cada = null;
   }
   // entradas de los personajes (entradas.js) y comidas
   entra(id) { return ESCENA[id](this, this.g); }
