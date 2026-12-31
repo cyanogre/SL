@@ -55,8 +55,9 @@ class Persona:
         if gorro:  # pieza aparte, con su propia máscara de color; el pelo se recorta por debajo de su ala
             vg = []
             for g_ in (gorro if isinstance(gorro, (list, tuple)) else [gorro]):
-                g_ = dict(g_); m = {a: g_.pop(a) for a in ('f', 's_', 'b') if a in g_}; Vg = Vistas(s.L, max(y for q in m.values() for _, y in q) + 14, colores).parte(**m, suave=g_.pop('suave', 1.6), todo=True); n = g_.pop('caras', 2600); vg.append(Volumen(Vg, s.R, **{**dict(grosor=0, eje='fila', tufos=False, abre=5, liso=2.5, mete=.4), **g_})); q = vg[-1].pieza(n, 'gorro'); s.ps.append(q); s.cabs.append(q); H = Vg.H
-                for v in 'fsb': s.vis.m[v][:H] |= Vg.m[v][:s.vis.H]; s.vis.tex[v][:H] &= ~Vg.m[v][:s.vis.H]
+                g_ = dict(g_); m = {a: g_.pop(a) for a in ('f', 's_', 'b') if a in g_}; ld, bj = g_.pop('lado', 0), g_.pop('bajo', None); Vg = Vistas(s.L, max(y for q in m.values() for _, y in q) + 14, colores).parte(**m, suave=g_.pop('suave', 1.6), todo=True); n = g_.pop('caras', 2600); vg.append(Volumen(Vg, s.R, **{**dict(grosor=0, eje='fila', tufos=False, abre=5, liso=2.5, mete=.4), **g_})); vg[-1].lado = ld; vg[-1].ladeado = bool(bj); q = vg[-1].pieza(n, 'gorro'); s.ps.append(q); s.cabs.append(q); H = Vg.H
+                cu = s.vis.parte(**bj, todo=True) if bj else None  # sombrero ladeado: debajo hay pelo hasta donde diga «bajo»
+                for v in 'fsb': s.vis.m[v][:H] |= Vg.m[v][:s.vis.H] & (cu.m[v][:H] if bj else True); s.vis.tex[v][:H] &= ~Vg.m[v][:s.vis.H]
         for q in partes:
             q = dict(q); m = {a: q.pop(a) for a in ('f', 's_', 'b', 'espejo', 'fondo') if a in q}; hue = q.pop('hueso', 'head'); ech = q.pop('echa', None); n = q.pop('caras', caras if not m or q.get('grosor', 1) else 2200); V = s.vis.parte(**m) if m else s.vis; v = Volumen(V, s.R, gorro=vg, **{**k, **q}); vols.append(v); p = v.pieza(n, hueso=hue); s.ps.append(p)
             if ech: d = np.interp(s.L.py(p.V[:, 1]), *zip(*ech)) * s.k if hasattr(ech[0], '__len__') else -np.maximum(s.y(ech[0]) - p.V[:, 1], 0) * ech[1]; p.sh = np.stack([0 * d, 0 * d, d], 1)  # (fila, caída) o [(fila, adelanto en px)…]

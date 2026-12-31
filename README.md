@@ -61,7 +61,7 @@ En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` camb
 
 ### Rehacer los personajes
 
-`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `tools/lapiz.py` prepara los retratos.
+`tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
 
 ## Pruebas
 

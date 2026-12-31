@@ -133,10 +133,10 @@ class Volumen:
 def bajo_gorro(s, F, g, hol=3.):
     """Quita todo el pelo que quede por encima del ala del gorro, salvo lo que está bien metido dentro de él."""
     ins = g.F < 0; alg = ins.any(1); low = np.where(alg, g.Y[ins.shape[1] - 1 - ins[:, ::-1].argmax(1)], 0.); i = edt(~alg, return_indices=True)[1]; low = gaussian_filter(low[tuple(i)], 1.5); UU, WW = np.meshgrid(s.U, s.Z, indexing='ij'); L_ = map_coordinates(low, [(UU - g.U[0]) / g.h, (WW - g.Z[0]) / g.h], order=1, mode='nearest')
-    Q = np.stack(np.meshgrid((s.U - g.U[0]) / g.h, (s.Y - g.Y[0]) / g.h, (s.Z - g.Z[0]) / g.h, indexing='ij')); H = map_coordinates(g.F, Q, order=1, mode='constant', cval=20.); F = np.maximum(F, np.minimum(L_[:, None, :] - s.Y[None, :, None] - 5, H + hol)); Rn = s.V.R; U, W = s.U[:, None, None], s.Z[None, None, :]; ins = H < 0; nu, nv, nw = ins.shape
+    Q = np.stack(np.meshgrid((s.U - g.U[0]) / g.h, (s.Y - g.Y[0]) / g.h, (s.Z - g.Z[0]) / g.h, indexing='ij')); H = map_coordinates(g.F, Q, order=1, mode='constant', cval=20.); F = F if getattr(g, 'ladeado', 0) else np.maximum(F, np.minimum(L_[:, None, :] - s.Y[None, :, None] - 5, H + hol)); Rn = s.V.R; U, W = s.U[:, None, None], s.Z[None, None, :]; ins = H < 0; nu, nv, nw = ins.shape
     for v in 'fsb':  # donde la lámina enseña gorro, el pelo no puede estar por delante de él
         ax = s.Z if v == 's' else s.U if v == 'f' else -s.U; q = map_coordinates(sd2(g.V.m[v]), np.meshgrid(s.Y.clip(0, g.V.H - 1), ax + Rn, indexing='ij'), order=1, mode='nearest'); q[s.Y > g.V.H - 2] = 9; tr = lambda d, a: np.where(a, d, np.nan)
-        if v == 's': a = ins.any(0); up = tr(s.U[nu - 1 - ins[::-1].argmax(0)], a)[None]; dn = tr(s.U[ins.argmax(0)], a)[None]; D = np.maximum(U - up, dn - U); C = np.minimum(-q[None], D + 1.5)
+        if v == 's': a = ins.any(0); up = tr(s.U[nu - 1 - ins[::-1].argmax(0)], a)[None]; dn = tr(s.U[ins.argmax(0)], a)[None]; D = {0: np.maximum(U - up, dn - U), 1: U - up, -1: dn - U}[getattr(g, 'lado', 0)]; C = np.minimum(-q[None], D + 1.5)
         else: a = ins.any(2); D = (W - tr(s.Z[nw - 1 - ins[:, :, ::-1].argmax(2)], a)[:, :, None]) if v == 'f' else (tr(s.Z[ins.argmax(2)], a)[:, :, None] - W); C = np.minimum(-q.T[:, :, None], D + 1.5)
         F = np.maximum(F, np.nan_to_num(C, nan=-99.))
     return F

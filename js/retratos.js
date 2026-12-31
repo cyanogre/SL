@@ -2,7 +2,7 @@
 // En el texto, «^x» al principio de una línea elige el gesto; sin marca lo decide la puntuación.
 //   n neutro · a sonrisa · r risa · t tristeza · s sorpresa · e enfado · v vergüenza · p pensativo · l conmovido
 export const GESTOS = 'nartsevpl';
-const HAY = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'bell', 'gus', 'nell', 'lena', 'benny', 'lasalle', 'dorian', 'sereno'], HABLAN = [], CAPAS = {}, FALTAN = new Set(), ruta = (f) => new URL(`../retratos/${f}.webp`, import.meta.url).href, IMG = {};
+const HAY = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'bell', 'gus', 'nell', 'lena', 'benny', 'lasalle', 'dorian', 'sereno', 'vivian'], HABLAN = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'bell', 'gus', 'nell', 'lena', 'benny', 'lasalle', 'dorian', 'vivian'], CAPAS = {}, FALTAN = new Set(), ruta = (f) => new URL(`../retratos/${f}.webp`, import.meta.url).href, IMG = {};
 export const mini = (id) => (FALTAN.has(id) || !HAY.includes(id) ? '' : ruta(id + '-m')), hay = (id) => !!IMG[id];
 export function carga(id) { return (IMG[id] ??= !HAY.includes(id) ? null : (() => { const i = new Image(); i.src = ruta(id); return i.decode().then(() => (IMG[id] = i), () => { FALTAN.add(id); IMG[id] = null; }); })()); }
 export const cargaTodos = () => Promise.all(HAY.map((id) => { if (HABLAN.includes(id) && !CAPAS[id]) { const h = new Image(); h.src = ruta(id + '-h'); CAPAS[id] = h; h.decode().catch(() => { CAPAS[id] = null; }); } const i = new Image(); i.src = ruta(id + '-m'); return Promise.all([carga(id), i.decode().catch(() => {})]); }));

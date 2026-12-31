@@ -129,7 +129,7 @@ class Juego {
   // ---------- tiempo ----------
   lluviaEn(d = this.S.day, h = this.S.hour) { const f = this.trama?.clima?.(d, h); if (f != null) return f; const r = rng(this.S.seed + d * 77), p = r(); if (d < 3 || p > 0.36) return 0; const a = 6 + r() * 12, b = a + 3 + r() * 9; return h >= a && h < b ? 1 : 0; }
   avanza(h) { const S = this.S; S.hour += h; if (S.hour >= 24) { S.hour -= 24; S.day++; this.nuevoDia(); } this.sync(); } // pasa el tiempo de golpe
-  step(dt) {
+  step(dt) { Person.serio = this.mode !== 'play';
     this.time += dt; this.dtf = dt; const S = this.S, P = this.player, H = this.hora, vivo = ['play', 'fish', 'sit'].includes(this.mode); if (!H.on) shared.uTime.value = this.wt = (this.wt || 0) + dt; if (this.hudM !== this.mode) { this.hudM = this.mode; document.body.dataset.m = this.mode; } this.fastT = this.mode === 'sit' && !H.on ? (this.sit.bath ? 12 : 16) : 1;
     if (vivo && this.started) { if (!H.on) { const h0 = S.hour; S.hour += (dt / HOUR) * this.fastT; if ((h0 | 0) !== (S.hour | 0)) { this.sync(); if (S.hour >= 1 && S.hour < 5 && this.mode === 'sit') this.standUp(); } if (S.hour >= 24) { S.hour -= 24; S.day++; this.nuevoDia(); } if (h0 < 3 && S.hour >= 3 && S.hour < 4) this.trama.tres(); if (h0 < 4.4 && S.hour >= 4.4 && S.hour < 5 && this.mode === 'play') this.cae(); } if ((this.saveT += dt) > 15) { this.saveT = 0; this.save(); } }
     this.llueve = this.lluviaEn() > 0; this.rain = damp(this.rain, this.lluviaEn(), 0.35 * Math.min(4, this.fastT), dt); shared.uWind.value = H.on ? 0 : 0.8 + 0.35 * Math.sin(this.time * 0.13) + this.rain * 0.9; shared.uWet.value = damp(shared.uWet.value, this.rain > 0.3 ? 1 : 0, 0.25, dt);
