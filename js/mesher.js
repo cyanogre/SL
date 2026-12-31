@@ -88,7 +88,11 @@ export class Mesher {
   // muro con textura repetida (ladrillo, tablón, sillar…); mira hacia +z
   pared(tx, w, h, c, x = 0, y = 0, z = 0, ry = 0, o = {}) {
     const g = geo(`par${tx},${w.toFixed(2)},${h.toFixed(2)}`, () => { const T = texturas[tx], P = [], U = [], N = [], I = []; for (let y0 = 0; y0 < h - 1e-3; y0 += T.m) for (let x0 = 0; x0 < w - 1e-3; x0 += T.m) { const x1 = Math.min(w, x0 + T.m), y1 = Math.min(h, y0 + T.m), b = P.length / 3, fu = (x1 - x0) / T.m, fv = (y1 - y0) / T.m; P.push(x0 - w / 2, y0, 0, x1 - w / 2, y0, 0, x1 - w / 2, y1, 0, x0 - w / 2, y1, 0); U.push(T.u0, T.v0, T.u0 + (T.u1 - T.u0) * fu, T.v0, T.u0 + (T.u1 - T.u0) * fu, T.v0 + (T.v1 - T.v0) * fv, T.u0, T.v0 + (T.v1 - T.v0) * fv); for (let i = 0; i < 4; i++) N.push(0, 0, 1); I.push(b, b + 1, b + 2, b, b + 2, b + 3); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setIndex(I); return q; });
-    return this.add(g, c, x, y, z, { mat: 'sign', j: 0, r: [o.rx || 0, ry, o.rz || 0] });
+    return this.add(g, c, x, y, z, { mat: texturas[tx].lam ? 'lamina' : 'sign', j: 0, r: [o.rx || 0, ry, o.rz || 0] });
+  }
+  // cuadro o foto de la lámina, centrado en x y apoyado en y; mira hacia +z
+  lamina(k, w, h, x = 0, y = 0, z = 0, c = '#ffffff') {
+    const [a, b, p, q] = LAMINA[k], e = 2; return this.add(geo('lam' + k, () => { const g = new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (a + e + u.getX(i) * (p - 2 * e)) / 1024, 1 - (b + e + (1 - u.getY(i)) * (q - 2 * e)) / 1024); return g; }), c, x, y, z, { mat: 'lamina', j: 0, s: [w, h, 1] });
   }
   // caja con las cuatro caras texturadas y un alma ciega que da sombra
   bloque(tx, w, h, d, c, x = 0, y = 0, z = 0, o = {}) {
@@ -104,7 +108,7 @@ export class Mesher {
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);
-      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'lamina' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
     }
     return g;
   }
@@ -112,8 +116,11 @@ export class Mesher {
 
 // Atlas de carteles pintados
 const AT = 2048; let actx, ax = 4, ay = 4, ah = 0;
-export let signTex;
-export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; for (const k in texturas) delete texturas[k]; pintaTexturas(); }
+export let signTex, lamTex;
+// lo pintado para las paredes (cuadros/lamina.webp): x, y, ancho, alto en una hoja de 1024
+export const LAMINA = { retrato: [768, 256, 192, 252], mar1: [0, 512, 256, 186], mar2: [256, 512, 256, 183], mar3: [512, 512, 256, 183], fotosbar: [768, 512, 252, 222], retratoclara: [0, 712, 236, 256], lena: [256, 712, 204, 256], funda: [512, 712, 256, 256] };
+export function initSigns() { const c = document.createElement('canvas'); c.width = c.height = AT; actx = c.getContext('2d'); signTex = new THREE.CanvasTexture(c); signTex.colorSpace = THREE.SRGBColorSpace; signTex.anisotropy = 4; ax = ay = 4; ah = 0; for (const k in texturas) delete texturas[k]; pintaTexturas();
+  lamTex = new THREE.TextureLoader().load(new URL('../cuadros/lamina.webp', import.meta.url).href); lamTex.colorSpace = THREE.SRGBColorSpace; lamTex.anisotropy = 4; for (const [k, m, a, b, l] of [['papel', 2, 0, 0, 512], ['tapiz', 0.9, 512, 0, 256], ['madera', 2.2, 768, 0, 256], ['corredor', 1.1, 512, 256, 256]]) texturas[k] = { m, lam: 1, u0: (a + 16) / 1024, u1: (a + l - 16) / 1024, v1: 1 - (b + 16) / 1024, v0: 1 - (b + l - 16) / 1024 }; }
 export const texturas = {}; // fragmentos del atlas que se repiten: claros y neutros, para teñirlos con el color del vértice
 function pintaTexturas() {
   const N = 256, T = (id, m, f) => { const r = rng(id.length * 31 + 7), g = drawSign(N, N, (x) => f(x, r)), u = g.attributes.uv, e = 0.6 / AT; texturas[id] = { m, u0: u.getX(0) + e, u1: u.getX(1) - e, v1: u.getY(0) - e, v0: u.getY(2) + e }; }, gr = (v) => { const k = Math.max(0, Math.min(255, v | 0)); return `rgb(${k},${k},${k})`; };

@@ -89,7 +89,7 @@ export const T2 = [
         t: 'Mirar bien el despacho', lluvia: 1, n: 3, en: { it: ['mesavictor', 'caja', 'retratoclara'] }, sitio: { vera: 'despacho:puerta', iris: 'despacho:mesa', clara: [null], lasalle: [null] }, run: async (g, k) => {
           if (k === 'mesavictor' && !(await g.lupa.mira(k, ['copa1', 'copa2', 'gotas']))) return false;
           if (k === 'caja') await g.di('~', '~ La caja fuerte estaba abierta, sin forzar. En el polvo del estante se veía un rectángulo limpio del tamaño de una caja de zapatos.\n~ En el canto, una etiqueta de Victor. Había escrito «Socio» muy a la izquierda, en letra pequeña.\n@vera ^pMire la esquina. De tanto despegarla ya no se sujeta. ^tDejó sitio para el nombre.');
-          if (k === 'retratoclara') await g.di('~', '~ Detrás del retrato de su mujer había otra foto. Una mujer joven delante de un micrófono, riéndose, con la mano en la boca para no hacer ruido.\n~ Yo conocía ese gesto. Lo había visto muchas veces al otro lado del mostrador.');
+          if (k === 'retratoclara') { if (!(await g.lupa.mira(k, ['borde']))) return false; await g.di('~', '~ Yo conocía ese gesto. Lo había visto muchas veces al otro lado del mostrador.'); }
         },
       },
       {

@@ -1,0 +1,2 @@
+FILE: tapiz.png, square, 1024.
+Override of the above: this is a flat TEXTURE, not a scene. A perfectly SEAMLESS, tileable worn VELVET / corduroy UPHOLSTERY of an old hotel sofa seen straight on: soft vertical ribs, discreet small woven pattern, a few rubbed lighter zones. Neutral light GREYS only (it will be tinted in the game). Even light, no seams, no buttons, no shadows, no vignette.

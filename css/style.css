@@ -126,3 +126,4 @@ body.lupa::before, body.lupa::after { height: 0 !important; } body.lupa #hud, bo
 .panel { grid-template-columns: minmax(0, 1fr); } .hoja, .hoja nav, .cuerpo, .dos > * { min-width: 0; } .vec > * { min-width: 0; } .hoja .x { flex: none; } .cuerpo { overflow-wrap: anywhere; overflow-x: hidden; }
 @media (max-width: 760px) { .dos, .vecinos { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .panel { padding: 10px; } .hoja header { padding: 8px 6px 0; gap: 2px; } .hoja nav { gap: 0; } .hoja nav button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 9px 0; } .hoja nav .on span { display: none; } .vec { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 10px; } .vec .cara { width: 60px; height: 60px; } .eta span:not(.on) { flex: 0 1 14px; font-size: 0; } .eta .on { font-size: .72rem; } }
+@media (max-width: 520px) { .lup header { right: 128px; } .lup header b { display: block; white-space: normal; line-height: 1.15; } }

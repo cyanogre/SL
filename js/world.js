@@ -1,6 +1,6 @@
 // Todo lo construido en la isla. Devuelve interactivos, luces y elementos animados.
 import * as THREE from '../vendor/three.module.min.js';
-import { Mesher, drawSign, initSigns, signTex, LETRA } from './mesher.js';
+import { Mesher, drawSign, initSigns, signTex, lamTex, LETRA } from './mesher.js';
 import { heightAt, clearGrass, POND, PADDIES, PLACES, splatAt, shared, TRAILS } from './terrain.js';
 import { rng, lerp, ASIENTOS } from './util.js';
 import { C, L2W, kit, ventana, puerta, toldo, letrero, neon, antena } from './arquitectura.js';
@@ -14,7 +14,7 @@ export function makeMaterials() {
   const sway = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad, side: THREE.DoubleSide });
   sway.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uTime: shared.uTime, uWind: shared.uWind }); s.vertexShader = 'uniform float uTime,uWind;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n#ifdef USE_INSTANCING\n vec3 ip=vec3(instanceMatrix[3]); transformed.xz+=vec2(sin(uTime*1.9+ip.x*.6+ip.z*.4),cos(uTime*1.5+ip.x*.5))*.045*uWind*position.y;\n#endif`); };
   // cristal: vidrio frío de día, lámpara encendida de noche. neon: rótulos con luz propia
-  return { grad, base: new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }), glow: new THREE.MeshBasicMaterial({ vertexColors: true }), cristal: new THREE.MeshBasicMaterial({ vertexColors: true }), luz: new THREE.MeshBasicMaterial({ vertexColors: true }), sign: new THREE.MeshToonMaterial({ map: signTex, gradientMap: grad, vertexColors: true }), neon: new THREE.MeshBasicMaterial({ map: signTex, vertexColors: true }), vista: new THREE.MeshBasicMaterial({ vertexColors: true }), sway };
+  return { grad, base: new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: grad }), glow: new THREE.MeshBasicMaterial({ vertexColors: true }), cristal: new THREE.MeshBasicMaterial({ vertexColors: true }), luz: new THREE.MeshBasicMaterial({ vertexColors: true }), sign: new THREE.MeshToonMaterial({ map: signTex, gradientMap: grad, vertexColors: true }), lamina: new THREE.MeshToonMaterial({ map: lamTex, gradientMap: grad, vertexColors: true }), neon: new THREE.MeshBasicMaterial({ map: signTex, vertexColors: true }), vista: new THREE.MeshBasicMaterial({ vertexColors: true }), sway };
 }
 
 // luces según la noche (n: 0 día, 1 noche; tarde: de madrugada casi todo se apaga)
