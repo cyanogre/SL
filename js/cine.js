@@ -314,7 +314,7 @@ export class Cine {
         ~ Clara abrió la libreta verde. No encontró dónde apuntarlo.
         ^pSe fue tres semanas. En el ochenta y cuatro. A unos médicos. ^tVolvió con un anillo. Me dijo que lo había encontrado.
         @vivian ^tNo mentía. ^nLo encontró conmigo dentro.
-      `); B.lasalle.no = 0; B.lasalle.gira = -PI / 2; this.va('lasalle', -1.9, -0.2, 0.8); this.corta((t) => [...q(-5.9, 1.6, 1.6), ...q(-2.4, 1.3, -0.1)]); B.vivian.gira = 1.3; await this.pausa(1.2);
+      `); B.lasalle.no = 0; B.lasalle.gira = -PI / 2; const v = q(-2.7, 0, -0.25); this.va('lasalle', v[0], v[2], 0.8); this.corta((t) => [...q(-5.9, 1.6, 1.6), ...q(-2.4, 1.3, -0.1)]); B.vivian.gira = 1.3; await this.pausa(1.2);
       await this.habla('lasalle', `
         ~ El bastón bajó por el vestíbulo. Dos golpes, un paso. Dos golpes, un paso.
         ^s¡Ah! ^lPor fin. ^aLa orquesta lleva una hora esperándola.
