@@ -1,14 +1,15 @@
 // Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y tres canciones: el tema principal, la nana y la de Rox.
 import { clamp, damp, lerp, rng } from './util.js';
-let C, master, busM, busS, busA, noiseB, brownB, koto, rev; const L = {}; let last = 0;
-export const vol = { music: 0.7, sfx: 0.8, amb: 0.7 };
+import { VOCES } from './voces.js';
+let C, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
+export const vol = { music: 0.7, sfx: 0.8, amb: 0.7, voz: 0.8 };
 const SR = () => C.sampleRate;
 export function start() {
   if (C) { if (C.state === 'suspended') C.resume(); if (PR?.no && PR.a.src) { PR.no = 0; if (PR.viva || quiere.q > 1) suena(); } return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   try { C = new AC(); } catch { C = null; return; }
   master = C.createGain(); const cp = C.createDynamicsCompressor(); cp.threshold.value = -14; master.connect(cp).connect(C.destination);
-  busM = C.createGain(); busS = C.createGain(); busA = C.createGain(); for (const b of [busM, busS, busA]) b.connect(master); setVol();
+  busM = C.createGain(); busS = C.createGain(); busA = C.createGain(); busV = C.createGain(); for (const b of [busM, busS, busA, busV]) b.connect(master); setVol();
   noiseB = C.createBuffer(1, SR() * 3, SR()); brownB = C.createBuffer(1, SR() * 5, SR()); const n = noiseB.getChannelData(0), b = brownB.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1; let v = 0; for (let i = 0; i < b.length; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; b[i] = v * 3.4; } for (let i = 0; i < 4000; i++) { const k = i / 4000; b[i] = b[i] * k + b[b.length - 4000 + i] * (1 - k); }
   koto = [110, 220, 440].map(pluck); rev = C.createConvolver(); const ir = C.createBuffer(2, SR() * 2.4, SR()); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); } rev.buffer = ir; const rg = C.createGain(); rg.gain.value = 0.35; rev.connect(rg).connect(busM);
   const loop = (buf, type, f, q = 0.7) => { const s = C.createBufferSource(); s.buffer = buf; s.loop = true; const fl = C.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = C.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(busA); s.start(0, Math.random() * 2); return { g, f: fl }; };
@@ -16,7 +17,7 @@ export function start() {
   void grabados(); setInterval(music, 120); document.addEventListener('visibilitychange', () => (document.hidden ? (PR?.a.pause(), C.suspend()) : C.resume()));
   const a = new Audio(), g = C.createGain(); g.gain.value = 0; carga().then((u) => { a.src = u; PR.no = 0; if (quiere.q > 1) suena(); }); C.createMediaElementSource(a).connect(g).connect(busM); PR = { a, g, no: 1, tras: 0, viva: 0 }; a.onended = () => { PR.viva = 0; PR.tras = C.currentTime + 7; }; a.onerror = () => { PR.no = 1; };
 }
-export function setVol() { if (!C) return; busM.gain.value = vol.music * 0.55; busS.gain.value = vol.sfx * 0.9; busA.gain.value = vol.amb * 0.8; }
+export function setVol() { if (!C) return; busM.gain.value = vol.music * 0.55; busS.gain.value = vol.sfx * 0.9; busA.gain.value = vol.amb * 0.8; busV.gain.value = vol.voz; }
 function pluck(f) { // Karplus-Strong
   const N = SR() * 2.6 | 0, b = C.createBuffer(1, N, SR()), d = b.getChannelData(0), P = Math.round(SR() / f), r = rng(f | 0); let pv = 0; for (let i = 0; i < P; i++) { const w = r() * 2 - 1; d[i] = pv = pv * 0.35 + w * 0.65; }
   for (let i = P; i < N; i++) d[i] = (d[i - P] * 0.52 + d[i - P + 1] * 0.48) * 0.9965; let m = 0; for (let i = 0; i < N; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < N; i++) d[i] = (d[i] / m) * Math.min(1, (N - i) / 4000); return { b, f: SR() / P };
@@ -35,7 +36,6 @@ const SFX = {
   puerta: (t) => { burst(t, 0.04, 1500, 0.22, 'bandpass', 2); tone(190, t + 0.05, 0.34, 0.03, 'sawtooth', { to: 260, at: 0.1 }); burst(t + 0.42, 0.12, 210, 0.45, 'lowpass'); tone(82, t + 0.42, 0.22, 0.2); }, suspiro: (t, k) => burst(t, k ? 1.1 : 0.7, 900, 0.06, 'bandpass', 0.8, { to: 420, at: 0.25 }), apunte: (t) => { for (let i = 0; i < 4; i++) burst(t + i * 0.075, 0.06, 3200 + (i % 2) * 900, 0.05, 'bandpass', 1.4, { at: 0.02 }); }, pista: (t) => { for (const [i, m] of [50, 57, 60, 65, 71].entries()) voz('piano', m, 1.6 - i * 0.1, 0.09, t + i * 0.09, busS); tone(hz(38), t, 2.6, 0.12, 'triangle', { wet: 1, at: 0.02 }); }, golpe: (t) => { tone(70, t, 0.7, 0.5, 'sine', { to: 38 }); burst(t, 0.16, 420, 0.5, 'lowpass'); for (const m of [47, 53, 57, 62]) voz('piano', m, 1.4, 0.12, t, busS); }, organo: (t, f = 262) => { for (const [k, g] of [[1, 0.09], [2, 0.05], [3, 0.018], [4, 0.02], [0.5, 0.05]]) tone(f * k, t, 1.5, g, 'triangle', { at: 0.06, wet: 1 }); burst(t, 0.3, f * 3, 0.02, 'bandpass', 2); }, pala: (t) => { burst(t, 0.16, 1300, 0.26, 'bandpass', 0.7, { to: 500 }); burst(t + 0.42, 0.22, 600, 0.2, 'lowpass'); }, palanca: (t) => { burst(t, 0.07, 700, 0.5, 'bandpass', 1.5); tone(60, t + 0.1, 1.5, 0.12, 'sawtooth', { to: 120, at: 0.6 }); }, trueno: (t, g = 1) => { burst(t, 2.8, 190, 0.6 * g, 'lowpass', 0.6, { to: 60, at: 0.08 }); burst(t + 0.25, 1.6, 420, 0.22 * g, 'lowpass', 0.6, { to: 90 }); }, golpes: (t) => { for (let i = 0; i < 3; i++) { burst(t + i * 0.24, 0.06, 320, 0.5, 'lowpass'); tone(120, t + i * 0.24, 0.1, 0.18); } }, cinta: (t) => { for (let i = 0; i < 14; i++) burst(t + i * 0.05 + i * i * 0.004, 0.03, 900 + i * 60, 0.05, 'bandpass', 3); burst(t + 1.3, 0.05, 1500, 0.3, 'bandpass', 2); },
   step: (t, k) => ({ wood: () => { burst(t, 0.07, 300, 0.22, 'lowpass'); tone(150 + Math.random() * 30, t, 0.06, 0.09); }, sand: () => burst(t, 0.13, 900, 0.09, 'bandpass', 0.5, { at: 0.03 }), stone: () => burst(t, 0.05, 1700, 0.09, 'bandpass', 1.4), grass: () => burst(t, 0.1, 2600, 0.055, 'bandpass', 0.6, { at: 0.02 }), dirt: () => burst(t, 0.07, 700, 0.11, 'bandpass', 0.8), water: () => burst(t, 0.2, 1100, 0.13, 'bandpass', 0.8, { to: 500 }) }[k] || (() => {}))(),
   ui: (t) => tone(880, t, 0.06, 0.05, 'triangle'), open: (t) => { tone(520, t, 0.08, 0.06, 'triangle'); tone(780, t + 0.05, 0.1, 0.06, 'triangle'); }, close: (t) => { tone(700, t, 0.07, 0.05, 'triangle'); tone(470, t + 0.05, 0.1, 0.05, 'triangle'); },
-  voice: (t, f = 220) => tone(f * (0.92 + Math.random() * 0.2), t, 0.07, 0.045, 'triangle', { to: f * (0.9 + Math.random() * 0.2) }),
   jump: (t) => burst(t, 0.12, 700, 0.09, 'bandpass', 0.7, { to: 1500 }), land: (t) => burst(t, 0.09, 240, 0.24, 'lowpass'), pick: (t) => { note(660, t, 0.32, { bus: busS }); note(990, t + 0.07, 0.3, { bus: busS }); },
   cast: (t) => burst(t, 0.36, 900, 0.16, 'bandpass', 1.2, { to: 3600, at: 0.12 }), plop: (t) => { tone(420, t, 0.13, 0.17, 'sine', { to: 130 }); burst(t, 0.22, 1500, 0.11, 'bandpass', 0.7, { to: 600 }); }, nib: (t) => tone(300, t, 0.09, 0.12, 'sine', { to: 190 }), bite: (t) => { tone(1100, t, 0.1, 0.12, 'square'); tone(1480, t + 0.09, 0.14, 0.12, 'square'); burst(t, 0.4, 1200, 0.2, 'bandpass', 0.6, { to: 500 }); }, reel: (t) => burst(t, 0.022, 3300, 0.07, 'bandpass', 4), snap: (t) => { burst(t, 0.09, 2600, 0.3, 'bandpass', 1.5); tone(500, t, 0.25, 0.1, 'triangle', { to: 110 }); }, splash: (t) => burst(t, 0.6, 1600, 0.25, 'bandpass', 0.5, { to: 400 }),
   catch: (t) => [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, t + i * 0.085, 0.42, { bus: busS })), quest: (t) => [392, 523, 587, 784].forEach((f, i) => note(f, t + i * 0.13, 0.42, { bus: busS, bend: 1 })), done: (t) => [523, 587, 784, 880, 1047, 1568].forEach((f, i) => note(f, t + i * 0.11, 0.45, { bus: busS })),
@@ -50,18 +50,30 @@ let BUF = null; const ult = {};
 async function grabados() {
   const lee = (f) => fetch(new URL('../sonidos/' + f, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => C.decodeAudioData(b));
   try { BUF = await lee('efectos.mp3'); } catch { BUF = null; }
-  try { const b = await lee('mar.mp3'), k = b.sampleRate, i0 = (k * 0.05) | 0, n = b.length - 2 * i0, x = k | 0, o = C.createBuffer(b.numberOfChannels, n - x, k); // la cola se funde con el principio: el bucle no se nota
+  try { VBUF = await lee('voces.mp3'); } catch { VBUF = null; }
+  for (const f of ['mar', 'bar']) try { const b = await lee(f + '.mp3'), k = b.sampleRate, i0 = (k * 0.05) | 0, n = b.length - 2 * i0, x = k | 0, o = C.createBuffer(b.numberOfChannels, n - x, k); // la cola se funde con el principio: el bucle no se nota
     for (let c = 0; c < b.numberOfChannels; c++) { const a = b.getChannelData(c).subarray(i0, i0 + n), d = o.getChannelData(c); d.set(a.subarray(0, n - x)); for (let i = 0; i < x; i++) { const u = i / x; d[i] = a[i] * Math.sqrt(u) + a[n - x + i] * Math.sqrt(1 - u); } }
-    const s = C.createBufferSource(), g = C.createGain(); s.buffer = o; s.loop = true; g.gain.value = 0; s.connect(g).connect(busA); s.start(); L.mar = { g }; } catch { /* se queda el mar sintetizado */ }
+    const s = C.createBufferSource(), g = C.createGain(); s.buffer = o; s.loop = true; g.gain.value = 0; s.connect(g).connect(busA); s.start(); L[f] = { g }; } catch { /* se queda el mar sintetizado, y el bar callado */ }
 }
 function grabado(n) {
   const V = CINTA[n]; let i = (Math.random() * V.length) | 0; if (V.length > 1 && i === ult[n]) i = (i + 1) % V.length; ult[n] = i; const s = C.createBufferSource(), g = C.createGain(); s.buffer = BUF; s.playbackRate.value = V.length > 1 || n === 'gull' || n === 'bird' ? 0.94 + Math.random() * 0.12 : 1; g.gain.value = (FUERZA[n] ?? 0.4) * (V.length > 1 ? 0.8 + Math.random() * 0.4 : 1); s.connect(g).connect(n === 'gull' || n === 'bird' ? busA : busS); s.start(0, ...V[i]);
 }
+// ---- la voz ---- el sonidito al hablar: una vocal corta, con el tono de cada cual y la boca puesta en la letra que toca
+const VOCAL = { a: [760, 1300], e: [480, 1850], i: [330, 2250], o: [500, 950], u: [350, 800] }; let callaH = 0;
+export function silaba(f, c = 'a', k = 1, t = C?.currentTime + 0.005) {
+  if (!C || C.state !== 'running' || t < callaH) return; const v = VOCAL[c.normalize('NFD')[0].toLowerCase()] || VOCAL.a, y = f > 160 ? 1.14 : 1, s = C.createOscillator(), g = C.createGain(), h = f * k * (0.96 + Math.random() * 0.08), d = 0.085; s.type = 'sawtooth'; s.frequency.setValueAtTime(h * 1.05, t); s.frequency.linearRampToValueAtTime(h * 0.94, t + d);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.012); g.gain.setValueAtTime(1, t + 0.035); g.gain.linearRampToValueAtTime(0, t + d); v.forEach((w, i) => { const b = C.createBiquadFilter(), a = C.createGain(); b.type = 'bandpass'; b.frequency.value = w * y; b.Q.value = i ? 7 : 4.5; a.gain.value = i ? 0.48 : 0.62; s.connect(b).connect(a).connect(g); }); g.connect(busV); s.start(t); s.stop(t + d + 0.02);
+}
+export function parrafada(f, texto) { let i = 0; if (C) for (const [c] of texto.matchAll(/[aeiouáéíóú]/gi)) { if (i > 8) break; silaba(f, c, 1 + 0.08 * Math.sin(i * 1.7), C.currentTime + 0.01 + i++ * 0.088); } } // para los bocadillos, sin máquina de escribir
+let VBUF = null; const ultV = {};
+export function frase(id, q, g = 1, quien = 1) { // una palabra, una risa o una tos grabadas. Devuelve lo que dura; mientras tanto el sonidito se calla
+  const L = VBUF && VOCES[id]?.[q]; if (!L || !C || C.state !== 'running') return 0; const k = id + q, i = L.length > 1 ? ((ultV[k] ?? -1) + 1) % L.length : 0, s = C.createBufferSource(), a = C.createGain(); ultV[k] = i; s.buffer = VBUF; s.playbackRate.value = 0.98 + Math.random() * 0.04; a.gain.value = g * 0.68; s.connect(a).connect(busV); s.start(0, ...L[i]); if (quien) callaH = C.currentTime + L[i][1] * 0.85; return L[i][1];
+}
 export function sfx(n, a) { if (!C || C.state !== 'running') return; try { const k = n === 'step' ? 'step_' + a : n; if (BUF && CINTA[k]) grabado(k); else SFX[n]?.(C.currentTime + 0.005, a); } catch {} }
 
-const E = { sea: 0, trees: 0, high: 0, night: 0, rain: 0, fall: 0, mode: 'day', chime: 0 }; const next = { cr: 0, bi: 0, gu: 0, ch: 0, fr: 0 };
+const E = { gente: 0, sea: 0, trees: 0, high: 0, night: 0, rain: 0, fall: 0, mode: 'day', chime: 0 }; const next = { cr: 0, bi: 0, gu: 0, ch: 0, fr: 0 };
 export function ambience(e, dt) { Object.assign(E, e); if (!C || C.state !== 'running') return; if (E.mode === 'hora') { for (const k in L) if (k !== 'onda') L[k].g.gain.value = damp(L[k].g.gain.value, k === 'wind' ? 0.035 : 0, 5, dt); return; } const t = C.currentTime, s = (n, v) => (L[n].g.gain.value = damp(L[n].g.gain.value, v, 2, dt));
-  const w = 0.6 + 0.4 * Math.sin(t * 0.62) * Math.sin(t * 0.23 + 1); s('sea', E.sea * w * (L.mar ? 0.3 : 0.85)); if (L.mar) s('mar', E.sea * 0.5); s('hiss', E.sea * 0.02 * Math.max(0, Math.sin(t * 0.62))); s('wind', 0.1 + E.high * 0.5 * (0.7 + 0.3 * Math.sin(t * 0.4))); s('rain', E.rain * 0.2); s('fall', E.fall * 0.22);
+  const w = 0.6 + 0.4 * Math.sin(t * 0.62) * Math.sin(t * 0.23 + 1); s('sea', E.sea * w * (L.mar ? 0.3 : 0.85)); if (L.mar) s('mar', E.sea * 0.5); if (L.bar) s('bar', E.gente * 0.55); s('hiss', E.sea * 0.02 * Math.max(0, Math.sin(t * 0.62))); s('wind', 0.1 + E.high * 0.5 * (0.7 + 0.3 * Math.sin(t * 0.4))); s('rain', E.rain * 0.2); s('fall', E.fall * 0.22);
   const day = (1 - E.night) * (1 - E.rain); s('cic', 0); L.cic2.g.gain.value = 0;
   if (t > next.cr) { next.cr = t + 0.5 + Math.random() * 0.5; if (E.night > 0.5 && E.rain < 0.4 && E.trees > 0.15 && Math.random() < 0.4) sfx('cricket'); } if (t > next.fr) { next.fr = t + 1.5 + Math.random() * 4; if (E.night > 0.5 && E.pondy > 0.2) sfx('frog'); } if (t > next.bi) { next.bi = t + 5 + Math.random() * 9; if (day > 0.5 && E.trees > 0.3) sfx('bird'); } if (t > next.gu) { next.gu = t + 9 + Math.random() * 14; if (day > 0.4 && E.sea > 0.35) sfx('gull'); } if (t > next.ch) { next.ch = t + 1.2 + Math.random() * 4.5; if (E.chime > 0.05) sfx('chime'); }
 }

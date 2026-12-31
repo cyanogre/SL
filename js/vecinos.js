@@ -1,6 +1,8 @@
 // Los vecinos: van de un sitio a otro según su rutina, entran y salen de las casas, y se fijan en quien pasa.
 import * as THREE from '../vendor/three.module.min.js';
 import { TRAJE } from './retratos.js';
+import * as audio from './audio.js';
+import { VOCES } from './voces.js';
 import { Person, Cat, makeRod, PUBLICO, GALA, cargaPublico, hayPublico } from './actors.js';
 import { NPCS, GATOS } from './data.js';
 import { RUTINA, CASA, DONDE, SALA_EN } from './rutinas.js';
@@ -42,6 +44,12 @@ export class Vecinos {
     if (!g.actores) { const quiere = hay && hayPublico(), r = this.list.rox; if (!!r.gala !== quiere && (!r.p.root.visible || this.snap || g.ui.negro)) this.viste('rox', quiere); } let i = 0;
     for (const id in this.pub) { const n = this.pub[id], A = g.actores?.[id]; i++; if (A) { this.actor(n, A, dt); continue; } const v = hay && g.sala === 'bar' && !g.hora.on && (!g.actores || g.actores.resto); n.p.root.visible = v; if (!v) continue; const b = BUTACA[id], q = g.int.S.bar; n.pos.set(q.cx + b[0], 80, q.cz + b[1]); n.sent = b[3]; n.p.root.position.copy(n.pos); n.p.yaw = n.p.root.rotation.y = b[2]; n.p.detail(true); if (n.saluda > 0) n.saluda -= dt; const a = angDiff(b[2], this.mira(n)), o = this.oye(id, i); if (n.saluda > 0) o.look = [clamp(a, -1.1, 1.1), 0]; n.p.update(dt, { ...o, sit: b[3], talk: n.saluda > 0.6 }); }
   }
+  // toses, carraspeos y suspiros de quien anda cerca, de vez en cuando. Los mayores tosen más
+  ruidos(dt) {
+    const g = this.g, P = g.player.pos; if (g.mode !== 'play' || g.hora.on || (this.ruT = (this.ruT ?? 14) - dt) > 0) return; const bar = g.sala === 'bar' && this.noche() && !g.musica; this.ruT = bar ? 7 + Math.random() * 11 : 16 + Math.random() * 26; if (bar && Math.random() < 0.7) return void audio.frase('gente', ['tos_viejo', 'tos_mujer', 'tos_hondo'][(Math.random() * 3) | 0], 0.3 + Math.random() * 0.2, 0);
+    let c = null, m = 9; for (const id in this.list) { const n = this.list[id], d = Math.hypot(n.pos.x - P.x, n.pos.z - P.z) + Math.random() * 3; if (VOCES[id] && n.p.root.visible && !n.home && this.aLaVista(n) && d < m) { m = d; c = id; } } if (!c) return;
+    const V = VOCES[c], q = V.tos ? ['tos', 'tos', 'suspiro', 'mmm'] : [V.ejem ? 'ejem' : 'aire', 'suspiro', 'mmm']; audio.frase(c, q[(Math.random() * q.length) | 0], 0.75 / (1 + m * 0.22), 0);
+  }
   dice(id) { const n = this.pub[id], L = DICHO[id]; n.saluda = 2.8; n.i = ((n.i ?? -1) + 1) % L.length; this.g.ui.globo(n, L[n.i].slice(1, -1)); }
   // ---------- dónde toca estar ----------
   hoy(id) { const g = this.g, S = g.S, k = `${S.day}|${g.llueve}|${g.cap()}`, n = this.list[id]; if (n.rk !== k) { n.rk = k; n.rut = RUTINA[id]((S.day - 1) % 7, g.llueve, g.cap()); } return n.rut; }
@@ -78,7 +86,7 @@ export class Vecinos {
   aLaVista(n) { return n.esp ? this.g.sala === n.esp : !this.g.sala && !n.home; }
   // ---------- cada fotograma ----------
   update(dt) {
-    const g = this.g, S = g.S, P = g.player.pos, ll = g.rain > 0.35; this.publico(dt);
+    const g = this.g, S = g.S, P = g.player.pos, ll = g.rain > 0.35; this.publico(dt); this.ruidos(dt);
     for (const id in this.list) {
       const n = this.list[id], A = g.actores?.[id]; if (g.actores) { if (A) this.actor(n, A, dt); else if (!g.actores.resto) n.p.root.visible = false; if (A || !g.actores.resto) continue; } if (!this.esta(id) || g.hora.on) { n.p.root.visible = false; n.k = null; continue; }
       const T = this.toca(id), kk = JSON.stringify(T[1]); if (kk !== n.k && g.talking !== id) { const pri = n.k == null || (this.snap && !n.queda); n.k = kk; n.pose = T[2] || null; const D = this.destino(T[1]); if (pri || (n.home && !D)) this.pon(n, D); else { if (n.home) { n.home = false; n.esp = n.casa && D?.esp === n.casa ? n.casa : null; if (n.esp) { const q = g.int.entrada(n.esp); n.pos.set(q.x, q.y, q.z); } } n.legs = this.camino(n, D); n.D = D; } } if (n.pose !== (T[2] || null)) n.pose = T[2] || null;
