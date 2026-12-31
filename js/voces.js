@@ -1,8 +1,9 @@
 // Voces de la gente: palabras sueltas, risas, suspiros y toses, grabadas con ElevenLabs. Una voz por persona.
 // Todas van en sonidos/voces.mp3, una detrás de otra: [segundo, duración]. Quien no está aquí sólo tiene el sonidito al hablar.
+// Lo de Leo suena desde sonidos/leo.mp3, con los mismos segundos (ver tools/voz_leo.py).
 export const VOCES = {
   gus: {hola:[[0,0.663]],adios:[[0.783,0.553]],mmm:[[1.456,0.727]],ya:[[2.303,0.381]],risa:[[2.804,0.359]],suspiro:[[3.283,0.68]],eh:[[4.084,0.31]],no:[[4.513,0.358]],tos:[[4.991,0.311]]},
-  leo: {hola:[[5.422,0.398]],adios:[[5.94,0.641]],mmm:[[6.7,0.794]],ya:[[7.614,0.434]],risa:[[8.168,0.71]],suspiro:[[8.998,0.697]],eh:[[9.816,0.298]],no:[[10.233,0.903]],ejem:[[11.256,0.574]],bostezo:[[11.95,0.703]],jadeo:[[12.773,0.781]]},
+  leo: {hola:[[5.422,0.398]],adios:[[5.94,0.641]],mmm:[[6.7,0.794]],ya:[[7.614,0.434]],risa:[[8.168,0.71]],suspiro:[[8.998,0.697]],ejem:[[11.256,0.574]],bostezo:[[11.95,0.703]],jadeo:[[12.773,0.781]]},
   vera: {hola:[[27.726,0.871]],adios:[[28.717,0.822]],mmm:[[29.66,0.58]],ya:[[30.359,0.652]],risa:[[31.132,0.385]],suspiro:[[31.637,0.684]],eh:[[32.441,0.697]],no:[[33.258,0.586]],aire:[[33.964,0.672]]},
   clara: {hola:[[49.581,0.527]],adios:[[50.228,0.72]],mmm:[[51.068,0.757]],ya:[[51.945,0.702]],risa:[[52.767,0.839]],suspiro:[[53.726,0.672]],eh:[[54.518,0.524]],no:[[55.162,1.017]],aire:[[56.298,0.76]]},
   vivian: {hola:[[74.013,1.569]],adios:[[75.702,0.694]],mmm:[[76.516,0.605]],ya:[[77.242,0.403]],risa:[[77.764,0.265]],suspiro:[[78.149,0.527]],eh:[[78.796,0.783]],no:[[79.699,0.927]],aire:[[80.746,0.599]]},
@@ -78,7 +79,7 @@ export const FRASES = {
 // Lo que se repite a diario (saludos, gracias, síes y noes): suena siempre que esté escrito tal cual, suelto entre signos, aunque ya se haya oído.
 // 'hola', 'ya'... es la toma de VOCES donde se dice; un par de números, otro trozo de la cinta.
 export const DIARIO = {
-  leo: { 'Hola': 'hola', 'Hasta luego': 'adios', 'Vale': 'ya', '¿Cómo': 'eh', 'Venga ya': 'no', 'No lo sé': [25.771, 0.58] },
+  leo: { 'Hola': 'hola', 'Hasta luego': 'adios', 'Vale': 'ya', 'No lo sé': [25.771, 0.58] },
   vera: { 'Usted dirá': 'hola', 'Tenga cuidado': 'adios', 'Ya veo': 'ya', '¿Cómo dice': 'eh', 'Pues no': 'no', 'Lo siento': [37.282, 0.78] },
   clara: { 'Dígame': 'hola', 'Que descanse': 'adios', 'De acuerdo': 'ya', '¿Perdón': 'eh', 'Ay, no': 'no', 'Buenas noches': [58.633, 0.96], 'Espera': [64.708, 0.52] },
   vivian: { 'Vaya, usted': 'hola', 'Hasta otra': 'adios', 'Ya': 'ya', '¿De veras': 'eh', 'Por favor': 'no' },

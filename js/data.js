@@ -17,7 +17,7 @@ export const NPCS = {
   lasalle: { n: 'Victor Lasalle', c: 'Victor', edad: 66, of: 'Dueño del hotel', desc: 'El hombre del bastón', color: '#6b4a34', voz: 116, casa: 'hotel', d: 'Fue el hombre más rico de la isla. Ahora pone etiquetas en las cosas para no perderlas.' },
   dorian: { n: 'Dorian Wells', c: 'Dorian', edad: 37, of: 'Investigador de seguros', desc: 'El huésped de la 204', color: '#5a5f6b', voz: 118, casa: 'hotel', d: 'Lleva tres semanas descansando en la 204. Por las noches toca el piano en el Medianoche.' },
 };
-export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 96 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 132 } };
+export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 96 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 108 } };
 export const TODOS = { ...NPCS, ...MUERTOS };
 export const AMORES = ['vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'vivian'];
 export const ETAPAS = ['Desconocidos', 'Conocidos', 'Confianza', 'Amistad', 'Algo más'];
