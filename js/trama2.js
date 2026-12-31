@@ -3,30 +3,44 @@ export const T2 = [
   // ================= CINCO =================
   {
     id: 'c5', main: 1, cap: 5, k: 'Capítulo cinco', n: 'Cuarenta minutos de niebla', sig: 'c6', pasos: [
-      { t: 'Subir al faro de Punta Merrow', dia: 1, esp: 'Dormir. Al faro se va con luz.', d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero dejó la gorra en el perchero. Le quedaba bien al perchero.\n~ A las 2:50 alguien había llamado aquí desde el hotel. Alguien había contestado. Y un hombre que contesta el teléfono suele apuntar cosas.') },
+      { t: 'Subir al faro de Punta Merrow', dia: 1, esp: 'Dormir para subir al faro de día', d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero se dejó la gorra en el perchero y un tarro de café a medias.\n~ Mi madre había apuntado la llamada de las 2:50. Quería saber si el farero hacía lo mismo. Del teléfono colgaba un lápiz atado con un cordel.') },
       {
-        t: 'Leer el diario del faro', en: { it: 'diariofaro' }, run: (g) => g.di('~', '~ Cuarenta años de noches, a dos líneas por noche. «Calma.» «Calma.» «Marejadilla.» «Calma.» «Ha muerto el perro.» «Calma.»\n~ 19 de octubre de 1974.\n* pista faro\n~ En el margen, con otra tinta: «2:50. Llama L. desde el hotel. Pregunta si hay niebla. Le digo que sí. Dice: bien».\n~ Cuarenta minutos. Lo leí tres veces. No sabía por qué me molestaba. Era como una canción que uno conoce y no sabe de qué bar.\n~ Lo otro sí lo sabía. Sólo hay una barca de Harrow.') },
+        t: 'Leer el diario del faro', en: { it: 'diariofaro' }, run: (g) => g.di('~', '~ Cuarenta años de noches, a dos líneas por noche. «Calma.» «Calma.» «Marejadilla.» «Ha muerto el perro.» «Calma.» Fui pasando hojas hasta el 19 de octubre de 1974.\n* pista faro\n~ «Niebla, 40 minutos. Al despejar se ve la barca de Harrow junto a las rocas.»\n~ En el margen, con otra tinta, ponía «2:50. Llama L. desde el hotel. Pregunta si hay niebla. Le digo que sí. Dice “bien”».\n~ Cuarenta minutos. Añadí en voz alta «ni uno más». ¿A quién le había oído yo eso?\n~ Copié el renglón de la barca para enseñárselo a Gus. En la isla sólo hay una barca de Harrow.') },
       {
-        t: 'Hablar con Gus de aquella noche', en: { npc: 'gus' }, cond: (g) => g.trama.puedeCareo('gus'), casi: '^nNo.\n~ Todavía no tenía por dónde cogerlo.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.gus))) return false; g.S.rel.gus.hoy = g.S.day; g.trato('gus', 6); } },
-      { t: 'Ir a la tumba cuarenta y uno al caer la tarde', d: 'En el cementerio. Gus ha dicho que avisaría', h: [16.4, 20], esp: 'Gus ha dicho que al caer la tarde. A partir de las cuatro y media.', en: { zona: [-22.6, 50, 6] }, libre: 1, sitio: { gus: [-20.6, 49.6, -2.2], odile: [-24.4, 49.4, 2.2], nell: [-20.2, 51.6, -2.4], clara: [-24.8, 51.8, 2.4] }, run: (g) => g.cine.nombre() },
+        t: 'Hablar con Gus de aquella noche', en: { npc: 'gus' }, cond: (g) => g.trama.puedeCareo('gus'), casi: '^nNo.\n~ Lo dijo antes de que yo abriera la boca. Necesitaba algo que enseñarle.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.gus))) return false; g.S.rel.gus.hoy = g.S.day; g.trato('gus', 6); } },
+      { t: 'Ir a la tumba cuarenta y uno al caer la tarde', d: 'En el cementerio. Gus ha dicho que avisaría', h: [16.4, 20], esp: 'Gus me ha pedido que espere a que caiga la tarde. A partir de las cuatro y media.', en: { zona: [-22.6, 50, 6] }, libre: 1, sitio: { gus: [-20.6, 49.6, -2.2], odile: [-24.4, 49.4, 2.2], nell: [-20.2, 51.6, -2.4], clara: [-24.8, 51.8, 2.4] }, run: (g) => g.cine.nombre() },
       {
-        t: 'Pasar por la clínica. Iris quiere verme', dia: 1, esp: 'Dormir. Mañana será otro día, dicen.', en: { npc: 'iris' }, run: async (g) => {
+        t: 'Pasar por la clínica. Iris quiere verme', dia: 1, esp: 'Dormir. Mañana, a la clínica', en: { npc: 'iris' }, run: async (g) => {
           await g.di('iris', `
-            Siéntese. ^aHoy no hay tablero. Lo he guardado en un cajón. No sabe usted lo grande que es esta mesa.
-            - Dijo que era urgente.
-            ^nNo. Dije que era importante. Lo urgente se olvida.
-            He pedido el registro del continente. El de verdad. ^pLa partida que le di la escribió su madre a mano, con mi sello. Yo no estaba aquí en el cincuenta y ocho. Mi sello, tampoco.
+            ^nSiéntese. ^pNo, ahí no. Aquí, a mi lado.
+            ~ En lugar del tablero había una partida de nacimiento.
+            - Ya tengo una.
+            ^nÉsta es del registro del continente. ^tLa que le di lleva nuestro sello, pero la rellenó su madre. Reconocí la letra demasiado tarde.
             * pista partida2
-            ~ La leí dos veces, como las anteriores. Esta vez la segunda lectura fue mucho más larga.
             - Lena y Victor.
-            ^nUna locutora soltera y un hombre casado, en 1958, en una isla de cuarenta casas. ^tSu madre puso su nombre. Se quedó con la niña, con los comentarios y con las noches. A cambio, la otra siguió hablando por la radio. ^lDesde la radio podía darle las buenas noches a su hija sin que nadie lo supiera.
-            - «Para la niña que no se duerme.»
-            ^s¿Cómo dice?
-            - Lo decía al cerrar el programa. Todas las noches.
-            ~ Iris se quitó los guantes. Los dos. Tenía las manos más jóvenes que el resto.
-            ^nEn mi opinión profesional, señor Marsh, usted y la directora del hotel no comparten ni una gota de nada. ^aMe ha parecido que era un dato que podía interesarle.
-            ~ No contesté. Creo que me puse colorado. En su opinión profesional, supongo.
-          `); g.trato('iris', 3); g.S.rel.iris.hoy = g.S.day; g.ui.cierra(); await g.trama.orden('hilo clara');
+            ^nÉl estaba casado. A ella, soltera y con una niña, la habrían echado de la radio. ^pAda dijo que la niña era suya.
+            - Y la creyeron.
+            ^tLimpiaba habitaciones y ya tenía un hijo en otra parte. No creo que les costara mucho.
+            ~ Dos de marzo de 1958. Aquel verano del cubo rojo, Clara tenía dos años.
+            - Había una cuna.
+            ^p¿En el hotel?
+            - En la cabaña. Desde el colchón metía la mano entre los barrotes. Le saqué un hilo larguísimo a la sábana.
+            ^p¿Estaba Clara en la cuna?
+            - No. Por eso pregunté.
+            - «Mamá, ¿de quién es la cuna?»
+            ~ Llevaba veintiséis años intentando acordarme.
+            ^p¿Quién lo oyó?
+            - Todos. Comíamos en la cocina del hotel.
+            ^p¿Y qué le contestó?
+            - Nada. Al día siguiente me metió en el barco.
+            - En febrero del cincuenta y ocho vino a vernos dos domingos. Me sentaba en sus rodillas y nos abrochaba a los dos dentro de su abrigo.
+            ^pEn febrero habría estado de ocho meses.
+            - Yo podía contar lo del abrigo en cualquier momento.
+            ~ Iris se quitó los guantes y me puso dos dedos en la muñeca. Esta vez no miró el reloj.
+            ^nQuédese el rato que quiera. No tengo a nadie hasta las doce.
+            ~ Me quedé hasta las doce menos diez.
+            ^pSeñor Marsh. ^nUsted y Clara Lasalle no son parientes. ^vPor si no había caído en eso.
+            ~ Había caído. Le dije que no.`); g.trato('iris', 3); g.S.rel.iris.hoy = g.S.day; g.ui.cierra(); await g.trama.orden('hilo clara');
         },
       },
       { t: 'Contárselo a Clara', d: 'En el banco del roble, por la tarde', h: [17, 23], esp: 'Clara sale un rato por la tarde. A partir de las cinco, en el banco del roble.', en: { zona: [8.6, 129, 5] }, libre: 1, sitio: { clara: [8.8, 129.2, 0.6] }, run: (g) => g.cine.bancoClara() },
@@ -35,70 +49,81 @@ export const T2 = [
   // ================= SEIS =================
   {
     id: 'c6', main: 1, cap: 6, k: 'Capítulo seis', n: 'Dos copas', sig: 'c7', pasos: [
-      { t: 'Dormir. Se ha levantado viento', en: { manana: 1 }, libre: 1, d: 'El ferry de mañana no va a salir', run: (g) => g.piensa('~ Me despertó la persiana. Llovía de lado. Desde la ventana no se veía el mar, se veía donde debería estar, moviéndose mucho.\n~ En el pasillo, unos pasos iban y venían. Eran de Clara. Los de Clara nunca vuelven.') },
+      { t: 'Dormir. Se ha levantado viento', en: { manana: 1 }, libre: 1, d: 'Vera ha dicho que mañana no sale ningún ferry', run: (g) => g.piensa('~ Me despertó la persiana dando golpes. Llovía de lado. Desde la ventana no se veía el mar.\n~ Reconocí los pasos de Clara en el pasillo. Pasó de largo. A la vuelta se paró delante de mi puerta y, cuando ya tenía yo la mano en el picaporte, se fue.') },
       {
         t: 'Bajar a ver qué le pasa a Clara', lluvia: 1, en: { npc: 'clara' }, sitio: { clara: 'hotel:recepcion', lasalle: [null] }, run: async (g) => {
           await g.di('clara', `
             ^sMi padre no ha bajado.
-            - A lo mejor…
-            ^tBaja a las ocho y cuarto. Todos los días. Aunque no sepa qué día es. Se le olvida todo menos bajar.
-            ~ La puerta del despacho estaba cerrada por dentro. Clara había llamado siete veces. Había parado en la séptima y me estaba mirando.
-            ^pNo tengo copia. Se la quité del llavero para que no la perdiera y se la di a él para que la guardara. ^e¡Quién hace eso! ¡Quién le da una llave a alguien que no se acuerda de las llaves!
-            - Una hija.
-            ^t…Rox. ^nRox sabe abrir cosas. No le preguntes cómo lo sé.
-          `);
+            - ¿Has llamado?
+            ^nSiete veces. ^tHasta las nueve no he querido llamarle, por si estaba dormido.
+            ~ Probé el picaporte. Estaba cerrado con llave.
+            - ¿Y la copia?
+            ^nSe la hice el martes. Le puse una etiqueta de las suyas. «Por si pierdo la otra.»
+            ~ Clara dejó de buscar en el llavero.
+            ^eSe la di a él, Leo. Le di las dos.
+            - Voy a buscar algo para abrir.
+            ^nVe a ver a Rox. Me abrió una vez el cuarto de la ropa blanca. ^tCorre, por favor.
+            ~ Desde la escalera la oí decirle a su padre que iba a entrar yo.`);
         },
       },
       {
         t: 'Pedirle a Rox algo para abrir una cerradura', lluvia: 1, en: { npc: 'rox' }, sitio: { lasalle: [null] }, h: [7, 26], run: async (g) => {
           await g.di('rox', `
-            ~ Estaba levantada, sin pintar, con un jersey de hombre. Sin la barra delante parecía más alta o más cansada.
-            ^pNo son horas, cielo. Esto a estas horas es un salón.
-            - Victor se ha encerrado en el despacho. No contesta.
-            ~ No preguntó nada. Se agachó detrás de la barra y salió con un estuche de cuero, de los de manicura.
-            ^nEran de mi primer marido. Es lo único que me dejó que funcionara.
+            ~ Rox abrió en calcetines, con un jersey de hombre y la cara lavada.
+            ^nEstá cerrado, cielo.
+            - Es por Victor. No contesta y tiene las dos llaves del despacho dentro.
+            ~ Me dejó pasar. De debajo de la barra sacó un estuche de cuero, de los de manicura.
+            ^nEran de mi primer marido. ^pDame la mano. No, la derecha.
+            ~ Me colocó las ganzúas entre los dedos.
+            ^nLa recta, quieta. Con la otra vas probando, sin hacer fuerza. ^pCuando cede lo notas aquí.
             * tool ganzuas
-            Mete la curva y deja quieta la recta. Escucha con los dedos. ^aComo cuando desabrochas algo a oscuras.
-            ^tLeo. ^nSi es lo que pienso… no la dejes entrar a ella primero.
-          `); g.trato('rox', 2);
+            ~ Me apretó la yema del índice.
+            - Gracias.
+            ^p¿Dónde está Clara?
+            - En la puerta.
+            ^tPues métete tú delante, Leo. En cuanto abras.`); g.trato('rox', 2);
         },
       },
       { t: 'Abrir el despacho de Victor', lluvia: 1, en: { sala: 'despacho' }, libre: 1, sitio: { clara: 'hotel:sofa', lasalle: [null] }, run: (g) => g.cine.victor() },
       {
         t: 'Mirar bien el despacho', lluvia: 1, n: 3, en: { it: ['mesavictor', 'caja', 'retratoclara'] }, sitio: { vera: 'despacho:puerta', iris: 'despacho:mesa', clara: [null], lasalle: [null] }, run: async (g, k) => {
-          if (k === 'mesavictor') await g.di('~', '~ Dos copas. Vera me dejó acercar la nariz.\n* pista copas\n@iris ^nLas gotas de dormir. Las suyas. El frasco entero. ^pUn hombre que olvida puede tomarlas dos veces. Puede. ^tPero no se levanta luego a fregar la copa de la visita.');
-          if (k === 'caja') await g.di('~', '~ La caja fuerte estaba abierta. No forzada: abierta. Dentro había una etiqueta con la letra de Victor. Ponía «socio».\n~ Debajo, nada. Un rectángulo sin polvo, del tamaño de una caja de zapatos.\n@vera ^pLa etiqueta la había despegado y vuelto a pegar. Muchas veces. ^nSabía que alguien iba a olvidar algo y no quería ser él.');
-          if (k === 'retratoclara') await g.di('~', '~ Detrás del retrato de su mujer había otro. Una mujer riéndose delante de un micrófono, tapándose la boca con la mano para no saturarlo.\n~ Conocía esa boca. La veía todas las mañanas, sujetando un lápiz.');
+          if (k === 'mesavictor') await g.di('~', '~ La copa de Victor olía a ciruela. La otra, a jabón. Vera señaló con la punta del zapato un cuentagotas debajo de la butaca.\n* pista copas\n@iris ^nEs de las gotas que le receto para dormir. ^pPudo tomarlas dos veces por descuido. ^nPero para echar el frasco entero hay que quitarle eso.');
+          if (k === 'caja') await g.di('~', '~ La caja fuerte estaba abierta, sin forzar. En el polvo del estante se veía un rectángulo limpio del tamaño de una caja de zapatos.\n~ En el canto, una etiqueta de Victor. Había escrito «Socio» muy a la izquierda, en letra pequeña.\n@vera ^pMire la esquina. De tanto despegarla ya no se sujeta. ^tDejó sitio para el nombre.');
+          if (k === 'retratoclara') await g.di('~', '~ Detrás del retrato de su mujer había otra foto. Una mujer joven delante de un micrófono, riéndose, con la mano en la boca para no hacer ruido.\n~ Yo conocía ese gesto. Lo había visto muchas veces al otro lado del mostrador.');
         },
       },
       {
         t: 'Vestíbulo. Vera ha reunido a todo el mundo', lluvia: 1, en: { sala: 'hotel' }, libre: 1, run: (g) => g.cine.apagon() },
       {
-        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla se lo pensó y dijo que sí.\n~ Con luz, aquello dejó de ser un sótano. Había una mesa, dos sillas y unas botas de agua puestas a secar. Las botas estaban mojadas.'); } },
+        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla parpadeó un poco y se quedó encendida.\n~ Había una mesa, dos sillas y unas botas de agua puestas a secar. Las toqué. Estaban mojadas.'); } },
       {
         t: 'Registrar la bodega', lluvia: 1, n: 2, en: { it: ['manifiesto', 'tunel'] }, sitio: { lasalle: [null] }, run: async (g, k) => {
-          if (k === 'manifiesto') await g.di('~', '~ Diez años de cajas. Tabaco, licor, radios japonesas, una partida de paraguas. Todo sumado con mucha limpieza.\n* pista manifiesto\n~ V. L. y A. B. Yo había visto esa A. Redonda, con la barriga hacia delante, como un hombre satisfecho. No me acordaba de dónde.');
-          if (k === 'tunel') await g.di('~', '~ Detrás de los barriles había una puerta y detrás de la puerta estaba el mar. Subía por un túnel de ladrillo y me dejaba espuma en los zapatos.\n~ «Venía por la puerta de abajo. Nunca por el vestíbulo. Se limpiaba los pies.»\n~ Había un felpudo.');
+          if (k === 'manifiesto') await g.di('~', '~ Diez años de entregas de tabaco y licor. También había radios japonesas y una partida de paraguas. De la suma habían descontado dos paraguas rotos.\n* pista manifiesto\n~ Al pie de cada entrega firmaban V. L. y A. B. El segundo hacía la «a» minúscula, redonda, pero tan alta como la B.');
+          if (k === 'tunel') await g.di('~', '~ Detrás de los barriles había una puerta, y detrás de la puerta un túnel de ladrillo que bajaba hasta el mar. El agua me llegó a los zapatos.\n~ Victor me lo había dicho un día, en el despacho: «Entraba por abajo para no despertar al sereno».\n~ Había un felpudo.');
         },
       },
       {
         t: 'Ver a Vera en la comisaría', lluvia: 1, en: { npc: 'vera' }, sitio: { vera: 'poli:visita', dorian: 'poli:puerta' }, run: async (g) => {
           await g.di('vera', `
-            Entre. ^nHe detenido al señor Wells.
+            ^nCierre la puerta. ^pHe detenido al señor Wells.
             - No ha sido él.
-            Ya. ^pDiscutió con Victor a las nueve, tenía un motivo del tamaño de una póliza y las gotas aparecen en su maleta. ^eUn frasco vacío, limpito, encima de los calcetines. Nadie es tan limpio.
-            - Entonces ¿por qué?
-            ^nPorque el que lo puso ahí dormirá tranquilo. Y porque ahí dentro no le va a pasar nada. ^aAdemás, tararea.
-            @dorian ^aSe lo agradezco. La acústica es estupenda.
-            @dorian ^nMarsh. Una cosa de oficio. En un seguro marítimo nunca hay que mirar el barco que se hunde. ^pHay que mirar dónde estaban los demás. Todos los barcos duermen en algún sitio, y alguien apunta dónde. ¿Ha visto usted el libro de amarres?
-            @vera ^sEstá en la taquilla del ferry. ^pCerrada con llave. La llave la tiene…
-            ~ La cerilla se le cayó de la boca. Era la primera vez.
-            - ¿Quién?
-            ^t…Me trajo un termo de café. Esta mañana. ^nMe lo he bebido entero.
-            ~ Nos quedamos mirando el termo. Era un termo muy bonito.
-            ^eNo tengo nada, Marsh. Un termo y unas iniciales. Con eso no se detiene al hombre más querido de la isla: me tiran al agua, y me tira él, con el salvavidas puesto. Necesito que lo diga alguien a quien no se pueda hacer callar.
-            ~ Pensé en alguien a quien ya habían hecho callar una vez.
-          `); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
+            ^nYa lo sé.
+            ~ Dorian me saludó desde el calabozo con dos dedos. Había doblado el abrigo y lo tenía en las rodillas.
+            ^nDiscutió con Victor a las nueve, por el seguro del *Perpetua*. Y el frasco vacío ha aparecido en su maleta. ^eEncima de los calcetines. Ni siquiera debajo.
+            - Entonces, ¿por qué lo ha detenido?
+            ^nPara que quien puso ahí el frasco se vaya tranquilo a la cama. ^pY para que no le pase nada al señor Wells.
+            @dorian ^aHasta me ha dado a elegir la manta. ^nMarsh, ¿tiene usted las fechas de las entregas?
+            - De diez años.
+            @dorian ^aCon tres o cuatro me conformo. ^nEn la compañía las cotejamos con el libro de amarres, a ver qué barco está en puerto cada vez que llega la mercancía. ¿Lo tienen aquí?
+            @vera ^nEn la taquilla del ferry. Mañana le pido la llave a…
+            ~ Se le cayó la cerilla de la boca. Rodó por la mesa hasta dar con un termo de café.
+            - Son sus iniciales, Vera.
+            ~ Apartó el termo con un dedo, despacio, hasta el otro extremo de la mesa.
+            ^tMe lo ha traído esta mañana. Para que entrara en calor. ^nMe lo he bebido entero.
+            ^nCon dos iniciales no puedo detener a nadie. ^tY en cuanto empiece a hacer preguntas, ¿a quién cree que van a llamar para contárselo?
+            - A Lena sí la creerían.
+            ^p¿Dice en la cinta quién le dio el parte?
+            - En la que tengo yo, no. En la de la caja B.`); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
         },
       },
     ],
@@ -106,60 +131,79 @@ export const T2 = [
   // ================= SIETE =================
   {
     id: 'c7', main: 1, cap: 7, k: 'Capítulo siete', n: 'Las tres y siete', sig: 'c8', pasos: [
-      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 1, esp: 'Dormir. El viento afloja.', d: 'La caseta de los billetes. Cuando el capitán no esté', en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ La cerradura se abrió como se abre una mano. Rox tenía razón en lo de los dedos.\n* pista amarre\n~ La misma A. La misma barriga satisfecha.\n~ «Aquella noche yo estaba en el continente, durmiendo como un bendito.» Me lo dijo el primer día, sin que yo preguntara. Me dio su petaca para el frío.\n* pista petaca'); } },
+      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 1, esp: 'Dormir. El viento afloja.', d: 'La caseta de los billetes. Cuando el capitán no esté', en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ A la tercera cedió la cerradura. Lo noté en la yema del índice.\n* pista amarre\n~ El diecinueve, el ferry seguía amarrado en Merrow. Firmaba el capitán, con la misma «a» de la bodega.\n~ Entre las hojas, la lista de pasajeros del lunes. «Ada Marsh.»\n~ «Me pilló en el continente, durmiendo como un bendito.» Me lo dijo poco antes de darme la petaca.\n* pista petaca'); } },
       {
         t: 'Juntarlo todo en la pared de la 307', d: 'Con todos los papeles delante', en: { it: 'papeles307' }, run: async (g) => {
-          await g.di('~', '~ Quité los partes de mi madre y puse los míos. Me salieron rectos. Es de familia.\n~ Sólo había que contestar a tres preguntas.');
-          const P = [['¿Quién dijo una mentira que sólo se descubre con el libro de amarres?', 'bell', '~ «En el continente, durmiendo.» El ferry no se movió de aquí en tres días.'], ['¿Quién sabía que la niebla duró cuarenta minutos?', 'bell', '~ «Ni uno más, y al irse faltaban dos mujeres.» Eso no se oye en un bar. Eso se cuenta desde dentro.\n* hilo continente'], ['¿Quién hace el único aguardiente de ciruela de la isla?', 'bell', '~ Lo llevaba en el bolsillo desde el primer día. Le había dado las gracias.\n* hilo socio']];
-          for (const [q, r, t] of P) { while (true) { const v = await g.di('~', `~ ${q}\n? Dorian Wells | dorian\n? El capitán Bell | bell\n? Gus Harrow | gus\n? Iris Volkov | iris`); if (v === r) break; g.sfx('no'); g.gasta(3); await g.di('~', '~ Moví el papel. No encajaba. Lo volví a poner donde estaba.'); } g.sfx('golpe'); await g.di('~', t); }
+          await g.di('~', '~ Descolgué los partes de mi madre. Al colgar los míos procuré no hacer más agujeros en la pared.\n~ Anoté las tres preguntas que iba a hacerme Vera.');
+          const P = [['¿Quién me dijo que aquella noche durmió en el continente?', 'bell', '~ El ferry estuvo tres días seguidos amarrado en Merrow. Lo apuntó el propio Bell.'], ['¿Quién me dijo cuánto duró la niebla?', 'bell', '~ «Cuarenta minutos, ni uno más.» Se lo contaron al llegar con el pan, dijo. Aquella mañana tampoco hubo viaje.', '* hilo continente'], ['¿Quién hace el único aguardiente de ciruela de la isla?', 'bell', '~ Abrí la petaca. Era lo que había olido en la copa de Victor y en la caja vacía de la emisora.', '* hilo socio']];
+          for (const [q, r, t] of P) { while (true) { const v = await g.di('~', `~ ${q}\n? Dorian Wells | dorian\n? El capitán Bell | bell\n? Gus Harrow | gus\n? Iris Volkov | iris`); if (v === r) break; g.sfx('no'); g.gasta(3); await g.di('~', '~ Lo puse con chinchetas y lo miré un rato. No encajaba. Lo quité.'); } g.sfx('golpe'); await g.di('~', t); }
           await g.di('~', `
-            ~ Di un paso atrás. Doce años de papeles y en medio de todos una letra redonda y simpática.
-            ~ El hombre que me ayudó con la maleta.
-            ~ Vera tenía razón: con papeles no bastaba. La isla entera le debía un favor. Tenían que oírlo todos a la vez, en su cocina, en la cama, sin poder mirarse unos a otros para saber qué cara poner.
-            ~ Para eso se inventó la radio.`);
+            ~ Las tres veces había escrito August Bell.
+            ~ Pensé en bajar a la cocina y contárselo a Nell. Ensayé en voz baja. «Nell, el parte que leyó Lena la noche que salió Tom…» De Tom no pasé.
+            ~ Nell tenía una radio en la cocina, encima de los botes de harina.
+            ~ Si encontrábamos la caja B y conseguíamos volver a emitir, podría oírselo decir a Lena. Podrían oírlo todos a la vez, a las tres de la mañana.`);
         },
       },
       {
         t: 'Reunir a quien haga falta para volver a emitir', n: 3, en: { npcs: ['sunny', 'benny', 'odile'] }, lista: (g, s) => [['sunny', 'Sunny: el generador'], ['benny', 'Benny: la antena'], ['odile', 'Odile: la caja B']].map(([k, t]) => [t, !!s.d[k]]),
         con: {
           sunny: `
-            - Necesito que un generador de 1958 aguante una hora.
-            ^r¡Una hora! ¿Sabes lo que me estás pidiendo? ^a¿Cuándo?
-            - Esta noche. A las tres.
-            ^sEs de noche a las tres.
-            - Suele serlo.
-            ^lMi padre tenía un transistor en el taller. Le ponía una toalla encima para que no cogiera frío. ^tCuando la emisora se calló, siguió poniéndole la toalla. ^nVoy. Lo arranco yo. Lo arranco a besos si hace falta. Al generador, digo.
-            ? Al generador, claro | a
-            ? No he dicho nada | b
+            - ¿Aguantará una hora el generador de la emisora?
+            ^r¡Si es del cincuenta y ocho! ^p¿Para qué?
+            - Vamos a emitir una cinta de Lena. Nombra a tu padre.
+            ^s¿Cómo lo llama?
+            - Joseph Okafor.
+            ^l¡Joseph! ^tAquí todos le llamaban «el de los limones». ^nA Lena le subía una bolsa los viernes.
+            ~ Al limpiarse la nariz se dejó una raya negra.
+            ^n¿A qué hora?
+            - A las tres.
+            ^s¡Voy ya! ^v¿Estarás tú todo el rato?
+            ? Todo el rato | a
+            ? ¿Quieres que esté? | b
             =a
-            ^v…Claro.
+            ^lVale. ^vEs que si se para nos quedamos a oscuras.
             =b
-            ^v¡Pues eso!
+            ^v¡No! O sea, sí. ¡Me da igual! ^aTráete un jersey, que hace frío.
             ==`,
           benny: `
-            - Benny. Hay una conspiración de verdad.
-            ~ Se quedó muy quieto. Bajó la persiana. Puso el cartel de «Vuelvo en cinco minutos» y se sentó en el suelo.
-            ^lDilo otra vez.
-            - Hay una conspiración de verdad y necesito una antena.
-            ^sDoce años con el tablón. ^tDoce años diciéndome mi mujer que era para no pensar en otra cosa. ^nMe dejó, ¿eh? Tenía razón.
-            ^r¡Pero había una conspiración!
-            - ¿Puedes hacer que se oiga en toda la isla?
-            ^eMarsh, puedo hacer que se oiga en las muelas de la gente. ^p¿Quién es? ¿La rusa? ¿Las dos mujeres?
-            ~ Se lo dije. Se le fue la cara poco a poco, como cuando baja la marea.
-            ^t…Me trajo la leche. Cuando nació mi niña. Con temporal. ^n¿Tú estás seguro?
-            - Sí.
-            ^tPues entonces me hacen falta treinta metros de cable.`,
+            - Benny, necesito que me montes una antena.
+            ^p¿Para escuchar o para que te escuchen?
+            - Para que toda la isla oiga a Lena contar lo del *Perpetua*. Esta noche.
+            ~ Bajó la persiana y pisó el borde hasta que dejó de verse la calle.
+            ^s¿Tenía yo razón? ^lEspera, que voy a llamar a mi mujer.
+            ~ Descolgó, se quedó con el dedo en el disco y colgó.
+            ^vBueno, luego. ^p¿Quién le dio el parte?
+            - Creemos que fue Bell.
+            ^a¿El capitán?
+            ~ Se le escapó la risa.
+            ^eNo, Leo. ^tCuando nació mi niña nos quedamos sin leche. Había temporal y ese hombre cruzó a buscarme un bote. ^nUn bote, ¿eh? En el ferry.
+            - Ya.
+            ^e¿Cómo que ya?
+            ~ Se volvió hacia el tablón de los hilos rojos.
+            ^pLo tengo en todas las fotos del muelle. En la tuya también.
+            ~ En la mía se le veía el brazo tendido hacia mí.
+            ^t¿Tú ves algún hilo que vaya a él?
+            - No.
+            ^nMe hacen falta treinta metros de cable.`,
           odile: `
-            - ¿Dónde esconderías tú una caja que no quieres quemar?
-            ^aQué pregunta más bonita. ^nDonde nadie cave. En una tumba con nombre.
-            ~ Se puso seria. Le quedaba raro, como un sombrero.
-            ^pEl domingo el capitán trajo flores para su mujer. Le ayudé con la lápida, que baila. Me dio las gracias tres veces. ^sHabía tierra encima de la hierba. Yo no dejo tierra encima de la hierba.
-            - ¿Por qué no me lo dijiste?
-            ^tPorque cuando llegué, en el ochenta y uno, me subió él las maletas. Los ciento siete escalones. No me dejó llevar ni la pequeña. Y pensé: ese hombre es bueno. ^nVen. Trae la pala.
-            ~ No tardamos mucho. Estaba a un palmo. Una caja de zapatos, y dentro, una bobina con una B.
-            ~ No la había destruido. Doce años y no había podido. La había enterrado con lo que más quería.
-            ^lEso es peor, ¿verdad?
-            - Mucho peor.`,
+            - Odile, ¿ha venido el capitán por aquí estos días?
+            ^aEl domingo. A ver a su mujer. ^p¿Por qué?
+            - Se han llevado una caja de la emisora. Creo que la tiene él.
+            ^p¿Cómo de grande?
+            ~ Se lo indiqué con las manos.
+            ^nVen un momento. Ten cuidado con Harold.
+            ~ Al pie de la tumba de la señora Bell sobresalía un cuadrado de césped.
+            ^pLa lápida baila. El domingo lo vi de rodillas y fui a ayudarlo a ponerla derecha. ^tMe pidió que los dejara solos.
+            - ¿Y esto estaba así?
+            ^nHabía tierra encima de la hierba. Yo nunca dejo tierra encima de la hierba.
+            ~ Me dio la pala.
+            ^tCava tú. Yo le voy a explicar a ella lo que estamos haciendo.
+            ~ A un palmo encontré una caja de zapatos. Odile seguía hablando con la señora Bell cuando levanté la tapa. Dentro había una bobina con una B a lápiz.
+            ^sEstá entera.
+            - Sí.
+            ^p¿Y por qué no la rompió?
+            - No lo sé.
+            ~ Al terminar me agaché con Odile a recoger, pellizco a pellizco, la tierra que había quedado encima de la hierba.`,
         }, run: async (g, k) => { await g.di(k, g.trama.map.c7.pasos[2].con[k]); g.trato(k, 4); g.S.rel[k].hoy = g.S.day; if (k === 'odile') g.gasta(8, 'manos'); },
       },
       { t: 'Estar en Radio Merrow antes de las tres', d: 'Esta noche. Conviene llegar comido y descansado', a: [57.6, -79.3], en: { sala: 'radio', hora: [22, 27] }, h: [22, 27], esp: 'De noche, en la emisora. A partir de las diez. Conviene llegar comido y descansado.', libre: 1, sitio: { vera: 'radio:puerta', sunny: 'radio:cintas', benny: 'radio:mesa', bell: [66.5, 118.8, 0] }, run: (g) => g.cine.emision() },

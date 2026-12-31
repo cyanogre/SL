@@ -3,411 +3,621 @@
 
 // la sopa de cada mañana, con Nell delante o con su nota
 export const SOPAS = {
-  nell: ['«Hoy tiene puerro», dijo Nell, como quien da una noticia de la familia.', 'Dejó el plato y esperó a la primera cucharada. Con la segunda ya se fue tranquila.', '«Más despacio, que no te la va a quitar nadie.» Miró alrededor. «Y si te la quitan, me avisas.»', 'Me puso pan sin que yo lo pidiera. Me quitó un hilo del hombro. No comentó ninguna de las dos cosas.', '«Tu madre soplaba igual», dijo. Me quemé con la siguiente.', '«Tiene zanahoria. No la apartes, que te veo desde aquí.»', 'Me preguntó si había dormido. Le dije que sí. Me puso dos cucharones más.'],
-  sola: ['Había un plato tapado con otro plato. Encima, un papel: *«306. CALIENTE»*. Era verdad las dos cosas.', 'La nota decía: *«Hoy pica. Aguántate.»* Picaba. Me aguanté.', 'Alguien había doblado la servilleta en forma de barco. O de sombrero. Me la puse en las rodillas con mucho cuidado.', 'Comí solo en un comedor para cuarenta. El reloj de pie me hizo compañía, a su manera: contándome lo que quedaba.', '*«Come aunque no tengas ganas. N.»* No las tenía. A la tercera cucharada, sí.'],
+  nell: ['«¿A ti te gustaba el puerro?» Le dije que sí. Nell se volvió hacia la cocina. «¡Clara! ¡Que sí le gusta!»', 'Nell me miraba desde la puerta. «Le falta sal», dijo. Puse la mano encima del salero.', '«¿Por qué comes tan deprisa, hijo?» No me había dado cuenta. Nell se sentó conmigo hasta que acabé.', 'Me untó un trozo de pan con el ajo que había quedado en el fondo. «Prueba.» Luego se hizo otro para ella.', '«Sopla, Leo.» Esta vez me lo dijo a tiempo.', 'Había ido dejando la zanahoria en el borde del plato. Nell me la volvió a meter con el dedo.', 'Le dije que había dormido bien. Nell me apartó el pelo de la frente para verme los ojos. «Ya, ya.»'],
+  sola: ['Entre los dos platos asomaba una punta del papel de siempre. *«306. CALIENTE»*. Lo saqué con cuidado de que no se mojara.', 'Nell había añadido a lápiz *«Ojo con la guindilla»*. La encontré partida por la mitad. La otra mitad me la había comido ya.', 'Me había dejado el pan envuelto en la servilleta. Todavía estaba tibio por la parte de abajo.', 'De las diez mesas del comedor, Nell me había puesto el cubierto en la única desde la que se veía la tele de la cocina.', 'Debajo de *«306. CALIENTE»* ponía *«Hoy bajo tarde. Si quieres más, entra»*. Entré.'],
 };
 // lo que se come en la barra de Benny y lo que sale de la libreta de Ada
 export const PLATOS = {
-  hamburguesa: ['«No preguntes de qué es», dijo Benny. No había preguntado. Ahora quería preguntar.', 'Goteaba por los dos lados. Benny me dio una servilleta y luego, tras pensarlo, otras cuatro.', '«La lechuga es de verdad», dijo Benny. Lo dijo como una confidencia.', 'Estaba espantosa. Me la comí entera. Hay amistades así.'],
-  tarta: ['Tarta de calabaza. Le quité la esquina primero, como hay que hacer con los problemas.', 'La nata aguantaba de pie ella sola. Me pareció un ejemplo.', '«La hace Nell. Yo digo que la hago yo. Ella lo sabe», dijo Benny. Era el secreto mejor repartido de la isla.'],
-  guiso: ['La letra de mi madre decía: *«Fuego lento. Más. Más lento que eso.»* Le hice caso. Sabía a que tenía razón.', 'Comí en su mesa, en su silla, con su cuchara. No me sentí un intruso. Tampoco me sentí del todo yo.', 'El guiso empañó la ventana. Escribí una L con el dedo. No sé si por Leo.'],
-  asado: ['Un pescado, un limón, un plato. *«Si le pones algo más, no es por el pescado, es por ti»*, decía la libreta.', 'Lo había pescado yo, lo había asado yo y me lo comía yo. A los treinta y tres años, me pareció un buen dato.'],
-  revuelto: ['*«Las setas marrones, sí. Las bonitas, no.»* Mi madre también hablaba así de la gente.', 'Olía a bosque y a mantequilla. Afuera se levantó aire. Adentro, no.'],
-  compota: ['Canela. No había puesto canela. Ada la guardaba en el mismo tarro que las manzanas, para que se fueran conociendo.', 'Dulce y tibia. La comí a cucharadas pequeñas, como se lee una carta que uno no quiere acabar.'],
+  hamburguesa: ['«Dime qué tal, que he cambiado de carnicero.» Benny se inclinó por encima del mostrador. «Y si viene el otro, tú no sabes nada.»', 'Me chorreó la salsa hasta el codo. Benny me sujetó la hamburguesa mientras me remangaba.', '«La lechuga es de mi huerto.» Bajó la voz. «De momento sólo me ha salido ésa.»', 'Estaba cruda por dentro. Se la enseñé a Benny y se puso tan colorado que acabé pidiéndole perdón.'],
+  tarta: ['Benny cortó la tarta de calabaza por el lado más tostado. Se había fijado en que me gustaba.', 'Llevaba nata en la punta de la nariz. Me vi al salir, en el retrovisor de una furgoneta.', '«¿Te gusta? La hago yo.» Al otro lado del cristal pasó Nell con el molde vacío. Benny se agachó a por el cambio.'],
+  guiso: ['*«Que apenas hierva»*, ponía en la libreta. Acerqué la oreja a la cazuela. Aún tuve que bajar un poco el fuego.', 'En la silla de mi madre se comía muy bajo. Busqué un cojín y encontré dos, atados juntos con una cinta.', 'Mientras se enfriaba el guiso limpié un redondel en el cristal empañado. Desde la mesa se veía llegar a la gente un buen trecho antes de que llamaran.'],
+  asado: ['Le eché limón al pescado y me escoció un corte que no sabía que tenía.', 'Antes de meterlo en el horno medí el pescado a palmos. Dos y un poco. Me habría gustado que lo viera Gus.'],
+  revuelto: ['En la receta de las setas había una mancha de mantequilla justo donde decía cuánto ajo. Me pasé un poco.', 'Se oía el viento en el tubo de la cocina. Fui rebañando la sartén con pan hasta que no hizo falta sacar un plato.'],
+  compota: ['Encontré un trozo de canela en rama entre las manzanas. Lo sequé con la servilleta y volví a meterlo en el tarro.', 'Me la comí aún templada. De pequeño me gustaba fría y mi abuela me dejaba el cuenco en el alféizar.'],
 };
 export const TRAGOS = {
-  copa: ['Bourbon. Sabía a madera, a humo y a que mañana.', 'Bebí despacio. Nadie me esperaba en ningún sitio, y por primera vez no sonaba mal.', 'El hielo hizo un ruido como de alguien cambiando de opinión.', 'Dejé que se aguara un poco. Hay copas que se piden para tener algo delante.'],
-  cafe: ['Café de bar a deshoras. Esta noche iba a durar un poco más.', 'Me lo puso con el asa mirando a mi mano. Hay gente que se fija en el asa.', 'Quemaba. Soplé. En el espejo, un hombre de mi edad soplaba también.'],
+  copa: ['El primer trago de bourbon me calentó hasta las orejas.', 'Me duró la copa una cara entera del disco. Al darle la vuelta pedí otro dedo.', 'Se me pegó un hielo al labio. Lo solté con la lengua, de espaldas a la barra.', 'Esperé a que se derritiera un poco el hielo. Así me gustaba más.'],
+  cafe: ['Me había propuesto tomarme el café y subir a acostarme. Acabé pidiendo el periódico.', 'Rox me giró la taza para que cogiera el asa sin dejar el lápiz.', 'Al soplar se me derramó un poco en el platillo. Esperé a que se volviera Rox para bebérmelo.'],
 };
 export const SALUDO = {
-  vera: ['Marsh.', 'Siga andando.', 'Está usted dentro de la ley. Por ahora.', 'Hoy no he detenido a nadie. Ayer tampoco.', 'Lleva un cordón desatado.'],
-  odile: ['Tienes buena cara. Qué lástima.', 'Hoy hace un día precioso para estar debajo.', 'Harold te manda recuerdos.', 'No corras. Nadie llega antes.', 'Huele a lluvia. Y a Harold.'],
-  rox: ['Cielo.', 'Tú otra vez. Menos mal.', 'No me mires así, que estoy sin café.', 'Si vas a pensar, piensa sentado.', 'Esta noche canto. O no.'],
-  clara: ['Se ha roto otra cosa.', '¿Has desayunado? Lo apunto.', 'El tercer escalón cruje. No es nada personal.', 'Tienes tinta en la nariz.', 'Un momento, que estoy contando.'],
-  iris: ['Camina usted mal. Pero con constancia.', 'Respire.', 'Le quedan muchos años. No los desperdicie aquí de pie.', 'Mueven negras.', 'Coma verdura.'],
-  sunny: ['¡Hola hola hola!', '¿Oyes eso? ¡Es un pistón contento!', '¡No toques, que está recién pintado! …Vale.', '¡Qué buen día para desmontar algo!', '¡Se me ha caído una tuerca y la quiero mucho!'],
-  bell: ['¡Muchacho!', '¿Necesitas algo? Lo que sea.', 'Buena mar hoy. Hay que decirlo cuando toca.', '¿Has comido? Te subo algo.', 'Aquí me tienes. Siempre.'],
-  gus: ['No.', '…', 'Ya.', 'Pica poco.', 'Hm.'], nell: ['Abrígate.', 'Come.', 'Esa espalda.', 'Luego te guardo un plato.', 'Más despacio, que te vas a caer.'],
-  benny: ['Baja la voz.', 'Tú no has visto nada.', 'Hoy hay siete gaviotas. Ayer, seis.', 'La hamburguesa está de oferta. No preguntes.', '¿Has oído el zumbido? Yo tampoco. Eso es lo raro.'],
-  lasalle: ['Buenas noches. ¿O días?', '¿Ha llegado ya la orquesta?', 'Ese jersey era mío, creo.', 'Salude a Ada.', 'Qué joven está usted hoy.'], vivian: ['¿Tiene fuego?', 'Señor Marsh. Qué casualidad. Otra vez.', 'No me mire los zapatos. Míreme a la cara, que cuesta más.', 'Hoy no llueve. Qué falta de ambiente.', 'Camina usted como si se disculpara.', 'Ayer le oí escribir. Escribe despacio.'], dorian: ['Señor Marsh.', 'Descansando, como ve.', 'Bonita tarde para no hacer nada.', 'Le falta un botón.', '¿Sigue usted preguntando?'],
+  vera: ['Marsh. Un segundo.', 'Puede pasar. Ya he terminado.', '¿Sabe que lleva el bolsillo descosido?', 'Hoy salgo a las seis. En principio.', 'Átese el cordón, que lo va pisando.'],
+  odile: ['¡Leo! ¿Me quitas una hojita del pelo?', 'Hoy he subido por la tapia. Se me han quedado las llaves dentro.', 'A Harold ya le he dado recuerdos tuyos.', '¿Vas con tiempo? Tengo un rato hasta el entierro.', '¿Te gustan los crisantemos? Me han sobrado un montón.'],
+  rox: ['¿Qué te pongo, cielo?', 'Ah, eres tú. Pasa por aquí detrás.', 'Dime que no he salido a cantar con esto en los dientes.', 'Siéntate un rato, anda. Te hago sitio.', '¿Tú me oyes bien desde el fondo?'],
+  clara: ['Un momento, que tengo a uno al teléfono.', '¿Ha quedado café abajo?', 'Cuidado en el tercer escalón. Ya he avisado.', 'Hay un poco de tinta ahí, al lado de la nariz.', 'Cincuenta y seis… Un momento, por favor.'],
+  iris: ['¿Desde cuándo cojea de ese pie?', 'Ahora suelte el aire. Despacio.', 'Quédese un momento ahí, a la luz.', '¿Quiere llevar las negras?', '¿Sigue despertándose a la misma hora?'],
+  sunny: ['¡Leo! ¡Mira, mira lo que hace ahora!', '¡Escucha! ¿A que ya no da los golpecitos?', '¡Que está recién pintado! ¿Dónde te has dado?', '¡Hoy sí que la saco al agua!', 'Si ves una tuerca por ahí, ¡es mía! ¡Una de latón!'],
+  bell: ['¡Hombre, muchacho! ¿Qué tal por el hotel?', 'Voy para arriba. ¿Algo que llevar?', 'Hoy se ha podido desayunar en cubierta.', '¿Un poco de pan? Está recién hecho.', '¿Hay que avisar a alguien para la vuelta?'],
+  gus: ['No.', '…', 'Ya.', 'Pica poco.', 'Hm.'], nell: ['Ponte algo encima, anda.', '¿Qué es eso de que ya has comido?', 'Enderézate un poco, hijo.', 'Te guardo un plato. Luego vienes.', '¡Despacio, que acabo de fregar!'],
+  benny: ['Un poco más bajo, Leo, por favor.', '¿Se me ve desde fuera con esto puesto?', '¿Tú sabes cuánto vive una gaviota?', 'Si quieres una hamburguesa te la hago ahora, que estoy solo.', 'Oye, cuando yo me callo, ¿tú oyes un zumbido?'],
+  lasalle: ['Buenas noches. Perdone, ¿ha desayunado usted ya?', '¿Han venido los músicos en el de la mañana?', 'Yo tenía un jersey igual. Me lo hizo mi señora.', 'Si ve a Ada, dígale que puede subir.', '¡Pero si la última vez venía usted de pantalón corto!'], vivian: ['¿Sigue usted sin fumar?', 'Señor Marsh, qué bien. Ya conozco a alguien.', '¿Me da el brazo hasta la esquina? Hay adoquines.', '¿Se me ha corrido el rímel?', 'Pase usted delante, que me he perdido.', 'Anoche le oí escribir. ¿Pudo acabarlo?'], dorian: ['Señor Marsh, ¿me acompaña un trecho?', 'Si preguntan por mí, sigo de vacaciones.', '¿Ha visto qué tarde se nos ha hecho?', 'Le falta un botón. Lo he visto en la escalera.', '¿Qué se cuenta de mí por el hotel?'],
 };
 const R = (t) => ({ t, rep: 1 });
 export const CHARLA = {
   vera: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^pLa nueva me ha pedido fuego.
-      ~ La cerilla cambió de lado.
-      - ¿Y se lo ha dado?
-      ^nLe he dicho que no tenía. ^pSe ha quedado mirándome la boca un rato. ^aHa dicho: «Ya».
-      ^nCompruebe esa pared suya, Marsh. Y no le guarde nada que no haya abierto.` },
-    { t: `- ¿No se aburre?
-      ^nMucho. ^aEs el mejor indicador de que estoy haciendo bien mi trabajo.
-      - ¿Y cuando no se aburre?
-      ^pEntonces miro el mar hasta que se me pasa.` },
-    { t: `Le voy a dar un consejo, Marsh. ^nNo pregunte «quién». La gente se pone en guardia. Pregunte «a qué hora».
-      - ¿Por qué?
-      ^aPorque nadie se inventa bien las horas. Se inventan redondas.
-      ~ Lo apunté. Eran las cinco y cuarto. Me pareció redonda.
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^pLa señora Lasalle me ha pedido fuego.
+      - A mí también.
+      ^nLe he dicho que no tenía.
+      ~ Se sacó la cerilla de la boca y miró la punta.
+      ^p¿A usted le ha preguntado qué se oye a través de la pared?
+      - No.
+      ^nCompruébelo. Y si le pide que le guarde algo, ábralo delante de ella.` },
+    { t: `
+      ^n¿Le importa quedarse aquí cinco minutos?
+      - Claro que no. ¿A quién esperamos?
+      ^pA nadie. ^vLlevo desde las ocho sin hablar con nadie.
+      - Pues dígame dónde me siento.` },
+    { t: `
+      ^nVamos a ensayar. Pregúnteme a qué hora llegué a casa.
+      - ¿A qué hora llegó usted a casa?
+      ^nA las diez. ^pAhora pregúnteme dónde oí el boletín de las diez.
+      - ¿Dónde lo oyó?
+      ^nEn el Medianoche.
+      ~ Fui a decirle que se había equivocado. Vera asintió.
+      ^aEso. ^nPruebe con los demás.
       * attr labia 3` },
-    { c: 2, t: `^p¿Sabe cuál es el delito más común de la isla?
-      - ¿Las barcas?
-      ^nDevolver las cosas tarde. ^aLe he puesto una multa al cura. Cuando había cura.` },
-    { e: 2, t: `Antes trabajaba en la ciudad. Homicidios. ^nHabía uno al día. Una deja de preguntarse por qué y empieza a preguntarse dónde aparcar.
+    { c: 2, t: `
+      ^p¿Es suya la bicicleta de la puerta?
+      - No.
+      ^nMenos mal. ^pAhí ya tuve que multar al cura.` },
+    { e: 2, t: `
+      ^nEn la ciudad llevaba Homicidios. Un caso tapaba al otro.
       - ¿Y aquí?
-      ^pAquí hay uno. Uno solo. De hace doce años. ^lNo me deja aparcar en ningún sitio.` },
-    { e: 2, t: `~ Se le cayó la cerilla. Nos agachamos los dos. La cogí yo.
-      - ¿Siempre es la misma?
-      ^v…No. ^nUna al mes. Se gastan de no usarlas.
-      ? Es lo más triste que he oído hoy | a
-      ? Es muy buena frase | b
+      ^pAquí hay uno. De hace doce años. ^nMe lo llevo a casa los fines de semana. Y aquí los fines de semana son larguísimos.` },
+    { e: 2, t: `
+      ~ A Vera se le cayó la cerilla. La recogí yo.
+      ^nTírela.
+      - Está limpia.
+      ^vYa. Llevo toda la mañana con la misma. ^pQuería ver si aguantaba sin abrir la caja.
+      ? ¿Hace mucho que dejó de fumar? | a
+      ? ¿Quiere un chicle? | b
       =a
-      ^aEs martes. Queda mucha semana.
+      ^pVa para dos años. ^nHoy le he pedido un cigarrillo al cartero.
+      - ¿Y se lo ha dado?
+      ^aNo ha querido.
       =b
-      ^vNo la use en un manual.
+      ^s¿Tiene?
+      ~ Partí el último por la mitad.
+      ^aGracias. ^pDeme también el papel, que envuelvo la cerilla.
       * rel vera 1
       ==` },
-    { e: 2, c: 4, t: `^nHe estado leyendo su expediente.
-      - ¿Tengo expediente?
-      ^aDesde el primer día. «Varón, treinta y tres, abrigo insuficiente.» ^vHe añadido alguna cosa.
-      - ¿Qué cosa?
-      ^nEs información reservada.` },
-    { e: 3, t: `~ Me puso el cuello del abrigo derecho. Sin decir nada. Luego se metió la mano en el bolsillo, como si la mano hubiera actuado por su cuenta.
-      ^vTenía una hoja.
-      ~ No tenía ninguna hoja.` },
-    { e: 4, t: `^p¿Sabe lo que me fastidia, Marsh?
-      - Leo.
-      ^pEso. ^vQue por las mañanas me sale. Y luego viene alguien y tengo que volver a guardarlo.` },
-    R(`Todo tranquilo.
-      ~ Lo dijo como quien toca madera.`), R(`^nHe hecho la ronda. ^aTodo sigue mal cerrado, como debe ser.`), R(`^p¿Ha dormido?
-      - Algo.
-      ^nEso es lo que dicen los culpables. Y los que tienen vecinos.`),
+    { e: 2, c: 4, t: `
+      ^pLe he quitado una cosa de la ficha.
+      - ¿Se puede saber qué?
+      ^n«De paso».
+      - No sé cuánto voy a quedarme.
+      ^vYa. ^nSi hace falta lo vuelvo a poner.` },
+    { e: 3, t: `
+      ~ Me quitó una pelusa del cuello del abrigo. Le quedó la mano apoyada en el hombro.
+      ^vPerdone.
+      - Deje.
+      ~ Con la otra me colocó bien el cuello.` },
+    { e: 4, t: `
+      ^nLeo, venga un…
+      ~ Pasaron dos hombres. Vera esperó a que doblaran la esquina.
+      - Ya se han ido.
+      ^vSí. ^p¿Le importa que le llame así delante de la gente?` },
+    R(`
+      ^p¿Ha oído un silbido?
+      - He sido yo.
+      ^nAh. Siga.`), R(`^nAcabo de hacer la ronda. ^p¿Ha visto usted abierto el estanco?`), R(`
+        ^p¿Ha dormido algo?
+        - Un par de horas.
+        ^nIgual que yo. ^p¿Le hago un café?`),
   ],
   odile: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^aHa subido una mujer a ver las tumbas. Con tacones. ^sNo se le ha hundido ni uno. ^nEso sólo pasa con la gente que ha llorado aquí antes o con la que no pesa.
-      ^pMe ha preguntado cuál era la de Lena. Se ha quedado un rato. ^lLe ha dicho: «Perdona, que es un momento».` },
-    { t: `- ¿No te da miedo?
-      ^a¿Esto? Los de aquí ya han hecho lo peor que iban a hacer. ^nLos que dan miedo son los que todavía pueden mejorar.` },
-    { t: `¿Sabes por qué visto de negro?
-      - ¿Luto?
-      ^aManchas. ^nLa gente quiere que todo sea poesía. A veces es barro.` },
-    { t: `^nLe he puesto a Harold música alegre y se le ha caído una flor. ^pNo sé si es un sí o un no.
-      ? Es un sí | a
-      ? Es el viento | b
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^a¡Ya sé cómo se hace! Pisas primero con la punta y así no se te clava el tacón en la hierba.
+      - ¿Quién te ha enseñado?
+      ^nLa del sombrero. Iba a ver a Lena. ^pMe ha pedido que me aparte un poquito. ^lY a Lena le ha dicho «Perdona, que es un momento».` },
+    { t: `
+      - ¿No te da miedo quedarte aquí de noche?
+      ^pUn poco, al cerrar la verja. ^nHasta que llego a las casas no hay luz. ^a¿Bajas conmigo?` },
+    { t: `
+      ^p¿Se me nota mucho por detrás?
+      - ¿El qué?
+      ^a¡Qué bien! ^nMe he sentado en el barro. Por eso me hago las faldas negras.` },
+    { t: `
+      ^aLe he tocado un pasodoble a Harold. Justo al acabar me ha caído a los pies un clavel de los suyos.
+      ^p¿Tú crees que era para mí?
+      ? Claro, te lo ha tirado a ti | a
+      ? Habrá sido el viento | b
       =a
-      ^rEso pensaba yo. Eres muy bueno con los muertos. ¿Lo sabías?
+      ^l¿Me lo pones aquí? ^aCon el rabito detrás de la oreja aguanta.
       * rel odile 1
       =b
-      ^aEl viento también tiene derecho a opinar.
+      ^pPuede ser. ^nSe lo voy a dejar en agua de todas formas.
       ==` },
-    { e: 2, t: `De pequeña tenía un cementerio de insectos. ^aCon su música y todo. Mi madre me llevó a un médico.
-      - ¿Y qué dijo?
-      ^nQue la hormiga estaba bien enterrada.` },
-    { e: 2, c: 4, t: `^pCuando toco sola, alguien pasa las páginas. Un poco tarde. ^nAntes me daba rabia. Ahora ralentizo, para que llegue.
-      ~ Me gustó más que cualquier definición de amor que hubiera leído. Lo pensé y no lo dije. Creo que se me notó.` },
-    { e: 3, t: `~ Me cogió la mano y le dio la vuelta. Pensé que iba a leerme el futuro.
-      ^aTienes un callo nuevo. ^lEs mío. Es de mi pala.
-      ~ No me la devolvió enseguida.` },
-    { e: 3, t: `¿Tú has pensado cómo te gustaría que fuera el tuyo?
-      - ¿El mío?
-      ^nEl entierro. ^aEs mi manera de preguntar si vas a quedarte.` },
-    { e: 4, t: `^vHe soñado que vivíamos muchísimo tiempo.
-      - ¿Y era malo?
-      ^lEra larguísimo. Había que comprar cortinas. ^rHoy he mirado cortinas.` },
-    R(`^aNadie nuevo. ^nNo es una queja.`), R(`~ Tarareaba algo en menor. Al verme pasó a mayor, y luego volvió, como quien se cambia de acera.`), R(`^nHoy la tierra está blanda. ^aSi necesitas decidir algo, decídelo hoy.`),
+    { e: 2, t: `
+      ^nDe pequeña enterraba los bichos en una caja de puros. ^vMi madre me llevó al médico.
+      - ¿Por eso?
+      ^aEs que la guardaba en la mesilla. ^nMe dejaron hacerles un sitio en el jardín.` },
+    { e: 2, c: 4, t: `
+      ^p¿Me sujetas el libro por abajo?
+      - ¿Te paso las páginas?
+      ^aDe eso ya se ocupan.
+      ~ La hoja se levantó un poco por la esquina. Odile repitió dos compases hasta que acabó de pasar.` },
+    { e: 3, t: `
+      ^s¡Anda, a ti también te sale aquí!
+      ~ Juntó la palma de su mano con la mía. Teníamos un callo en el mismo sitio.
+      - Será de la pala.
+      ^lSí. ^vEspera un poquito.` },
+    { e: 3, t: `
+      ^pLeo, ¿tú tienes sitio en el cementerio de tu pueblo?
+      - Que yo sepa, no.
+      ^vAh. ^p¿Te importa que deje libre el de al lado del mío?` },
+    { e: 4, t: `
+      ^vAnoche soñé que éramos viejísimos. Me acompañabas a comprar cortinas.
+      - ¿Y cuáles cogimos?
+      ^lUnas de cuadritos. ^aEsta mañana he visto unas iguales. Ven, que te las enseño.` },
+    R(`^aHoy tengo la tarde libre. ^p¿Tú también?`), R(`~ Tarareaba una de misa. Me sabía la segunda voz y la hice muy bajito. Odile volvió a empezar.`), R(`^nHoy se cava estupendamente. ^a¿Te apetece un rato? Te dejo la grande.`),
   ],
   rox: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nHe conocido a la señora de Lasalle. ^pHa entrado, ha mirado mi escenario y ha dicho: «Qué bajito». ^e¡Bajito!
-      - ¿Lo es?
-      ^aEs bajísimo. ^nLe he puesto una copa. Que nadie diga que no sé reconocer a una profesional. ^pMira los zapatos: están cosidos. Ésa ha cantado con hambre.` },
-    { t: `- ¿Por qué «Medianoche»?
-      ^nPorque era la hora a la que se iba el primero. ^aLuego se fue el segundo a las cuatro y no iba a cambiar el neón.` },
-    { t: `^pTe voy a decir una cosa que he aprendido detrás de esto. ^nLa gente no miente cuando bebe. Miente cuando pide.` },
-    { t: `~ Cantaba por lo bajo mientras fregaba. Se dio cuenta de que la oía y siguió, pero desafinando a propósito.
-      ^aSi vas a escuchar gratis, que sea malo.` },
-    { e: 2, t: `Tres maridos. ^aEl primero me enseñó a abrir cerraduras. El segundo, por qué se cierran. ^nEl tercero está vivo y me manda felicitaciones en marzo. Yo cumplo en julio.` },
-    { e: 2, c: 3, t: `^nMe ofrecieron grabar un disco. En la ciudad. En el setenta y seis.
-      - ¿Y?
-      ^pHice la maleta. Fui al muelle. ^tVi llegar el ferry. Bajó un hombre con un canario y me preguntó si había algún sitio abierto. Y le abrí.` },
-    { e: 2, t: `Cuando no hay nadie, le bajo la tapa al piano. ^p¿Sabes por qué?
-      - ¿El polvo?
-      ^aPorque se le ven los dientes, cielo. Y parece que espera algo.` },
-    { e: 3, t: `~ Me puso la copa delante y no la soltó. Yo tampoco. Estuvimos un rato así, bebiéndonos el vaso sin levantarlo.
-      ^vHay cola, forastero.
-      ~ No había nadie.` },
-    { e: 4, t: `^nAnoche te oí roncar.
-      - Lo siento.
-      ^aNo. ^lLlevaba el compás. Hacía años que no me acompañaba nadie que llevara el compás.` },
-    { e: 3, c: 5, t: `^pVictor pagó una ronda aquella noche. ^tYo canté encima. Me aplaudieron. ^eHay aplausos que una querría devolver.` },
-    R(`^aLo de siempre es lo de siempre porque funciona.`), R(`^nHoy tengo la voz como un cajón. ^aPero abre.`), R(`~ Me guiñó un ojo. Podía ser el humo. Ella no fuma.`),
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^e«Qué bajito.» Eso ha dicho la señora Lasalle de mi escenario. ^nCoge ese extremo, cielo.
+      - ¿Lo vas a subir?
+      ^aLo voy a sacar un poco. Me ha enseñado dónde ponerlo para que se me vea desde la puerta.
+      ~ Entre los dos lo adelantamos un palmo.
+      ^p¿Te has fijado en los zapatos que lleva? Los ha cosido ella. ^nYo también he andado de gira con un solo par.` },
+    { t: `
+      - ¿Y el nombre de Medianoche?
+      ^aA esa hora cerraba yo antes.
+      - ¿Y qué pasó?
+      ^nQue me quedaba a tomar la última con los que se quedaban a ayudarme a cerrar.` },
+    { t: `
+      ^p¿Me vas a pedir otro?
+      - No.
+      ^nPues quítame el vaso de aquí, que llevo un rato a punto de echarte.` },
+    { t: `
+      ~ Estaba fregando y cantaba bajito. Cerré el grifo para oírla mejor.
+      ^aAnda, sigue tú.
+      - No me la sé.
+      ^nCon los platos, cielo.` },
+    { e: 2, t: `
+      ^p¿En qué mes estamos?
+      - Octubre.
+      ^nAh, pues éste es del año pasado.
+      ~ Me enseñó un sobre con matasellos de marzo.
+      ^aEs mi tercer marido. Me felicita por mi cumpleaños. ^pDebo de haberle dicho veinte veces que es en julio.` },
+    { e: 2, c: 3, t: `
+      ^nEn el setenta y seis iba a grabar un disco en la ciudad. Hasta el muelle llegué.
+      - ¿Qué pasó?
+      ^pBajó del barco un hombre con un canario. Me preguntó dónde podía desayunar.
+      - Y le abriste.
+      ^tSí. ^nYa había vuelto a casa a dejar la maleta antes de que llegara el barco.` },
+    { e: 2, t: `
+      ^nBájale la tapa al piano, ¿quieres?
+      - ¿Se ha acabado por hoy?
+      ^pYo sí. ^vY si lo dejo abierto me siento ahí hasta las tantas a ver si me sale.` },
+    { e: 3, t: `
+      ~ Al ir a coger la copa le cogí dos dedos. Aflojé la mano. Ella no.
+      ^vCielo, tengo gente esperando.
+      - Ya voy.
+      ~ Me quedé un poco más.` },
+    { e: 4, t: `
+      ^aAnoche te quedaste frito. Hasta roncaste un poco.
+      - Haberme despertado.
+      ^vTe desperté, cielo. ^lDijiste que te quedabas y te diste la vuelta.` },
+    { e: 3, c: 5, t: `
+      ^pAquella noche Victor invitó a todos. Yo estaba cantando.
+      - ¿Te acuerdas de a quién invitó?
+      ^tDe los de la primera mesa, sí. ^nA los demás no los veía con el foco.` },
+    R(`^a¿Lo de siempre? ^nDime que sí, que ya te lo he puesto.`), R(`^pA ver, ¿así se me oye? ^nHoy voy a tener que cantar pegada al micro.`), R(`~ Me guiñó un ojo por el espejo. Tardé en darme cuenta de que me estaba señalando el trapo.`),
   ],
   clara: [
-    { c: 7, pri: 1, si: (g) => g.S.discos.includes('d6'), t: `^pLlevas algo debajo del abrigo. ^nEs cuadrado.
-      ~ Se lo enseñé. Leyó la funda. La letra era redonda, de alguien que escribía sonriendo.
-      ^s…Creía que me lo había inventado yo. ^tLa canción. Se me quedaba en la parte de en medio. ^lNunca me acordaba de cómo acababa.
-      - Podemos ponerlo.
-      ^vEsta noche no. ^lEsta noche quiero no saberlo un día más. ^aPero déjalo puesto en la aguja.` },
-    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^nHe puesto a Vivian en la 305. ^pEs la que tiene la gotera.
-      - ¿A propósito?
-      ^eNo. ^v…Un poco.
-      ~ Pasó una página.
-      ^tCanta. Anoche la oí desde abajo. Le canta a mi padre y él se duerme. ^nYo llevo cuatro años dándole pastillas.` },
-    { c2: 2, t: `^nSe ha roto un grifo, dos bombillas y una silla.
-      - ¿En un día?
-      ^pEn un martes. Los lunes se rompen cosas más grandes.` },
-    { t: `~ Contaba toallas. Al llegar a sesenta se paró y volvió a empezar.
-      - ¿Se ha equivocado?
-      ^n…No. ^vEs que a los sesenta paro. Es una costumbre. Ada decía que nada malo dura más de sesenta. Que si dura más, es que ya es otra cosa.` },
-    { t: `Mi padre ha preguntado hoy si la orquesta cena antes o después.
+    { c: 7, pri: 1, si: (g) => g.S.discos.includes('d6'), t: `
+      ^p¿Qué llevas ahí? Te vas a cargar la funda.
+      ~ Se la di. Sin sacar el disco, fue leyendo los títulos con la uña. Se paró en el último.
+      ^s¡Anda! ^tSi hasta tengo bien el título.
+      - ¿Es la que cantas tú?
+      ^lLa cantaba mi madre. Yo ya no sé si el final me lo he inventado o qué.
+      - Salimos de dudas en un momento.
+      ^s¡Espera!
+      ~ Tenía el brazo del tocadiscos levantado.
+      ^vDéjamelo aquí, ¿quieres? ^pMañana ven un poco antes de que abra y lo oímos juntos.` },
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
+      ^nVivian está en la 305.
+      - La de la gotera.
+      ^vSí. ^nMañana la cambio.
+      ~ Abrió la libreta por el plano de las habitaciones.
+      ^pAnoche le cantó a papá. A la mitad de la canción ya estaba dormido. ^tY yo llevo cuatro años subiéndole la pastilla y el vaso de agua.` },
+    { c2: 2, t: `
+      ^n¿Mucha prisa?
+      - Depende.
+      ^pHay que sujetar una silla mientras encolo una pata. ^nEl grifo ya lo he arreglado yo.` },
+    { t: `
+      ~ Al llegar a sesenta, Clara dejó de contar toallas.
+      - Sesenta y una.
+      ^nUn momento. ^pAda me hacía parar aquí para mirar por la ventana. Decía que se me iba a estropear la vista.
+      ~ Miré yo también. Se veía un trozo de tejado.` },
+    { t: `
+      ^nPapá quiere saber si la orquesta cena antes de tocar o después.
       - ¿Y qué le ha dicho?
-      ^aQue antes. ^lSe ha quedado tan tranquilo. Lleva doce años viniendo esa orquesta. Ya les tengo cariño.` },
-    { c: 2, e: 2, t: `¿A ti también te numeraba las cosas?
-      - Todo. Los calcetines.
-      ^r¡Los calcetines! ^lYo tenía del uno al catorce. El nueve se perdió y lo dejó en blanco. Decía: «El nueve ya volverá».` },
-    { c: 3, c2: 4, si: (g) => g.S.flags.hermana, t: `^pHe estado pensando en lo de ser hermanos.
-      - ¿Y?
-      ^nQue tendríamos que habernos peleado por algo. De pequeños. ^aTe debo un mapa roto.
-      - Yo a ti una muñeca.
-      ^rTrato hecho.` },
-    { c: 5, si: (g) => g.S.flags.libre, t: `~ Antes me ponía el café delante. Ahora lo dejaba a medio camino y miraba cómo iba a buscarlo.
-      ^vNo sé cómo se hace esto.
-      - ¿El café?
-      ^v…Sí. El café.` },
-    { e: 3, c: 5, si: (g) => g.S.flags.libre, t: `^nHe tachado una cosa en la libreta.
-      ~ Me la enseñó. Ponía «Hermano». Una raya, muy recta. No había escrito nada encima.
-      ^v…Estoy pensando la palabra.` },
-    { e: 4, t: `^lSe ha roto el despertador.
-      - Lo arreglo.
-      ^vNo. ^aLo he roto yo.` },
-    { c: 6, pri: 1, si: (g) => g.S.done.includes('c6'), t: `^tHe seguido poniéndole el plato.
-      - Es normal.
-      ^nLo pone Nell. Yo lo quito. No nos decimos nada. ^lHoy lo ha rebañado el gato. Nos hemos reído las dos. Y luego ya no.` },
-    R(`^nTodo en orden. ^pLo digo bajito, para que no se entere.`), R(`^aHoy no se ha roto nada. Estoy muy preocupada.`), R(`~ Escribía sin mirar el papel. Las eses le salían rectas igual.`),
+      ^aQue antes. ^pAhora me hacen falta ocho nombres para la mesa. Llevo desde el lunes con los mismos cuatro.` },
+    { c: 2, e: 2, t: `
+      ^pOye, ¿a ti Ada te ponía números en los calcetines?
+      - Me lo hacía mi abuela. Por carta se lo mandaba ella.
+      ^r¡Anda! ^aA mí me faltaba el nueve. ^lMe miraba los pies cada vez que iba a tirar uno por si lo llevaba puesto.` },
+    { c: 3, c2: 4, si: (g) => g.S.flags.hermana, t: `
+      ^pHabríamos dormido en el mismo cuarto, ¿sabes?
+      - ¿Tú y yo?
+      ^nEn la cabaña. Cabían dos camas si sacábamos el armario.
+      - Yo habría querido la de la ventana.
+      ^eÉsa era la mía.
+      ~ Por un momento me dieron ganas de discutírselo.` },
+    { c: 5, si: (g) => g.S.flags.libre, t: `
+      ~ Clara me puso el café y se quedó de pie con su taza en la mano.
+      - ¿Vas a sentarte?
+      ^vNo sé. ^pDesde lo del banco no sé muy bien qué hacer cuando te veo.
+      - Siéntate aquí.` },
+    { e: 3, c: 5, si: (g) => g.S.flags.libre, t: `
+      ^nMira, donde pone «persona a la que avisar».
+      ~ Detrás de mi nombre había tachado «hermano».
+      - Déjame ahí, de todas formas.
+      ^l¿Sí? ^nPues ponme el teléfono de la editorial también.` },
+    { e: 4, t: `
+      ^vNo va a sonar el despertador.
+      - ¿Qué le pasa?
+      ^aLe he quitado yo la campanilla. ^vSigue durmiendo.` },
+    { c: 6, pri: 1, si: (g) => g.S.done.includes('c6'), t: `
+      ^tNell ha vuelto a ponerle el plato a papá.
+      - ¿Se lo has dicho?
+      ^nNo. En cuanto se vuelve, lo quito. ^lHoy ha sido el gato el que ha llegado antes.
+      ~ Se rio un poco. Le acerqué la silla.` },
+    R(`^nYa está todo. ^pUn momento, ¿he cerrado la puerta de atrás?`), R(`^aDe momento funciona todo. ^nHasta el ascensor.`), R(`~ Clara me dio los buenos días sin dejar de sumar. Le oí repetir en voz baja la última cifra.`),
   ],
   iris: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nHe visto a la señora Lasalle. La viva. ^pPulso perfecto, tensión perfecta. Miente de maravilla: ni una décima.
-      - ¿Sobre qué?
-      ^aMe ha dicho que duerme bien.` },
-    { t: `^n¿Fuma?
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^p¿La señora Lasalle tiene la habitación junto a la suya?
+      - Sí.
+      ^nDice que duerme bien.
+      - A las cuatro la oigo andar de un lado a otro.
+      ^nEso me temía. ^p¿Descalza?` },
+    { t: `
+      ^n¿Fuma?
       - No.
-      ^n¿Bebe?
-      - A veces.
-      ^n¿Quiere a alguien?
-      ~ No supe qué contestar.
-      ^pEse silencio es malo para el corazón. Lo apunto.` },
-    { t: `- ¿Por qué juega contra usted misma?
-      ^nPorque es la única persona de la isla que no me deja ganar por lástima. ^pY porque una de las dos siempre pierde. Es muy realista.` },
-    { t: `Los muertos dicen la verdad, señor Marsh. ^aPero contestan sólo a lo que se les pregunta. ^nComo los vivos bien educados.` },
-    { e: 2, c: 3, t: `^nVine porque pedí el sitio más tranquilo del mapa. ^tA los once días tenía a una mujer en esa mesa. ^pUna no debería conseguir nunca exactamente lo que pide.` },
-    { e: 2, t: `~ Me tomó el pulso sin avisar. Miraba por la ventana.
-      ^p…Setenta y dos. ^nAl sentarse tenía sesenta.
-      - Será la escalera.
-      ^aEstamos en una planta baja, señor Marsh.` },
-    { e: 3, t: `Los guantes. ^nTodo el mundo piensa que es higiene.
-      - ¿Y no?
-      ^vTengo las manos frías. ^aA los muertos les da igual. A los vivos les da un respingo. ^tMe cansé del respingo.
-      ~ Le tendí la mano. Se quitó uno. Estaba helada. Procuré que no se me notara nada. Ella me miraba la cara como quien mira un termómetro.
-      ^s…No ha dado el respingo.
+      ^n¿Alcohol?
+      - Alguna copa.
+      ^p¿Hay alguien a quien quiera avisar si tiene que quedarse aquí?
+      ~ Tardé en contestar.
+      ^nNo es necesario que me dé el nombre ahora.` },
+    { t: `
+      - ¿No se lía usted jugando con los dos colores?
+      ^nA veces. ^pCon las blancas tenía previsto un mate en cuatro y ahora no lo encuentro.
+      - ¿Me deja ver?
+      ^aPruebe. Siéntese en mi sitio.` },
+    { t: `
+      ^pMire al pie del parte, señor Marsh. ¿Qué falta?
+      - No lo sé.
+      ^nLa hora del examen. ^tLa dejé en blanco.` },
+    { e: 2, c: 3, t: `
+      ^nPedí este destino porque apenas había urgencias. ^pLlevaba once días aquí cuando trajeron a Lena.
+      ~ Aparté el codo de la mesa.
+      ^tSí. Ahí.` },
+    { e: 2, t: `
+      ~ Sin dejar de mirar por la ventana, me tomó el pulso.
+      ^pSetenta y dos. Cuando ha entrado tenía sesenta.
+      - He venido deprisa.
+      ^nLleva diez minutos sentado. ^aVoy a soltarle la mano y repetimos.` },
+    { e: 3, t: `
+      ^p¿Le molesta que le explore con guantes?
+      - Me extraña que los lleve también para jugar al ajedrez.
+      ^vEs que tengo las manos muy frías. ^nEn cuanto toco a alguien se aparta. Sobre todo los niños.
+      ~ Le ofrecí la mano. Se quitó el guante derecho y me la cogió. Tuve que hacer un esfuerzo para dejarla donde estaba.
+      ^pEstá usted apretando los dientes.
+      - Un poco.
+      ^lYa se me van calentando.
       * rel iris 2` },
-    { e: 3, c: 5, t: `^pHe vuelto a escribir la hora en la ficha. La buena. A pluma. ^lNo sirve para nada. Me he quedado mirándola toda la tarde.` },
-    { e: 4, t: `^nHe dormido siete horas.
-      - ¿Es mucho?
-      ^sEs un síntoma. ^vNo pienso tratarlo.` },
-    R(`^nSigue usted vivo. ^aNo es mérito mío.`), R(`^pJaque. ^nNo, a usted no. A mí.`), R(`^nSaque la lengua. ^aEra broma. Guárdela.`),
+    { e: 3, c: 5, t: `
+      ^nHe corregido la hora en la ficha de Lena. ^p¿Quiere verla?
+      - ¿Ha firmado?
+      ^lSí. ^nCon la fecha de hoy.` },
+    { e: 4, t: `
+      ^nEsta noche he dormido siete horas seguidas.
+      - ¿Y eso?
+      ^vNo lo sé. ^aMe apetecía contárselo.` },
+    R(`^nHoy tiene usted mejor color. ^pAcérquese.`), R(`^pSi enroco ahora… ^nPerdone. ¿Decía usted?`), R(`^nAbra la boca. ^aTiene un hilo en el labio.`),
   ],
   sunny: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^s¡Me ha llamado «encanto»! ¡La del sombrero! ^vLlevaba yo una biela en la mano y me ha llamado «encanto».
-      ^aAnda como si el suelo fuera suyo y nos lo estuviera prestando. ^rHe probado. ¡Me he caído al agua!` },
-    { t: `¡Adivina qué es esto!
-      ~ Me enseñó una pieza de metal llena de grasa.
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^s¡Me ha llamado «encanto»! La del sombrero. ^aMe ha visto con la biela en la mano y me ha dicho «¿Me dejas pasar, encanto?».
+      - Estás empapada.
+      ^vYa. ^r¡Es que he probado a andar por el pantalán igual que ella!` },
+    { t: `
+      ^a¡A ver qué tal vas de motores! ¿Esto qué es?
+      ~ Me enseñó una pieza llena de grasa.
       ? ¿Un pistón? | a
       ? ¿Una biela? | b
       ? ¿Un pendiente? | c
       =a
-      ^aCasi. Es una biela. ¡Pero casi!
+      ^n¡Caliente! ^aEl pistón va aquí, mira. Esto es la biela.
       =b
-      ^r¡¡SÍ!! ¡Una biela! ¡Te doy un abrazo! ^vNo, que te mancho.
+      ^s¡Sí! ^r¡Ven aquí, que te voy a dar un…! ^vUy, perdona. A ver la camisa.
       * rel sunny 1
       =c
-      ^r¡Pues mira, me la pongo!
-      ~ Se la puso. Le quedaba bien. No sé cómo explicarlo.
+      ^r¡Espera, espera!
+      ~ Se la arrimó a la oreja y se recogió el pelo con la otra mano.
+      ^a¿Me hago otro?
       * rel sunny 1
       ==` },
-    { t: `Los motores no se estropean, ¿sabes? ^nSe ofenden. ^aHay que averiguar qué les has hecho.` },
-    { t: `^p¿Tú crees que se puede echar de menos una cosa que no ha pasado?
-      - Todo el tiempo.
-      ^sJo. ^aPues menos mal. Creía que era el gasoil.` },
-    { e: 2, t: `Mi padre cantaba fatal. ^aFatal fatal. Y grabó un disco. Con nosotras haciendo los coros en el taller. ^lSi lo encuentras, avísame. No lo pongas sin mí. Hay un trozo que me río.` },
-    { e: 2, c: 4, t: `^n¿Sabes que tu manual de la batidora me salvó la vida?
-      - ¿Cómo?
-      ^aEstaba muy triste y lo leí entero. Y al final ponía: «Con un uso razonable, durará muchos años». ^lY pensé: pues un uso razonable.` },
-    { e: 3, t: `~ Me quitó una mancha de la cara con el pulgar. El pulgar estaba más sucio que mi cara.
-      ^v…Ahora tienes dos. ^rEspera. Tres. ^s¡No te muevas!
-      ~ No me moví. No tenía ningún plan de moverme.` },
-    { e: 3, t: `^vCuando no vienes, el motor va peor.
-      - ¿El motor?
-      ^vEl motor. Sí. ^nEl de la lancha.
-      ~ La lancha llevaba tres días funcionando como un reloj.` },
-    { e: 4, t: `^r¡He cantado mientras trabajaba!
-      - Siempre cantas.
-      ^l¡Ya, pero antes era para no oírme!` },
-    R(`^a¡Todo va! ^sToca madera. ^aEsa no, esa es metal pintado.`), R(`^r¡Tengo grasa en un sitio nuevo!`), R(`~ Hablaba con un tornillo. Le pedí perdón por interrumpir. El tornillo no dijo nada.`),
+    { t: `^e¡Ahora no me hagas esto, bonita, que está Leo! ^vAyer arrancó a la primera. Te lo juro.` },
+    { t: `
+      ^p¿Tú a veces te imaginas a tu madre de vieja?
+      - Con gafas. Las de mi abuela.
+      ^lYo a mi padre con toda la barba blanca. ^vAyer hasta le vi una calva aquí detrás.` },
+    { e: 2, t: `
+      ^a¡Mi padre grabó un disco aquí, en el taller! Nosotras hacíamos los coros. ^pOye, si das con él, no lo pongas sin mí, ¿eh?
+      - Te aviso.
+      ^lEs que en un trozo me río y él para de cantar.` },
+    { e: 2, c: 4, t: `
+      ^pOye, lo de «Con un uso razonable, durará muchos años», ¿es tuyo también?
+      - Sí. Va al final, donde la garantía.
+      ^vPues una temporada que estuve bastante mal lo tuve puesto ahí, en el espejo.
+      - ¿Recortaste el manual?
+      ^s¡No! ^aLo copié a mano, hombre.` },
+    { e: 3, t: `
+      ~ Me limpió una mancha de la mejilla con el pulgar.
+      ^s¡Huy! ^vEspera, que con éste ha sido peor.
+      ~ Se miró las dos manos.
+      - Aquí tienes el pañuelo.
+      ^lYa lo veo.
+      ~ Siguió con el pulgar.` },
+    { e: 3, t: `
+      ^vOye, mañana ya no hace falta que me ayudes.
+      - Bueno. Hasta otro día, entonces.
+      ^s¡No, mañana! ^vVen a la misma hora, que salimos a dar una vuelta.` },
+    { e: 4, t: `
+      ^s¡Leo! ¿Desde cuándo está parado el motor?
+      - Un buen rato. ¿Por qué?
+      ^v¿Y se me oía cantar desde ahí?
+      - Sí.
+      ^aAh, bueno. ^lPues sigo.` },
+    R(`^a¡A la primera! ^l¿Ves, bonita? ¡Y hoy con gente delante!`), R(`^s¿Grasa en la oreja? ^r¿En cuál?`), R(`~ Sunny le pedía a un tornillo que aguantara un poquito más. Me agaché para darle luz.`),
   ],
   bell: [
-    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^aQué señora, ¿eh? ^nLe bajé yo el equipaje. Cinco bultos. ^pPesaban poquísimo. Se lo dije: «Señora, viaja usted ligera». Se me quedó mirando. ^rCuarenta años de barco y me puse colorado.
-      ^nVictor no me dijo que se hubiera casado. ^pA mí Victor me lo contaba todo.` },
-    { c2: 6, t: `^aCuarenta años de ferry, muchacho. ¿Sabes qué he aprendido? ^nQue todo el que se va mira atrás a la misma altura. Justo pasado el espigón. Yo aflojo ahí un poco. No se dan cuenta. Pero me lo agradecen.` },
-    { c2: 6, t: `^nMi mujer decía que yo no sabía decir que no. ^rY era verdad. Le dije que sí en la primera cita y mira. ^tDiecinueve años.` },
-    { c2: 6, e: 2, t: `~ Le vi dar de comer a las gaviotas. A cada una le ponía nombre.
-      ^aÉsta es Impuestos. Ésta, La Viuda. Y aquélla, que se lo lleva todo y no da las gracias, ^rAlcalde.` },
-    { c: 3, c2: 6, t: `^p¿Qué tal va lo tuyo, hijo? Lo de tu madre.
-      - Despacio.
-      ^lNo te hagas daño. ^nA veces uno tira de un hilo y lo que se deshace es la manta. Y luego tienen frío todos.
-      ~ Me puso la mano en el hombro. Pesaba y era cálida. Pensé que ojalá hubiera tenido un padre así.` },
-    { c: 5, c2: 6, t: `^nMe han dicho que le habéis puesto nombre a la cuarenta y uno.
-      ~ Lo dijo mirando el nudo de una cuerda.
-      ^tMe habría gustado estar. ^aNo pasa nada. Tendríais prisa.` },
-    { c2: 7, rep: 1, t: `^a¿Necesitas algo? ^nLo que sea. Aunque sea una tontería. Sobre todo si es una tontería.` }, { c2: 7, rep: 1, t: `^rBuena mar. ^nTú disfruta, que para preocuparse ya estoy yo.` },
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
+      ^a¿Qué tal se ha instalado la señora Lasalle? ^p¿Le llegaron bien las cinco maletas?
+      - Yo en el vestíbulo vi cuatro.
+      ^nPues bajé cinco. ^aLas podía haber bajado todas de un viaje, con lo poco que pesaban. ^pOiga, ¿y de verdad se ha casado con Victor?
+      - Creí que usted lo sabría.
+      ^tEs la primera noticia que tengo, hijo. Y eso que a Victor lo acompañé yo a comprar el traje.` },
+    { c2: 6, t: `
+      ^nAl salir, en cuanto pasamos el espigón, aflojo un poco. ^aDesde el puente se ve a los de abajo correr a la otra banda para seguir diciendo adiós.
+      - Desde ahí todavía se ve el muelle.
+      ^lSí, hijo. Todavía se ve.` },
+    { c2: 6, t: `^aMi mujer me pidió que la sacara a bailar porque yo no me atrevía. ^pDiecinueve años estuvimos casados y siempre me lo tuvo que pedir ella.` },
+    { c2: 6, e: 2, t: `
+      ~ Bell me dio pan para las gaviotas. Me señaló una que tenía una pata encogida.
+      ^nA ésa no, que ya ha comido.
+      - Parece que está coja.
+      ^aEspere a que me vuelva de espaldas.` },
+    { c: 3, c2: 6, t: `
+      ^p¿Cómo va lo de su madre, Leo? ¿Ha encontrado a alguien que le cuente algo?
+      - Sí. Lo que pasa es que luego me voy al hotel y me quedo dándole vueltas.
+      ^nVéngase a cenar a casa una noche. ^aYo ceno tarde.
+      ~ Me dejó la mano en el hombro mientras yo pensaba qué excusa darle.
+      - A mí me viene bien tarde.` },
+    { c: 5, c2: 6, t: `
+      ^pMe ha dicho Nell que ya le han puesto el nombre a la tumba de Ada.
+      - Sí. Creí que le habían avisado.
+      ^tNo, hijo. ^p¿Fue mucha gente?` },
+    { c2: 7, rep: 1, t: `^p¿Le han secado ya el abrigo? ^nTengo otro a bordo.` }, { c2: 7, rep: 1, t: `^aHoy se puede tomar el café en cubierta. ^nLe saco una silla.` },
   ],
   gus: [
-    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 9, t: `^n¿La has visto?
-      - ¿A quién?
-      ~ Me miró. Hay preguntas que ofenden.
-      ^nMi mujer andaba así. ^p…No. ^rNo andaba así. Pero yo la veía así.` },
-    { t: `~ Pescaba. Me senté a su lado. No dije nada en media hora. Creo que fue la primera vez que le caí bien.
-      ^pHoy has estado hablador.
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 9, t: `
+      ^p¿Has visto a la del sombrero?
+      - Sí.
+      ^nMi mujer andaba así.
+      ~ La miró hasta que dobló la esquina.
+      ^pBueno, sin los tacones.` },
+    { t: `
+      ~ Llevábamos media hora pescando cuando Gus se levantó. Creí que se iba.
+      ^nVoy por café. ¿Solo?
       * rel gus 1` },
-    { t: `- ¿Qué se pesca aquí?
-      ^nTiempo.
-      ~ Tiró del sedal. Salió una sardina.
-      ^p…Y sardinas.` },
-    { c: 3, t: `^nA Danny le daban miedo los cangrejos. ^p¿Tú te crees? Pescador, y los cangrejos. ^lLos apartaba con el pie y les pedía perdón.` },
-    { c: 5, e: 2, t: `^nHe dormido.
-      ~ Esperé a que siguiera. No siguió. Era eso. Era toda la noticia.` },
-    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `^tDijo su nombre bien. Entero. ^lCon la hache.
-      - Lena.
-      ^nLo oyó toda la isla. ^pHoy en la lonja uno me ha dicho: «Gus, siento lo de Danny». Doce años tarde. ^aLe he dado un abadejo.` },
-    R('^nNo.'), R(`^pHm.
-      ~ Era un «hm» de los buenos.`), R(`~ Me hizo sitio en el bolardo. Miramos el agua. El agua no dijo nada nuevo.`),
+    { t: `
+      - Me están comiendo el cebo.
+      ^nA ver.
+      ~ Recogió un poco de sedal y me devolvió la caña. Ya se veía la sardina.` },
+    { c: 3, t: `
+      ~ Gus apartó un cangrejo con la punta de la bota.
+      ^pA Danny le daban miedo. ^lLes decía «perdona» para que le dejaran pasar.` },
+    { c: 5, e: 2, t: `
+      ^nHoy me han despertado los de la lonja.
+      - Hacen un ruido de mil demonios.
+      ^aHe dormido hasta las cinco.` },
+    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `
+      ^pAnoche, cuando Lena dijo lo de Danny…
+      - Sí.
+      ^lHacía tiempo que no oía yo el apellido detrás.
+      ~ Siguió limpiando el pescado.
+      ^nHoy uno de la lonja me ha dado el pésame.
+      - ¿Y usted?
+      ^vLe he dado un abadejo.` },
+    R('^nNo.'), R(`
+      ^nAjá.
+      ~ Sin levantar la vista, me acercó el termo.`), R(`~ Gus recogió el sedal de mi lado del bolardo para que pudiera sentarme.`),
   ],
   nell: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^nLa otra señora Lasalle me ha devuelto el plato limpio. ^sLimpio. Lo había rebañado con pan.
-      ^pAsí no come una mujer rica. ^lLe he puesto un cazo más. Y como diga alguien que es mala persona, que venga y me lo diga a la cocina.` },
-    { t: `^n¿Tú sabes por qué la gente se pone triste por la tarde?
-      - ¿Por qué?
-      ^aPorque ha comido mal. ^pNo hay más. Yo a los filósofos les daba lentejas.` },
-    { t: `Tu madre probaba la sopa y no decía nada. ^nLevantaba una ceja. ^rDieciocho años cocinando para una ceja.` },
-    { c: 3, t: `^nMi Tom salía a las cuatro. ^lY a las cuatro menos diez yo ya estaba despierta, haciéndome la dormida, para que no se sintiera culpable. ^tÉl se hacía el que no lo sabía. Doce años así. Qué par de tontos.` },
-    { c: 5, e: 2, t: `^pHoy he pasado por la cuarenta y uno. Le he contado lo de las lentejas nuevas.
-      - ¿Y qué ha dicho?
-      ^rHa levantado una ceja.` },
-    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `^n¿Has probado la sopa?
-      ~ La probé.
-      - Está… distinta.
-      ^lNo tiene sal. ^tDoce años echándole sal sin darme cuenta. ^rHoy me he dado cuenta.` },
-    R(`^nCome. Y luego hablas.`), R(`^aHoy hay sopa. ^nAyer también, pero la de hoy es la de hoy.`), R(`~ Me puso una patata en la mano y siguió hablando con otra persona.`),
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^nA la señora Lasalle le subes esto. Y te esperas a que acabe.
+      - Acabo de bajarte el plato vacío.
+      ^aYa lo he visto. Ha rebañado con pan hasta el borde. ^nY si te dice que ella no ha pedido más, le echas la culpa a Nell.` },
+    { t: `
+      ^p¿Tú qué has comido hoy?
+      - Un bocadillo.
+      ^n¿Y qué llevaba?
+      - No me acuerdo.
+      ^eAnda, siéntate. ^nQuedan lentejas.` },
+    { t: `
+      ^nPrueba a ver cómo está de sal.
+      - Un poco…
+      ^r¡Ay, esa ceja! ^lTu madre tampoco se atrevía a decírmelo.` },
+    { c: 3, t: `
+      ^pTom se calzaba en el rellano, por no despertarme. ^aY yo a las cuatro menos diez ya tenía los ojos abiertos.
+      - ¿A qué hora salía?
+      ^nA las cuatro. ^tDoce años oyéndole dar con el codo en la puerta al atarse las botas.` },
+    { c: 5, e: 2, t: `
+      ^nHe subido a ver a tu madre esta mañana. ^pLe he contado que comes aquí.
+      - ¿Le has dicho que me lo acabo todo?
+      ^lEso lo primero, hijo.` },
+    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `
+      ^p¿Le falta algo a la sopa?
+      ~ Me tomé otra cucharada.
+      - Un poco de sal.
+      ^l¿A que sí? ^aHacía doce años que nadie me pedía la sal.
+      ~ Se sentó a mi lado a tomarse un plato.` },
+    R(`^nTraga, hijo, que no te entiendo.`), R(`^n¿Otra vez sopa? ^aSi hay croquetas, hombre. Mira en el horno.`), R(`~ Sin dejar de hablar con la mujer que traía los huevos, me metió una patata asada en el bolsillo del abrigo.`),
   ],
   benny: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `^p¿Has visto a la de los guantes? ^nCompra una sola cosa cada día. Una. Hoy: una aguja. Ayer: hilo.
-      ^sAguja e hilo, Leo. ¿Tú sabes lo que se puede hacer con aguja e hilo?
-      - ¿Coser?
-      ^p…Eso es lo que quieren que pensemos.` },
-    { t: `^p¿Tú sabes cuántas veces ha pasado el autobús este mes?
-      - No.
-      ^sExacto. ^pNadie lo sabe. Y sin embargo hay billetes.` },
-    { t: `^nMi teoría es que la isla se mueve. Un poco. De noche.
-      - ¿Hacia dónde?
-      ^pEso es lo inquietante. ^sHacia ningún sitio en particular.` },
-    { c: 2, t: `La rusa.
-      - ¿La doctora?
-      ^p¿Tú la has visto comprar carne? ^nCompra helado. Todas las semanas. De vainilla. ^sNadie sano compra vainilla.` },
-    { e: 2, t: `Mi niña cumple doce en noviembre. ^lVive con su madre, en el continente. Me manda dibujos. ^aMira. Éste soy yo. Y esto es el tablón.
-      ~ En el dibujo, el tablón era más grande que él. Pero él sonreía.` },
-    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `^nHe quitado el tablón.
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      ^pAyer la doctora se llevó hilo. Hoy ha vuelto por una aguja. ^nEs para venir todos los días. ¿Sabes lo que hace mientras le doy el cambio?
+      - ¿Qué hace?
+      ^pMira por encima de mi hombro.
+      - Tienes ahí el espejo.
+      ^vYa. ^p¿Tú crees que desde aquí se ve bien?` },
+    { t: `
+      ^p¿A ti te han dado alguna vez un billete de autobús de éstos?
+      - Aquí no he visto pasar ninguno.
+      ^nBaja la voz. ^pYo tengo seis. Todos de este mes.` },
+    { t: `
+      ^pAnoche la luz del faro de enfrente me daba aquí. En el ojo.
       - ¿Y eso?
-      ^tMe sobraban hilos. ^aHe hecho una bufanda.` },
-    R(`^pNi una palabra. ^nPero mira esto: las latas de atún. Pesan distinto por la noche.`), R(`^nOferta de hoy: lo de ayer.`), R(`^p¿Te han seguido?
+      ^pSe está moviendo la isla, Leo. ^vAl principio pensé que se me había movido la cama.` },
+    { c: 2, t: `
+      ^p¿La doctora te ha dicho para qué quiere tanto helado de vainilla?
+      - Supongo que se lo come.
+      ^nSe lleva dos cucharillas.
+      ~ Hablaba tan bajo que tuve que inclinarme por encima del mostrador.
+      ^v¿La otra es para ti?` },
+    { e: 2, t: `
+      ^aMira lo que me ha mandado mi niña. En noviembre cumple doce.
+      ~ Lo desplegó en el mostrador. En el dibujo apenas se le veía a él, de lo grande que era el tablón.
+      - ¿Y ésta de aquí?
+      ^lElla. ^vBueno, ahora vive con su madre. Se la llevó al continente.` },
+    { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `
+      - ¿Y el tablón?
+      ^nLo he quitado.
+      ~ En la pared, sujeto con dos chinchetas, estaba el dibujo.
+      ^vVoy a mandarle a mi niña una foto de cómo ha quedado.` },
+    R(`^pCógeme una lata de atún. ^nLa voy a pesar ahora y otra vez esta noche.`), R(`^vLo de la oferta era hasta ayer. ^aEspera, que te lo paso igual.`), R(`
+      ^p¿Te han seguido?
       - No.
-      ^sPues eso es que son buenos.`),
+      ^sEntonces viene a la tienda. ^vQuédate un momento, anda.`),
   ],
   lasalle: [
-    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `^lEsa mujer canta para mí, ¿sabe usted? ^nTodas las noches. ^pNo me atrevo a preguntarle quién es. Sería una grosería, a estas alturas.
-      ~ Se inclinó un poco. El bastón también.
-      ^aUsted, si se entera, no me lo diga delante de ella.` },
-    { c2: 5, t: `^a¿Baila usted?
-      - Mal.
-      ^nEntonces siéntese con las señoras. Saben mucho más que la orquesta.` },
-    { c2: 5, t: `^pHay una chica muy amable que trabaja aquí. La de la libreta. ^n¿La conoce? Me trae las zapatillas. ^lLe he dejado una propina. Me la ha devuelto llorando.
-      ~ Clara estaba detrás. No levantó la vista.` },
-    { c: 3, c2: 5, t: `^nA la hora de cenar, Ada dejaba caer una cucharilla si había que tener cuidado con lo que se decía. ^pHoy se han caído tres.
-      ~ Miré hacia la mesa. No se había caído nada.` },
-    { c2: 5, rep: 1, t: `^aUsted me suena. ^p¿Ha nacido hace poco?` }, { c2: 5, rep: 1, t: `^nLlueve. O va a llover. O llovió. ^aAlguna acierto.` },
+    { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
+      ^lLa señora que viene a cantarme por las noches… ^p¿Recuerda usted su nombre de pila?
+      - Vivian.
+      ^vVivian. ^n¿Sería tan amable de escribírmelo aquí, en el puño? ^tAyer me lo apunté en un papel y se llevaron la bandeja.` },
+    { c2: 5, t: `
+      ^a¿Baila usted?
+      - Bastante mal.
+      ^nPues haga el favor de acompañarme a la pista. ^aLe presento a mi mujer, que me ha enseñado a mí.` },
+    { c2: 5, t: `
+      ^p¿Conoce usted a la señorita de la libreta? ^nHa tenido la gentileza de subirme las zapatillas. Le he dado una propina y se ha echado a llorar.
+      ~ Clara seguía allí, al otro lado del mostrador.
+      ^t¿Habrá sido poco?` },
+    { c: 3, c2: 5, t: `
+      ^nCuando Ada tiraba la cucharilla al suelo, había que cambiar de conversación. ^p¿Lo ha oído usted?
+      - No, señor.
+      ^tPues ya van tres. ^nHábleme usted de otra cosa, por favor.` },
+    { c2: 5, rep: 1, t: `^a¡Hombre, el pequeño de los Marsh! ^p¿En qué curso está usted ya?` }, { c2: 5, rep: 1, t: `^p¿Sigue lloviendo? ^nEs por mandar a alguien al muelle con paraguas.` },
   ],
   vivian: [
-    { t: `^nEsta isla tiene un cine cerrado, un hotel vacío y un bar que se llama Medianoche. ^aMe siento como en casa. ^pNo sé si es un cumplido.` },
-    { t: `~ Se sacó una horquilla y volvió a ponérsela en el mismo sitio.
-      - ¿Siempre lleva sombrero?
-      ^nVendía sombreros. Antes de cantar. ^pUn sombrero es una puerta, señor Marsh. Se baja un poco, y ya no hay nadie en casa.` },
-    { c2: 5, t: `^n¿Sabe qué me ha preguntado hoy mi marido? ^aSi estaba casada.
-      - ¿Y qué le ha dicho?
-      ^lQue sí. Que con un señor encantador. ^tSe ha alegrado mucho por mí.` },
-    { c2: 5, t: `^pTodas las noches le canto. A las nueve y media. ^nLa misma, muy bajito. Si me equivoco en una palabra, se da cuenta. ^tDe la canción se acuerda entera.` },
-    { t: `^aLa niña del mostrador me ha puesto toallas de más. ^nEs una declaración de guerra o de paz. ^pEn el ramo de la hostelería son iguales.` },
-    { t: `Los hombres me abren la puerta. ^aDespués se quedan delante.
-      ~ Me aparté.
-      ^r¿Ve? Usted aprende.` },
-    { e: 2, t: `^nA Dorian lo conocí un martes y lo dejé otro martes. ^aEn medio hubo dos años y pico de jueves.
-      - ¿Por qué lo dejó?
-      ^pMe hizo un seguro. ^tContra todo. ^nYo quería que alguien corriera el riesgo.` },
-    { e: 2, t: `~ Me cogió la mano y le dio la vuelta, como quien mira el precio.
-      ^nTinta. ^aEs la primera vez que veo a un hombre con las manos sucias de algo limpio.` },
-    { e: 2, c: 5, t: `^pDicen que me parezco a la de la radio.
-      - No mucho.
-      ^tNo. ^aPero gracias por mirarlo tan despacio.` },
-    { e: 3, t: `^vAnoche dio usted cuarenta y dos vueltas en la cama. ^nLa pared es muy fina.
-      - ¿Las contó?
-      ^aNo tenía otra cosa que hacer. ^pBueno. Tenía otra. Darlas yo.` },
-    { e: 3, c: 7, t: `^nHe tirado el anillo grande. ^aMentira. Lo he llevado a que lo estrechen. ^lEra mío, resulta.` },
-    { c: 7, pri: 1, si: (g) => g.S.flags.vpoliza, t: `^nLa niña ha encontrado un papel en el mostrador.
-      - ¿Ah, sí?
-      ^aSe ha sentado en el suelo. ^lEn el suelo del vestíbulo, con el jersey ese. ^nHa venido a preguntarme si sabía algo. Le he dicho que yo de papeles no entiendo.
-      ~ Se bajó un poco el ala del sombrero.
-      ^tMe ha dicho «gracias, Vivian». ^vDos en una semana, Leo. No doy abasto.` },
-    { e: 4, t: `~ Llevaba el cigarrillo de siempre. Se lo quité, se lo encendí por el lado que no era y se lo devolví.
-      ^r¡Me lo has quemado! ^aDos años lo he tenido. ^vAhora vas a tener que hacerme compañía de otra manera.` },
-    R(`^aQué tarde tan larga. ^nHay que ir a algún sitio a que se nos haga corta.`), R(`^p¿Tiene fuego? ^aNo conteste. Me gusta que lo piense.`), R(`^nHoy no soy buena compañía. ^aQuédese un poco, y así lo comprueba.`),
+    { t: `^aHe ido a ver qué ponían en el cine. ^vYa, ya he visto la cadena. ^p¿Lleva mucho cerrado? Me parece que vine una vez con una película.` },
+    { t: `
+      ~ Vivian se quitó el sombrero para arreglarse el pelo. Tenía una marca roja en la frente.
+      - Le queda pequeño.
+      ^aUna talla. ^nAntes de cantar vendía sombreros. ^pMe quedé éste el día que cerramos. Llevaba seis meses viéndomelo puesto en el espejo.` },
+    { c2: 5, t: `
+      ^aHoy mi marido me ha preguntado si estoy casada.
+      - ¿Qué le ha dicho?
+      ^nQue sí, que muy bien casada. ^lHa querido ver una foto de la boda.
+      - ¿Se la ha enseñado?
+      ^tSólo la parte en que salgo yo.` },
+    { c2: 5, t: `^pA las nueve y media subo a cantarle. Bajito, por si se ha dormido. ^lAyer me salté una estrofa y me la cantó él con los ojos cerrados.` },
+    { t: `^aClara me ha dejado dos toallas oscuras para el pelo. ^p¿Se me nota mucho la raíz? ^vAcerque la lámpara, hombre, desde ahí qué va a ver.` },
+    { t: `
+      ^aQué amable, señor Marsh. ^p¿Me deja pasar?
+      ~ Le estaba sujetando la puerta desde el medio.` },
+    { e: 2, t: `
+      ^p¿Le ha dicho Dorian que íbamos a irnos juntos de gira?
+      - No.
+      ^nLlevábamos dos años y pico. El martes de la salida se presentó en la estación sin equipaje. ^tMe traía un seguro de viaje.` },
+    { e: 2, t: `
+      ^aDéjeme la mano un momento.
+      ~ Me frotó con el pulgar una mancha de tinta.
+      - No sale.
+      ^nYa lo sé.` },
+    { e: 2, c: 5, t: `
+      ^pMíreme de perfil. ^v¿También usted me encuentra parecido con Lena?
+      - No, Vivian.
+      ~ Se quedó de perfil un rato más.` },
+    { e: 3, t: `
+      ^pSeñor Marsh, ¿le molestaría separar un poquito la cama de la pared?
+      - Perdone. Anoche no pegué ojo.
+      ^vYa. ^aA la vuelta número cuarenta y dos estuve por darle las buenas noches.` },
+    { e: 3, c: 7, t: `^nMe han estrechado el anillo. ^pPensé en venderlo, ¿sabe? ^lLuego, al ir a quitármelo, tuve que sentarme un rato.` },
+    { c: 7, pri: 1, si: (g) => g.S.flags.vpoliza, t: `
+      ^p¿Ha visto a Clara? Cuando ha leído el papel que había en el mostrador se ha sentado en el suelo. ^nMe he sentado con ella.
+      - ¿Le ha preguntado algo?
+      ^nSi lo había dejado yo. Le he dicho que no sabía nada.
+      ~ Se quitó una pelusa de la falda.
+      ^lAl levantarme me ha dicho «Gracias, Vivian». ^vDos veces esta semana, Leo.
+      - ¿Le ha dado las gracias dos veces?
+      ^tUsted el otro día. Y hoy ella. ^lVivian.` },
+    { e: 4, t: `
+      ~ Encendí una cerilla y se la acerqué al cigarrillo.
+      ^s¡Espera!
+      ~ Ya le había chamuscado el filtro.
+      - Perdona.
+      ^aDos años llevaba yo con este cigarrillo. ^v¿Me lo dices otra vez?
+      - Perdona, Vivian.` },
+    R(`^aVoy a tomarme una copa al Medianoche. ^p¿Nos vemos allí?`), R(`^aHoy hasta he traído cerillas. ^p¿Dónde las habré puesto?`), R(`^tHoy preferiría estar sola. ^vUn momento, que se me está pasando.`),
   ],
   dorian: [
-    { pri: 1, si: (g) => g.S.flags.vivian, t: `- ¿Conoce a la señora Lasalle?
-      ~ Siguió tocando. Se saltó una nota. No se la había visto saltar a nadie nunca con tanta educación.
-      ^nNo. ^pLa conocí mucho. Es distinto.
-      - Vendía sombreros.
-      ^sSe lo ha contado ella. ^aEntonces no fue todo mentira. ^tGracias. No sabe lo que me acaba de estropear.` },
-    { pri: 1, si: (g) => g.S.flags.vpoliza, t: `^r«Beneficiaria: Lena Marlowe.» ^nDoscientos mil dólares, y lo tuve delante de las narices. Yo creía que el viejo se había equivocado.
-      - Todo el mundo lo creyó.
-      ^aHe perdido siete expedientes en mi carrera. ^lÉste es el único que pienso enmarcar.` },
-    { t: `^aEl truco del piano, señor Marsh, es no tener prisa por llegar a la nota buena. ^nLos seguros son igual.` },
-    { t: `~ Me ofreció un cigarrillo de una pitillera de plata. Le dije que no.
-      ^aHace bien. ^nEs de chocolate. Lo dejé hace años. Pero el gesto da mucho resultado.` },
-    { c: 3, t: `^pLe voy a ser franco, que me cuesta. ^nMe gusta esta isla. Es la primera vez que vengo a un sitio a demostrar que alguien mintió y me traen sopa.` },
-    { c: 4, t: `^aLe hablan mucho de usted. ^nEn la barra. En la comisaría. En la clínica. ^pTiene usted la rara virtud de no darse cuenta. Yo en su lugar pasaría más a menudo por los sitios. ^aAntes de que pase otro.
-      ~ Lo dijo sonriendo. No supe si era un consejo o un parte meteorológico.` },
-    R(`^aDescansando. ^nCada día me sale mejor.`), R(`^nSi oye usted tocar bien esta noche, seré yo. ^aSi oye tocar con sentimiento, será la gramola.`),
+    { pri: 1, si: (g) => g.S.flags.vivian, t: `
+      - ¿Conocía usted a la señora Lasalle?
+      ~ Dorian terminó de tocar con la izquierda. La derecha la tenía en el bolsillo.
+      ^p¿Le ha hablado de mí?
+      - Me ha contado lo de la tienda de sombreros.
+      ^aAllí nos conocimos. Entré a comprarle uno a mi madre. ^tDos años estuve con Vivian y no llegué a presentárselas.` },
+    { pri: 1, si: (g) => g.S.flags.vpoliza, t: `
+      ^pDoscientos mil dólares. «Beneficiaria, Lena Marlowe.» ^nLea lo que le puse al margen.
+      - «Consultar con el señor Lasalle. Posible error.»
+      ^tSí. ^pTuve el nombre delante todo ese tiempo y ni siquiera me molesté en averiguar quién era.` },
+    { t: `^aOiga, ¿me pasaría usted la página? ^vLlevo un buen rato repitiendo estos dos compases a ver si se anima.` },
+    { t: `
+      ~ Dorian abrió la pitillera de plata y me ofreció un cigarrillo.
+      - Gracias. No fumo.
+      ^aYo tampoco, ya. ^nPruebe uno, son de chocolate.` },
+    { c: 3, t: `^pNell me ha traído sopa a la habitación. ^tNo sé si sabe que soy de la compañía que no le pagó un céntimo por lo de su marido.` },
+    { c: 4, t: `
+      ^aSeñor Marsh, hace días que me preguntan por usted.
+      - ¿Quién?
+      ^pEn el bar, por ejemplo, me han preguntado si salía usted con alguien.
+      - ¿Y qué ha dicho?
+      ^nQue por qué no se lo preguntaban a usted. ^aPor lo visto, no se deja ver.
+      ~ Dorian juntó las hojas de la partitura y les dio un par de golpes contra la tapa del piano.
+      ^pEn fin. Esta noche me han invitado a mí.` },
+    R(`^aAquí me tiene, de vacaciones. ^n¿Me alcanza esa carpeta, por favor?`), R(`^p¿Se va ya? ^aEspere, hombre, que me he aprendido la que le gusta.`),
   ],
 };
 export const RATO = {
-  vera: [['Hicimos la ronda juntos. Tres candados, dos gatos, una farola. En la farola se paró.', '—Aquí es donde me dan ganas de encenderla —dijo. No la encendió.'], ['Jugamos a adivinar a qué se dedicaba la gente por la manera de cruzar la plaza. Acertó todas. Yo acerté a Gus.']],
-  odile: [['Nos tumbamos en la hierba, entre dos tumbas, a mirar pasar nubes. Dijo a quién se parecía cada una. Todas se parecían a gente de allí debajo.'], ['Me enseñó a pisar el fuelle del órgano. Es como andar sin moverte del sitio. Se me daba bien. Me preocupó un poco.']],
-  rox: [['Secamos vasos. Ella lavaba y yo secaba. No es una metáfora de nada. Pero podría haberlo sido.'], ['Puso un disco, se quitó los zapatos detrás de la barra y siguió trabajando descalza. Cuando sonó la buena, la cantamos los dos en voz baja, mirando cada uno a su bayeta.']],
-  clara: [['Doblamos sábanas. Ella por un lado y yo por el otro. Cada vez que juntábamos las puntas estábamos muy cerca, y luego otra vez lejos.', 'Hay cuarenta y dos sábanas en el hotel. Me habrían venido bien más.'], ['Revisamos la libreta. «Radiador, arreglado. Persiana, arreglada.» Llegó a mi nombre y pasó la página.']],
-  iris: [['Jugamos una partida. Perdí en catorce movimientos. Me dijo cuál había sido el error: el segundo.', '—Los demás han sido consecuencias —dijo.'], ['Tomamos helado de vainilla en la sala de autopsias. Estaba limpísima. No había otra silla.']],
-  vivian: [['Se empeñó en enseñarme a llevar sombrero. No es ponérselo, dijo. Es que se note cuándo te lo vas a quitar.', 'Probé delante del escaparate de Benny. Benny bajó la persiana.'], ['Dimos la vuelta a la plaza cogidos del brazo, despacio, como si hubiera gente. Al pasar por el cine leyó los carteles que ya no están.', '—Ésta la vi —dijo delante de un hueco—. Al final ella coge un tren. —¿Y él? —Él se queda con el sombrero.'], ['Cosió un guante. Yo sujeté el hilo. No hablamos. Al terminar lo cortó con los dientes y se quedó un momento así, muy cerca de mi mano, pensando en otra cosa. O en ésa.']],
-  sunny: [['Me dejó llevar el timón, con la lancha amarrada. «¡A estribor! ¡Muy bien! ¡Un iceberg!» No nos movimos ni un metro. Llegamos muy lejos.'], ['Pintamos la quilla. Ella pintaba cantando y yo repasaba en silencio. Al acabar teníamos la quilla a medias y la ropa entera.']],
+  vera: [['Acompañé a Vera en la ronda. Al llegar a la farola de la esquina se quitó la cerilla de la boca.', '«Aquí me fumaba el último.» Nos quedamos un rato allí, hasta que dijo que ya se lo habría acabado.'], ['Vera me enseñó a distinguir por los zapatos a los que venían de trabajar en la lonja. Le dije que a ése lo habría reconocido yo también. Era Gus.']],
+  odile: [['Tumbados en la hierba, vimos pasar una nube igualita a Harold, según Odile. Le pregunté cómo sabía qué cara tenía. Se lo pensó. «Por la nariz», dijo.'], ['Me encargué del fuelle mientras Odile tocaba. De vez en cuando asomaba la cabeza por un lado del órgano para ver si seguía allí.']],
+  rox: [['Mientras secaba los vasos le conté a Rox una cosa de mi abuela. Se sentó en el fregadero a escucharme con las manos llenas de espuma.'], ['Rox puso un disco y se quitó los zapatos. Al llegar al estribillo bajó el volumen de golpe. Me dio un poco de corte que me oyera cantar. «Sigue, cielo, que aquí entro yo.»']],
+  clara: [['Para doblar las sábanas teníamos que andar el uno hacia el otro con los brazos abiertos. A la cuarta nos entró la risa.', 'Clara contó las que quedaban. «Todavía hay para un rato», dijo.'], ['Clara me dejó tachar de la libreta lo que ya estaba arreglado. Al llegar a mi nombre me quitó el lápiz y siguió tachando ella.']],
+  iris: [['Iris me dio mate en catorce jugadas. Le dije que había perdido la dama por ir a por su alfil.', '«Vuelva a ponerla en su sitio», dijo. Jugamos desde ahí hasta la hora de cenar.'], ['Tomamos helado de vainilla en la sala de autopsias. Iris me cedió la silla y se sentó en la mesa. Le costó un poco subir.']],
+  vivian: [['Vivian me colocó el sombrero un poco de lado y me llevó a verme en el escaparate de Benny.', '«Más cerca.» En el cristal se nos veía muy bien a los dos.'], ['Del brazo de Vivian me enteré de que en aquel cine, durante una semana, habían puesto una película en la que salía ella.', '«¿Hacía usted de protagonista?» Se me agarró un poco más fuerte. «De la que le vende el billete de tren.»'], ['Se le había abierto una costura del guante. Me lo puso a mí para coserlo. De vez en cuando me preguntaba si me hacía daño y yo le decía que un poco, para que levantara la vista.']],
+  sunny: [['Con la lancha amarrada, Sunny me enseñó a atracar. «¡Ahora despacio, que hay un señor pescando!» Gus, desde el muelle, recogió la caña para dejarnos pasar.'], ['Pintamos la quilla a medias. Al ir a lavarme, Sunny me dijo que esperara, que quería ver de qué color me quedaban los ojos con el pelo azul.']],
 };
 export const SOMBRA = {
-  vera: ['Pasé por la comisaría y vi dos sombras en la persiana. Una era la de Vera. La otra llevaba sombrero.', 'Me quedé debajo de la farola sin saber qué hacer con los brazos. Al rato se apagó la luz. No fue rápido. Fue con cuidado.', 'Él salió por la mañana. Llevaba una cerilla en la boca. Estaba quemada.', 'No podía enfadarme. Llevaba días sin pasar por allí. Me enfadé igual. Vera me saludó con la cabeza, como siempre. «Marsh», dijo. No «Leo».'],
-  odile: ['El órgano sonaba a cuatro manos.', 'Subí los ciento siete escalones para comprobarlo y a mitad de camino ya lo sabía. Hay cosas que se oyen: dos personas respirando al mismo compás.', 'La música paró antes de que se acabara la canción. Esperé a que siguiera. No siguió.', 'Bajé contando. Me salieron ciento seis. Odile me dijo otro día que no me preocupase. «Es que uno se ha ido contigo», dijo.'],
-  rox: ['El Medianoche había cerrado temprano. Dentro sonaba el piano. Tocaba él. Cantaba ella, y no era la canción de los viernes.', 'Era la otra. La que no tenía final. Se lo estaban buscando.', 'Me fui cuando dejaron de tocar. Hay silencios que se entienden desde la acera de enfrente.', 'Al día siguiente había una corbata colgada en el perchero del bar. Nadie la reclamó. Rox la usa para atar las cortinas.'],
-  clara: ['En el libro de registro, la 204 llevaba dos días sin pedir toallas.', 'En recepción no había nadie. Toqué el timbre. Oí una risa arriba, cortada a medias, como cuando uno se tapa la boca. Era la risa de Lena. Es decir, la de Clara.', 'Bajó al cabo de un rato con una manga mal abrochada. Un botón más abajo.', '—Se había roto una cosa —dijo. No me miró. Lo apuntó en la libreta. Yo vi que no escribía nada.'],
-  iris: ['En el tablero de la clínica había una partida empezada. Las blancas eran de ella. Las negras jugaban de una manera elegante y poco honrada. Conocía ese estilo.', 'Los guantes estaban encima de la mesa. Los dos. Doblados.', 'La puerta de dentro estaba cerrada y por debajo salía luz. Me fui sin hacer ruido. Es lo mínimo que se le puede pedir a uno.', '—Ha perdido usted por incomparecencia, señor Marsh —me dijo días después—. Es la forma más tonta.'],
-  vivian: ['La pared de la 305 es muy fina. Esa noche no se oyó nada. Ni un cajón.', 'Desde la ventana vi el pantalán. Había dos personas en la barandilla, a un palmo una de otra. Él le encendió el cigarrillo. Él sí tenía fuego.', 'No fumaron ninguno de los dos. Lo dejaron consumirse. Volvieron juntos, por la acera en sombra. La luz de la 204 no llegó a encenderse, que es peor.', '—Estaba usted ocupado —me dijo por la mañana, arreglándose un guante. Lo llevaba del revés. Era un martes.'],
-  sunny: ['La lancha no estaba. Las cosas de Sunny, sí. Esperé en el banco de trabajo clasificando tornillos.', 'Volvieron al anochecer. Él traía la chaqueta en el brazo y grasa en el cuello de la camisa: cuatro dedos, muy claros. Ella cantaba. Dejó de cantar al verme.', '—¡Hola! —dijo. Era un hola de los que tienen algo detrás.', 'No dije nada. Escribo manuales: «No deje el aparato desatendido durante periodos prolongados». Lo escribí yo.'],
+  vera: ['Iba a proponerle a Vera que me dejase acompañarla en la ronda. Desde la esquina vi en la persiana la sombra de un hombre quitándose el sombrero.', 'Vera se lo probó. Se lo vi hacer dos veces antes de que se apagara la luz.', 'A la mañana siguiente lo vi salir de comisaría. Llevaba en la boca una cerilla usada.', 'Ella se quedó a la puerta y me saludó desde allí. «Buenos días, Marsh.» Hacía tiempo que me llamaba Leo, incluso delante de la gente.'],
+  odile: ['Desde abajo se oía el órgano de la capilla. A la mitad de la cuesta me di cuenta de que tocaban dos.', 'Al llegar al último escalón oí a Odile reírse. «Es que se me va el pie», decía. Él le pidió que se corriera un poco en el banco.', 'Estaba esperando a que volvieran a tocar cuando oí a Odile echar el cerrojo.', 'Bajé contando los escalones. Me salieron ciento seis y estuve a punto de volver a subir por el que me faltaba.'],
+  rox: ['El Medianoche había cerrado temprano. Dentro, Dorian le estaba sacando al piano la melodía de la canción que Rox dejaba a medias.', '«Hasta ahí ya me la sé, cielo.» Él siguió tocando y Rox probó a cantar el final sin letra.', 'Me habría quedado a escucharla un rato más. Entonces le oí decir muy bajito «A ver, quítate eso, que te estás ahogando».', 'Al día siguiente, al descorrer Rox las cortinas, vi que había sujetado una de ellas con la corbata de Dorian.'],
+  clara: ['Al pasar por la segunda planta vi la libreta verde en el suelo, junto a la puerta de la 204. Me agaché a recogerla.', 'Dentro se oyó una risa. Por un momento habría jurado que era Lena. Luego oí a Clara decir que tenía que bajar, que llevaba una hora la recepción sola.', 'La esperé abajo. Cuando llegó se estaba abrochando el puño de la blusa con los dientes.', 'Le di la libreta. La abrió por la mitad y se puso a apuntar algo. Al cabo de un rato me pidió un lápiz.'],
+  iris: ['En la clínica encontré el tablero con las piezas puestas. Me senté del lado de las negras y vi la pitillera de plata al lado de mi codo.', 'Encima de la pitillera estaban los guantes de Iris, doblados.', 'Oí hablar al otro lado de la puerta del fondo. Él dijo algo de un taxi y ella le contestó que a esas horas ya no había. Conocía esa voz suya de recién despierta.', 'Días después me preguntó por qué había faltado a la partida. Le dije que había ido. «Ah», dijo. Tardó un poco en volver a mirarme.'],
+  vivian: ['A las once, cansado de esperar a que se oyera algo en la 305, me levanté a abrir la ventana.', 'Los vi en el pantalán. Él le resguardaba la llama con las manos y Vivian, inclinada hacia él, se dejaba encender el cigarrillo.', 'Se lo pasaron el uno al otro sin fumar. Los oí subir juntos y, al poco rato, al otro lado de la pared, a Vivian buscando las horquillas que se le habían caído.', 'A la mañana siguiente coincidimos en la escalera. «Ayer era martes, Leo. Quedamos en que si el martes seguíamos aquí los dos…» Me dejó pasar.'],
+  sunny: ['La *Perdón* no estaba en el muelle. Esperé en el taller, separando los tornillos por tamaños en las tapas de los botes.', 'Volvieron al anochecer. En el cuello de la camisa de Dorian se veían las marcas de cuatro dedos manchados de grasa. Sunny venía cantando.', '«¡Leo! ¡Ay, que ibas a venir hoy!» Se volvió a mirarle a él. «¿Te importa ir pidiendo? Enseguida voy.»', 'Me preguntó si había esperado mucho. Iba a decirle que acababa de llegar y me dio vergüenza. Tenía todos los tornillos del taller encima de la mesa.'],
 };

@@ -10,7 +10,7 @@ import * as audio from './audio.js';
 import { clamp } from './util.js';
 const sfx = audio.sfx, $ = (s, r = document) => r.querySelector(s), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const el = (t, c = '', h = '') => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; }, esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-const rico = (t) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>'), din = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0 }), DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], MES = ['octubre', 'noviembre', 'diciembre', 'enero'];
+const rico = (t) => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/__([^_]+)__/g, '<s>$1</s>').replace(/&lt;br&gt;/g, '<br>'), din = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0 }), DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], MES = ['octubre', 'noviembre', 'diciembre', 'enero'];
 export const fecha = (d) => { let n = 5 + d, m = 0; for (const k of [31, 30, 31]) if (n > k) { n -= k; m++; } return { s: DIAS[(d - 1) % 7], n, m: MES[Math.min(m, 3)] }; }, hora = (h) => { h = ((h % 24) + 24) % 24; const m = Math.floor((h % 1) * 6 + 0.001) * 10; return `${Math.floor(h)}:${String(m).padStart(2, '0')}`; };
 export { din };
 
@@ -72,6 +72,12 @@ export class Ui {
     const d = el('div', 'lec' + (o.op ? ' op' : '') + (o.cine ? ' cine' : '') + (o.papel ? ' papel' : ''), '<div><p></p><i class="sig"></i></div>'), p = $('p', d), L = (Array.isArray(lines) ? lines : [lines]).filter(Boolean); let K = null; const key = (k) => (K?.(k), true); (o.op || o.cine ? this.layer : document.body).append(d); void d.offsetWidth; d.classList.add('on'); this.push(key); d.onclick = () => key('ok');
     for (const t of L) { d.classList.remove('fin'); const mudo = t.replace(/\^[a-z]/g, ''); if (o.cine) { p.innerHTML = rico(mudo.replaceAll('{n}', 'Leo')); document.body.style.setProperty('--bv', p.offsetHeight + 26 + 'px'); document.body.classList.add('voz'); } await this.escribe(p, mudo.replaceAll('{n}', 'Leo'), 0, (f) => (K = f), () => d.classList.add('fin')); } let r; if (o.o) { d.classList.add('fin'); const c = el('div', 'ops'); d.firstChild.append(c); r = await new Promise((ok) => { let s = 0; const B = o.o.map((x, i) => { const b = el('button', '', `<i>${i + 1}</i><span>${rico(x.t)}</span>`); b.onclick = (e) => { e.stopPropagation(); da(i); }; return b; }), m = (i) => { s = (i + B.length) % B.length; B.forEach((b, j) => b.classList.toggle('s', j === s)); }, da = (i) => { if (!o.o[i]) return; sfx('ui'); K = null; ok(o.o[i].v); }; c.append(...B); m(0); K = (k) => { if (k === 'up') m(s - 1); else if (k === 'down') m(s + 1); else if (k === 'ok') da(s); else if (/^\d$/.test(k)) da(+k - 1); }; if (this.g.auto) setTimeout(() => da(this.g.autoOp?.(o.o) ?? 0), 0); }); }
     this.pop(key); if (o.cine) document.body.classList.remove('voz'); d.classList.remove('on'); setTimeout(() => d.remove(), 350); return r;
+  }
+  // una carta entera en su hoja: los párrafos se van escribiendo uno debajo de otro. «|» delante: a lápiz
+  async carta(L, cab = '') {
+    const d = el('div', 'lec carta', `<div><div class="hj">${cab ? `<header>${cab}</header>` : ''}</div><i class="sig"></i></div>`), h = $('.hj', d); let K = null; const key = (k) => (K?.(k), true); document.body.append(d); void d.offsetWidth; d.classList.add('on'); sfx('hoja'); this.push(key); d.onclick = () => key('ok');
+    for (const t of L) { const p = el('p', t[0] === '|' ? 'lap' : ''); h.append(p); d.classList.remove('fin'); const f = this.escribe(p, t.replace(/^\|/, ''), 0, (x) => (K = x), () => d.classList.add('fin')); h.scrollTo({ top: h.scrollHeight, behavior: 'smooth' }); await f; }
+    this.pop(key); d.classList.remove('on'); setTimeout(() => d.remove(), 350);
   }
   // el nombre de cada cual, escrito donde lo escribiría su dueño
   rotulo(id) { const R = ROTULO[id]; if (!R) return Promise.resolve(); sfx(R[1] || 'apunte'); const e = el('div', 'rot rot-' + id, R[0]); this.layer.append(e); return wait(this.g.auto ? 10 : 3600).then(() => { e.classList.add('out'); setTimeout(() => e.remove(), 500); }); }

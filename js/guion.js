@@ -42,9 +42,9 @@ export class Trama {
   // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}
   async careo(D) {
     const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + Math.floor(g.mover.niv('labia') / 2) }; est.vida = est.max; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = new Set(); if (D.intro) await this.di(D.q, D.intro); g.musica = 'careo';
-    try { while (true) { const r = await g.ui.careo(D, est), x = D.dec[r.i]; est.i = r.i; if (r.a === 'presiona') { await this.di(D.q, est.ok.includes(r.i) ? '~ Ese hilo ya lo había sacado. Tirar más era deshacer el jersey.' : x.pr); if (!vis.has(r.i)) { vis.add(r.i); g.sube('labia', 1); } continue; }
+    try { while (true) { const r = await g.ui.careo(D, est), x = D.dec[r.i]; est.i = r.i; if (r.a === 'presiona') { await this.di(D.q, est.ok.includes(r.i) ? '~ Eso ya me lo había contado. Por insistir no iba a sacar nada más.' : x.pr); if (!vis.has(r.i)) { vis.add(r.i); g.sube('labia', 1); } continue; }
       if (x.p && !est.ok.includes(r.i) && [].concat(x.p).includes(r.p)) { sfx('golpe'); est.ok.push(r.i); g.sube('labia', 4); await this.di(D.q, x.ok); if (est.ok.length === hacen.length) { g.musica = null; if (D.fin) await this.di(D.q, D.fin); S.flags['careo_' + D.id] = 1; g.sube('labia', 8); return true; } continue; }
-      est.vida--; g.gasta(6); sfx('no'); await this.di(D.q, D.mal[(est.max - est.vida - 1) % D.mal.length]); if (est.vida <= 0) { await this.di(D.q, D.cae || '~ Me quedé sin crédito. Mejor dejarlo y volver con la cabeza más fría.'); S.flags['no_' + D.id] = S.day * 24 + S.hour; return false; } } } finally { g.musica = null; }
+      est.vida--; g.gasta(6); sfx('no'); await this.di(D.q, D.mal[(est.max - est.vida - 1) % D.mal.length]); if (est.vida <= 0) { await this.di(D.q, D.cae || '~ Me había quedado sin crédito. Era mejor dejarlo y volver otro día.'); S.flags['no_' + D.id] = S.day * 24 + S.hour; return false; } } } finally { g.musica = null; }
   }
   puedeCareo(id) { const f = this.S.flags['no_' + id]; return !f || this.S.day * 24 + this.S.hour - f > 2; }
   // ---------- misiones ----------

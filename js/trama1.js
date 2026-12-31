@@ -10,52 +10,56 @@ export const T1 = [
       {
         t: 'Preguntar en recepción quién ha llamado', en: { npc: 'clara' }, sitio: { clara: 'hotel:recepcion', nell: 'hotel:ventanilla' }, run: async (g) => {
           await g.di('clara', `
-            Buenos días. Tiene cara de haber dormido encima de algo.
-            - Anoche sonó un teléfono. En la 307.
-            ~ Pasó una página de la libreta. No había nada escrito en la siguiente.
-            En la 307 no hay teléfono.
-            - Sonó siete veces.
-            ^eEn la 307 no hay teléfono, no hay luz y no hay nadie. Hay una cama y doce años.
-            - ¿Y la radio?
-            ^s¿Qué radio?
-            ~ Lo dijo demasiado deprisa. Hay preguntas que salen corriendo antes que la persona.
-            ^pMire. ^nSi ha venido por su madre, no soy yo quien tiene que contárselo. Hay un expediente. Está en la comisaría, y la comisaría es una mujer. Pregunte por Vera Quint. No le ofrezca fuego.
-            - ¿Fuego?
-            ^aYa lo verá. Y tome. ^nEsto era del encargado de mantenimiento. Se fue en 1979 a por tabaco. Si va arreglando cosas por aquí, la habitación le sale gratis y algún dólar le cae.
+            ^nBuenos días. ^p¿Ha dormido mal? ¿Es el colchón?
+            - Quería saber quién llamó anoche a la 307.
+            ^nUn momento, que se lo miro. ^s¿Ha dicho la 307?
+            ~ Dejó la libreta abierta por la página de ayer.
+            ^nEse teléfono está desconectado.
+            - Lo oí a través de la pared. Al séptimo tono descolgaron. Antes se oía una radio.
+            ^p¿Entendió lo que decía?
+            - No. ¿Usted también la oye?
+            ~ Cerró la libreta. Me pareció que iba a decirme que sí.
+            ^tSeñor Marsh, ¿qué le han contado de su madre?
+            - Que se ahogó.
+            ^tVaya a la comisaría. Pídale el expediente a Vera Quint. ^nY no le ofrezca fuego, que está dejándolo.
+            ~ Ya en la puerta me llamó.
+            ^vSi va a quedarse unos días… ¿Le interesaría hacerme algún arreglo a cambio de la habitación?
+            - Depende de lo que haya que tocar.
+            ^aDe momento, el reloj de pie. Lleva parado desde que yo tenía dieciséis años. ^nTome, es la caja del encargado.
             * tool caja
-            Lo de hoy es el reloj de pie. No anda desde que yo tenía dieciséis. ^pNo hay prisa. Se ve que tampoco la tiene él.
-          `); g.S.flags.chapuzas = 1;
+            ^nY si se queda a hacerme más cosas, le puedo pagar algo.`); g.S.flags.chapuzas = 1;
         },
       },
       { t: 'Pedir el expediente de mi madre en la comisaría', d: 'Al lado del hotel, el edificio del farol azul', en: { sala: 'poli' }, libre: 1, h: [8, 20], esp: 'La comisaría abre de día. Volver por la mañana.', sitio: { vera: 'poli:mesa' }, run: (g) => g.cine.entra('vera') },
       {
         t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', en: { it: 'relojpie' }, libre: 1, sitio: { lasalle: [null], clara: 'hotel:recepcion' }, run: async (g) => {
-          if (g.player.st < 10) { await g.piensa('~ Para esto hacen falta manos. Hoy las mías estaban de visita. Mejor después de comer algo.'); return false; } await g.cine.entra('lasalle');
+          if (g.player.st < 10) { await g.piensa('~ No conseguía meter la punta del destornillador en la ranura. Me temblaba la mano. Iba a tener que comer algo.'); return false; } await g.cine.entra('lasalle');
         },
       },
-      { t: 'Abrir la 307', d: 'Por la escalera del vestíbulo', en: { sala: 'h307' }, libre: 1, run: (g) => g.piensa('~ Olía a cera y a jabón. Eso fue lo primero. Doce años cerrada y olía a sábado por la mañana.\n~ Lo segundo fue que aquello no era una habitación.') },
+      { t: 'Abrir la 307', d: 'Por la escalera del vestíbulo', en: { sala: 'h307' }, libre: 1, run: (g) => g.piensa('~ Olía a cera de suelos. Me limpié los pies en el felpudo.\n~ Tuve que levantar la maleta de cables que había detrás de la puerta para abrir del todo.') },
       {
         t: 'Registrar la 307', n: 3, en: { it: ['escucha', 'telefono307', 'papeles307'] }, sitio: { clara: [null] }, run: async (g, k) => {
-          if (k === 'escucha') await g.di('~', '~ Un magnetófono, unos auriculares, un cenicero lavado. Las clavijas iban por detrás del zócalo hasta la centralita, tres pisos más abajo.\n~ Mi madre limpiaba habitaciones. Eso ponía en las cartas. No ponía que además las escuchaba.\n* pista escuchas');
-          if (k === 'telefono307') await g.di('~', '~ El teléfono no tenía cable. Lo levanté de todos modos.\n~ No daba señal. Pero tampoco daba silencio. Daba algo parecido a una habitación donde alguien acaba de dejar de hablar.\n~ Colgué con cuidado.');
-          if (k === 'papeles307') await g.di('~', '~ Cientos de partes de llamadas, clavados en fila. Hora, habitación, destino. La letra de las cartas. La misma ge, que parece un pez.\n~ El último era del 19 de octubre de 1974.\n* pista centralita\n~ El expediente decía que a las tres y siete estaba matando a alguien en la otra punta de la isla. A las tres menos diez estaba aquí, conectando a la 101 con el faro. Por la carretera del norte hay una hora larga a pie.');
+          if (k === 'escucha') await g.di('~', '~ El magnetófono estaba conectado a una segunda centralita. Me puse los auriculares y metí una clavija en el agujero de la 306.\n~ Oí el tono de mi teléfono. Mi madre podía escuchar desde aquí a todos los huéspedes del hotel.\n* pista escuchas');
+          if (k === 'telefono307') await g.di('~', '~ Levanté el teléfono para ver por dónde le entraba el cable. Tenía el agujero, nada más.\n~ Al ponerme el auricular en la oreja oí respirar a alguien. Tuve que aguantar el aire un momento para asegurarme de que no era yo.\n~ Lo dejé descolgado mientras miraba el resto del cuarto.');
+          if (k === 'papeles307') await g.di('~', '~ En la pared estaban los partes de las llamadas. Reconocí la letra de mi madre en la ge de «urgente», abierta por arriba.\n~ El último era del 19 de octubre de 1974. A las dos y cincuenta había puesto a la 101 con el faro.\n* pista centralita\n~ Hice la resta en el margen. Para llegar a la emisora y matar a Lena le quedaban diecisiete minutos. A pie, por la carretera del norte, se tardaba más de una hora.');
           if (Object.keys(g.S.q.c1.d).length >= 2) { g.ui.cierra(); g.actores = { resto: 1, clara: () => { const p = g.int.punto('h307', 'puerta'); return { ...p, yaw: Math.atan2(g.player.pos.x - p.x, g.player.pos.z - p.z) }; } }; g.sfx('puerta'); await g.cine.pausa(0.6); g.talking = g.talkCam = 'clara'; await g.di('clara', `
-            ^sEsa puerta estaba cerrada.
-            - Había una llave.
-            ^t¿Dónde?
-            - En el reloj.
-            ~ Miró el suelo. Se rió una sola vez, sin sonido, como quien encuentra unas gafas que llevaba puestas.
-            ^lDoce años dándole cuerda cada lunes por si acaso.
-            - La cama está hecha.
-            ^nLa hago yo. Cada octubre. Entro por la ventana.
-            - Estamos en un tercer piso.
-            ^aHay una cornisa. No se lo recomiendo con falda.
-            - ¿Por qué?
-            ~ Se sentó en el borde. No arrugó nada.
-            ^tPorque ella me hacía la mía. ^nVáyase a dormir, Marsh. Mañana le va a preguntar a todo el mundo por ella, se lo noto. Empiece por los que más hablan. Los que más saben tardan más.
-            ~ En la puerta se volvió.
-            ^vY si vuelve a sonar… no conteste antes de la séptima. Es lo que hacía ella.
-          `); g.actores = null; g.trato('clara', 2); g.vec.reset(); }
+            ^s¿Ha forzado la puerta?
+            - He usado la llave. Estaba donde dijo su padre.
+            ^p¿Dentro del reloj?
+            ~ Asentí. Clara se frotó la yema del pulgar.
+            ^lDoce años dándole cuerda en octubre. ^tPodía haberle hecho caso alguna vez.
+            ~ Se acercó a estirar la colcha por donde me había sentado.
+            - ¿La ha hecho usted?
+            ^nEl jueves. ^vLa hago todos los años por estas fechas.
+            - ¿Y por dónde entra?
+            ^nPor la ventana. Hay una cornisa que llega hasta la suya.
+            ~ Le tendí la llave. Me cerró los dedos sobre ella.
+            ^tAda me hacía la cama a mí. En invierno pasaba la plancha por la sábana de abajo, para que la encontrara caliente. ^vNo sé si usted se acuerda.
+            - A mí me la hacía mi abuela.
+            ~ Clara recogió el auricular y lo puso en su sitio.
+            ^pHa dicho al séptimo, ¿verdad?
+            - Sí.
+            ^tElla siempre dejaba que sonara seis veces. ^nSi vuelve a llamar, espere usted también.`); g.actores = null; g.trato('clara', 2); g.vec.reset(); }
         },
       },
     ], fin: async (g) => { g.S.flags.fin1 = g.S.day; },
@@ -68,112 +72,142 @@ export const T1 = [
         en: { npcs: ['nell', 'benny', 'rox', 'iris'] }, lista: (g, s) => [['nell', 'Nell, en la cocina del hotel'], ['benny', 'Benny, el de la tienda'], ['rox', 'Rox, la dueña del Medianoche'], ['iris', 'La doctora Volkov']].map(([k, t]) => [t, !!s.d[k]]),
         con: {
           nell: `
-            - Nell. ¿Cómo era mi madre?
-            ~ Siguió pelando. La piel de la patata salió entera, en una sola tira. La dejó en la mesa como una firma.
-            Puntual. ^aY no quemaba una tostada. Dieciocho años y ni una. ¿Tú sabes lo que es eso? Eso no es cocinar, eso es carácter.
-            ^e¿Cómo iba a matar a nadie? Para matar a alguien hay que distraerse un momento.
+            - Nell, ¿mi madre se peleaba mucho con Lena?
+            ^nAyer mismo me peleé yo con Clara. ^e¿Tú también te has creído que la mató?
             * dicho nell1
-            - En las cartas nunca me dijo nada de esto.
-            ^t¿Las cartas numeradas? Las escribía ahí, donde estás tú. Una hora por frase. ^lY luego las leía en voz alta, para ver si sonaban a madre.
-            ~ No supe qué hacer con las manos. Nell me dio una patata.`,
+            - Es que ni siquiera me acuerdo de la voz que ponía cuando se enfadaba.
+            ~ Nell me quitó la tostada y empezó a rasparle lo negro con el cuchillo.
+            ^pA ella no se le quemó una en dieciocho años. ^tQué rabia me daba.
+            - ¿Se enfadaba conmigo?
+            ^s¿Contigo? ^nTraía las cartas aquí y me las leía antes de mandártelas. «Nell, escucha, a ver si va a pensar que le estoy riñendo.»
+            ~ Estuve a punto de contarle lo que le había escrito yo en la última.`,
           benny: `
-            - ¿Conociste a Ada Marsh?
-            Baja la voz. ^p…No hay nadie. Da igual, baja la voz.
-            ^nYo tenía veintiún años y estaba en este mostrador. Todo el mundo tenía una teoría. Que se fugó con un marino. Que era rusa. Que era dos mujeres. ^sEsa la llevo yo, tengo un hilo entero para esa.
-            - ¿Y algo que no sea una teoría?
-            ^p…Mi padre grababa la radio. Todas las noches. Decía que si nadie la grababa, no había pasado. Esa noche la dejó puesta. Tengo la cinta.
-            ~ La tenía entre los fideos y las pilas. Me la puso en un aparato que olía a cebolla.
-            ~ Una sintonía. Una voz de mujer: «Son las dos. Aquí Radio Merrow». Música. Música. Y a las tres en punto, cuando tenía que volver a hablar, nada.
-            ~ No era un fallo. Se oía la sala. Una silla. Cuatro minutos de una habitación en la que nadie decía nada.
+            - Benny, el otro día ibas a contarme algo de tu padre.
+            ^pSí. ^v¿Te importa venir aquí detrás? Es que he estado escuchándola otra vez y hay una cosa que a lo mejor me la estoy imaginando.
+            ~ Sacó una casete de una caja de fideos. En la etiqueta ponía «Viernes» y debajo, a lápiz, «NO BORRAR».
+            ^nMi padre grababa Radio Merrow por las noches. A la semana siguiente grababa encima. ^pÉste fue el último viernes.
+            ~ Pulsó una tecla. «Son las dos. Aquí, Radio Merrow.» Una mujer anunció un disco y Benny adelantó la cinta a ratos, con el oído pegado al altavoz.
+            ^pFíjate. Ahora dan las tres. Le toca a ella otra vez.
+            ~ Terminó el disco. Oí un roce largo, muy cerca del micrófono. Después, durante cuatro minutos, el ruido de fondo de una habitación vacía.
             * pista silencio
-            ^t¿Ves? La policía dijo que era electricidad estática. ^eLa estática no arrastra una silla.
-            ^pY otra cosa. El de la 204. El del piano. Compra periódicos y no los lee. Yo sólo lo digo.`,
+            - Vuelve un poco atrás.
+            ^s¿Lo has oído?
+            ~ Aparté la silla para que pudiera pasar. Benny me cogió del brazo.
+            ^s¡Eso! ^pHazlo otra vez.
+            - ¿La silla?
+            ^lSí. ^tMi padre se la llevó a la policía y le dijeron que eran interferencias. Al final ya le decía yo también que sí, para que lo dejara.
+            ~ Metió la cinta en su caja. Antes de salir me hizo agacharme para mirar por el escaparate.
+            ^pEl de la 204, el que toca el piano. Si te pregunta, tú no has oído nada. ^nMe compra el periódico todos los días y lo tira ahí mismo, en esa papelera.`,
           rox: `
-            - Busco a alguien que se acuerde de Ada Marsh.
-            Cielo, aquí viene la gente a olvidarse de cosas. Te has equivocado de ventanilla.
-            ~ Sirvió dos dedos de algo ámbar, me los puso delante y se quedó con la botella.
-            ^nYo tenía diecinueve años y cantaba en el baile del hotel con un vestido prestado. Tu madre me lo cosió por detrás diez minutos antes de salir, conmigo dentro. Me dijo: «Respira poco y canta mucho». ^aEs el mejor consejo profesional que me han dado.
-            - ¿Y aquella noche?
-            ^pAquella noche se fue la luz. Hubo niebla. A la vuelta faltaba gente y el viejo Lasalle pagó una ronda a todo el mundo. ^eEl viejo Lasalle no pagaba ni las suyas.
-            - ¿Por qué?
-            Porque se lo podía permitir. Tenía un socio. ^nTodo el mundo lo sabía y nadie decía el nombre. Ni yo, que soy muy de decir nombres.
+            - ¿Puedo preguntártelo hoy?
+            ^pDepende, cielo. ^n¿Vas a querer que te cuente lo del baile o lo de después?
+            - No sabía que había un baile.
+            ^aPues allí debuté yo. Diecinueve años. Con el vestido que me arregló tu madre. ^pMe puso un imperdible aquí atrás y me dijo que a la vuelta me lo quitaba ella.
+            ~ Se tocó un sitio entre los omóplatos al que apenas llegaba con la punta del dedo.
+            ^tAl final tuve que dormir con él puesto.
+            - ¿Hasta qué hora estuviste en el hotel?
+            ^nHasta que volvió la luz. Con aquella niebla no se podía salir. ^pVictor nos hizo pasar al bar y nos invitó a todos a una copa.
+            - ¿Estaba mi madre en el bar?
+            ^tNo, Leo. La busqué. ^nMe acuerdo porque fui hasta la barra y oí a Victor discutir con el camarero. Que a su cuenta no, que lo apuntara a la de su socio.
+            - Creía que el hotel era de los Lasalle.
+            ^pEl hotel sí. ^nYo tampoco sabía que Victor tenía un socio. Y mira que por aquí pasa gente con ganas de hablar.
             * dicho rox1
-            ? ¿Me lo dirás a mí? | a
-            ? Entonces dime cuánto te debo | b
+            ? ¿Llegaste a saber cómo se llamaba? | a
+            ? Déjalo. ¿Cuánto te debo? | b
             =a
-            ^aCuando dejes de mirar la copa y te la bebas.
+            ^pLo pregunté al día siguiente, aquí mismo, y se quedó todo el mundo callado. ^tNo lo he vuelto a preguntar. ^nAnda, bébete eso, que llevas un rato dándole vueltas.
             =b
-            ^rMira, uno que paga antes de que se lo digan. Invita la casa. Que no se entere la casa.
+            ^aÉsta te la pago yo. ^tGracias, cielo.
+            ~ Me dejó la botella a mano y se fue a atender al otro extremo de la barra.
             * rel rox 1
             ==`,
           iris: `
-            - Usted examinó a Lena Marlowe.
-            ~ Movió un peón negro. Giró el tablero. Lo pensó desde el otro lado con la misma cara.
-            Fue mi primer cadáver en esta isla. Llevaba once días aquí. ^nNo tenía cortinas todavía.
-            - En el informe pone las tres y siete.
-            La hora la ponía el reloj. Yo puse la firma.
+            - Ya sé qué quería preguntarle. Cuando llegó usted a la emisora, ¿miró su reloj?
+            ^nSí.
+            - ¿Y el de la pared?
+            ^pTambién. ^nMe pidieron que anotara la hora que marcaba.
+            - ¿En la casilla que dice «hora de la muerte»?
+            ~ Puso un dedo en la casilla vacía delante del peón. Tenía el guante descosido por la punta.
+            ^nSí. Las tres y siete. Copié la hora del reloj de la pared.
             * dicho iris1
-            - ¿Y usted qué hora habría puesto?
-            ~ Se quitó un guante. Se lo volvió a poner.
-            ^e¿Juega usted al ajedrez, señor Marsh?
-            - Mal.
-            ^pEntonces sabrá que cuando alguien mira tanto una pieza es porque está a punto de mover otra. ^nBuenas tardes.`,
+            - Y si no se lo hubieran pedido, ¿qué habría puesto?
+            ^tTenía veintiún años. Llevaba once días aquí. ^e¿De verdad cree que me acuerdo de lo que habría puesto?
+            - Pensé que lo tendría apuntado.
+            ~ Retiró el dedo. En todo ese rato no había movido el peón.
+            ^p¿Usted guarda los borradores de lo que escribe, señor Marsh?
+            - Sí.
+            ^nYo también.`,
         }, run: async (g, k) => { await g.di(k, g.trama.map.c2.pasos[0].con[k]); g.trato(k, 2); g.S.rel[k].hoy = g.S.day; },
       },
-      { t: 'Hablar con Gus Harrow, el del impermeable', d: 'Al final del muelle. Es amarillo y no se mueve', en: { zona: [20, 182.6, 6.5] }, pres: 'gus', libre: 1, h: [5, 20], esp: 'De noche el muelle está vacío. Volver con luz.', sitio: { gus: [19.2, 186, 0] }, pose: { gus: 'pesca' }, run: async (g) => { await g.cine.entra('gus'); g.S.rel.gus.hoy = g.S.day; } },
+      { t: 'Hablar con Gus Harrow, el del impermeable', d: 'Al final del muelle, con el impermeable amarillo', en: { zona: [20, 182.6, 6.5] }, pres: 'gus', libre: 1, h: [5, 20], esp: 'De noche el muelle está vacío. Volver con luz.', sitio: { gus: [19.2, 186, 0] }, pose: { gus: 'pesca' }, run: async (g) => { await g.cine.entra('gus'); g.S.rel.gus.hoy = g.S.day; } },
       {
-        t: 'Pescar algo y llevárselo a Gus', en: { npc: 'gus' }, cond: (g) => g.tiene({ '*pez': 1 }), casi: '¿Y el pez?\n~ Me miró las manos vacías con bastante detenimiento.', d: (g) => (g.tiene({ '*pez': 1 }) ? 'Ya tengo uno' : 'Con F, desde el pantalán o cualquier sitio hondo'), run: async (g) => {
+        t: 'Pescar algo y llevárselo a Gus', en: { npc: 'gus' }, cond: (g) => g.tiene({ '*pez': 1 }), casi: '^p¿Y el pez?\n~ Saqué las manos de los bolsillos para que las viera.', d: (g) => (g.tiene({ '*pez': 1 }) ? 'Ya tengo uno' : 'Con F, desde el pantalán o cualquier sitio hondo'), run: async (g) => {
           const { FISHMAP } = await import('./data.js'), k = Object.keys(g.S.inv).find((i) => FISHMAP[i]); g.take(k);
           await g.di('gus', `
-            ~ Lo sopesó. Lo miró a los ojos. Luego lo devolvió al agua.
-            - ¿Lo suelta?
-            No era para comer. Era para ver si volvías.
-            ~ Se hizo un rato de mar entre los dos.
-            ^nTu madre. El bolardo es de tu madre. Se sentaba ahí, me traía sopa y no preguntaba nada, y por eso le conté yo todo. ^tMi chico iba en el Perpetua. Danny. Dijeron por la radio que había mar en calma.
-            - Lo siento.
-            ^eNo lo sientas. Tú no leíste el parte. ^pEn este puerto, el que más ayuda es el que más debe. Apúntatelo, que tienes cara de apuntar.
+            ~ Le quité el anzuelo y se lo di. Gus lo sostuvo un momento en el agua hasta que el pez se le escapó entre las manos.
+            - Pensaba que iba a quedárselo.
+            ^nNo. ^pPensaba que no ibas a volver.
+            ~ Se secó en el pantalón. Me senté a su lado.
+            ^tDanny. Mi hijo. Iba en el Perpetua.
+            - Lo siento, señor Harrow.
+            ^nAquella tarde vino a por un jersey. Le dije que se quedara en tierra. ^tMe dijo que acababan de dar el parte. Mar en calma.
+            ~ Me pasó el sedal para que se lo sujetara mientras hacía el nudo.
+            ^pSe lo conté a tu madre. Aquí, un día que me trajo sopa. ^tEran días de mucha ayuda. Flores, comida, dinero en un sobre. ^nYo le dije que en este puerto el que más ayuda es el que más debe.
             * dicho gus1
-            - ¿Quién ayuda más?
-            ~ Recogió el sedal. Estaba vacío. No parecía importarle.
-            ^nMira en su casa antes que en las ajenas. La cabaña, en la cala de poniente. Pídele la llave a la chica del hotel. ^aTe la dará. Le costará, pero te la dará.
-          `); g.trato('gus', 4); g.S.rel.gus.hoy = g.S.day;
+            - ¿Y quién era el que más ayudaba?
+            ~ Tiró del sedal para probar el nudo. Me hizo un corte en el dedo.
+            ^sSuelta. ^tPerdona, muchacho.
+            ~ Me dio un pañuelo. Esperó a que me lo atara.
+            ^nVe a la cabaña de tu madre. En la cala de poniente.
+            - Estará cerrada.
+            ^nClara tiene la llave. ^pDile que te mando yo.`); g.trato('gus', 4); g.S.rel.gus.hoy = g.S.day;
         },
       },
       {
         t: 'Pedirle a Clara la llave de la cabaña', en: { npc: 'clara' }, run: async (g) => {
           await g.di('clara', `
-            - Necesito la llave de la cabaña de mi madre.
-            ~ La tenía en el bolsillo. No en el tablero, con las demás. En el bolsillo.
-            ^nEs que yo también vivía allí.
-            - ¿Dónde?
-            En la cabaña. Hasta los dieciséis. ^tMi padre llevaba el hotel y no sabía qué se hacía con una niña. Ada sí sabía. ^aMe enseñó a doblar sábanas, a leer y a no contestar antes de la séptima.
-            ~ Yo tenía a mi abuela, un colegio con goteras y ciento seis cartas. Hice la cuenta. Las cartas las había escrito en la mesa donde cenaba con ella.
-            - Entonces tú eres…
-            ^pY tú eres el de los sellos. ^nYo las echaba al buzón. Todas. A veces te tenía envidia. Me parecía que eras el único al que le explicaba las cosas.
-            ? A mí me parecía que eras tú la que la tenía | a
-            ? No me explicaba nada. Me daba instrucciones | b
+            - Me manda Gus. Dice que tiene usted la llave de la cabaña de mi madre.
+            ^p¿Para qué quiere entrar?
+            - Quería ver dónde vivía.
+            ~ Se sacó del bolsillo un llavero y empezó a separar una llave de las demás. Costaba un poco. Metí la uña para ayudarla.
+            ^nSi encuentra ropa en el cuarto pequeño, déjela donde está, por favor. ^vEs mía.
+            - ¿Vivía usted allí?
+            ^nHasta los dieciséis. Mi padre se quedaba por las noches en el hotel y yo dormía con Ada. ^pBueno, al principio sólo iba a dormir.
+            - Luego se quedó.
+            ^tSí. ^nAda me crio.
+            ~ Dejé de hacer fuerza con la uña y la llave volvió a su sitio.
+            - En la cocina, ¿hay una mesa con un cajón a cada lado?
+            ^sSí. ¿Te acuerdas?
+            ~ Hacía un momento nos tratábamos de usted.
+            - Tengo un dibujo. Me lo mandó para explicarme cómo se arregla un cajón que se atasca.
+            ^lEl de la derecha. Lo rompí yo. ^a¿Te mandó el dibujo aquel con todas las flechitas?
+            - Sí.
+            ^pYo llevaba tus cartas al buzón. En casa te llamábamos el de los sellos. ^vMe daba una envidia cuando se sentaba a escribirte…
+            ? Yo habría preferido cenar allí contigo | a
+            ? Eran instrucciones, Clara. Para arreglar cajones | b
             =a
-            ~ No contestó. Pero me tuteaba. Nos dimos cuenta los dos a la vez y ninguno lo arregló.
+            ^tYa. ^p¿Y por qué no viniste nunca?
+            - Vine una vez. Tú tenías dos años.
             * rel clara 2
             =b
-            ^rEso es lo que hacía cuando quería a alguien. A los demás les decía que hiciesen lo que les diera la gana.
+            ^tA mí me dijo que no volviera a subirme encima. ^pMe habría gustado que me enseñara a arreglarlo.
             * rel clara 2
             ==
-            ^lToma. No la abro desde el entierro sin caja. ^vSi falta algo, no fui yo. Si hay algo de más, tampoco.
-            * give llavero
-          `); g.S.rel.clara.hoy = g.S.day; g.S.flags.cabana = 1;
+            ~ Le di la vuelta a la anilla para empezar de nuevo. Clara me dejó el llavero entero en la mano.
+            ^nToma. Es la larga. ^tCuando salgas, cierra bien la puerta. Hay que tirar un poco hacia ti.
+            * give llavero`); g.S.rel.clara.hoy = g.S.day; g.S.flags.cabana = 1;
         },
       },
-      { t: 'Entrar en la cabaña de Ada', d: 'Pasado el hotel, camino de la cala de poniente', en: { sala: 'cabana' }, libre: 1, run: (g) => g.piensa('~ Los muebles estaban tapados con sábanas. Parecían gente esperando a que dijera algo.\n~ Olía a cerrado, a sal y, muy al fondo, a una colonia de hombre cara. Mi madre no conocía a nadie que oliese así. Creo.') },
+      { t: 'Entrar en la cabaña de Ada', d: 'Pasado el hotel, camino de la cala de poniente', en: { sala: 'cabana' }, libre: 1, run: (g) => g.piensa('~ En el pasillo había dos perchas de madera, una a la altura de mi cintura. De la más baja colgaba una bufanda de colegio.\n~ Los muebles estaban tapados con sábanas. Al levantar la de la mesa noté un olor a colonia de hombre que se me quedó en los dedos.') },
       {
         t: 'Buscar por la cabaña', n: 2, en: { it: ['cajon', 'bajomesa'] }, run: async (g, k) => {
-          if (k === 'cajon') { await g.di('~', '~ En el cajón de los cubiertos había una linterna. Al lado, una nota: «108. Para cuando se vaya la luz. Las pilas son nuevas».\n~ Las pilas eran nuevas.\n~ Lo pensé un momento y decidí no pensarlo.\n* tool linterna'); }
-          if (k === 'bajomesa') await g.di('~', '~ Debajo de la mesa había una tarjeta. Limpia. En una casa en la que hasta el polvo tenía polvo.\n* pista tarjeta\n~ Alguien había estado allí hacía poco, con zapatos buenos y sin barrer después. Un seguro marítimo. La única clase de hombre que registra una casa y deja la tarjeta.\n~ Si dormía en la isla, dormía en el hotel. Y Clara lo apunta todo.');
+          if (k === 'cajon') { await g.di('~', '~ Tuve que tirar dos veces del cajón de la derecha. Entre los cubiertos había una linterna y una nota de mi madre. «Por si se va la luz. Acuérdate de sacar las pilas después.»\n~ Desenrosqué el tapón. Las pilas estaban puestas. A una aún le quedaba pegado un trocito del envoltorio.\n~ La encendí. Alumbraba más que la que me había dado Clara a sujetar la noche que llegué.\n* tool linterna'); }
+          if (k === 'bajomesa') await g.di('~', '~ Al agacharme para encajar el cajón vi una tarjeta en el suelo, debajo de la mesa. «Dorian Wells. Seguros marítimos.»\n* pista tarjeta\n~ La cogí por una esquina. Debajo se veía el rectángulo que había dejado en el polvo, con las letras del relieve marcadas al revés.\n~ Si el señor Wells seguía en la isla, su nombre estaría en el libro de entradas del hotel.');
         },
       },
-      { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.di('~', '~ Las eses de Clara son muy rectas. «204. D. Wells. Motivo de la visita: descanso.»\n* pista registro\n~ Tres semanas descansando. En una isla donde no hay nada de lo que cansarse, salvo las cuestas.\n~ Por la noche toca el piano en el Medianoche. Lo hace bien. Eso me predispuso en contra.') },
+      { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.di('~', '~ «204. D. Wells.» En la casilla del motivo del viaje había escrito «Trabajo». Lo había tachado él mismo, a juzgar por la letra, y había puesto «Descanso».\n* pista registro\n~ Llevaba tres semanas. La casilla de la salida seguía en blanco.\n~ Al margen, con el lápiz de Clara, ponía «A partir de las nueve, pasarle los recados al Medianoche». Era el del piano.') },
       {
-        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, h: [19.4, 23], esp: 'De día, el de la 204 descansa por ahí y no se deja. Por la noche toca el piano.', sitio: (g) => (g.S.hour >= 19 || g.S.hour < 1 ? { dorian: 'bar:piano' } : null), d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: 'Señor Marsh. Dos veces en una noche. La gente va a hablar.\n~ No tenía nada nuevo. Mejor dejarlo un par de horas.', run: async (g) => {
+        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, h: [19.4, 23], esp: 'De día no está en su habitación. Buscarlo por la noche en el Medianoche.', sitio: (g) => (g.S.hour >= 19 || g.S.hour < 1 ? { dorian: 'bar:piano' } : null), d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: '^a¿Se le ha olvidado algo, señor Marsh? ^nPerdone que no pare. Me han pedido ésta dos veces.\n~ Me quedé un rato a oírle. De momento no tenía nada más que preguntarle.', run: async (g) => {
           const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.dorian))) return false; g.S.rel.dorian.hoy = g.S.day; g.trato('dorian', 3);
         },
       },
@@ -182,38 +216,42 @@ export const T1 = [
   // ================= TRES =================
   {
     id: 'c3', main: 1, cap: 3, k: 'Capítulo tres', n: 'El fa sostenido', sig: 'c4', pasos: [
-      { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', dia: 1, esp: 'Dormir. El cementerio no se va a ir a ninguna parte.', h: [7, 19], en: { zona: [-10.4, 63.4, 7.5] }, libre: 1, sitio: { odile: [null] }, run: async (g) => { await g.cine.entra('odile'); g.S.rel.odile.hoy = g.S.day; } },
+      { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', dia: 1, esp: 'Volver al cementerio por la mañana', h: [7, 19], en: { zona: [-10.4, 63.4, 7.5] }, libre: 1, sitio: { odile: [null] }, run: async (g) => { await g.cine.entra('odile'); g.S.rel.odile.hoy = g.S.day; } },
       {
-        t: 'Cavar la fosa del jueves', d: 'En el cementerio, la que está a medias', en: { it: 'fosa' }, h: DIA, esp: 'No se cava de noche. Odile dice que es de mala educación.', sitio: { odile: [-12.4, 62.6, 2.3] }, run: async (g) => {
-          if (g.player.st < 16) { await g.di('~', '~ Cogí la pala. La pala me cogió a mí. No iba a poder: antes tenía que comer algo o dormir.'); return false; }
+        t: 'Cavar la fosa del jueves', d: 'En el cementerio, la que está a medias', en: { it: 'fosa' }, h: DIA, esp: 'Odile prefiere que cavemos de día', sitio: { odile: [-12.4, 62.6, 2.3] }, run: async (g) => {
+          if (g.player.st < 16) { await g.di('~', '~ Apoyé el pie en la pala y me mareé al hacer fuerza. Tendría que comer algo o echarme un rato.'); return false; }
           g.ui.cierra(); g.S.tools.includes('pala') || (g.pala0 = 1); for (let i = 0; i < 3; i++) { g.hace('cava', 2); g.sfx('pala'); await g.cine.pausa(1); g.sfx('pala'); await g.cine.pausa(1); } g.gasta(16, 'manos'); g.sube('manos', 12);
           await g.di('odile', `
-            ^aMira qué esquinas. ^rA la gente le salen redondas. Tú tienes esquinas.
-            - Escribo manuales.
-            ^nSe nota. Hay gente que se tumbaría ahí sólo por lo recto que está.
-            ~ Se sentó en el borde con las piernas colgando y me hizo sitio. Compartimos una manzana. Fue, creo, la merienda más tranquila de mi vida.
+            ^aYa puedes salir. ^s¡Uy, qué bien! ¿Has medido el fondo?
+            - Con el mango de la pala.
+            ^lGracias. Es que el señor Ames es larguísimo y a mí me daba apuro ir a su casa a medirlo.
+            ~ Se sentó en el borde y me hizo sitio. Partió una manzana con una navajita y me dio la mitad sin pelar, después de preguntarme cómo la quería.
             * st 8
-            ^nQuédate la pala. Devuélvemela limpia o no me la devuelvas. ^pEn esta isla hay mucha tierra removida, y yo sólo respondo de la mía.
+            - ¿Dónde te guardo la pala?
+            ^nLlévatela. Tengo otra en la capilla. ^aCuando quieras venir a ayudarme ya sabes dónde estoy.
             * tool pala
-            ^pOye, ¿tú entiendes de máquinas? El órgano tiene una tecla muda. El fa sostenido. Lleva así desde octubre del setenta y cuatro, está apuntado: «No toquéis el fa sostenido. A.».
-            - ¿A?
-            ^aYo siempre pensé que era de Alguien.
-            ~ Yo no.
-          `); g.dinero(5); g.trato('odile', 3);
+            ~ Le devolví la navaja. Siguió sentada, balanceando los pies.
+            ^p¿Tienes que irte ya?
+            - No.
+            ^a¿Te apetece subir conmigo a Santa Cecilia? ^nQuiero que veas una cosa. En el órgano hay una tecla que no suena, el fa sostenido. En el libro de los ensayos pone que no la toquemos.
+            - ¿Desde cuándo?
+            ^pOctubre del setenta y cuatro. ^nLo firma una tal A. ^vHe pensado que a lo mejor tú conocías la letra.`); g.dinero(5); g.trato('odile', 3);
         },
       },
       {
         t: 'Buscar la tecla muda del órgano', d: 'Santa Cecilia, ciento siete escalones hacia arriba', en: { it: 'organo' }, h: [8, 23], esp: 'La capilla está cerrada a estas horas.', sitio: { odile: 'capilla:altar' }, run: async (g) => {
           g.ui.cierra(); const ok = await g.juegos.organo(); if (!ok) return false; g.gasta(5, 'manos'); g.hace('trabaja', 2.2); await g.cine.pausa(2.2); await g.di('odile', `
-            ~ Desmonté el tubo con la caja de herramientas del hotel. Pesaba más de lo que pesa el aire.
-            ^s¿Qué hay?
-            ~ Dentro, envuelta en un paño de cocina con las iniciales del hotel, una bobina de cinta. Siete pulgadas.
+            ~ Odile me sostuvo el tubo mientras lo soltaba. Al inclinarlo para sacarlo de su sitio noté que algo resbalaba por dentro.
+            ^s¡Espera, que lo cojo!
+            ~ Le cayó en el regazo un paño de cocina con las iniciales del Lasalle. Dentro había una bobina de cinta de siete pulgadas.
             * give bobina
-            ^lDoce años tocando alrededor de esto. ^pYo creía que era un defecto. Hasta me había acostumbrado. Hay himnos que ya sólo me gustan sin esa nota.
-            - Tócalo ahora.
-            ~ Se sentó. Pisó el fuelle. El fa sostenido salió ronco, como alguien que lleva mucho sin hablar y no recuerda a qué volumen se hace.
-            ~ Se quedó un rato en la bóveda. Los dos miramos arriba, a ver si bajaba.
-          `); g.sfx('organo', 370); g.trato('odile', 2);
+            ^p¿Esto lo envolvió tu madre?
+            - Creo que sí. La letra del libro es la suya.
+            ~ Volví a colocar el tubo. Odile, desde el banco, me miraba con el dedo puesto en la tecla negra.
+            - Dale.
+            ~ Sonó tan fuerte que me di con la cabeza en el tubo de al lado.
+            ^s¡Ay! ^vPerdona. ^a¿Te quedas un poquito? Quiero oír cómo queda en el himno.
+            ~ Lo tocó dos veces. Las dos veces se saltó la nota. A la tercera tuve que señalársela yo.`); g.sfx('organo', 370); g.trato('odile', 2);
         },
       },
       {
@@ -221,33 +259,41 @@ export const T1 = [
       {
         t: 'Estar despierto a las tres con el transistor', d: 'Aguantar hasta las tres, o acostarse y poner el despertador', en: { tres: 1 }, libre: 1, run: (g) => g.hora.primera() },
       {
-        t: 'Encontrar la ficha original de la doctora', d: 'En la clínica, los libros del fondo. Cuando ella no esté', dia: 0, en: { it: 'estanteria' }, cond: (g) => g.vec.list.iris.esp !== 'clinica', run: (g) => g.di('~', '~ La clínica estaba abierta. En esta isla cierran las temporadas, no las puertas.\n~ Entre dos tomos de patología había una carpeta con la fecha. No estaba escondida. Estaba puesta a la altura de los ojos, como se dejan las cosas que uno espera que encuentre otro.\n* pista temperatura\n~ Las tres menos veinte. Las tres menos cinco. Alguien había tachado eso con una regla.') },
+        t: 'Encontrar la ficha original de la doctora', d: 'En la clínica, los libros del fondo. Cuando ella no esté', dia: 0, en: { it: 'estanteria' }, cond: (g) => g.vec.list.iris.esp !== 'clinica', run: (g) => g.di('~', '~ Probé el picaporte de la clínica. Estaba abierto. Al fondo, entre dos tomos de patología, sobresalía una carpeta con la fecha de aquella noche.\n~ La ficha de Lena Marlowe tenía apuntadas dos temperaturas. Más abajo, en la casilla de la hora, se leía a través de una raya fina la primera estimación de la doctora.\n* pista temperatura\n~ «Entre las 2:40 y las 2:55.» Aun tomando la hora más tardía, a las tres Lena ya estaba muerta.') },
       {
-        t: 'Preguntarle a Iris qué hora era de verdad', en: { npc: 'iris' }, cond: (g) => g.trama.puedeCareo('iris'), casi: 'Le toca mover a usted, señor Marsh. Y no tiene con qué.\n~ Mejor volver dentro de un rato.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.iris))) return false; g.S.rel.iris.hoy = g.S.day; g.trato('iris', 5); } },
+        t: 'Preguntarle a Iris qué hora era de verdad', en: { npc: 'iris' }, cond: (g) => g.trama.puedeCareo('iris'), casi: '^p¿Se ha dejado algo? ^nVoy a tener consulta, señor Marsh.\n~ Había gente en la sala de espera. Volvería más tarde.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.iris))) return false; g.S.rel.iris.hoy = g.S.day; g.trato('iris', 5); } },
       {
         t: 'Enseñarle a Clara la partida', en: { npc: 'clara' }, run: async (g) => {
           await g.di('clara', `
-            - Clara. ¿Cuándo es tu cumpleaños?
-            El dos de marzo. ^a¿Por qué? ¿Vas a regalarme un grifo?
-            ~ Le di el papel. Lo leyó de pie. Luego se sentó. Luego volvió a leerlo, por si sentada decía otra cosa.
-            ^s«Madre: Ada Marsh.»
-            ~ El reloj de pie dio la media. Lo había arreglado yo. En aquel momento no me sentí orgulloso.
-            ^tDieciséis años llamándola Ada. ^lNo me corrigió nunca. Una vez me dijo: «Llámame como quieras, pero no me llames tarde».
-            - A mí tampoco me dijo que tuviera una hermana.
-            ^p…Hermana.
-            ~ Probamos la palabra. Era como un abrigo de otro: abrigaba, pero las mangas no.
+            - Clara, ¿tú naciste el dos de marzo del cincuenta y ocho?
+            ^nSí. ^p¿Dónde has visto eso?
+            ~ Le pasé la partida por encima del mostrador. La leyó de pie y luego se sentó a leerla otra vez.
+            ^s«Madre, Ada Marsh.» ^pTiene que haber un error. Mi madre es la del retrato del comedor.
+            - Eso creía yo.
+            ^nMurió cuando yo tenía unos meses. ^tMe lo ha contado mi padre desde que era pequeña.
+            ~ Miró hacia la puerta del despacho.
+            ^p¿Tú has hablado con él?
+            - No. Me ha parecido que tenías que verlo tú primero.
+            ^lDieciséis años con ella, Leo. La llamaba Ada hasta cuando la llamaba a gritos por la noche. ^tPodía habérmelo dicho.
+            - Claro que podía. A ti te tenía allí todos los días.
+            ~ Clara levantó la vista del papel. Me había salido en un tono que no venía a cuento.
+            ^p¿Estás enfadado conmigo?
+            - Un poco. Ya sé que no tienes la culpa.
+            ~ Apartó el libro de entradas para que pudiera apoyar los codos. Nos quedamos un rato leyendo los dos la misma línea.
+            ^tEntonces soy tu hermana.
             ? Me alegro de que seas tú | a
             ? No sé qué se hace con una hermana | b
             =a
-            ^l…No me digas esas cosas en el turno de noche. No tengo a nadie que me sustituya.
+            ^l¿Aunque estés enfadado?
+            - Sí.
+            ~ Me acercó la silla que tenía al lado.
             * rel clara 2
             =b
-            ^aCreo que se le pelan las naranjas y se le discuten los mapas. No tengo experiencia.
+            ^pPues de momento podrías pasar a este lado y sentarte conmigo. ^vSi quieres.
             * rel clara 2
             ==
-            ~ Aquella noche me puso una manta de más. Encima había una naranja, pelada.
-            ~ En la pared fina, a las tres y siete, no sonó nada. Me quedé despierto escuchando cómo no sonaba.
-          `); g.S.rel.clara.hoy = g.S.day; g.S.flags.hermana = 1;
+            ~ Estuve con ella hasta que apagó la lámpara del mostrador. Le pelé una naranja con el cortaplumas y me fue pasando un gajo de cada dos.
+            ~ A las tres y siete seguía despierto. Esa noche no se oyó nada al otro lado de la pared.`); g.S.rel.clara.hoy = g.S.day; g.S.flags.hermana = 1;
         },
       },
     ],
@@ -255,36 +301,38 @@ export const T1 = [
   // ================= CUATRO =================
   {
     id: 'c4', main: 1, cap: 4, k: 'Capítulo cuatro', n: 'La caja B', sig: 'c5', pasos: [
-      { t: 'Preguntar cómo se llega a Radio Merrow', d: 'Alguien que tenga con qué cortar una verja. Hay un taller junto a la lonja', dia: 1, esp: 'Dormir. La emisora lleva doce años esperando.', h: [7, 20], en: { zona: [61.6, 141.4, 5.5] }, libre: 1, sitio: { sunny: [null] }, run: async (g) => { await g.cine.entra('sunny'); g.S.rel.sunny.hoy = g.S.day; } },
+      { t: 'Preguntar cómo se llega a Radio Merrow', d: 'En el taller junto a la lonja tendrán con qué cortar el candado', dia: 1, esp: 'Volver al taller por la mañana', h: [7, 20], en: { zona: [61.6, 141.4, 5.5] }, libre: 1, sitio: { sunny: [null] }, run: async (g) => { await g.cine.entra('sunny'); g.S.rel.sunny.hoy = g.S.day; } },
       {
-        t: 'Llevarle una bujía a Sunny', en: { npc: 'sunny' }, cond: (g) => g.S.inv.bujia, casi: '¿La bujía? ^a¿No? ^n…No pasa nada. Le digo que estás de camino. Se lo digo a ella, que es la que se pone nerviosa.', d: (g) => (g.S.inv.bujia ? 'La llevo en el bolsillo' : 'Se compra en Benny’s'), run: async (g) => {
+        t: 'Llevarle una bujía a Sunny', en: { npc: 'sunny' }, cond: (g) => g.S.inv.bujia, casi: '^p¿Todavía no la tienes? ^nBueno, así me da tiempo a limpiarle esto. ^e¡A ti qué te pasa ahora! ^vA ti no, Leo. A ella.', d: (g) => (g.S.inv.bujia ? 'La llevo en el bolsillo' : 'Se compra en Benny’s'), run: async (g) => {
           g.take('bujia'); await g.di('sunny', `
-            ^r¡Mírala qué limpia! ^nVen. Sujeta aquí. No, con cariño. Eso.
-            ~ La sujeté con cariño. Me explicó el motor entero sin preguntarme si quería. A los diez minutos quería.
-            ^aCuando te diga, tiras. No mires la cuerda, mírame a mí.
-            ~ La miré a ella. Tiré.
-          `); g.ui.cierra(); g.hace('trabaja', 1.8); g.gasta(8, 'manos'); g.sube('manos', 10); g.sfx('motor'); await g.cine.pausa(1.9); await g.di('sunny', `
-            ^l¡Tose! ¿La oyes? ¡Está tosiendo! ^r¡Eso es que quiere vivir!
-            ~ Se puso a saltar en una lancha. No es un sitio pensado para eso. Tuve que sujetar la lancha, y luego a ella.
-            ^v…Gracias. Ya puedes soltar. ^aLa cuerda, digo.
+            ^a¡Ésa es! ^nSujétame esto un momento. ¿Ves el agujerito? Pues ahí va la bujía.
+            ~ Le costaba enroscarla y me iba explicando en voz baja lo que hacía. Cuando terminó le pedí que me enseñara otra vez dónde saltaba la chispa.
+            ^s¿Te interesa? ^r¡Pues espera a verla en marcha! Agarra la cuerda. ^nEn cuanto quite la mano, tira.
+            ~ Quitó la mano y tiré.`); g.ui.cierra(); g.hace('trabaja', 1.8); g.gasta(8, 'manos'); g.sube('manos', 10); g.sfx('motor'); await g.cine.pausa(1.9); await g.di('sunny', `
+            ^s¡Ahí, ahí! ¡Sigue, bonita, que ya casi…!
+            ~ El motor tosió un par de veces y arrancó. Sunny se puso de pie de golpe y por poco nos vamos los dos al agua.
+            ^r¡Cuatro días, Leo! ^lEscucha qué bien va.
+            ~ Lo dejó un rato al ralentí. Luego lo paró y sacó de debajo del asiento una cizalla enorme.
+            ^aTe presento a la Señorita.
             * tool cizalla
-            ^pOye. ^n¿Tú a la emisora vas solo? Hay quien dice que de noche se oye una sintonía. Yo no lo digo. Yo lo oigo y no lo digo.
-          `); g.trato('sunny', 4);
+            ^pOye, si vas a subir de noche… ^v¿Te sabes la sintonía de Radio Merrow?
+            - No.
+            ^tMi padre la silbaba. A veces la oigo desde aquí arriba, por la carretera. ^nEspera, te la hago yo, para que la conozcas.`); g.trato('sunny', 4);
         },
       },
-      { t: 'Abrir la verja de Radio Merrow', d: 'Al norte, pasado el estanque. Antes hay un derrumbe', en: { ev: 'abre', k: 'valla' }, a: (g) => { const b = g.G.world.barreras; return g.S.flags.b_derrumbe ? [b.valla.e.x, b.valla.e.z] : [b.derrumbe.e.x, b.derrumbe.e.z]; }, libre: 1, run: (g) => g.piensa('~ El candado cayó en la hierba sin hacer ruido. Me decepcionó un poco. Uno espera que doce años suenen.') },
-      { t: 'Entrar en la emisora', en: { sala: 'radio' }, libre: 1, run: (g) => g.piensa('~ Encendí la linterna. Había una taza en la mesa, una rebeca en el respaldo y una silla retirada, como si alguien hubiera ido un momento a la puerta.\n~ El reloj de la pared marcaba las tres y siete. Marcaba, digo. No es lo mismo que estar parado.') },
+      { t: 'Abrir la verja de Radio Merrow', d: 'Al norte, pasado el estanque. Antes hay un derrumbe', en: { ev: 'abre', k: 'valla' }, a: (g) => { const b = g.G.world.barreras; return g.S.flags.b_derrumbe ? [b.valla.e.x, b.valla.e.z] : [b.derrumbe.e.x, b.derrumbe.e.z]; }, libre: 1, run: (g) => g.piensa('~ Tuve que apoyar uno de los mangos de la cizalla en el suelo y echar todo el peso sobre el otro. El candado cayó en la hierba, entre mis zapatos.') },
+      { t: 'Entrar en la emisora', en: { sala: 'radio' }, libre: 1, run: (g) => g.piensa('~ Al barrer la mesa con la linterna vi una taza con un cerco de té en el fondo. Del respaldo de la silla colgaba una rebeca. Una manga se había quedado pillada bajo una de las ruedas.\n~ Levanté el haz hasta el reloj de la pared. Las tres y siete.') },
       {
         t: 'Registrar la emisora', n: 3, en: { it: ['relojradio', 'cintas', 'micro'] }, run: async (g, k) => {
-          if (k === 'relojradio') { await g.di('~', '~ Lo descolgué. El cristal estaba entero. En el informe decía «roto en el forcejeo».\n~ Por detrás, alguien había metido una horquilla del pelo entre dos ruedas dentadas. Con cuidado, para no hacerle daño.\n* pista reloj\n~ No se paró a las tres y siete. Lo pararon. Alguien movió las agujas hasta ahí y las dejó clavadas, como quien pone una nota en la nevera.\n~ Tres y siete. Tres, cero, siete.\n~ Tuve que sentarme.\n* hilo hora'); }
-          if (k === 'cintas') await g.di('~', '~ Trescientas cintas por orden alfabético. La mano que las ordenó no tenía prisa. Entre la A y la C había un hueco del tamaño de una caja de zapatos.\n~ El hueco estaba limpio. El resto de la estantería tenía un dedo de polvo.\n* pista cajaB\n~ Doce años allí, y se la habían llevado este mes. Es decir: después de que yo comprara el billete.');
-          if (k === 'micro') await g.di('~', '~ Me senté donde se sentaba ella. El micrófono quedaba a la altura exacta de la boca. Lo habían puesto para alguien de mi estatura, o ella y yo éramos iguales sentados.\n~ Dije: «Hola». No estaba encendido. Pero la aguja se movió. Poco. Lo que se mueve una persona cuando la llamas y está dormida.');
+          if (k === 'relojradio') { await g.di('~', '~ Descolgué el reloj. El cristal estaba entero. Me acordaba bien de la frase del informe, «roto en el forcejeo».\n~ Por detrás, entre los dientes de dos ruedas, asomaba la punta de una horquilla del pelo.\n* pista reloj\n~ Al sacarla, el segundero avanzó una raya. Volví a darle la vuelta. Alguien se había tomado la molestia de dejar las agujas en esa hora exacta.\n~ Las tres y siete. En los partes de mi madre, que ponía siempre las horas en cifras, se habría escrito 3:07.\n~ Saqué del bolsillo la llave de la habitación y la puse al lado de la esfera.\n* hilo hora'); }
+          if (k === 'cintas') await g.di('~', '~ Habría unas trescientas cintas, en cajas ordenadas por letras. Entre la A y la C faltaba una caja.\n~ Pasé el dedo por el hueco. Apenas se manchó. A un centímetro de allí, en el canto de la balda, se me hundió la uña en el polvo.\n* pista cajaB\n~ Me agaché para mirar más de cerca. Hasta se veían las marcas de los dedos de quien había sacado la B. Tenía que haber sido este mes. Yo ya había pedido el billete.');
+          if (k === 'micro') await g.di('~', '~ Me senté en la silla de Lena. No tuve que mover el micrófono. Me quedaba justo a la altura de la boca.\n~ Dije «hola» y se movió la aguja. Comprobé el interruptor. Estaba apagado.\n~ Dije «hola» otra vez, más bajo. La aguja subió un poco menos.');
         },
       },
       {
         t: 'Salir de la emisora', en: { ev: 'calle', k: 'radio' }, d: 'Se ha encendido una luz ahí fuera', libre: 1, a: (g) => [57.6, -79.3], run: (g) => g.cine.veraRadio() },
       {
-        t: 'Hablar con Victor en su despacho', en: { npc: 'lasalle' }, h: [14.6, 18], esp: 'Por la tarde Victor baja al despacho y a veces se acuerda de para qué. De tres a seis.', sitio: { lasalle: 'despacho:mesa' }, d: 'La puerta al fondo del vestíbulo. De tres a seis de la tarde', cond: (g) => g.trama.puedeCareo('victor'), casi: '¿Nos conocemos? ^pTiene usted cara de haber estado aquí hace un rato.\n~ Estaba en otro año. Convenía esperar a que volviera.', run: async (g) => {
+        t: 'Hablar con Victor en su despacho', en: { npc: 'lasalle' }, h: [14.6, 18], esp: 'Victor está en el despacho de tres a seis de la tarde', sitio: { lasalle: 'despacho:mesa' }, d: 'La puerta al fondo del vestíbulo. De tres a seis de la tarde', cond: (g) => g.trama.puedeCareo('victor'), casi: '^pDisculpe, ¿le he ofrecido ya café? ^vEs que me parece que acaba usted de irse.\n~ Me enseñó la taza que yo acababa de dejar en la mesa. Decidí volver más tarde.', run: async (g) => {
           const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.victor))) return false; g.trato('lasalle', 5); g.S.flags.fin4 = 1;
         },
       },
