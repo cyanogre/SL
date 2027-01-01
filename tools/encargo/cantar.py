@@ -1,10 +1,10 @@
-"""Rox cantando: recorta del fondo azul un vídeo (animado con Gemini a partir de nuestros dibujos) y lo monta en opening/rox_a.webp y rox_b.webp,
-a doce dibujos por segundo y ya al ritmo de la canción; el micrófono va aparte, en rox_micro.webp, para arrimárselo. El sonido del vídeo no se usa.
+"""Rox cantando: recorta del fondo azul un vídeo (animado con Gemini a partir de nuestros dibujos) y lo monta en opening/rox_canta.webp,
+a seis dibujos por segundo, para que no sea más fluido que el resto, y ya al ritmo de la canción; el micrófono va aparte, en rox_micro.webp, para arrimárselo. El sonido del vídeo no se usa.
 Uso: python3 tools/encargo/cantar.py <video.mp4> [--prueba]"""
 import sys, os, subprocess
 import numpy as np
 from PIL import Image, ImageFilter
-V = sys.argv[1]; AN, AL = 1280, 720; S = 12; T0 = 69.70; DUR = 3.37
+V = sys.argv[1]; AN, AL = 1280, 720; S = 6; T0 = 69.70; DUR = 3.37
 RITMO = [(69.70, .5), (70.10, 1.0), (70.76, 2.40), (71.30, 3.08), (73.10, 4.30)] # segundo de la canción: segundo del vídeo
 HH = 700; WW = 820 # casilla
 
@@ -29,8 +29,7 @@ for i in range(n):
     M.append(f); print(i, round(t, 2), st[0][:4], st[1][:4])
 im = lambda f, s: Image.fromarray(f.clip(0, 255).astype(np.uint8), 'RGBA').resize(s, Image.LANCZOS)
 P, w0 = 7, int(AL * WW / HH); print('ancho', w0)
-for k, L in enumerate((M[:21], M[21:])):
-    H = Image.new('RGBA', (WW * P, HH * 3))
-    for i, f in enumerate(L): H.paste(im(f[:, :w0], (WW, HH)), (i % P * WW, i // P * HH))
-    H.save(f'opening/rox_{"ab"[k]}.webp', quality=78, method=5, alpha_quality=88)
+H = Image.new('RGBA', (WW * P, HH * 3))
+for i, f in enumerate(M): H.paste(im(f[:, :w0], (WW, HH)), (i % P * WW, i // P * HH))
+H.save('opening/rox_canta.webp', quality=80, method=5, alpha_quality=88)
 q, st = parte(recorta(saca(.2))); x, y, w, h = st[1][:4]; im(q[1][y-4:, x-4:x+w+4], (w + 8, AL - y + 4)).resize(((w + 8) * 2, (AL - y + 4) * 2), Image.LANCZOS).save('opening/rox_micro.webp', quality=88); print('micro', w + 8, AL - y + 4)
