@@ -32,6 +32,23 @@ L = {
  'cristal': ([], FONDO + 'The inside view through the big window of a closed bakery at night, looking out to a blurred street lamp and blurred amber and teal lights: the glass fills almost the whole picture, covered with condensation and hundreds of fine raindrops and running trails, empty bread baskets in silhouette along the bottom edge. The centre of the glass is clean, misty and empty.'),
  'radio': ([], FONDO + 'Extreme close-up of the front of a 1950s wooden radio in the dark, strictly frontal: a wide horizontal glowing amber glass dial strip right across the middle of the picture with fine plain tick marks only and NO needle, NO numbers and NO letters, woven speaker cloth above, two big bakelite knobs below at left and right, dust in the light.'),
  'cielo': ([], FONDO + 'A vast sky just before dawn over a calm sea, seen from a clifftop: towering dramatic cumulus clouds painted in the classic Japanese film background style, violet and teal above, burning orange and pink at the horizon, first ray of sun, long grass bending in the wind along the bottom edge, tiny island silhouettes far away.'),
+ 'relojes': ([], """This is a PROP SHEET: six separate objects, one per cell, in an exact grid of 3 columns x 2 rows, every cell exactly the same size, each object centred and filling about 85 percent of its cell without touching the cell edges. Background: one perfectly flat pure chroma green (#00FF00) everywhere, no gradient, no cast shadow, no lines between cells, no green on the objects. Aged brass and cream enamel, warm amber rim light, teal shadows. 1: a large round station clock seen strictly from the front, perfectly circular, cream enamel dial with only twelve bold dark hour marks and fine minute marks, ornate brass rim, NO HANDS at all and no numerals. 2: an open brass pocket watch seen in three-quarter view tilted to the left, with a piece of chain. 3: the same pocket watch almost edge-on. 4: the same pocket watch in three-quarter view tilted to the right, chain whipping in the air. 5: one old ornate brass hotel key, vertical, bow at the top, with a short red ribbon. 6: a cluster of brass gears and a spring, as if flying out of a clock. No numerals anywhere."""),
+ 'cortinas': ([], FONDO + 'A long dark hotel bedroom at night, strictly frontal and symmetrical: tall open french windows in the middle with pale moonlit fog outside, and enormous translucent white-teal curtains at both sides billowing far into the room as if the house were breathing, with beautifully drawn folds; polished floor reflecting the pale light; the centre of the floor is clear and empty.'),
+ 'ventana': ([], FONDO + 'A fragment of an old brick hotel facade at night in the rain, strictly frontal: one single tall sash window exactly in the centre of the picture, about a third of the picture height, with its plain cream roller blind pulled fully down and glowing evenly amber from a lamp behind it, perfectly blank. Wet bricks, ivy, a drain pipe, a dark unlit window partly visible at each side, warm light spilling on the sill and the rain.'),
+ 'puerta2': (['@puerta'], 'The attached image is a background of the film. Repaint EXACTLY the same picture, same camera, same walls, lamps, wet floor, same line and colours, with one single change: the double-leaf opening in the centre is now WIDE OPEN. The door has swung completely open against the wall at the left, leaving the whole doorway empty, and through it there is only dense golden luminous fog, brightest in the middle, pouring out onto the floor as a wide path of light towards the camera. NO people.'),
+ 'escenario': ([], FONDO + 'The small stage of a 1950s harbour jazz bar seen from the audience, frontal: heavy dark red velvet curtain with deep folds, one strong warm spotlight cone from above with smoke drifting in it, an upright piano in shadow at far left, a double bass leaning at far right, small table lamps glowing out of focus along the bottom edge. The centre of the stage is empty.'),
+ 'fachada': ([], FONDO + 'A clapboard and brick house front at night, strictly frontal, flat, no perspective: exactly six identical large windows in a regular grid of 3 columns x 2 rows that fills almost the whole picture, each window with a painted wooden frame, a sill with a flower pot at one side, and an evenly glowing plain amber interior with nothing and nobody inside, no curtains and no glazing bars. Dark teal boards between them, light spilling on the sills.'),
+ 'cristal_a': (['@cristal'], 'The attached image is a background of the film. Repaint EXACTLY the same picture, same camera, same window, lamp, blurred lights, baskets, same line and colours, with these changes only: the glass is now more fogged with pale condensation, and the three-letter name "Ada" (capital A, small d, small a: this lettering is required, it is the only exception to the no-lettering rule) has just been written by a fingertip in the condensation across the centre of the glass, in large loose natural handwriting about a third of the picture height: where the finger passed the glass is wiped clear and dark, showing the blurred night street sharply through the strokes, with small beads of water gathered at the lower edge of each stroke. Believable, delicate, hand-painted; not a font, no outline, no glow.'),
+ 'cristal_b': (['@cristal_a'], 'The attached image is a key drawing of the film. Repaint EXACTLY the same picture, same camera, same everything, as the NEXT KEY DRAWING a few seconds later: rain has run down the glass and the finger-written name is dissolving: long thin trails of water run down from every stroke to the bottom of the glass, the strokes have sagged and are half fogged over again, so the name can barely be read any more. Nothing else changes.'),
+ 'ada_cara': (['@ada', 'leo'], 'The first attached sheet shows Ada from behind: keep exactly her hair, clothes and lantern. The second shows Leo, her grown son: she has his eyes and his brow. This is a full painted scene, not a sheet. Ada, about 40, a tired, kind, intelligent face with fine lines, dark hair pinned up with a single hairpin and one loose lock over her temple, grey eyes, dark teal cardigan over a cream blouse, long skirt with cream and ochre vertical stripes, white hotel apron, October 1974. She stands in thick night fog and has just turned to look back over her shoulder straight at the camera, lifting the lit lantern beside her face: half of the face in warm amber light, half in teal shadow, lips slightly parted as if about to say a name, eyes bright with tears she does not let fall. Head and shoulders, face in the centre of the picture, hair and fog moving in the wind. Fog fills the background.'),
+ 'crimen': (['lena'], 'The attached sheet shows Lena, a young adult radio announcer in October 1974: keep her dark wavy hair and teal cardigan. A full painted scene, the key image of the mystery, restrained and elegant, NO blood, no wound, no gore. Small night radio studio seen from a high corner: Lena lies still on her side on the wooden floor as if asleep, her hair covering most of her face, one arm stretched toward a fallen headphone; the chair overturned; on the desk a chrome microphone, two tea cups, one of them still steaming, a tape recorder whose reels have run out, the loose tape curling down to the floor; on the wall a round plain clock without numerals showing seven minutes past three and a glowing RED signal lamp that tints half the room red; the door stands open and a wedge of cold fog comes in with the long shadow of someone who is outside the picture.'),
+ 'barca': (['@ada'], 'The attached sheet shows Ada from behind: keep exactly her hair, clothes and lantern. A full painted scene, wide shot: Ada, about 40, a tired, kind, intelligent face with fine lines, dark hair pinned up with a single hairpin and one loose lock over her temple, grey eyes, dark teal cardigan over a cream blouse, long skirt with cream and ochre vertical stripes, white hotel apron, October 1974. Alone at night in a small wooden rowing boat on absolutely still black water in dense fog, seen from behind and slightly above, sitting, the oars resting, her lantern lit at the prow making a golden circle on the fog and the water; the cut end of a mooring rope trails from the stern into the water. Very small in an enormous empty teal space, boat in the centre of the picture. Lonely, beautiful, ominous.'),
+ 'barca2': (['@barca'], 'The attached image is a key drawing of the film. Repaint EXACTLY the same picture, same camera, same water and fog, same boat in the same place, as the NEXT KEY DRAWING: the woman is gone, the boat is EMPTY, one oar floats beside it, the lantern has gone out and only a thread of smoke rises from it; the white apron floats on the black water next to the boat; the light is now cold and bluish and the ripples spread in rings.'),
+ 'cabo': ([], 'A full painted scene, extreme close-up: in the rain at night, on a wet jetty, a hand in a plain black leather glove cuts through a taut thick mooring rope with an old folding knife; the last strands are snapping and fraying, water drops fly, cold teal light with a glint of amber on the blade. Only the glove and a dark wet anonymous sleeve are seen: nothing that tells who it is.'),
+ 'pruebas': ([], FONDO + 'A detective desk at night seen from directly above, lit by one warm desk lamp at the upper right corner: dark green blotter, old black and white photographs of an island, of a boat and of a woman seen from behind, all joined with red thread and brass pins, a single hairpin on a white handkerchief, a cut piece of frayed rope, a tape reel, a silver lighter, an open register book with illegible scribble lines, a brass key, and a glass ashtray with a lit cigarette at the lower centre from which no smoke is painted yet.'),
+ 'ellas_i': (['@ellas', 'clara', 'iris'], 'The first attached image is a cast sheet of six women. The second and third are the model sheets of Clara and of Iris (the doctor). In the cast sheet these two look like sisters, and they must not. Repaint EXACTLY the first sheet, same 3x2 grid, positions, scale, poses, clothes, line and colours and the same flat green (#00FF00) background, changing ONLY these two, each closer to her own model sheet. CLARA (top row, first cell): warm dark honey-blonde messy hair with loose strands and braid, a yellow pencil behind her ear, big ROUND thick tortoiseshell glasses, freckles on cheeks and nose, soft round young face, full cheeks, small upturned nose. IRIS (bottom row, first cell): almost WHITE, ice-platinum hair in a perfectly smooth, straight, sharp-edged chin-length bob, thin rimless oval glasses low on the nose, a beauty mark beside her mouth, long angular face with high hard cheekbones, straight long nose, thin lips, pale cold skin, heavy-lidded eyes, burgundy leather gloves with one hand raised adjusting the glove of the other. The other four women do not change at all.'),
+ 'ellas2_i': (['@ellas2', '@ellas_i'], 'The first attached image is a cast sheet of six women, second key drawing of an animation. The second is the corrected first key drawing. Repaint EXACTLY the first image, same grid, positions, scale, gazes towards the camera, line and colours and the same flat green (#00FF00) background, but with CLARA (top row, first cell) and the doctor IRIS (bottom row, first cell) redrawn with the hair, glasses, face, hands and position that they have in the second image, now looking at the camera: Clara with a small hesitant smile, Iris cold and unsmiling. The other four women do not change at all.'),
+ 'ellas3': (['@ellas_i', '@ellos2'], 'The first attached image is a cast sheet of six women of a murder mystery film. The second shows how the men of the same film look when they become SUSPECTS: lit from below and behind by cold blue light, faces pale blue, a hard band of dark shadow over the eyes with the eyes still glinting inside it, unsmiling, looking sideways, thin orange rim light on hair and shoulders. Repaint the first sheet as the suspect key drawing of the six women: EXACTLY the same 3x2 grid, positions, scale, poses, faces, hair, glasses and clothes as the first image, every woman perfectly recognisable, same flat green (#00FF00) background, but with the cold lighting, the band of shadow over the eyes and the hard guarded expression of the second image: each of them could be the murderer and hides something. Clara tight-lipped, holding the register book as if hiding it; Vera hard stare; Odile faint chilling smile; Iris ice cold; Sunny without her smile, gripping the wrench; Vivian slow dangerous half smile. All adults, fully dressed. No text.'),
 }
 
 
@@ -40,7 +57,7 @@ def pide(O, n):
     if os.path.exists(d + '/img.png'): return f'ya {n}'
     a = []
     for k in ids:
-        if k[0] == '@': Image.open(f'{O}/{k[1:]}/img.png').save(f'{d}/ref.png'); a += ['-i', f'{d}/ref.png']; continue
+        if k[0] == '@': Image.open(f'{O}/{k[1:]}/img.png').save(f'{d}/ref-{k[1:]}.png'); a += ['-i', f'{d}/ref-{k[1:]}.png']; continue
         Image.open(f'{R}/arte/referencias/lapiz/{k}.webp').convert('RGB').resize((768, 768)).save(f'{d}/{k}.png'); a += ['-i', f'{d}/{k}.png']
     with open(d + '/log.txt', 'w') as lg:
         try: subprocess.run(['codex', 'exec', '-m', os.environ.get('CODEX_M', 'gpt-6-luna'), '-c', 'model_reasoning_effort="low"', '--skip-git-repo-check', '-s', 'workspace-write', *a, '-'], cwd=d, input=COMUN + t, text=True, stdout=lg, stderr=lg, timeout=900)
@@ -55,27 +72,43 @@ def sin_verde(i):
     return Image.fromarray(np.dstack([c, al * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
 
 
-def monta(O):
+CASILLA = {'ojos': 1280, 'corre': 1024, 'rox': 1024, 'ellas': 1024, 'ellas2': 1024, 'ellas3': 1024} # lado de cada fotograma; el resto, 768
+CRISTALES = {'ventana': [(.4, .6, .235, .72)], 'fachada': [(x, x + .15, y, y + .29) for y in (.095, .56) for x in (.135, .435, .735)]} # lo encendido se deja transparente, para poner a alguien detrás
+
+
+def redibuja(i, k=3, T=256, P=12):
+    """Red de dibujos animados realesr-animevideov3 (BSD-3, xinntao) con ncnn: `pip install ncnn` y los dos ficheros del modelo en $ESRGAN."""
+    import ncnn, numpy as np
+    global N
+    try: N
+    except NameError: N = ncnn.Net(); N.opt.num_threads = 3; f = os.environ['ESRGAN'] + '/realesr-animevideov3-x3'; N.load_param(f + '.param'); N.load_model(f + '.bin')
+    a = np.pad(np.asarray(i.convert('RGB')).astype(np.float32) / 255, ((P, P), (P, P), (0, 0)), 'edge'); H, W = i.height, i.width; o = np.zeros((H * k, W * k, 3), np.float32)
+    for y in range(0, H, T):
+        for x in range(0, W, T):
+            h, w = min(T, H - y), min(T, W - x); t = np.ascontiguousarray(a[y:y+h+2*P, x:x+w+2*P].transpose(2, 0, 1)); e = N.create_extractor(); e.input('data', ncnn.Mat(t).clone()); _, r = e.extract('output'); o[y*k:(y+h)*k, x*k:(x+w)*k] = np.array(r).transpose(1, 2, 0)[P*k:(P+h)*k, P*k:(P+w)*k]
+    return Image.fromarray((o.clip(0, 1) * 255).round().astype(np.uint8))
+
+
+def monta(O, solo):
     import numpy as np
     S = f'{R}/opening'; os.makedirs(S, exist_ok=True)
-    for n in L:
-        f = f'{O}/{n}/img.png'
+    for n in solo or L:
+        if n.endswith('_i'): continue  # son ellas y ellas2, ya corregidas
+        f = f'{O}/{n}_i/img.png' if os.path.exists(f'{O}/{n}_i/img.png') else f'{O}/{n}/img.png'
         if not os.path.exists(f): continue
-        i = Image.open(f).convert('RGB')
-        if i.getpixel((4, 4))[1] > 200 and i.getpixel((4, 4))[0] < 90: # hoja sobre verde
-            i = sin_verde(i.resize((1536, 1024), Image.LANCZOS))
-            if n.endswith('2') and os.path.exists(f'{O}/{n[:-1]}/img.png'): # cada casilla, encajada con la de su primera pose
-                b = np.asarray(sin_verde(Image.open(f'{O}/{n[:-1]}/img.png').resize((1536, 1024), Image.LANCZOS)))[..., 3].astype(np.float32); o = Image.new('RGBA', i.size); A = np.asarray(i)[..., 3].astype(np.float32)
-                for k in range(6):
-                    x, y = k % 3 * 512, k // 3 * 512; p, q = A[y:y+512, x:x+512][::4, ::4], b[y:y+512, x:x+512][::4, ::4]; c = np.fft.ifft2(np.fft.fft2(q) * np.conj(np.fft.fft2(p))).real; dy, dx = np.unravel_index(c.argmax(), c.shape); dy, dx = [(v - 128 if v > 64 else v) * 4 for v in (dy, dx)]
-                    if max(abs(dx), abs(dy)) > 40: dx = dy = 0
-                    w = Image.new('RGBA', (512, 512)); w.paste(i.crop((x, y, x + 512, y + 512)), (int(dx), int(dy))); o.paste(w, (x, y)); print(n, k, dx, dy)
-                i = o
-        i.save(f'{S}/{n}.webp', quality=84, method=6, alpha_quality=90); print(n, os.path.getsize(f'{S}/{n}.webp'))
+        i = Image.open(f).convert('RGB').resize((1536, 1024), Image.LANCZOS); hoja = i.getpixel((4, 4))[1] > 200 and i.getpixel((4, 4))[0] < 90; i = redibuja(i)
+        if hoja: c = CASILLA.get(n, 768); i = sin_verde(i.resize((c * 3, c * 2), Image.LANCZOS))
+        else:
+            i = i.resize((2048, 1365), Image.LANCZOS)
+            if n in CRISTALES:
+                a = np.asarray(i).astype(np.float32); A = np.full(a.shape[:2], 255, np.float32); m = np.clip((a[..., 0] - 175) / 30, 0, 1) * np.clip((a[..., 1] - 105) / 30, 0, 1) * np.clip((a[..., 1] - a[..., 2] - 25) / 30, 0, 1)
+                for x0, x1, y0, y1 in CRISTALES[n]: q = (slice(int(y0 * 1365), int(y1 * 1365)), slice(int(x0 * 2048), int(x1 * 2048))); A[q] = 255 * (1 - m[q])
+                i = Image.fromarray(np.dstack([a, A]).astype(np.uint8), 'RGBA')
+        i.save(f'{S}/{n}.webp', quality=80, method=5, alpha_quality=88); print(n, i.size, os.path.getsize(f'{S}/{n}.webp'), flush=True)
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--monta': monta(os.path.abspath(sys.argv[2])); sys.exit()
+    if sys.argv[1] == '--monta': monta(os.path.abspath(sys.argv[2]), sys.argv[3:]); sys.exit()
     O = os.path.abspath(sys.argv[1]); N = sys.argv[2:] or list(L)
     for T in ([n for n in N if not n.endswith('2')], [n for n in N if n.endswith('2')]): # las segundas poses se copian de las primeras
         with ThreadPoolExecutor(3) as e:
