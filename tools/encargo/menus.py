@@ -46,11 +46,20 @@ def recorta(i):
     a[..., 1] = np.minimum(g, np.maximum(r, b) + 12 * (1 - k)); return np.dstack([a, al * 255]).clip(0, 255).astype(np.uint8)
 
 
+def tesela(i):
+    """Iguala la luz y cruza los bordes: la textura se repite sin que se vea la junta."""
+    a = np.asarray(i).astype(float); a = a - nd.gaussian_filter(a, (70, 70, 0), mode='reflect') + a.mean((0, 1)); n = a.shape[0]; k = n // 5; r = np.linspace(0, 1, k)[:, None, None]
+    for _ in range(2): b = a[:n - k].copy(); b[:k] = a[:k] * r + a[n - k:] * (1 - r); a = b.transpose(1, 0, 2)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
 def objetos(f, ids, S):
     a = recorta(Image.open(f)); H_, W = a.shape[:2]; lab, n = nd.label(nd.binary_dilation(a[..., 3] > 90, iterations=max(2, W // 250))); cs = nd.center_of_mass(a[..., 3] > 90, lab, range(1, n + 1)); q = {}
     for j, (cy, cx) in enumerate(cs): q.setdefault(min(3, int(cy / H_ * 4)) * 4 + min(3, int(cx / W * 4)), []).append(j + 1)
     for c, (k, _) in enumerate(ids):
-        m = np.isin(lab, q.get(c, [])); b = a.copy(); b[..., 3] = np.where(m, b[..., 3], 0); ys, xs = np.where(b[..., 3] > 90)
+        m = np.isin(lab, q.get(c, [])); b = a.copy(); p = a.astype(int)
+        if k == 'linterna': m &= ~((p[..., 1] - p[..., 0] > -8) & (p[..., 1] > 120) & (p[..., 1] - p[..., 2] > 50))  # el haz se mezcló con el verde
+        b[..., 3] = np.where(m, b[..., 3], 0); ys, xs = np.where(b[..., 3] > 90)
         if len(xs) < 400: print('vacío', k); continue
         o = Image.fromarray(b).crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); pez = W_[k] if k in W_ else 0; w, h = (200, 113) if pez else (144, 144); o.thumbnail((w - 8, h - 8), Image.LANCZOS); t = Image.new('RGBA', (w, h)); t.alpha_composite(o, ((w - o.width) // 2, (h - o.height) // 2)); t.save(f'{R}/menus/{k}.webp', quality=86, method=6); S.append(k)
 
@@ -67,8 +76,9 @@ if __name__ == '__main__':
         f = f'{O}/{n}/hoja.png'
         if not os.path.exists(f): continue
         if not isinstance(h, str): objetos(f, h, S); continue
-        if n in ('papel', 'cuero'): i = Image.open(f).convert('RGB'); m = min(i.size); i = i.crop((0, 0, m, m)).resize((640, 640), Image.LANCZOS)
+        if n in ('papel', 'cuero'): i = Image.open(f).convert('RGB'); m = min(i.size); i = tesela(i.crop((0, 0, m, m)).resize((800, 800), Image.LANCZOS))
         else: i = Image.fromarray(recorta(Image.open(f))); i = i.crop(i.getchannel('A').point(lambda v: 255 * (v > 90)).getbbox()); i.thumbnail((1200 if n != 'bolsillo' else 256, 1200), Image.LANCZOS)
-        i.save(f'{R}/menus/{n}.webp', quality=84, method=6); V.append(n); print(n, i.size)
+        if n == 'tira': q = i.width // 9; i.paste(i.crop((i.width - q, 0, i.width, i.height)).transpose(Image.FLIP_LEFT_RIGHT), (0, 0))  # sin agujero: ahí va el número
+        i.save(f'{R}/menus/t-{n}.webp', quality=84, method=6); V.append(n); print(n, i.size)
     open(R + '/js/pintados.js', 'w').write('// Objetos que ya tienen dibujo en menus/ (lo escribe tools/encargo/menus.py --monta); el resto usa el icono a tinta\nexport const PINTADOS = new Set(' + json.dumps(sorted(set(S))) + ');\n')
-    open(R + '/menus/menus.css', 'w').write('/* lo escribe tools/encargo/menus.py --monta */\n:root { ' + ' '.join(f'--t-{n}: url({n}.webp);' for n in V) + ' }\n'); print(len(S), 'objetos')
+    open(R + '/menus/menus.css', 'w').write('/* lo escribe tools/encargo/menus.py --monta */\n:root { ' + ' '.join(f'--t-{n}: url(../menus/t-{n}.webp);' for n in V) + ' }\n'); print(len(S), 'objetos')

@@ -77,7 +77,8 @@ export class Cosas {
   falta(id) { const g = this.g, o = DUENA[id]; return !!o && !!g.S.rel[o]?.met && g.vec.list[o].esp !== id && !g.trama.activas().some((q) => q.paso.en?.sala === id && !g.trama.espera(q)); }
   async cuela(id) { const g = this.g; g.S.colado = id; await g.entra(id); }
   async vigila() { // cada poco, con el juego suelto
-    const g = this.g, S = g.S, id = g.sala, o = DUENA[id]; if (S.colado && S.colado !== id) S.colado = null; if (!o || this.echando || g.auto || g.mode !== 'play' || g.ocupado || g.hora.on || !S.rel[o]?.met) return; const n = g.vec.list[o], dentro = n.esp === id, va = g.vec.toca(o)[1], sigue = typeof va === 'string' && va.startsWith(id + ':');
+    const g = this.g, S = g.S, id = g.sala, o = DUENA[id]; if (this.echando || g.auto || g.mode !== 'play' || g.ocupado || g.hora.on) return; if (S.colado && S.colado !== id) S.colado = null; if (!o || !S.rel[o]?.met) return; if (id === 'clinica' && !S.colado && g.trama.pide('estanteria')) S.colado = id; // a por la ficha, nadie lo saca hasta que la encuentre
+    const n = g.vec.list[o], dentro = n.esp === id, va = g.vec.toca(o)[1], sigue = typeof va === 'string' && va.startsWith(id + ':');
     if (S.colado ? !(dentro && sigue) : dentro && sigue) return; if (!S.colado && !dentro && !this.falta(id)) return; this.echando = 1;
     try {
       if (S.colado) { S.colado = null; await g.conversa(() => g.di(o, '^f¿Por dónde ha entrado?\n- La puerta estaba…\n^nLa puerta la he cerrado yo. ^fFuera.\n~ Me señaló la calle con el bolso. Le temblaba un poco la mano, y no era de miedo.'), o); g.trato(o, -4); return await g.sale(); }

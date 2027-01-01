@@ -176,3 +176,8 @@ body { --g-papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 
 .dec .ay { margin: 4px 0 8px; font-size: .92em; line-height: 1.35; color: #5a4331; border-bottom: 1px dashed #5a433155; padding-bottom: 7px; } @media (max-height: 480px) { .dec .ay { margin: 1px 0 4px; padding-bottom: 3px; font-size: .88em; line-height: 1.2; } }
 .dec li em { font: 600 .74em var(--tipo, inherit); font-style: normal; text-transform: uppercase; letter-spacing: .06em; background: #2f6a66; color: #f6efdc; border-radius: 3px; padding: 2px 7px 1px; margin-right: 6px; } .dec .ay .si { color: #a93d2e; }
+/* los dibujos de menus/ cuando los hay: la caja, los bolsillos y las tiras de respuesta */
+.dibujos .caja, .dibujos .dec { border-image: var(--t-caja) 84 84 84 84 fill / 38px 40px / 5px; box-shadow: 0 12px 26px #0007; } .dibujos .caja { border-radius: 12px; } .dibujos .caja::before, .dibujos .caja::after { display: none; }
+.dibujos .inv button { background: var(--t-bolsillo) border-box center / 100% 100% no-repeat; box-shadow: 0 2px 4px #2b190c66; outline: 0; border-radius: 11px; } .dibujos .inv button.s { box-shadow: 0 0 0 3px var(--ro), 0 4px 9px #2b190c77; }
+.dibujos .ops button:not(.s) { border-image: var(--t-tira) 36 64 fill / 11px 18px; box-shadow: 0 5px 12px #0005; }
+@media (max-width: 720px), (max-height: 460px) { .dibujos .caja { border-image-width: 27px 29px; } .dibujos .ops button:not(.s) { border-image-width: 9px 15px; } }
