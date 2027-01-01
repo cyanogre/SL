@@ -10,7 +10,47 @@ def caja(x0, y0, x1, y1): return (X > x0) & (X < x1) & (Y > y0) & (Y < y1)
 def claro(th, zona, cab):  # el flequillo del dueño del cráneo, fuera: se queda la piel
     from mezcla import matiz
     z = zona(cab); h, s = matiz(th); l = th.mean(2); pi = z & (h > 8) & (h < 42) & (s > .2) & (l > 130); md = np.median(th[pi], 0); w = z & (Y < 215) & (np.abs(th - md).sum(2) > 46); th[w] = md
+# medidas de su lámina (arte/referencias/modelos/eddie.webp): altura sobre la barbilla y media anchura de la cara, en metros. 1 px = .000333 m, con la distancia barbilla-ojos del modelo
+ANCHO_EDDIE = [(0, .024), (.006, .034), (.0125, .041), (.02, .049), (.03, .0585), (.045, .064), (.07, .0665), (.125, .066), (.165, .0625), (.2, .056), (.24, .044)]
+CRANEO = None
+def encaja_eddie(P, hy, pelo):  # cada altura de la cara, al ancho que tiene en el dibujo
+    P = P.copy(); y0 = CRANEO[:, 1].min(); h = P[:, 1] - y0
+    if pelo: return P
+    hs = np.linspace(0, .22, 45); w = np.array([np.abs(CRANEO[np.abs(CRANEO[:, 1] - y0 - a) < .009][:, 0]).max() for a in hs]); k = np.interp(h, *np.array(ANCHO_EDDIE).T) / np.interp(h, hs, w); P[:, 0] *= k; return P
+def peina_eddie(P, hy):  # hacia atrás, con el nacimiento donde lo tiene el dibujo y los lados recogidos
+    from moldea import paso
+    P = P.copy(); x, y, z = P[:, 0].copy(), P[:, 1] - hy, P[:, 2].copy(); f = paso(.0, .07, z); a = paso(.11, .17, y); P[:, 1] -= f * .012 * (1 - a); P[:, 2] += f * a * .004
+    l = (1 - paso(.1, .17, y)) * paso(.05, .085, np.abs(x)); P[:, 0] -= np.sign(x) * .004 * l; n = (1 - paso(.01, .1, y)) * paso(.0, .05, -z); P[:, 1] -= n * .034; P[:, 2] += n * .012; return P
+def proyecta(th, cab, hy, hoja, piel, quita, cx, yb, esc):  # el dibujo de frente, sobre la piel: nariz, pómulos y barba. quita: cajas con lo que ya llevan las calcomanías
+    import cv2
+    D = np.asarray(Image.open(hoja).convert('RGB')).copy(); m = np.zeros(D.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in quita: m[y0:y1, x0:x1] = 255
+    D = cv2.inpaint(cv2.resize(D, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_NEAREST), 9, cv2.INPAINT_TELEA); D = cv2.GaussianBlur(D, (0, 0), 1.6).astype(float); md = np.median(D[225:290, 130:280].reshape(-1, 3), 0); D *= np.array(piel) / md; D = np.array(piel) + (D - np.array(piel)) * .72; yy, xx = np.mgrid[:D.shape[0], :D.shape[1]]; w = np.clip((yy - 118) / 12, 0, 1) * np.clip(1 - (np.abs(xx - 201) - 76) / 12 * (yy < 262), 0, 1).clip(0, 1); w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 4)[..., None]; D = D * w + np.array(piel) * (1 - w)
+    U = cab['U'] / 65535 * 1024; P = encaja_eddie(np.column_stack([cab['P'][:, 0], hy + (cab['P'][:, 1] - hy) * 1.05, cab['P'][:, 2]]), hy, 0); y0 = CRANEO[:, 1].min(); I = cab['I'].reshape(-1, 3); nz = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); nz = nz[:, 2] / (np.linalg.norm(nz, axis=1) + 1e-12); vn = np.zeros(len(P)); c = np.zeros(len(P)); [(np.add.at(vn, I[:, i], nz), np.add.at(c, I[:, i], 1)) for i in range(3)]; vn /= np.maximum(c, 1)
+    src = np.column_stack([cx + P[:, 0] / esc, yb - (P[:, 1] - y0) / esc]) / 2; out = np.zeros((1024, 1024, 3)); W = np.zeros((1024, 1024))
+    for t in I:
+        if vn[t].max() < .15: continue
+        a = np.floor(U[t].min(0)).astype(int) - 1; b = np.ceil(U[t].max(0)).astype(int) + 2; a = a.clip(0, 1023); b = b.clip(1, 1024); gx, gy = np.meshgrid(np.arange(a[0], b[0]) + .5, np.arange(a[1], b[1]) + .5); A = np.column_stack([U[t][1] - U[t][0], U[t][2] - U[t][0]])
+        if abs(np.linalg.det(A)) < 1e-6: continue
+        q = np.linalg.inv(A) @ np.stack([gx.ravel() - U[t][0, 0], gy.ravel() - U[t][0, 1]]); l = np.stack([1 - q[0] - q[1], q[0], q[1]]); ok = (l > -.04).all(0)
+        if not ok.any(): continue
+        s = (l.T @ src[t]).astype(np.float32); w = np.clip((l.T @ vn[t] - .15) / .3, 0, 1); col = cv2.remap(D.astype(np.float32), s[:, 0].reshape(-1, 1), s[:, 1].reshape(-1, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 3); yy, xx = (gy.ravel()[ok] - .5).astype(int), (gx.ravel()[ok] - .5).astype(int); out[yy, xx] = col[ok]; W[yy, xx] = w[ok]
+    z = (out.sum(2) > 0) & (out.mean(2) > 70); W = W * z; W = cv2.GaussianBlur(W, (0, 0), 1.2) * (W > 0); th[:] = th * (1 - W[..., None]) + out * W[..., None]
+def barba(th, cab, hy, col=(136, 84, 58), k=.24):  # sombra de dos días en mandíbula y bigote
+    from PIL import ImageDraw, ImageFilter
+    from moldea import paso
+    U = cab['U'] / 65535 * 1024; P = cab['P']; I = cab['I'].reshape(-1, 3); Q = P[I].mean(1); x, y, z = np.abs(Q[:, 0]), Q[:, 1] - hy, Q[:, 2]
+    a = (1 - paso(.008, .05, y + .25 * np.maximum(0, .03 - x) - .22 * x)) * paso(-.03, .03, z); im = Image.new('L', (1024, 1024), 0); d = ImageDraw.Draw(im)
+    for t in np.argsort(a): g = [tuple(U[v]) for v in I[t]]; d.polygon(g, fill=int(255 * a[t]), outline=int(255 * a[t]))
+    m = np.asarray(im.filter(ImageFilter.GaussianBlur(2))).astype(float)[..., None] / 255 * k; r = np.random.default_rng(5).random((1024, 1024, 1)); th[:] = th * (1 - m * (.6 + .8 * r)) + np.array(col, float) * m * (.6 + .8 * r)
 def eddie(tb, th, zona, ropa, cab, hy):
+    from mezcla import matiz
+    from PIL import ImageDraw
+    U = cab['U'] / 65535 * 1024; P = cab['P']; I = cab['I'].reshape(-1, 3); Q = P[I].mean(1); h_, s_ = matiz(th); z = zona(cab); md = np.median(th[z & (h_ > 8) & (h_ < 42) & (s_ > .2) & (th.mean(2) > 150)], 0); im = Image.new('L', (1024, 1024)); d = ImageDraw.Draw(im)
+    for t in range(len(I)):
+        if Q[t, 1] - hy > .088: g = [tuple(U[v]) for v in I[t]]; d.polygon(g, fill=255, outline=255)  # de las cejas para arriba, piel limpia: ni flequillo ni raya del dueño del cráneo
+    th[np.asarray(im) > 0] = md; barba(th, cab, hy); th[np.asarray(im) > 0] = (222, 168, 128)
+    proyecta(th, cab, hy, G + '../arte/referencias/modelos/eddie.webp', (222, 168, 128), [(205, 335, 400, 445), (435, 335, 605, 445), (320, 560, 515, 625), (335, 180, 420, 375)], 403, 750, .000333)
     from PIL import ImageDraw
     l = tb.mean(2, keepdims=True); R = tb[..., 0]; nar = mat(tb, 8, 44, .32) & (R > 188); mar = mat(tb, 8, 44, .2) & ~nar
     def pol(*L):
@@ -56,6 +96,15 @@ def rasgos(id, de, pelo, piel):
     w = al & (fila < 2) & (y < .42) & (l < 150)
     if w.any(): c[w] = tono(c[w], pelo, np.median(l[w]))
     if id == 'sereno': A[:n // 2, :, 3] = 0; c[n // 2:] *= .9
+    if id == 'eddie':  # las comisuras, arriba: una más que la otra
+        q = n // 4; B = A.copy()
+        for f in (2, 3):
+            for k in range(4):
+                import cv2
+                C = A[f * q:f * q + q, k * q:k * q + q].astype(np.float32); u = (np.arange(q) - q / 2) / (q * .22); dy = q * .034 * np.clip(np.abs(u), 0, 1.3) ** 1.6 * np.where(u > 0, 1.25, .7); gx, gy = np.meshgrid(np.arange(q), np.arange(q)); B[f * q:f * q + q, k * q:k * q + q] = cv2.remap(C, gx.astype(np.float32), (gy + dy[None]).astype(np.float32), cv2.INTER_LINEAR)
+        A = B
+        for f in (0, 1):
+            for k in range(4): A[f * q:f * q + q, k * q:k * q + round(q * .182), 3] = 0; A[f * q:f * q + q, k * q + round(q * .818):k * q + q, 3] = 0
     Image.fromarray(A.clip(0, 255).astype('u1')).save(G + id + '-cara.png', optimize=True)
 # --- cosas colgadas: auriculares y embudo, tampón de goma
 def tubo(C, r, n=8, cierra=0, tapa=1):

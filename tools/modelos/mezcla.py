@@ -17,7 +17,7 @@ QUIEN = {
     'tom': dict(de='leo', pelo='benny', tinte=(196, 154, 92), ropa='leo', piel=(238, 184, 140), cara=(1.07, .1, .97, .25, 0), vol=(1.04, 1.03, 1.02), gordo=.1, brazo=.05),
 }
 QUIEN |= {
-    'eddie': dict(de='dorian', pelo='benny', fondo=1, tinte=(50, 36, 29), ropa='benny', piel=(222, 168, 128), cara=(1.06, .14, 1, .1, 0), vol=(1.02, .98, 1.02), gordo=-.03, brazo=.04, pinta='eddie', rasgos=('leo', (48, 36, 30), (222, 168, 128))),
+    'eddie': dict(de='dorian', pelo='leo', tinte=(44, 34, 30), ropa='benny', piel=(222, 168, 128), cara=(1, 0, 1.05, .1, 0), vol=(1, .95, 1), gordo=-.06, brazo=-.03, talle=(.17, .012), cuello=.018, mini=(1.055, 1), pinta='eddie', rasgos=('leo', (40, 30, 26), (222, 168, 128))),
     'sereno': dict(de='dorian', pelo='bell', tinte=(50, 46, 46), ropa='bell', tela=[(200, 270, (30, 32, 46), .08, 1, 1), (18, 60, (196, 138, 46), .04, .5, 1)], gorra=[(200, 270, (40, 42, 58), .08, 1, 1), (18, 60, (44, 40, 44), .2, 1, 1)], piel=(150, 104, 74), cara=(1.08, .1, 1.03, .35, 0), vol=(.97, .98, .95), gordo=-.06, brazo=-.02, pinta='sereno', rasgos=('dorian', (60, 52, 48), (150, 104, 74))),
     'maud': dict(de='clara', pelo='odile', tinte=(58, 44, 38), ropa='gus', tela=[(30, 60, (48, 62, 96), .3, 1, 1)], piel=(238, 190, 160), cara=(1.02, -.06, .93, -.35, 0), vol=(1.02, .97, 1), gordo=-.02, brazo=.02, mini=(.93, 1.24), pinta='maud', rasgos=('clara', (58, 44, 38), (238, 190, 160))),
     'toby': dict(de='clara', pelo='benny', tinte=(196, 84, 30), ropa='leo', tela=[(0, 46, (222, 176, 52), .2, 1, 1)], piel=(240, 190, 152), cara=(1.05, .06, .91, -.1, .003), vol=(1.07, 1.02, 1.05), gordo=-.04, brazo=-.02, oreja=1.3, mini=(.92, 1.28), pinta='toby', rasgos=('clara', (150, 70, 30), (240, 190, 152))),
@@ -80,6 +80,7 @@ def haz(id, T):
         for h0, h1, col, s0, s1, l1 in q['gorra']: w = (h >= h0) & (h <= h1) & (s > s0) & (s <= s1); t2[w] = tono(tg[w], col)
         tg = t2
     import nuevos
+    hy_, al_ = H['J'][5][1], q['cara'][2]; nuevos.CRANEO = saca(H['cuerpo'], rh['craneo'])['P'] * [1, al_, 1] + [0, hy_ * (1 - al_), 0]
     if q.get('pinta'): getattr(nuevos, q['pinta'])(tb, th, zona, ropa, cab, H['J'][5][1])
     if q.get('borra'):  # el broche del hotel no es suyo
         P = ropa['P']; w = (P[:, 2] > .02) & (np.abs(P[:, 1] - 1.225) < .065) & (P[:, 0] > .055) & (P[:, 0] < .135); I = ropa['I'].reshape(-1, 3); z = zona(dict(U=ropa['U'], I=I[w[I].all(1)])); h, s = matiz(tb); rojo = z & ((h < 14) | (h > 346)) & (s > .5) & (tb[..., 0] > 80); md = np.median(tb[rojo], 0); tb[z & ~rojo] = md; g = np.asarray(Image.fromarray(tb.astype('u1')).filter(ImageFilter.GaussianBlur(3))); tb[z] = g[z]
@@ -90,24 +91,31 @@ def haz(id, T):
     zk = zona(pelo); tk[zk] = tono(tk[zk], q['tinte'])
     # --- encajar: el pelo sobre su cráneo y la cabeza sobre su cuello
     def caja(C): P = C['P']; return P.min(0), P.max(0)
-    a0, a1 = caja(saca(K['cuerpo'], rk['craneo'])); b0, b1 = caja(saca(H['cuerpo'], rh['craneo'])); J = R['J'].copy(); dy = J[5] - H['J'][5]; esc = np.array([(b1[0] - b0[0]) / (a1[0] - a0[0]), 1, (b1[2] - b0[2]) / (a1[2] - a0[2]) if q.get('fondo') else 1]); ca, cb = (a0 + a1) / 2, (b0 + b1) / 2; ca[1:] = [a1[1], (a0[2] + a1[2]) / 2]; cb[1:] = [b1[1], (b0[2] + b1[2]) / 2]
-    aj = lambda P: (P - ca) * esc * q['vol'] + cb; pelo['P'] = aj(pelo['P']); gorra is not None and gorra.update(P=aj(gorra['P'])); J[26:28] = aj(K['J'][26:28]) + dy
-    ml, mc = q.get('mini', (1, 1)); J[26:28] = (J[26:28] - J[5]) * mc + J[5]
+    a0, a1 = caja(saca(K['cuerpo'], rk['craneo'])); b0, b1 = caja(saca(H['cuerpo'], rh['craneo'])); J = R['J'].copy(); J[5][1] += q.get('cuello', 0); dy = J[5] - H['J'][5]; esc = np.array([(b1[0] - b0[0]) / (a1[0] - a0[0]), 1, (b1[2] - b0[2]) / (a1[2] - a0[2]) if q.get('fondo') else 1]); ca, cb = (a0 + a1) / 2, (b0 + b1) / 2; ca[1:] = [a1[1], (a0[2] + a1[2]) / 2]; cb[1:] = [b1[1], (b0[2] + b1[2]) / 2]
+    pe = getattr(nuevos, 'peina_' + id, lambda P, hy: P)
+    aj = lambda P: pe((P - ca) * esc * q['vol'] + cb, H['J'][5][1]); pelo['P'] = aj(pelo['P']); gorra is not None and gorra.update(P=aj(gorra['P'])); J[26:28] = aj(K['J'][26:28]) + dy
+    J5 = J[5].copy(); ml, mc = q.get('mini', (1, 1)); J[26:28] = (J[26:28] - J[5]) * mc + J[5]
     an, ma, al, na, pa = q['cara']; hy = H['J'][5][1]
+    encaja = getattr(nuevos, 'encaja_' + id, lambda P, hy, pelo: P)
     def cara(P, pelo=0):
-        P = P.copy(); x, y, z = P[:, 0].copy(), P[:, 1].copy() - hy, P[:, 2].copy(); f = paso(-.08, .02, z); e = np.exp(-((y - .012) / .045) ** 2); P[:, 0] = x * (an + (0 if pelo else ma * e * f)); P[:, 1] = hy + y * al
-        g = np.exp(-((x / .022) ** 2 + ((y - .062) / .024) ** 2)) * paso(.065, .095, z) * (not pelo); P[:, 0] += x * na * .6 * g; P[:, 2] += .02 * na * g; k = np.exp(-((y + .01) / .022) ** 2) * paso(-.03, .03, z) * (not pelo); P[:, 1] -= pa * k; P[:, 0] += x * pa * 6 * k; P += dy; c = R['J'][5] + [0, -.012, 0]; return (P - c) * mc + c
+        P = P.copy(); x, y, z = P[:, 0].copy(), P[:, 1].copy() - hy, P[:, 2].copy(); f = paso(-.08, .02, z); e = np.exp(-((y - .012) / .045) ** 2); P[:, 0] = x * (an + (0 if pelo else ma * e * f)); P[:, 1] = hy + y * al; P = encaja(P, hy, pelo)
+        g = np.exp(-((x / .022) ** 2 + ((y - .062) / .024) ** 2)) * paso(.065, .095, z) * (not pelo); P[:, 0] += x * na * .6 * g; P[:, 2] += .02 * na * g; k = np.exp(-((y + .01) / .022) ** 2) * paso(-.03, .03, z) * (not pelo); P[:, 1] -= pa * k; P[:, 0] += x * pa * 6 * k; P += dy; c = J5 + [0, -.012, 0]; return (P - c) * mc + c
     antes = np.concatenate([cab['P'], pelo['P'] + 0]); 
     def mueve(C, f): n0 = normales(C['P'], C['I'], None); C['P'] = f(C['P']); N = C['N'] / 127 + (normales(C['P'], C['I'], None) - n0) * .8; C['N'] = np.round(N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6) * 127)
     mueve(cab, cara); mueve(pelo, lambda P: cara(P, 1)); gorra is not None and mueve(gorra, lambda P: cara(P, 1)); cosas = nuevos.cosas(id, R['J'], tb)
+    J4 = J[4].copy()
     for C in (ropa, piel):
         W = np.zeros((len(C['P']), 64)); [np.add.at(W, (np.arange(len(W)), C['si'][:, i].astype(int)), C['sw'][:, i] / 255) for i in range(4)]
         def cuerpo(P):
             Q = P.copy(); x, y, z = P.T; hu = [0, 1, 2, 3, 16, 17, 20, 21]; t = W[:, hu].sum(1) * (1 - paso(J[4][1] - .22, J[4][1] - .06, y)) * paso(.15, .5, y); b = np.exp(-((y - J[1][1] - .04) / .2) ** 2) * paso(-.02, .06, z); Q[:, 0] += x * q['gordo'] * t; Q[:, 2] += (z + .01) * q['gordo'] * t * (1 + .7 * b)
             for a in (7, 12):
                 for i in (a, a + 1): A, B = J[i], J[i + 1]; u = ((P - A) @ (B - A) / ((B - A) @ (B - A))).clip(0, 1); Q += (P - A - u[:, None] * (B - A)) * (q['brazo'] * W[:, i] * (1 - paso(.7, 1, u) * (i > a)))[:, None]
+            if q.get('talle'):  # cintura metida, hombros abiertos y cuello largo
+                tk_, hs = q['talle']; k = tk_ * W[:, [0, 1, 2, 3, 16, 17, 20, 21]].sum(1) * paso(.55, .88, y) * (1 - paso(1.02, 1.27, y)); Q[:, 0] -= x * k; Q[:, 2] -= (z + .01) * k * .8; br = W[:, 6:16].sum(1) + W[:, 28:].sum(1); Q[:, 0] += np.sign(x) * hs * br
+            if C is piel: Q[:, 1] += q.get('cuello', 0) * paso(J4[1] - .01, J4[1] + .07, y) * (np.abs(x) < .12)
             cu = paso(J[4][1] - .03, J[4][1] + .02, y) * (C is piel); r = np.clip(np.hypot(x, z - J[4][2]), 1e-6, 1); ex = max(0, q['gordo']) * .5; Q[:, 0] += x * ex * cu; Q[:, 2] += (z - J[4][2]) * ex * cu; return Q
         mueve(C, cuerpo)
+    if q.get('talle'): J[7:11, 0] += q['talle'][1]; J[12:16, 0] -= q['talle'][1]
     partes = [ropa, piel, cab, pelo] + ([gorra] if gorra is not None else []) + cosas
     if ml != 1:  # talla de niño (o de señor bajito): piernas más cortas y todo lo demás a su altura
         pz = J[16][1]; baja = lambda P: np.stack([P[:, 0], np.where(P[:, 1] < pz, P[:, 1] * ml, P[:, 1] - pz * (1 - ml)), P[:, 2]], 1)

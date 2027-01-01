@@ -11,7 +11,7 @@ export const INI = { v2: 'poli', v3: 'poli', r1: 'bar', r2: 'bar', l1: 'hotel', 
 // y dónde sigue, paso a paso
 export const PASO = {
   'v1.1': 'poli', 'v2.0': 'fuera', 'v2.1': 'fuera', 'r1.1': 'bar', 'r2.1': 'bar', 'l1.0': 'hotel', 'i1.1': 'clinica', 'i3.1': 'clinica', 's1.0': 'taller', 's2.1': 'taller', 'n1.0': 'hotel', 'n2.0': 'hotel', 'g1.0': 'choza', 'g2.0': 'choza', 'o1.0': 'tumbas', 'o2.1': 'tumbas', 'z1.0': 'hotel', 'x1.1': 'hotel', 'x3.0': 'poli', 'y1.1': 'benny', 'y2.1': 'benny', 'd1.1': 'fuera',
-  'c2.0': { nell: 'hotel', benny: 'benny', rox: 'bar', iris: 'clinica' }, 'c2.2': 'fuera', 'c3.6': 'clinica', 'c3.7': 'hotel', 'c4.1': 'taller|embarcadero', 'c5.2': 'fuera', 'c5.4': 'clinica', 'c6.2': 'bar', ...PASO3,
+  'c2.0': { nell: 'hotel', benny: 'benny', rox: 'bar', iris: 'clinica' }, 'c2.2': 'fuera', 'c3.4': 'benny', 'c3.6': 'clinica', 'c3.7': 'hotel', 'c4.1': 'taller|embarcadero', 'c5.2': 'fuera', 'c5.4': 'clinica', 'c6.2': 'bar', ...PASO3,
 };
 export const delPaso = (q, i, id) => { const w = PASO[q + '.' + i]; return typeof w === 'object' ? w[id] : w; };
 export const ENCARGO = { n3: 'hotel', r1: 'bar', r2: 'bar', i1: 'clinica', i2: 'clinica', g1: 'fuera', s1: 'taller', c2: 'hotel', q1: 'poli' };

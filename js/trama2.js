@@ -4,7 +4,7 @@ export const T2 = [
   // ================= CINCO =================
   {
     id: 'c5', main: 1, cap: 5, k: 'Capítulo cinco', n: 'Cuarenta minutos de niebla', sig: 'c6', pasos: [
-      { t: 'Subir al faro de Punta Merrow', dia: 2, espd: 'El técnico del faro viene dentro de un par de días', av: '~ El faro estaba cerrado con llave. La tenía el técnico que cambiaba la bombilla, y no venía hasta dentro de dos días.\n~ «Abre y se va a desayunar —me dijo Nell—. Una hora larga. Aprovecha.»', d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero se dejó la gorra en el perchero y un tarro de café a medias.\n~ Mi madre había apuntado la llamada de las 2:50. Quería saber si el farero hacía lo mismo. Del teléfono colgaba un lápiz atado con un cordel.') },
+      { t: 'Subir al faro de Punta Merrow', dia: 2, espd: 'El técnico del faro viene dentro de un par de días', antes: { t: 'Ir al faro de Punta Merrow', d: 'La llamada de las 2:50 era de la 101 al faro', en: { zona: [148, 18, 6] }, run: (g) => g.di('~', '~ La puerta del faro estaba cerrada con llave. En el cristal habían pegado una hoja con el sello del servicio de costas.\n~ «Cambio de lámpara dentro de dos días. El técnico abre a primera hora.» Alguien había añadido a lápiz: «Y luego se va una hora a desayunar. Aprovechad para ver las vistas».') }, d: 'La llamada de las 2:50 era de la 101 al faro', en: { sala: 'faro' }, libre: 1, run: (g) => g.piensa('~ El faro es automático desde el setenta y nueve. El último farero se dejó la gorra en el perchero y un tarro de café a medias.\n~ Mi madre había apuntado la llamada de las 2:50. Quería saber si el farero hacía lo mismo. Del teléfono colgaba un lápiz atado con un cordel.') },
       {
         t: 'Leer el diario del faro', en: { it: 'diariofaro' }, run: async (g) => { if (!(await g.lupa.mira('diariofaro', ['niebla', 'margen']))) return false; await g.di('~', '~ Copié el renglón de la barca para enseñárselo a Gus. En la isla sólo hay una barca de Harrow.'); } },
       {
@@ -124,7 +124,11 @@ export const T2 = [
             ^nCon dos iniciales no puedo detener a nadie. ^tY en cuanto empiece a hacer preguntas, ¿a quién cree que van a llamar para contárselo?
             - A Lena sí la creerían.
             ^p¿Dice en la cinta quién le dio el parte?
-            - En la que tengo yo, no. Habría que oír la de la caja B.`); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
+            - En la que tengo yo, no. Habría que oír la de la caja B.
+            ~ Se levantó y cerró la persiana del todo.
+            ^nDéme dos días. Hasta que afloje el viento, el ferry no sale y él no se aparta de la taquilla. ^tCuando salga, mire usted el libro de amarres.
+            - ¿Y mientras?
+            ^nNi una palabra al capitán. ^hHaga vida normal, si se acuerda de cómo era.`); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
         },
       },
     ],
@@ -132,7 +136,7 @@ export const T2 = [
   // ================= SIETE =================
   {
     id: 'c7', main: 1, cap: 7, k: 'Capítulo siete', n: 'Las tres y siete', sig: 'c8', pasos: [
-      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 2, espd: 'El viento tarda un par de días en aflojar', av: '~ El viento aún tenía el ferry amarrado. Vera me pidió dos días. «Ni una palabra al capitán. Y haga vida normal, si se acuerda de cómo era.»', d: 'La caseta de los billetes. Cuando el capitán no esté', en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ A la tercera cedió la cerradura. Lo noté en la yema del índice.'); g.ui.cierra(); if (!(await g.lupa.mira('amarres', ['averia', 'pasaje']))) return false; await g.di('~', '~ «Me pilló en el continente, durmiendo como un bendito.» Me lo dijo poco antes de darme la petaca.\n* pista petaca'); } },
+      { t: 'Mirar el libro de amarres en la taquilla del ferry', dia: 2, espd: 'El viento tarda un par de días en aflojar', d: 'La caseta de los billetes. Cuando el capitán no esté', sitio: (g) => (g.S.q.c7 && g.S.day - g.S.q.c7.dia < 2 && g.S.hour >= 7 && g.S.hour < 20 ? { bell: [25.6, 136.6, 0.2] } : null), en: { it: 'billetes' }, cond: (g) => Math.hypot(g.vec.list.bell.pos.x - 24.6, g.vec.list.bell.pos.z - 139.4) > 9 || g.vec.list.bell.esp, casi: 1, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 1.6); g.sfx('clac'); await g.cine.pausa(1.6); await g.di('~', '~ A la tercera cedió la cerradura. Lo noté en la yema del índice.'); g.ui.cierra(); if (!(await g.lupa.mira('amarres', ['averia', 'pasaje']))) return false; await g.di('~', '~ «Me pilló en el continente, durmiendo como un bendito.» Me lo dijo poco antes de darme la petaca.\n* pista petaca'); } },
       {
         t: 'Juntarlo todo en la pared de la 307', d: 'Con todos los papeles delante', en: { it: 'papeles307' }, run: async (g) => {
           await g.di('~', '~ Descolgué los partes de mi madre. Al colgar los míos procuré no hacer más agujeros en la pared.\n~ Anoté las tres preguntas que iba a hacerme Vera.');

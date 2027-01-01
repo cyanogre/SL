@@ -95,6 +95,8 @@ En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` camb
 
 ### Rehacer los personajes
 
+Leo piensa por el camino adónde ir (`js/pensar.js`): una nube sobre su cabeza al empezar cada paso, otra si pasa un rato sin avanzar. Un paso con `antes` no empieza a esperar hasta que se llega al sitio y alguien, o un cartel, dice por qué hay que volver otro día. `js/caminos.js` guarda qué sitios conoce Leo (`S.sab`): quien le manda a uno nuevo le explica cómo se va, y hasta entonces no salen ni la flecha ni el alfiler del mapa.
+
 `tools/modelos/` contiene el proceso: `noir.py <id>` construye un modelo con Blender (`bpy`), `superpone.py` lo compara con su lámina, y `exporta.mjs` y `texturas.py` lo dejan listo en `gente/`. `publico.py` pinta las texturas de partida del público del bar y `mezcla.py` hace con ellas a cada parroquiano: su cráneo, su pelo, su ropa y su talla. `moldea.py` retoca a mano la malla de Nell. `labios.py <id>` saca todas las bocas del modelo de la boca cerrada de su propia cara, para que no se mezclen estilos. `tools/lapiz.py` prepara los retratos. `tools/bocas.py <id>` monta encima la boca y los párpados que ChatGPT dibujó en una segunda hoja (`<id>-habla.webp`): localiza la boca y los ojos de cada gesto, y donde no acierta manda `tools/bocas.json`.
 
 ## Pruebas

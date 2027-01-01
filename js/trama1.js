@@ -47,9 +47,24 @@ export const T1 = [
             ^nY si se queda a hacerme más cosas, le puedo pagar algo.`); g.S.flags.chapuzas = 1;
         },
       },
-      { t: 'Pedir el expediente de mi madre en la comisaría', d: 'Al lado del hotel, el edificio del farol azul', en: { sala: 'poli' }, libre: 1, h: [7, 21], esp: 'La comisaría abre de día. Volver por la mañana.', sitio: { vera: 'poli:mesa' }, run: (g) => g.cine.entra('vera') },
+      { t: 'Pedir el expediente de mi madre en la comisaría', d: 'Al lado del hotel, el edificio del farol azul', en: { sala: 'poli' }, libre: 1, h: [7, 21], esp: 'La comisaría abre de día. Volver por la mañana.', sitio: { vera: 'poli:mesa', lasalle: [null] }, run: (g) => g.cine.entra('vera') },
       {
-        t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', dia: 1, espd: 'El reloj, mañana. El padre de Clara por fin se ha dormido', av: '~ Clara me había pedido que dejara el reloj para mañana. Su padre llevaba dos noches sin dormir y esa mañana, por fin, había caído.\n~ Me quedaba el día entero. Vera me habló de la pizarra de la lonja, donde la gente deja dicho lo que le hace falta. «Así le van conociendo. Que le miren es una cosa y que le conozcan es otra.»', en: { it: 'relojpie' }, libre: 1, sitio: { lasalle: [null], clara: 'hotel:recepcion' }, run: async (g) => {
+        t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', dia: 1, espd: 'El reloj, mañana. El padre de Clara por fin se ha dormido', antes: {
+          t: 'Arreglar el reloj de pie del hotel', d: 'En el vestíbulo, junto a la escalera', en: { it: 'relojpie' }, run: async (g) => {
+            await g.di('clara', `
+              ~ Abrí la caja de herramientas encima de la alfombra. Se cayó una llave inglesa y sonó en todo el vestíbulo.
+              ^m¡Chist!
+              ~ Clara me miraba desde el mostrador con un dedo en los labios.
+              ^kPerdone. ^nEs mi padre. Lleva dos noches sin dormir y se acaba de quedar dormido.
+              - ¿En el despacho?
+              ^nArriba, en su cama. ^iCon los zapatos puestos. No me he atrevido a quitárselos.
+              ~ Miramos los dos al techo. No se oía nada.
+              - El reloj puede esperar.
+              ^gLleva parado doce años. ^nVenga mañana, ¿quiere? Hoy no le voy a despertar por nada del mundo.
+              ~ Recogí las herramientas de una en una. A la llave inglesa le puse el pañuelo debajo.
+              ^nSi no sabe qué hacer con el día, en la lonja hay una pizarra. La gente deja dicho lo que le hace falta. ^aAsí le van conociendo.`);
+          },
+        }, en: { it: 'relojpie' }, libre: 1, sitio: { lasalle: [null], clara: 'hotel:recepcion' }, run: async (g) => {
           if (g.player.st < 10) { await g.piensa('~ No conseguía meter la punta del destornillador en la ranura. Me temblaba la mano. Iba a tener que comer algo.'); return false; } await g.cine.entra('lasalle');
         },
       },
@@ -73,6 +88,8 @@ export const T1 = [
             ~ Le tendí la llave. Me cerró los dedos sobre ella.
             ^gAda me hacía la cama a mí. En invierno pasaba la plancha por la sábana de abajo, para que la encontrara caliente. ^iNo sé si usted se acuerda.
             - A mí me la hacía mi abuela.
+            - ¿Quién más la conocía?
+            ^gNell, la de la cocina. ^nDesayunaba con ella todas las mañanas. ^tEmpiece por ella.
             ~ Clara recogió el auricular y lo puso en su sitio.
             ^pHa dicho al séptimo, ¿verdad?
             - Sí.
@@ -85,8 +102,9 @@ export const T1 = [
   {
     id: 'c2', main: 1, cap: 2, k: 'Capítulo dos', n: 'Gente que se acuerda', sig: 'c3', pasos: [
       {
-        t: 'Preguntar por Ada a quien la conoció', n: 4, cada: 2, espd: 'Por hoy ya he preguntado bastante. Mañana, a los que faltan', ini: (g) => { g.S.flags.dorian = 1; }, d: 'De uno en uno. Cada cual tiene sus horas y sus sitios',
-        en: { npcs: ['nell', 'benny', 'rox', 'iris'] }, lista: (g, s) => [['nell', 'Nell, en la cocina del hotel'], ['benny', 'Benny, el de la tienda'], ['rox', g.S.rel.rox?.met ? 'Rox, la dueña del Medianoche' : 'La que canta en el Medianoche, a las ocho'], ['iris', 'La doctora Volkov']].map(([k, t]) => [t, !!s.d[k]]),
+        t: 'Preguntar por Ada a quien la conoció', ini: (g) => { g.S.flags.dorian = 1; }, en: { npcs: ['nell', 'benny', 'rox', 'iris'] },
+        // de uno en uno: cada cual manda al siguiente
+        cadena: [['nell', 'Preguntarle a Nell por mi madre', 'En la cocina del hotel'], ['benny', 'Preguntarle a Benny qué oía su padre', 'En la tienda'], ['rox', 'Preguntarle a Rox por el vestido', 'En el Medianoche, a partir de las ocho'], ['iris', 'Hablar con la doctora Volkov', 'En la clínica']],
         con: {
           nell: `
             - Nell, ¿mi madre se peleaba mucho con Lena?
@@ -97,7 +115,8 @@ export const T1 = [
             ^pA ella no se le quemó una en dieciocho años. ^tQué rabia me daba.
             - ¿Se enfadaba conmigo?
             ^s¿Contigo? ^nTraía las cartas aquí y me las leía antes de mandártelas. «Nell, escucha, a ver si va a pensar que le estoy riñendo.»
-            ~ Estuve a punto de contarle lo que le había escrito yo en la última.`,
+            ~ Estuve a punto de contarle lo que le había escrito yo en la última.
+            ^nPásate por la tienda y habla con Benny. ^pSu padre no se acostaba sin oír Radio Merrow. Aquella noche también la estaba oyendo.`,
           benny: `
             - Benny, el otro día ibas a contarme algo de tu padre.
             ^pSí. ^i¿Te importa venir aquí detrás? Es que he estado escuchándola otra vez y hay una cosa que a lo mejor me la estoy imaginando.
@@ -113,6 +132,8 @@ export const T1 = [
             ^s¡Eso! ^pHazlo otra vez.
             - ¿La silla?
             ^lSí. ^bMi padre se la llevó a la policía y le dijeron que eran interferencias. Al final ya le decía yo también que sí, para que lo dejara.
+            - ¿Quién más estuvo con mi madre aquella noche?
+            ^nRox, la que canta en el Medianoche. ^gLlevaba puesto un vestido que le había arreglado ella. ^aVe a partir de las ocho. Antes no está para nadie.
             ~ Metió la cinta en su caja. Antes de salir me hizo agacharme para mirar por el escaparate.
             ^pEl de la 204, el que toca el piano. Si te pregunta, tú no has oído nada. ^nMe compra el periódico todos los días y lo tira ahí mismo, en esa papelera.`,
           rox: `
@@ -137,7 +158,9 @@ export const T1 = [
             ^aÉsta te la pago yo. ^tGracias, cielo.
             ~ Me dejó la botella a mano y se fue a atender al otro extremo de la barra.
             * rel rox 1
-            ==`,
+            ==
+            ~ Estaba ya en la puerta cuando me llamó desde la barra.
+            ^pLeo. ^tHabla con la doctora. ^nA Lena la vio ella antes que nadie. Y nunca la he oído hablar de eso.`,
           iris: `
             - Ya sé qué quería preguntarle. Cuando llegó usted a la emisora, ¿miró su reloj?
             ^nSí.
@@ -237,7 +260,16 @@ export const T1 = [
       },
       { t: 'Mirar el libro de registro del hotel', d: 'Sobre el mostrador de recepción', en: { it: 'libro' }, run: (g) => g.lupa.mira('libro', ['wells', 'margen']) },
       {
-        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, dia: 1, espd: 'El señor Wells no vuelve hasta mañana por la noche', av: '~ Clara miró el casillero de la 204. El señor Wells había dejado dicho que esa noche no volvía.\n~ «Mañana toca», me dijo. Tardé un momento en entender que hablaba del piano.', h: [19.4, 23], esp: 'De día no está en su habitación. Buscarlo por la noche en el Medianoche.', sitio: (g) => (g.S.q.c2 && g.S.day - g.S.q.c2.dia < 1 ? { dorian: [null] } : g.S.hour >= 19 || g.S.hour < 1 ? { dorian: 'bar:piano' } : null), d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: '^a¿Se le ha olvidado algo, señor Marsh? ^nPerdone que no pare. Me han pedido ésta dos veces.\n~ Me quedé un rato a oírle. De momento no tenía nada más que preguntarle.', run: async (g) => {
+        t: 'Tener una charla con el huésped de la 204', en: { npc: 'dorian' }, dia: 1, espd: 'El señor Wells no vuelve hasta mañana por la noche', antes: {
+          t: 'Preguntarle a Clara por el huésped de la 204', d: 'En recepción', en: { npc: 'clara' }, sitio: { clara: 'hotel:recepcion', dorian: [null] }, run: (g) => g.di('clara', `
+            - ¿El señor Wells está en su cuarto?
+            ~ Clara miró el casillero de la 204. La llave estaba colgada, con un papel doblado detrás.
+            ^nHa dejado dicho que esta noche no viene. ^p«Mañana toca.»
+            - ¿Le toca qué?
+            ^gEl piano. En el Medianoche.
+            ~ Volvió a doblar el papel por donde estaba.
+            ^nVaya por la noche. Por el día no sé dónde se mete. ^iY mire que lo intento.`),
+        }, h: [19.4, 23], esp: 'De día no está en su habitación. Buscarlo por la noche en el Medianoche.', sitio: (g) => (g.S.q.c2 && g.S.day - g.S.q.c2.dia < 1 ? { dorian: [null] } : g.S.hour >= 19 || g.S.hour < 1 ? { dorian: 'bar:piano' } : null), d: 'Por la noche, al piano del Medianoche', cond: (g) => g.trama.puedeCareo('dorian'), casi: '^a¿Se le ha olvidado algo, señor Marsh? ^nPerdone que no pare. Me han pedido ésta dos veces.\n~ Me quedé un rato a oírle. De momento no tenía nada más que preguntarle.', run: async (g) => {
           const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.dorian))) return false; g.S.rel.dorian.hoy = g.S.day; g.trato('dorian', 3);
         },
       },
@@ -246,7 +278,7 @@ export const T1 = [
   // ================= TRES =================
   {
     id: 'c3', main: 1, cap: 3, k: 'Capítulo tres', n: 'El fa sostenido', sig: 'c4', pasos: [
-      { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', dia: 2, espd: 'Odile vuelve dentro de un par de días', av: '~ En la verja del cementerio habían colgado un cartón. «Cerrado dos días. Los de dentro ya lo saben. Odile.»\n~ Me lo contó Nell, que lo había leído al subir a cambiar las flores.', esp: 'Volver al cementerio por la mañana', h: [7, 19], en: { zona: [-10.4, 63.4, 7.5] }, libre: 1, sitio: { odile: [null] }, run: async (g) => { await g.cine.entra('odile'); g.S.rel.odile.hoy = g.S.day; } },
+      { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', dia: 2, espd: 'Odile vuelve dentro de un par de días', antes: { t: 'Preguntar en el cementerio por la tumba de más', d: 'Subiendo a la capilla, a la izquierda', en: { zona: [-10.4, 63.4, 7.5] }, run: (g) => g.di('~', '~ En la verja del cementerio habían colgado un cartón. «Cerrado dos días. Los de dentro ya lo saben. Odile.»\n~ Empujé por si acaso. Tenía la cadena puesta por dentro. Al otro lado, contra un ciprés, había una pala recién lavada.') }, esp: 'Volver al cementerio por la mañana', h: [7, 19], en: { zona: [-10.4, 63.4, 7.5] }, libre: 1, sitio: { odile: [null] }, run: async (g) => { await g.cine.entra('odile'); g.S.rel.odile.hoy = g.S.day; } },
       {
         t: 'Cavar la fosa del jueves', d: 'En el cementerio, la que está a medias', en: { it: 'fosa' }, h: DIA, esp: 'Odile prefiere que cavemos de día', sitio: { odile: [-12.4, 62.6, 2.3] }, run: async (g) => {
           if (g.player.st < 16) { await g.di('~', '~ Apoyé el pie en la pala y me mareé al hacer fuerza. Tendría que comer algo o echarme un rato.'); return false; }
@@ -287,7 +319,28 @@ export const T1 = [
       {
         t: 'Oír la bobina en la 307', en: { it: 'escucha' }, sitio: { clara: [null] }, libre: 1, run: (g) => g.cine.bobina() },
       {
-        t: 'Estar despierto a las tres con el transistor', d: 'Aguantar hasta las tres, o acostarse y poner el despertador', en: { tres: 1 }, libre: 1, run: (g) => g.hora.primera() },
+        t: 'Estar despierto a las tres con el transistor', antes: { t: 'Preguntarle a Benny por el transistor', d: 'En la tienda. Entiende de radios', en: { npc: 'benny' }, run: async (g) => { await g.di('benny', `
+          - Benny, ¿esto tiene arreglo? No coge nada.
+          ~ Puse el transistor en el mostrador. Benny no lo tocó.
+          ^s¿De dónde lo has sacado?
+          - De la 307. Estaba con una nota de mi madre. «A las tres. No te duermas.»
+          ~ Fue a echar el cerrojo de la tienda. Se lo pensó y lo volvió a quitar.
+          ^nFunciona. ^pEs que no es la hora.
+          - ¿La hora de qué?
+          ^tLa noche que mataron a Lena yo estaba en la cama. Me acuerdo de la niebla entrando por la ventana. ^kY lo siguiente que me acuerdo es de estar aquí abajo de pie, con el abrigo puesto y la tetera hirviendo. Habían pasado cuarenta minutos.
+          - Te quedarías dormido.
+          ^e¿Y mi padre también? ¿Y Nell? ¿Y los de la lonja? ^pPregunta por ahí. A todos nos falta el mismo rato. Yo lo llamo la hora perdida. Los demás cambian de tema.
+          ~ Le dio la vuelta al transistor con un lápiz.
+          ^nPues a las tres de la madrugada vuelve. Se paran los relojes, baja la niebla y no hay nadie por la calle. ^oY esto coge Radio Merrow, que lleva doce años cerrada.
+          - ¿Y qué se oye?
+          ^nA alguien contando minutos. ^pMi padre decía que están todavía por ahí, cada uno donde lo perdió su dueño. Vas girando la radio. Por donde suene más fuerte, hay uno. Si lo coges, ves lo que pasó.
+          - ¿Tú has visto alguno?
+          ^iYo a las tres meto la cabeza debajo de la almohada.
+          ~ Se acercó tanto que se le empañaron las gafas con mi aliento.
+          ^mCuidado con el del farol, el sereno. Los va recogiendo, y si te pilla te vacía los bolsillos. ^nEn el banco de la parada del autobús no puede hacerte nada. Mi padre salió una vez y volvió con eso apuntado en la mano.
+          - ¿Y luego qué pasa?
+          ^nSe va la niebla y te despiertas en tu cama. Vas a pensar que lo has soñado. ^hMírate los zapatos.
+          ~ Me devolvió el transistor envuelto en una bolsa de papel. Había metido también dos pilas y no me las quiso cobrar.`); g.trato('benny', 3); g.S.rel.benny.hoy = g.S.day; } }, d: 'Aguantar hasta las tres, o acostarse y poner el despertador', en: { tres: 1 }, libre: 1, run: (g) => g.hora.primera() },
       {
         t: 'Encontrar la ficha original de la doctora', d: 'En la clínica, los libros del fondo. Sale a mediodía y a media tarde, y echa la llave. Habrá que colarse, o quedarse dentro cuando cierre', dia: 1, espd: 'Dormir. Me temblaban las manos e Iris se habría dado cuenta', en: { it: 'estanteria' }, cond: (g) => g.vec.list.iris.esp !== 'clinica', run: (g) => g.di('~', '~ Sin encender la luz, fui pasando el dedo por los lomos. En la estantería, entre dos tomos de patología, sobresalía una carpeta con la fecha de aquella noche.\n~ La ficha de Lena Marlowe tenía apuntadas dos temperaturas. Más abajo, en la casilla de la hora, se leía a través de una raya fina la primera estimación de la doctora.\n* pista temperatura\n~ «Entre las 2:40 y las 2:55.» Aun tomando la hora más tardía, a las tres Lena ya estaba muerta.') },
       {
@@ -300,7 +353,7 @@ export const T1 = [
   // ================= CUATRO =================
   {
     id: 'c4', main: 1, cap: 4, k: 'Capítulo cuatro', n: 'La caja B', sig: 'c5', pasos: [
-      { t: 'Preguntar cómo se llega a Radio Merrow', d: 'En el taller junto a la lonja tendrán con qué cortar el candado', dia: 2, espd: 'Sunny vuelve al taller dentro de un par de días', av: '~ En la puerta del taller, cerca de la lonja, había una nota pegada con esparadrapo. «¡He salido a probar una cosa! ¡Si en dos días no he vuelto, es que funciona!»', esp: 'Volver al taller por la mañana', h: [7, 20], en: { zona: [61.6, 141.4, 5.5] }, libre: 1, sitio: { sunny: [null] }, run: async (g) => { await g.cine.entra('sunny'); g.S.rel.sunny.hoy = g.S.day; } },
+      { t: 'Preguntar cómo se llega a Radio Merrow', d: 'En el taller junto a la lonja tendrán con qué cortar el candado', dia: 2, espd: 'Sunny vuelve al taller dentro de un par de días', antes: { t: 'Preguntar cómo se llega a Radio Merrow', d: 'En el taller junto a la lonja tendrán con qué cortar el candado', en: { zona: [61.6, 141.4, 5.5] }, run: (g) => g.di('~', '~ En la puerta del taller había una nota pegada con esparadrapo. «¡He salido a probar una cosa! ¡Si en dos días no he vuelto, es que funciona!»\n~ Debajo, en pequeño, ponía: «Si es urgente, dadle una patada a la persiana. No sirve de nada, pero a mí me va bien».') }, esp: 'Volver al taller por la mañana', h: [7, 20], en: { zona: [61.6, 141.4, 5.5] }, libre: 1, sitio: { sunny: [null] }, run: async (g) => { await g.cine.entra('sunny'); g.S.rel.sunny.hoy = g.S.day; } },
       {
         t: 'Llevarle una bujía a Sunny', en: { npc: 'sunny' }, cond: (g) => g.S.inv.bujia, casi: '^p¿Todavía no la tienes? ^nBueno, así me da tiempo a limpiarle esto. ^e¡A ti qué te pasa ahora! ^iA ti no, Leo. A ella.', d: (g) => (g.S.inv.bujia ? 'La llevo en el bolsillo' : 'Se compra en Benny’s'), run: async (g) => {
           g.take('bujia'); await g.di('sunny', `

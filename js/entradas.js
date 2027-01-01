@@ -213,8 +213,9 @@ export const ESCENA = {
   // ---------- Victor: no sabe quién es él, pero sabe quién era yo ----------
   async lasalle(c, g) {
     const { q, en, leo } = I(c, 'hotel'), P = g.player, S = g.S;
+    const metido = () => ({ crouch: 0.16, bow: 0.42, look: [0, 0.25], arms: [-1.0 - 0.1 * Math.sin(g.time * 4.2), 0.12, -0.7, 0, -0.85 + 0.05 * Math.sin(g.time * 2.1), -0.12, -0.9, 0, 1, 1] });
     await c.rueda(async () => {
-      g.musica = 'nada'; const A = c.pone({ lasalle: en(-0.35, 1.5, -2.8), clara: en(-3.3, -2.38, 0.6) }), x = q(-1.12, 0, -1.6), bas = () => { sfx('baston'); }; leo(-1.42, -3.02, PI); g.pposa = () => ({ crouch: 0.75, bow: 0.3, look: [0, 0.2], arms: [-1.1 - 0.12 * Math.sin(g.time * 5), 0, -0.6, 0, -0.95, 0, -0.75, 0, 1, 1] }); c.corta((t) => [...q(-1.75 + t * 0.01, 1.62, -0.35), ...q(-1.38, 0.92, -3.3)]); sfx('clac'); await c.pausa(1); sfx('clac'); await c.pausa(0.6);
+      g.musica = 'nada'; const A = c.pone({ lasalle: en(-0.35, 1.5, -2.8), clara: en(-3.3, -2.38, 0.6) }), x = q(-1.12, 0, -1.6), bas = () => { sfx('baston'); }; leo(-1.42, -3.02, PI); g.pposa = metido; c.corta((t) => [...q(-1.75 + t * 0.01, 1.62, -0.35), ...q(-1.38, 0.92, -3.3)]); sfx('clac'); await c.pausa(1); sfx('clac'); await c.pausa(0.6);
       let u = 0, k = 0; c.cada = (dt) => { u += dt; if (u > [0.34, 0.34, 0.6][k % 3]) { u = 0; k % 3 < 2 ? bas() : sfx('step', 'wood'); k++; } }; const ya = c.va('lasalle', x[0], x[2], 0.72); await c.voz(['Tenía medio cuerpo metido en el reloj cuando oí el bastón. Dos golpes y un paso. Dos golpes y un paso. Venía sin ninguna prisa.']); await ya; c.cada = null; A.lasalle.gira = PI; await c.voz(['Se paró justo detrás de mí.']);
       g.apodo = { ...g.apodo, lasalle: 'Alguien, a mi espalda' }; await c.habla('lasalle', `
         ^p¿Y el cubo?
@@ -228,7 +229,7 @@ export const ESCENA = {
         ~ Lo pensó de verdad. Empezó a mover los labios. Vi que lo tenía, que estaba a punto de decírmelo, y luego vi cómo se le iba.
         ^p…Perdone. ¿Usted trabaja aquí?
         - Estoy arreglando el reloj.
-        ^nAh, muy bien. Yo estoy esperando al señor Lasalle. Me han dicho que baja enseguida.`); Object.assign(A.clara, en(-2.62, -2.36, 1.0)); A.clara.gira = 1.05; A.lasalle.gira = 2.5; c.corta((t) => [...q(-2.25 + t * 0.012, 1.66, 0.55), ...q(-1.75, 1.2, -2.3)]); sfx('step', 'wood'); await c.pausa(0.8); g.talking = null;
+        ^nAh, muy bien. Yo estoy esperando al señor Lasalle. Me han dicho que baja enseguida.`); Object.assign(A.clara, en(-0.5, -0.2, -2.72)); A.clara.gira = -2.72; A.lasalle.gira = 2.5; c.corta((t) => [...q(-2.25 + t * 0.012, 1.66, 0.55), ...q(-0.9, 1.22, -1.35)]); sfx('step', 'wood'); await c.pausa(0.8); g.talking = null;
       await c.habla('lasalle', `
         @clara ^kPapá.
         ~ Clara estaba a un par de metros, con la libreta apretada contra el pecho.
@@ -237,7 +238,7 @@ export const ESCENA = {
         @clara ^nVen. Te he dejado el desayuno arriba.
         ^nUn momento, hija. ^pJoven, antes de darle cuerda, saque la llave, que le va a dar al péndulo.
         - ¿Qué llave?
-        ^nLa de Ada. ^p¿Cómo se llamaba, Clara? El que venía a verla por lo de la bodega.`); g.presenta('lasalle'); void g.ui.rotulo('lasalle'); await c.pausa(2.2); A.lasalle.no = 1; A.clara.gira = 0.4; for (let i = 0; i < 6; i++) setTimeout(() => (i % 3 < 2 ? sfx('baston') : sfx('step', 'wood')), g.auto ? 0 : 300 + i * 420); leo(-1.42, -3.02, PI); g.pposa = () => ({ crouch: 0.75, bow: 0.3, arms: [-1.1 - 0.12 * Math.sin(g.time * 5), 0, -0.6, 0, -0.95, 0, -0.75, 0, 1, 1] }); c.corta((t) => [...q(-0.5 - t * 0.015, 1.3, -1.7), ...q(-1.4, 0.85, -3.5)]); for (let i = 0; i < 3; i++) { sfx('clac'); await c.pausa(0.8); } g.gasta(10, 'manos'); g.sube('manos', 8);
+        ^nLa de Ada. ^p¿Cómo se llamaba, Clara? El que venía a verla por lo de la bodega.`); g.presenta('lasalle'); void g.ui.rotulo('lasalle'); await c.pausa(2.2); A.lasalle.no = A.clara.no = 1; for (let i = 0; i < 6; i++) setTimeout(() => (i % 3 < 2 ? sfx('baston') : sfx('step', 'wood')), g.auto ? 0 : 300 + i * 420); leo(-1.42, -3.02, PI); g.pposa = metido; c.corta((t) => [...q(-0.5 - t * 0.015, 1.3, -1.7), ...q(-1.4, 0.85, -3.5)]); for (let i = 0; i < 3; i++) { sfx('clac'); await c.pausa(0.8); } g.gasta(10, 'manos'); g.sube('manos', 8);
       await g.lupa.abre('relojpie', { fijo: 1, nec: ['trapo', 'cuna', 'cuerda', 'pendulo'] }); g.ui.cierra(); S.flags.reloj = 1; await c.pausa(0.8);
     }); leo(-0.7, -2.2, 0.3);
   },

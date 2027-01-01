@@ -1,4 +1,5 @@
 // Las tres y siete — bucle principal, estado, interacción y guardado.
+import * as pienso from './pensar.js';
 import { frio, arreglada } from './roces.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { cubierto } from './techos.js';
@@ -170,7 +171,7 @@ class Juego {
   }
   arranca() { $('#title').className = 'off'; $('#hud').hidden = false; $('#touch').hidden = !touch; this.started = true; this.ui.tk = ''; this.coches.pon(); }
   async abre(n) { const s = partidas.partida(n); if (!s) return; this.limpia(); this.ranura = n; this.S = { ...nuevo(), ...s, vol: { ...audio.vol }, vel: this.ui.vel }; await this.sigue(); this.save(); }
-  limpia() { this.avisos = []; this.capE = null; this.cut = null; this.actores = null; this.sit = null; this.musica = null; this.foto = 0; } // lo que una partida deja en el aire no pasa a la otra
+  limpia() { pienso.calla(); this.penT = 0; this.avisos = []; this.capE = null; this.cut = null; this.actores = null; this.sit = null; this.musica = null; this.foto = 0; } // lo que una partida deja en el aire no pasa a la otra
   async sigue() { const S = this.S, P = this.player; this.ui.vel = S.vel || 1; await this.ui.fade(true); P.st = S.st; this.sala = S.sala; this.int.mete(S.sala); P.pos.set(S.pos[0], S.pos[3] ?? 80, S.pos[1]); P.yaw = P.md = S.pos[2]; this.cam.yaw = P.yaw + Math.PI; this.cam.pitch = 0.2; this.camara.corta(); this.rain = this.lluviaEn() ? 1 : 0; this.arranca(); this.sync(); this.vec.reset(); this.mode = 'play'; await this.ui.fade(false); if (!S.flags.llegada) this.cine.llegada(); }
   async empieza() { if (!this.auto && !this.rapido) await this.opening(); this.S = nuevo(); this.limpia(); this.S.vol = { ...audio.vol }; await this.ui.fade(true, '', 1.2); this.arranca(); this.player.st = this.maxSt(); this.nuevoDia(); this.vec.reset(); await this.cine.llegada(); }
   async opening() { const { opening } = await import('./opening.js'); await opening(this); }
@@ -192,8 +193,8 @@ class Juego {
     if (!H.on) for (const a of G.world.anim) a(this.wt || 0); G.world.reloj?.(H.on ? 3 + 7 / 60 : h); G.plants.grass.center(cam.position.x * 0.45 + F.x * 0.55, cam.position.z * 0.45 + F.z * 0.55); this.averias.update(dt); this.amb.update(H.on ? 0 : dt, cam, F, { h: G.renderer.domElement.height / (2 * Math.tan((cam.fov * Math.PI) / 360)), night: this.sala ? 0.68 + 0.32 * n : n, rain, hour: ti ? 12 : h, beam: this.faro !== 0 && !H.on, intro: this.intro, sala: this.sala, apagon: this.apagon, foco: this.cine?.luzon && this.cine.foco.position, barco: this.cine?.barco, noferry: this.noferry, tres: H.on }); this.pass.m.uniforms.hora.value = H.k; this.soundscape(dt, F, n); document.getElementById('vin').style.setProperty('--k', !this.started || ti ? 0 : clamp((0.3 - P.st / this.maxSt()) / 0.3) * 0.9);
   }
   vida(dt, vivo) { // avisos, disparadores y marcador
-    if (vivo) this.hud(); if (this.mode !== 'play') { this.focus = null; if (this.mode !== 'sit') this.ui.prompt([]); } if (this.ui.globos?.length) this.ui.globosTick(dt, (this.gv ||= new THREE.Vector3()), this.G.camera); if (this.mode !== 'play' || this.ui.keys.length || this.ui.cola || this.ocupado) return;
-    if (this.avisos?.length) { const f = this.avisos.shift(); this.ui.turno(f); return; } if (this.player.st <= 0.05 && !this.player.swim && !this.hora.on && this.player.ground) return this.cae(); if ((this.tt = (this.tt || 0) - dt) < 0) { this.tt = 0.25; this.trama.tick(); }
+    if (vivo) this.hud(); if (this.mode !== 'play') { this.focus = null; if (this.mode !== 'sit') this.ui.prompt([]); } pienso.pinta(this, dt, (this.gv ||= new THREE.Vector3()), this.G.camera); if (this.ui.globos?.length) this.ui.globosTick(dt, (this.gv ||= new THREE.Vector3()), this.G.camera); if (this.mode !== 'play' || this.ui.keys.length || this.ui.cola || this.ocupado) return;
+    if (this.avisos?.length) { const f = this.avisos.shift(); this.ui.turno(f); return; } if (this.player.st <= 0.05 && !this.player.swim && !this.hora.on && this.player.ground) return this.cae(); if ((this.tt = (this.tt || 0) - dt) < 0) { this.tt = 0.25; this.trama.tick(); } pienso.tick(this, dt);
   }
   hud() {
     const S = this.S; if (this.mode === 'play') { this.focus = this.near(); this.canFish = !this.sala && !this.hora.on && S.tools.includes('cana') && !this.bici && !this.coche && this.fishing.spot(); const L = []; if (this.focus) L.push({ k: 'E', t: this.focus.label, f: () => this.act() }); if (this.canFish) L.push({ k: 'F', t: S.inv.cebo ? `Pescar (cebo ${S.inv.cebo})` : 'Pescar (sin cebo)', f: () => this.fishKey() }); if (S.tools.includes('bici') && !touch && !S.flags.bk && !this.sala && !this.coche) L.push({ k: 'B', t: 'Bicicleta', f: () => this.juegos.montar() }); if (this.bici) S.flags.bk = 1; this.ui.prompt(L); this.tb.f.hidden = !this.canFish; this.tb.b.hidden = !S.tools.includes('bici') || !!this.sala || !!this.coche; this.tb.b.classList.toggle('on', !!this.bici); } else if (this.mode === 'sit') this.ui.prompt([{ k: 'E', t: this.sit.bath ? 'Salir del agua' : 'Levantarme', f: () => this.standUp() }]); this.ui.tick();
