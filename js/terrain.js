@@ -15,6 +15,10 @@ const PADS = {
   escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 7, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
 };
 export const POOL = { x: -70.5, z: 96.75, w: 9.5, d: 5, y: 3.46 }; // centrada en la malla: los vértices hundidos caen todos dentro del vaso
+// la cascada: un espolón de la montaña llega hasta la orilla y por encima corre el arroyo. s: metros desde el centro del estanque hacia el Pico; w: a un lado y a otro
+export const ARROYO = { a: Math.atan2(-18, -28), pie: 14.2, labio: 16.9, fin: 37, y: [] };
+const arr = (x, z) => { const c = Math.cos(ARROYO.a), n = Math.sin(ARROYO.a), dx = x - POND.x, dz = z - POND.z; return [dx * c + dz * n, dz * c - dx * n]; };
+export const arrXZ = (s, w) => [POND.x + Math.cos(ARROYO.a) * s - Math.sin(ARROYO.a) * w, POND.z + Math.sin(ARROYO.a) * s + Math.cos(ARROYO.a) * w];
 const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
 // casas en cuesta: el terreno se allana bajo la planta y delante de la puerta, a la altura de la calle [x, z, giro, ancho, fondo]
 const SOLARES = [[86, 96.6, -0.35, 9, 7], [-52, 96, 0, 7, 6], [-55.5, 84, 0.4, 6, 5.4], [-36, 84, -0.2, 6, 5.4], [-47.6, 62.5, 1.3, 6, 5.4], [-32, 57.6, 0.55, 6.4, 5.6], [136, 7, 0, 6.5, 5], [60, -83.5, 0, 11, 6]];
@@ -117,6 +121,8 @@ function carve(points, w, heights, fade = 4.5) {
   for (const [o, [d, h]] of best) H[o] = lerp(h, H[o], smooth(w, R, d));
 }
 
+const x0 = (s) => s * 0.3 + 4;
+export const aguaA = (s) => { const y = ARROYO.y, i = clamp((s - ARROYO.labio) * 2, 0, y.length - 1.001), k = i | 0; return y[k] + (y[k + 1] - y[k]) * (i - k); }; // fondo del cauce
 export function buildTerrainData() {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[j * N + i] = baseHeight(wx(i), wx(j));
   rectPad(QUAY.x0, QUAY.x1, QUAY.z0, QUAY.z1 + 2, 2.2, 10);
@@ -137,6 +143,13 @@ export function buildTerrainData() {
     return { ...t, pts };
   });
   region(POND.x - 24, POND.x + 24, POND.z - 24, POND.z + 24, (x, z, c) => { const d = Math.hypot(x - POND.x, (z - POND.z) * 1.12) + 2.4 * (noise(x * 0.2, z * 0.2) - 0.5); return Math.min(c, lerp(16.2, 20, smooth(5, 18, d))) * (d < 18 ? 1 : 0) + (d < 18 ? 0 : c); });
+  {
+    const A = ARROYO, caja = (f) => region(POND.x - 52, POND.x + 6, POND.z - 44, POND.z + 12, (x, z, c) => { const [s, w] = arr(x, z); return s < 9 || s > A.fin + 4 || Math.abs(w) > 16 ? c : f(s, w, c); });
+    caja((s, w, c) => { const k = 1 - smooth(5, 12, Math.abs(w) + 1.6 * (noise(x0(s), w * 0.3) - 0.5)), t = 28.9 + Math.max(0, s - A.labio) * 0.12 + 1.4 * (noise(s * 0.3, w * 0.3 + 9) - 0.5); return Math.max(c, lerp(c, lerp(18.6, t, smooth(A.pie + 0.3, A.labio - 0.4, s)), k)); });
+    caja((s, w, c) => { const d = Math.hypot(s - A.pie + 1.4, w * 0.8); return s < A.pie + 1 ? Math.min(c, lerp(17.6, c, smooth(2, 5, d))) : c; }); // la poza donde cae
+    const h = []; for (let s = A.labio; s <= A.fin; s += 0.5) h.push(heightAt(...arrXZ(s, 0))); for (let i = h.length - 2; i >= 0; i--) h[i] = Math.min(h[i], h[i + 1]); A.y = h.map((v) => v - 0.75);
+    caja((s, w, c) => (s < A.labio - 0.3 || s > A.fin ? c : Math.min(c, lerp(aguaA(s), c, smooth(1.2, 3, Math.abs(w)))))); // el cauce
+  }
   for (const [x, z, ry, w, d] of SOLARES) {
     const c = Math.cos(ry), n = Math.sin(ry), h = heightAt(x + n * (d / 2 + 2.4), z + c * (d / 2 + 2.4)), R = Math.hypot(w, d) / 2 + 7;
     region(x - R, x + R, z - R, z + R, (px, pz, a) => {

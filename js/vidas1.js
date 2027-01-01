@@ -248,7 +248,7 @@ export const VIDAS1 = {
         - Creo que sí.
         ^aLos hay amarillos, por los caminos. ^nTengo once tumbas a las que nunca viene nadie y me gusta ponerles flores los domingos. ¿Me recoges unos cuantos?
         ? Sí. ¿Cuántos te traigo? | si
-        ? Me parece que voy a coger los que no son | no`,
+        ? Esta semana no voy a poder | no`,
       pasos: [
         { t: 'Recoger cinco crisantemos para Odile', d: 'Crecen en los caminos de la capilla, del cementerio y de los baños', n: 1, en: { npc: 'odile' }, cond: (g) => g.tiene({ crisantemo: 5 }), casi: (g) => `^aA ver, llevas ${g.S.inv.crisantemo || 0}. Necesito cinco.\n^nSi ves alguno con varios capullos en el mismo tallo, coge ése. Así me llega para los once.`, run: async (g) => { g.take('crisantemo', 5); await g.di('odile', `
           ~ Tenía preparados once frascos de mermelada, con dos dedos de agua en cada uno. Me enseñó por dónde cortar los tallos.

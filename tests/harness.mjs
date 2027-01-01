@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { serve } from './server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
-export async function play(fn, { fast = 12, w = 480, h = 300, port = 8200 + Math.floor(Math.random() * 700), q = '?q=0' } = {}) {
+export async function play(fn, { fast = 12, w = 480, h = 300, port = 8200 + (process.pid % 700), q = '?q=0' } = {}) {
   const srv = await serve(port), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: w, height: h } }), errs = [];
   p.on('pageerror', (e) => { errs.push(e.message); console.log('ERROR', e.stack); });

@@ -1,7 +1,7 @@
 // Qué hace cada cual, a qué hora y qué día. Cada entrada: [hora, sitio, gesto?].
 // sitio: 'sala:rincón', un punto del exterior [x, z, giro] o null (en casa, con la puerta cerrada).
 // d: 0 lunes … 6 domingo · ll: llueve · c: capítulo de la historia
-export const CASA = { vera: 'poli', odile: [-31.2, 60.4], rox: 'bar', clara: 'hotel', iris: 'clinica', sunny: [58.2, 134.6], bell: [66.5, 118.8], gus: [-98.4, 62.6], nell: [-52, 99.2], benny: 'benny', lasalle: 'hotel', dorian: 'hotel', vivian: 'hotel' };
+export const CASA = { vera: 'poli', odile: [-31.2, 60.4], rox: 'bar', clara: 'hotel', iris: 'clinica', sunny: [58.6, 130.75], bell: [66.5, 118.8], gus: [-98.4, 62.6], nell: [-52, 99.2], benny: 'benny', lasalle: 'hotel', dorian: 'hotel', vivian: 'hotel' };
 const E = (o) => o.filter(Boolean), PI = Math.PI;
 export const RUTINA = {
   vera: (d, ll, c) => E([[7.5, 'poli:mesa'], [9.5, d === 3 ? [-104, 77, 2.4] : d === 5 ? [138, 21, 1.4] : [17.6, 122.4, -2.4]], [12.3, 'benny:tab2'], [13.6, d === 1 || d === 4 ? [-19, 116, 0.4] : 'poli:mesa'], [16.3, ll ? 'poli:ventana' : [20.6, 166, PI / 2]], [18.4, 'poli:corcho'], [20, d === 0 || d === 2 || d === 4 ? 'bar:tab5' : [47.2, 112.6, 0.3]], [22.6, [47.2, 112.6, -0.6]], [24.4, null]]),
@@ -21,3 +21,17 @@ export const RUTINA = {
 // lo que se dice de alguien cuando se mira el cuaderno
 export const DONDE = { 'poli:mesa': 'En la comisaría, con papeles', 'poli:corcho': 'En la comisaría, mirando el corcho', 'poli:ventana': 'En la comisaría', 'capilla:organo': 'En la capilla, al órgano', 'bar:barra': 'Detrás de la barra', 'bar:micro': 'Cantando en el Medianoche', 'bar:piano': 'Al piano del Medianoche', 'despacho:puerta': 'Con Victor, cantándole para que se duerma', 'hotel:recepcion': 'En la recepción del hotel', 'hotel:ventanilla': 'En la cocina del hotel', 'clinica:mesa': 'En la clínica', 'despacho:mesa': 'En su despacho, si se acuerda', 'benny:caja': 'En la tienda' };
 export const SALA_EN = { hotel: 'En el hotel', bar: 'En el Medianoche', poli: 'En la comisaría', benny: 'En Benny’s', capilla: 'En la capilla', clinica: 'En la clínica', despacho: 'En el despacho de Victor' };
+
+// La gente del Medianoche cuando no está en el Medianoche. Duermen en el hotel, menos Pilar, que tiene un cuarto en casa de Nell.
+// 'banco:<id>:<lado>': sentado en un banco de la calle
+export const CASA_PUB = { pilar: [-52, 99.2], noemi: 'hotel', tom: 'hotel', celia: 'hotel', mateo: 'hotel', aldo: 'hotel', hugo: 'hotel' };
+export const RUTINA_PUB = {
+  pilar: (d, ll) => E([[8.2, 'capilla:banco1'], [10, ll ? 'benny:centro' : [60.4, 110.4, 2.7]], [11.3, ll ? 'hotel:centro' : 'banco:b6,139.4:-1'], [13.4, null], [16.4, ll ? 'hotel:centro' : [-46, 101.6, 0.4]], [17.8, 'hotel:centro'], [19, null]]),
+  noemi: (d, ll) => E([[7.4, [23.2, 136.9, 0.3]], [10.2, ll ? 'hotel:reloj' : [21.4, 158, -PI / 2]], [12.2, 'benny:centro'], [13.6, [23.2, 136.9, 0.3]], [17.4, ll ? 'hotel:reloj' : 'banco:b33,139.4:-1'], [19, 'hotel:reloj'], [21, null]]),
+  tom: (d, ll) => E([[9.4, 'hotel:espera1'], [10.6, ll ? 'hotel:espera1' : [13.4, 112.6, 0.9]], [12, ll ? 'benny:entra1' : 'banco:roble:-1'], [14, null], [15.6, ll ? 'hotel:espera1' : [37.2, 138.2, 0.6]], [17.6, d % 2 ? 'hotel:espera1' : 'benny:entra1'], [19, null]]),
+  celia: (d, ll) => E([[9.5, 'hotel:espera2'], [10.6, ll ? 'hotel:espera2' : [14.4, 113.1, -1.3]], [12, ll ? 'benny:entra2' : 'banco:roble:1'], [14, null], [15.6, ll ? 'hotel:espera2' : [38.3, 138.6, -0.9]], [17.6, d % 2 ? 'hotel:espera2' : 'benny:entra2'], [19, null]]),
+  mateo: (d, ll) => E([[6.4, [19.2, 176, -PI / 2]], [9.4, ll ? 'benny:tab4' : [50.6, 141.4, 0.1]], [11.6, 'benny:entra1'], [12.6, ll ? 'hotel:espera1' : 'banco:b33,139.4:1'], [15.2, [21.6, 180.6, PI / 2]], [18.2, null]]),
+  aldo: (d, ll) => E([[10.2, 'hotel:reloj'], [11.6, ll ? 'hotel:centro' : 'banco:b6,139.4:1'], [13.2, null], [14.8, 'hotel:mesa3'], [16.2, d === 6 || d === 2 ? 'capilla:banco3' : ll ? 'hotel:mesa3' : [3.8, 110.6, -2.8]], [18.3, null]]),
+  hugo: (d, ll) => E([[9.2, [44.8, 139.4, 2.6]], [11.4, 'benny:entra2'], [12.8, ll ? 'benny:entra2' : [46.2, 111.8, 2.4]], [14.6, null], [16.6, ll ? 'hotel:centro' : [-3.9, 107.4, 0.7]], [18, null]]),
+};
+DONDE['hotel:reloj'] = 'En el hotel, mirando el reloj';

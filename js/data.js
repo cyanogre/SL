@@ -32,7 +32,7 @@ export const ITEMS = {
   tarta: { n: 'Tarta de calabaza', v: 3, st: 26, barra: 1, ic: 'tarta', d: 'Nell la corta más grande si le caes bien.' },
   chocolate: { n: 'Chocolatina', v: 1, st: 10, ic: 'choco', d: 'Se dobla sin partirse. Es de Gus.' },
   manzana: { n: 'Manzana', p: 0.4, st: 6, ic: 'manzana', d: 'De los árboles de Harrow. Ácida.' },
-  setas: { n: 'Setas', p: 1.2, st: 4, ic: 'seta', d: 'De las que se comen. Lo he comprobado dos veces.' },
+  setas: { n: 'Setas', p: 1.2, st: 4, ic: 'seta', d: 'Shiitake, en los troncos caídos del pinar y de los abedules. Vuelven a los tres días, o al día siguiente de llover.' },
   moras: { n: 'Moras', p: 0.6, st: 5, ic: 'mora', d: 'Las últimas del año.' },
   castanas: { n: 'Castañas', p: 0.8, st: 6, ic: 'castana', d: 'Brillan tanto que parecen de adorno.' },
   guiso: { n: 'Guiso de pescado', p: 7, st: 55, ic: 'guiso', d: 'Lo he hecho yo. Le falta algo y no sé qué es.' },
@@ -53,7 +53,7 @@ export const ITEMS = {
   nasa: { n: 'Nasa', v: 14, ic: 'nasa', k: 1, uno: 1, d: 'Se echa en la argolla del pantalán y pesca sola mientras se duerme.' },
   termo: { n: 'Termo', v: 9, ic: 'termo', k: 1, uno: 1, d: 'Sentado en un banco se descansa mucho más.' },
   forro: { n: 'Forro para el abrigo', v: 26, ic: 'tela', k: 1, uno: 1, d: 'De lana. Con él puesto, la lluvia deja de cansar.' },
-  cebo: { n: 'Cebo', v: 0.5, ic: 'cebo', d: 'Los peces pican antes.' },
+  cebo: { n: 'Cebo', v: 0.5, pack: 5, ic: 'cebo', d: 'Lombrices. Cada picada gasta una. Debajo de las piedras salen gratis; Benny las vende de cinco en cinco.' },
   // tesoros menudos
   vidrio: { n: 'Vidrio de mar', p: 1.5, ic: 'vidrio', d: 'Verde. Era una botella.' },
   concha: { n: 'Concha', p: 0.8, ic: 'concha', d: 'Se oye el mar si te la acercas a la oreja. También se oye con un vaso.' },

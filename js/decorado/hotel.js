@@ -1,4 +1,5 @@
 // Coordenadas de pared a seis centímetros del yeso. El eje local Z mira a la sala.
+import { sofa } from '../muebles.js'
 const P = Math.PI, nogal = '#4a3427', oro = '#c9a24a', tinta = '#1f2226',
   papel = '#e6dabb', vino = '#862e36', mar = '#315956', hierro = '#33383c'
 const lado = (m,x,z,f) => m.at(x-Math.sign(x)*.06,0,z,-Math.sign(x)*P/2,f)
@@ -131,7 +132,7 @@ function lectura(m) {
   m.box(2.8,.018,1.65,'#b08a46',4.1,.005,2)
   m.box(2.64,.016,1.49,'#733430',4.1,.023,2)
   m.at(4.1,.039,2,-.38,m=>{
-    butaca(m,'#386158')
+    sofa(m,0,.1,0,'#386158',.98)
     m.box(.49,.04,.42,papel,0,.54,.19,{r:[0,.12,0]})
     m.box(.37,.031,.06,hierro,0,.58,.08,{r:[0,.12,0]})
     m.box(.18,.031,.17,'#8a7764',-.09,.58,.24)

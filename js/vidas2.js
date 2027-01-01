@@ -573,7 +573,7 @@ export const VIDAS2 = {
         ? Iré al estanque | si
         ? Hoy tengo un poco de prisa | no`,
       pasos: [
-        { t: 'Pescar una trucha o un lucio en el estanque', d: 'Trucha o lucio. Con el cebo pican antes', en: { npc: 'gus' }, cond: (g) => g.S.inv.trucha || g.S.inv.lucio, casi: '^nDel estanque, Leo. ^pUna trucha o un lucio. Prueba arriba, donde se ve el agua negra.', run: async (g) => { g.take(g.S.inv.trucha ? 'trucha' : 'lucio'); await g.di('gus', `
+        { t: 'Pescar una trucha o un lucio en el estanque', d: 'Trucha o lucio. Y llevar cebo', en: { npc: 'gus' }, cond: (g) => g.S.inv.trucha || g.S.inv.lucio, casi: '^nDel estanque, Leo. ^pUna trucha o un lucio. Prueba arriba, donde se ve el agua negra.', run: async (g) => { g.take(g.S.inv.trucha ? 'trucha' : 'lucio'); await g.di('gus', `
           ^p¿Cuánto has tardado?
           - Bastante. He estado a punto de dejarlo.
           ^aDanny a los cinco minutos ya estaba silbando. ^nLe decía que espantaba a los peces.

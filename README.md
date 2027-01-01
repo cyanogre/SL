@@ -54,6 +54,11 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Escenas filmadas | `js/cine.js` |
 | Rutinas de los vecinos | `js/rutinas.js`, `js/vecinos.js` |
 | Cuerpos, caras y animación | `js/actors.js`, `js/retratos.js`; qué hace cada uno con las manos cuando está de pie, `js/reposo.js` |
+| Citas, gustos de cada una y topes por capítulo | `js/citas.js` |
+| Baños, bañadores y ropa doblada | `js/banadores.js`; los modelos, con `tools/modelos/banador.py` |
+| Lo roto que se ve roto y sus partículas | `js/averias.js` |
+| Muebles con formas de verdad | `js/muebles.js` |
+| Entrar y salir andando por las puertas | `js/puertas.js` |
 | Encargos de la lonja, nasa, bancos e invitaciones | `js/encargos.js` |
 | La cuenta del hotel, las noches a cambio de arreglos y perder la partida | `js/pension.js` |
 | La vida del bar: gente, camarero, Rox de fondo, rumores y rondas | `js/bar.js` |
@@ -70,6 +75,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Voces | `sonidos/voces.mp3`: saludos, risas, suspiros, toses y frases enteras del guion, una voz de ElevenLabs por persona. En `js/voces.js`: `VOCES` son los ruidos y `FRASES`, las frases (el texto tiene que ser igual, letra por letra, al del guion; cada una suena una vez por partida abierta); `DIARIO` son los saludos y muletillas, que se repiten con un descanso. Los maullidos van en `gente.gato`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
 | Decorado de salas y fachadas | `js/decorado/`, hecho por ChatGPT; `js/decorado.js` lo reparte. La cuarta pared y el techo sólo se dibujan cuando la cámara está dentro |
 | Caras extra | Encargo en `tools/encargo/caras2.txt` y `caras3.txt`; cómo expresa cada persona cada emoción, en `actua.json`. `caras2.sh` pide las hojas y `monta_caras.py` las deja en `retratos/`. La lista de gestos está al principio de `js/retratos.js` |
+| Objetos y texturas de los menús | `menus/`, con `tools/encargo/menus.py`; lo que aún no tiene dibujo usa el icono a tinta de `js/icons.js` |
 | Ilustraciones | `momentos/`, con `tools/encargo/laminas.py`; en los guiones, `* lamina rox` la pone y `* lamina` la quita |
 | Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/`; carteles, escaparates y estanterías, con `hoja_decorado.py` |
 | Comer y beber | `js/mesa.js` |
@@ -100,6 +106,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
 | `node tests/puertas.mjs` | Que pegado a una puerta se siga pudiendo entrar o salir |
 | `node tests/presencia.mjs` | Que nadie aparezca ni desaparezca a la vista, y que se baje a la piscina y se salga |
+| `node tests/citas.mjs` | Todas las citas, el plantón, el bañador, los topes por capítulo y lo roto |
 | `node tests/retratos.mjs` | Que cada gesto y cada ilustración existan y que nadie se ruborice con un susto |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 

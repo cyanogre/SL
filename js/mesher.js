@@ -22,6 +22,16 @@ function separa(cajas) {
 }
 const CAJA = { x: [], y: [], z: [] }; { const g = new THREE.BoxGeometry(1, 1, 1).attributes.position; for (let i = 0; i < 24; i++) { CAJA.x.push(Math.sign(g.getX(i))); CAJA.y.push(Math.sign(g.getY(i))); CAJA.z.push(Math.sign(g.getZ(i))); } }
 
+const LISO = { glow: 1, luz: 1, vista: 1, sign: 1, neon: 1, cristal: 1 };
+// caja unidad con las aristas matadas: los mismos 24 vértices y los huecos entre caras cosidos
+function romo(a, b, c) {
+  const g = new THREE.BoxGeometry(1, 1, 1); if (!(a + b + c)) return g.translate(0, 0.5, 0); const p = g.attributes.position, n = g.attributes.normal, I = [...g.index.array], E = [a, b, c], V = new Map(), q = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), w = new THREE.Vector3();
+  for (let i = 0; i < 24; i++) { const s = [p.getX(i), p.getY(i), p.getZ(i)].map(Math.sign), e = [n.getX(i), n.getY(i), n.getZ(i)].findIndex((t) => Math.abs(t) > 0.5); V.set(e + ':' + s, i); p.setXYZ(i, ...s.map((t, k) => t * (0.5 - (k === e ? 0 : E[k])))); }
+  const tri = (i, j, k) => { u.fromBufferAttribute(p, i); v.fromBufferAttribute(p, j).sub(u); w.fromBufferAttribute(p, k).sub(u); q.fromBufferAttribute(n, i).add(w.clone().set(n.getX(j) + n.getX(k), n.getY(j) + n.getY(k), n.getZ(j) + n.getZ(k))); v.cross(w).dot(q) > 0 ? I.push(i, j, k) : I.push(i, k, j); };
+  for (let e = 0; e < 3; e++) { const f = (e + 1) % 3, h = (e + 2) % 3; for (const s of [-1, 1]) for (const t of [-1, 1]) { const P = (d) => { const r = []; r[e] = d; r[f] = s; r[h] = t; return r; }, A = V.get(f + ':' + P(-1)), B = V.get(f + ':' + P(1)), C = V.get(h + ':' + P(-1)), D = V.get(h + ':' + P(1)); tri(A, B, C); tri(B, D, C); } }
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) tri(...[0, 1, 2].map((e) => V.get(e + ':' + [x, y, z]))); g.setIndex(I); return g.translate(0, 0.5, 0);
+}
+
 export class Mesher {
   constructor(cell = 0) { this.cell = cell; this.stack = [new THREE.Matrix4()]; this.parts = new Map(); this.jitter = 0.05; this.mat = 'base'; this.cajas = []; }
   get top() { return this.stack[this.stack.length - 1]; }
@@ -50,7 +60,11 @@ export class Mesher {
     return this;
   }
   // y = base de la pieza
-  box(w, h, d, c, x = 0, y = 0, z = 0, o) { this.caja = 1; return this.add(geo('box', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0)), c, x, y, z, { ...o, s: [w, h, d] }); }
+  // los cantos van matados: cada cara se encoge y la luz gira en la arista. canto: cuánto (0 lo deja vivo)
+  box(w, h, d, c, x = 0, y = 0, z = 0, o) {
+    this.caja = 1; const l = Math.min(w, h, d), k = Mesher.basto ? 0 : o?.canto ?? (l < 0.02 || LISO[o?.mat] ? 0 : Math.min(this.canto ?? 0.022, l * 0.2)), q = [w, h, d].map((v) => Math.min(0.45, Math.round((k / v) * 200) / 200));
+    return this.add(geo('box' + q, () => romo(...q)), c, x, y, z, { ...o, s: [w, h, d] });
+  }
   tube(rb, rt, h, c, x = 0, y = 0, z = 0, o = {}) { const n = o.n || 8; return this.add(geo(`tube${rb.toFixed(3)},${rt.toFixed(3)},${n}`, () => new THREE.CylinderGeometry(rt, rb, 1, n).translate(0, 0.5, 0)), c, x, y, z, { ...o, s: [1, h, 1] }); }
   sph(r, c, x = 0, y = 0, z = 0, o = {}) { const n = o.n || 10, s = o.s || [1, 1, 1]; return this.add(geo('sph' + n, () => new THREE.SphereGeometry(1, n, Math.max(5, (n * 0.7) | 0))), c, x, y, z, { ...o, s: s.map((v) => v * r) }); }
   rock(r, c, x, y, z, o = {}) {

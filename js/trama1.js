@@ -316,7 +316,7 @@ export const T1 = [
             ~ Me acercó la silla que tenía al lado.
             * rel clara 2
             =b
-            ^pPues de momento podrías pasar a este lado y sentarte conmigo. ^vSi quieres.
+            ^pPues de momento podrías pasar a este lado y sentarte conmigo. ^iSi quieres.
             * rel clara 2
             ==
             ~ Estuve con ella hasta que apagó la lámpara del mostrador. Le pelé una naranja con el cortaplumas y me fue pasando un gajo de cada dos.

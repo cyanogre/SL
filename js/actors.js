@@ -33,6 +33,8 @@ export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', '
 export const COMO = { sereno: 'lasalle', mateo: 'dorian', noemi: 'iris', aldo: 'lasalle', celia: 'clara', pilar: 'nell', hugo: 'gus' }, PROPIA = ['mateo', 'noemi', 'aldo', 'celia', 'pilar', 'hugo'];
 // el público del Medianoche y el vestido de actuar de Rox: se cargan aparte, cuando hacen falta
 export const PUBLICO = ['pilar', 'noemi', 'tom', 'celia', 'mateo', 'aldo', 'hugo'], GALA = 'roxgala'; const DE = { tom: 'leo', roxgala: 'rox' };
+// en bañador (para la poza): la misma cara, otro cuerpo; se carga sólo al ir a meterse
+const sin_ = (id) => (id.endsWith('bano') ? id.slice(0, -4) : id); for (const id of GENTE) DE[id + 'bano'] = id;
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -47,8 +49,9 @@ function unpack(d) {
   let top = 0; for (let i = 1, a = body.attributes.position.array; i < a.length; i += 3) top = Math.max(top, a[i]); return { body, main, top, all: ni, eyes: local(eyes), mouth: local(mouth), eU: cells(eyes, 0), mU: cells(mouth, 2), J, M };
 }
 const at_ = (f) => new URL('../gente/' + f, import.meta.url).href;
-async function carga(id) { if (DATA[id]) return; const [m, t, f] = await Promise.all([import(at_(id + '.js')), picture(at_(id + '.png'), true), picture(at_(id + '-cara.png'))]); DATA[id] = Object.assign(unpack(m.default), { t, f }); }
+async function carga(id) { if (DATA[id]) return; const [m, t, f] = await Promise.all([import(at_(id + '.js')), picture(at_(id + '.png'), true), picture(at_(sin_(id) + '-cara.png'))]); DATA[id] = Object.assign(unpack(m.default), { t, f }); }
 export async function loadPeople(on) { let k = 0; await Promise.all(GENTE.map(async (id) => { await carga(id); on?.(++k / GENTE.length); })); for (const id in COMO) if (!PROPIA.includes(id)) DATA[id] = DATA[COMO[id]]; }
+export const cargaBano = (ids) => Promise.all(ids.map((id) => carga(id + 'bano'))).then(() => true, () => false);
 let PUB = null; export const cargaPublico = () => (PUB ||= Promise.all([...PUBLICO, GALA].map(carga)).then(() => true, () => { PUB = null; return false; })), hayPublico = () => [...PUBLICO, GALA].every((k) => DATA[k]);
 const e_ = new THREE.Euler(), q_ = Q4(), q2_ = Q4(), v1_ = V3(0, 0, 0), EX = V3(1, 0, 0);
 // cabeceo del pie según el tramo: hasta 1 es apoyo (talón, planta, despegue) y de 1 a 2, vuelo
@@ -58,13 +61,11 @@ function tabla(f, T, ap) { const x = f < ap ? f / ap : 1 + (f - ap) / (1 - ap); 
 // cómo se sientan ellos: [pies hacia fuera, un pie adelante, el otro atrás, rodillas hacia fuera]
 const ANCHAS = new Set(['leo', 'gus', 'bell', 'benny', 'tom', 'mateo', 'aldo', 'hugo']), ANCHO = [0.045, 0.03, -0.03, 0.24];
 const Ar_ = (a) => a.arms || a.mano || a.bath;
-// entrar y salir de la vista a puntos, nunca de golpe: D.fun va de 0 (no está) a 1
-const funde = (s, D) => { s.uniforms.uFun = D.fun; s.fragmentShader = 'uniform float uFun;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(uFun<1.){ vec2 fq=floor(gl_FragCoord.xy), fa=mod(fq,2.), fb=mod(floor(fq*.5),2.); float fv=(4.*mod(fa.x*2.+fa.y*3.,4.)+mod(fb.x*2.+fb.y*3.,4.)+.5)/16.; if(fv>uFun) discard; }'); };
 export class Person {
   constructor(o) {
     const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, cad: 1, hom: 1, ...(HECHURA[o.id] || HECHURA[COMO[o.id] || DE[o.id]]) }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.faseM = Math.random() * 51; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
-    D.as ||= { value: [new THREE.Vector4(), new THREE.Vector4()] }; D.fun ||= { value: 1 }; if (!D.hull) { const hull = (D.hull = new THREE.MeshBasicMaterial({ color: '#2a1a22', side: THREE.BackSide })); hull.onBeforeCompile = (s) => { apoya(s, D); funde(s, D); s.uniforms.uPx = px.uPx; s.vertexShader = 'uniform vec2 uPx;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 on=projectionMatrix*vec4(transformedNormal,0.); gl_Position.xy+=normalize(on.xy+1e-5)*uPx*.8*gl_Position.w; gl_Position.z+=.0016*gl_Position.w;'); }; }
-    const gradientMap = mats.base.gradientMap; if (!D.skin) { D.skin = new THREE.MeshToonMaterial({ map: D.t, gradientMap, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }); D.skin.onBeforeCompile = (s) => { apoya(s, D); funde(s, D); }; } if (!D.decal) { D.decal = new THREE.MeshToonMaterial({ map: D.f, gradientMap, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); D.decal.onBeforeCompile = (s) => { funde(s, D); s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 dc = texture2D(map, vMapUv, -.9); diffuseColor *= vec4(dc.rgb * dc.rgb * (1.7 - .7 * dc.rgb), smoothstep(.12, .7, dc.a));'); }; } // rasgos más nítidos y con más tinta de lejos
+    D.as ||= { value: [new THREE.Vector4(), new THREE.Vector4()] }; if (!D.hull) { const hull = (D.hull = new THREE.MeshBasicMaterial({ color: '#2a1a22', side: THREE.BackSide })); hull.onBeforeCompile = (s) => { apoya(s, D); s.uniforms.uPx = px.uPx; s.vertexShader = 'uniform vec2 uPx;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 on=projectionMatrix*vec4(transformedNormal,0.); gl_Position.xy+=normalize(on.xy+1e-5)*uPx*.8*gl_Position.w; gl_Position.z+=.0016*gl_Position.w;'); }; }
+    const gradientMap = mats.base.gradientMap; if (!D.skin) { D.skin = new THREE.MeshToonMaterial({ map: D.t, gradientMap, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }); D.skin.onBeforeCompile = (s) => { apoya(s, D); }; } if (!D.decal) { D.decal = new THREE.MeshToonMaterial({ map: D.f, gradientMap, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); D.decal.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 dc = texture2D(map, vMapUv, -.9); diffuseColor *= vec4(dc.rgb * dc.rgb * (1.7 - .7 * dc.rgb), smoothstep(.12, .7, dc.a));'); }; } // rasgos más nítidos y con más tinta de lejos
     // esqueleto: los huesos nacen en la postura de la lámina y cada uno guarda el giro que lo lleva al reposo
     const B = (this.B = {}), bones = BONES.map((n, i) => { const b = new THREE.Bone(); b.name = n; b.position.copy(J[i]); if (UP[i] >= 0) b.position.sub(J[UP[i]]); return (B[n] = b); }); bones.forEach((b, i) => (UP[i] < 0 ? this.root : bones[UP[i]]).add(b)); this.rest = {}; for (const n of BONES) this.rest[n] = Q4();
     const dir = (a, b) => J[BONES.indexOf(b)].clone().sub(J[BONES.indexOf(a)]).normalize(), R = this.rest, tw = (m, a) => Q4().setFromAxisAngle(V3(0, 1, 0), -m * a);

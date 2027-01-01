@@ -181,13 +181,16 @@ export const ESCENA = {
         ^p¿Eso lo dice la carta?
         ~ La saqué del abrigo y la puse encima de la mesa. La leyó sin prisa. Al llegar al «Tres» le dio la vuelta a la hoja, por si seguía detrás.
         ^nUn fiscal me diría que es una carta de la sospechosa. ^tY que llega doce años tarde. ^nLlevo dos años queriendo reabrir esto. Si encuentra algo que contradiga esos cuatro folios, tráigamelo.
-        ? Se lo traeré | s
-        ? ¿Y si descubro que fue ella? | n
+        ? Mi madre no mató a nadie | s
+        ? ¿Usted cree que lo hizo? | n
         =s
-        ^nBien. ^p¿Sigue en el hotel?
+        ^nPuede ser. ^tPero eso lo dice su hijo, y aquí lo firma un médico. ^nTráigame algo que pese más que la firma.
+        - ¿Por dónde empiezo?
+        ^nPor quien la viera aquella noche. ^p¿Sigue en el hotel?
         - En la 306.
         =n
-        ^tTambién me lo trae. ^nAunque sea de madrugada.
+        ^tCreo que nadie lo comprobó. ^nCuatro folios para dos muertas. Por una bicicleta robada escribo seis.
+        ~ Cerré la carpeta. Me costó acertar con la goma.
         * rel vera 1
         ==
         ~ Me devolvió la carta y el sobre. Había hecho dos copias de cada.
@@ -341,6 +344,9 @@ export const ESCENA = {
         - No.
         ^nTen.
         * tool cana
+        * give cebo 6
+        ~ También me dio una lata de café. Dentro había tierra, y la tierra se movía.
+        ^nSin eso no pican. Debajo de las piedras hay más.
         ^nAllí hay más fondo. Cuando se hunda el corcho, tiras. Si tira él, aflojas.
         - Yo quería hablar con usted.
         ^nYa.
