@@ -32,6 +32,7 @@ export class Trama {
     const g = this.g, ui = g.ui, L = Array.isArray(txt) ? txt : txt.trim().split('\n').map((s) => s.trim()).filter(Boolean), nar = id === '~', con = nar ? (g.talking || null) : id; let i = 0, last;
     while (i < L.length) {
       const l = L[i];
+      if (l == null || (/\b(undefined|NaN)\b/.test(l) && !/^[?*]/.test(l))) { console.error('Falta un texto:', id, l); i++; continue; } // nunca se enseña un hueco
       if (l[0] === '?') { const O = []; while (L[i]?.[0] === '?') { const [t, v, c] = L[i++].slice(1).split('|').map((s) => s.trim()), no = this.cond(c); if (no !== null) O.push({ t, v: v ?? String(O.length), no }); } last = await ui.elige(O, con); if (L[i]?.[0] === '=') { let e = i; while (e < L.length && L[e] !== '==') e++; let j = i; while (j < e && L[j].slice(1).trim() !== last) j++; if (j < e) { const sub = []; for (j++; j < e && L[j][0] !== '='; j++) sub.push(L[j]); await this.di(id, sub); } i = e + 1; } continue; }
       i++; if (l[0] === '*') { await this.orden(l.slice(1).trim()); continue; } if (l[0] === '=') continue;
       if (l[0] === '-') await ui.linea('leo', l.slice(1).trim(), con); else if (l[0] === '~') await ui.linea('~', l.slice(1).trim(), con); else if (l[0] === '@') { const m = /^@(\w+)\s+(.*)$/.exec(l), t = g.talking; if (g.vec.list[m[1]]?.p.root.visible) g.talking = m[1]; await ui.linea(m[1], m[2], m[1]); g.talking = t; } else await ui.linea(nar ? '~' : id, l, con);

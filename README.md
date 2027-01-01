@@ -88,6 +88,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/caras.mjs` | Que no haya dos superficies peleándose por el mismo sitio |
 | `node tests/cimientos.mjs` | Que ningún edificio flote ni asome por debajo |
 | `node tests/objetos.mjs` | Abre cada objeto de cerca, pulsa todos sus sitios y arrastra sus piezas (puertas, tapas, manivelas), con ratón y con el dedo |
+node tests/textos.mjs    # ningún texto en blanco: puertas a todas las horas y cosas
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
