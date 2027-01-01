@@ -1,4 +1,5 @@
 // La cabaña por dentro cuando ya vive alguien: las vitrinas se llenan con lo que se encuentra y cada historia que se acaba deja un recuerdo en su sitio.
+import { figura } from './actors.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { Mesher, drawSign } from './mesher.js';
 import { FISH, POSTALES, DISCOS, GATOS } from './data.js';
@@ -69,7 +70,7 @@ export class Casa {
       DISCOS.forEach((d, i) => { if (!S.discos.includes(d.id)) return; m.at(X(i, 7), Y(2), 0, 0, (m) => { m.box(0.25, 0.25, 0.02, FUNDA[i], 0, 0, 0.02, { r: [-0.14, 0, 0], j: 0 }); m.tube(0.075, 0.075, 0.008, NEGRO, 0, 0.13, 0.013, { r: [PI / 2 - 0.14, 0, 0], n: 16 }); m.tube(0.026, 0.026, 0.012, PAPEL, 0, 0.13, 0.013, { r: [PI / 2 - 0.14, 0, 0], n: 10 }); }); });
       for (let i = 0; i < Math.min(40, S.min.length); i++) { const a = i % 20, b = (i / 20) | 0; m.at(X(a, 20) + b * 0.03, Y(1), 0.09 - b * 0.12, 0, (m) => { m.tube(0.03, 0.03, 0.022, '#7d9a96', 0, 0, 0, { n: 7 }); m.sph(0.03, a % 5 === 3 ? '#ffb765' : '#ffe2a0', 0, 0.062, 0, { mat: 'glow', n: 7, s: [1, 1.45, 1] }); m.tube(0.026, 0.026, 0.024, '#8a6a3a', 0, 0.104, 0, { n: 7 }); }); }
       FISH.forEach((f, i) => { if (!S.fish[f.id]) return; const n = Math.ceil(FISH.length / 2), a = i % n, b = (i / n) | 0, L = 0.06 + Math.min(0.045, f.s[1] / 4000), [c1, c2, c3] = f.c; m.at(X(a, n), Y(0) + b * 0.17, 0.09 - b * 0.12, 0, (m) => { m.box(0.1, 0.02, 0.05, '#5b3a2a', 0, 0, 0, { j: 0 }); if (b) m.box(0.1, 0.17, 0.05, '#3a2a22', 0, -0.17, 0, { j: 0 }); m.tube(0.006, 0.006, 0.05, LATON, 0, 0.02, 0, { n: 4 }); m.sph(L, c1, 0, 0.1, 0, { n: 8, s: [1, f.f === 'anguila' ? 0.28 : f.f === 'plano' ? 0.75 : 0.48, 0.3] }); m.sph(L * 0.8, c2, 0, 0.088, 0.003, { n: 7, s: [1, 0.36, 0.3] }); m.box(L * 0.5, L * 0.7, 0.01, c3, -L * 1.05, 0.1 - L * 0.35, 0, { r: [0, 0, 0.2], j: 0 }); m.sph(0.007, NEGRO, L * 0.62, 0.108, L * 0.2, { n: 4 }); }); });
-      GATOS.forEach((c, i) => { if (!S.gatos.includes(c[0])) return; m.at(X(i, 6, 1.7), 2.1, 0.02, (i % 3 - 1) * 0.3, (m) => { m.sph(0.055, c[1], 0, 0.055, 0, { n: 8, s: [0.8, 1.1, 0.8] }); m.sph(0.038, c[1], 0, 0.14, 0.02, { n: 8 }); for (const s of [-1, 1]) m.tube(0.014, 0.002, 0.028, c[1], s * 0.022, 0.165, 0.02, { n: 4 }); m.sph(0.026, c[2] || c[1], 0, 0.06, 0.03, { n: 6, s: [0.8, 1.2, 0.8] }); if (c[3]) m.sph(0.02, c[3], 0.02, 0.15, 0.028, { n: 5 }); }); });
+      GATOS.forEach((c, i) => { if (!S.gatos.includes(c[0])) return; m.at(X(i, 6, 1.7), 2.1, 0.02, (i % 3 - 1) * 0.3, (m) => { for (const g of figura()) m.add(g, c[1], 0, 0, 0, { s: [0.36, 0.36, 0.36] }); m.sph(0.006, c[3] || c[2], 0, 0.085, 0.05, { n: 6 }); }); });
     });
   }
   // al volver a casa, lo que se ha traído encuentra su sitio

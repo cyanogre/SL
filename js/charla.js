@@ -449,6 +449,12 @@ export const CHARLA = {
       ~ Sin levantar la vista, me acercó el termo.`), R(`~ Gus recogió el sedal de mi lado del bolardo para que pudiera sentarme.`, 'muelle'),
   ],
   nell: [
+    { pri: 1, si: (g) => g.S.flags.cl_beso && g.S.flags.hermana && !g.S.flags.libre, t: `
+      ^nLa niña no come. ^pHace una semana me contó que andaba contenta por uno y ahora me deja el plato entero.
+      - ¿Te dijo quién?
+      ^eNo. ^nY yo no se lo pregunté, que para eso tengo ojos.
+      ~ Siguió pelando la misma patata hasta que no quedó casi nada.
+      ^kYo sé cosas de esta casa que no me tocaba contar a mí, hijo. ^tSi os hacen daño, acuérdate de que te lo dije tarde.` },
     { pri: 1, si: (g) => g.S.flags.vivian, en: 'hotel', t: `
       ^nA la señora Lasalle le subes esto. Y te esperas a que acabe.
       - Acabo de bajarte el plato vacío.

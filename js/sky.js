@@ -78,7 +78,7 @@ export class Sky {
         col=mix(col,vec3(.96,1.,.98)*(light*.75+.25*(1.-night)),clamp(foam,0.,1.)*.9);
         vec3 hv=normalize(v+sunDir); float sp=pow(max(dot(n,hv),0.),420.); float gl=smoothstep(.35,.6,sp*(.6+c)); col+=sunc*(gl*.8+pow(max(dot(normalize(vec3(n.x*.6,1.,n.z*.6)),hv),0.),70.)*.22)*(1.-rain);
         float al=mix(.42,.97,smoothstep(0.,pond?2.2:4.5,dep)); al=max(al,foam*.92); al=max(al,fr); if(dep<0.) al=0.;
-        if(rain>.05&&near>.2){ vec2 q=p*1.4,i=floor(q),f=fract(q)-.5; float r=fract(sin(dot(i,vec2(12.9,78.2)))*43758.5), k=fract(t*1.3+r); col+=vec3(.5)*smoothstep(.06,.0,abs(length(f)-k*.45))*(1.-k)*rain*near*light; }
+        if(rain>.05&&near>.2){ float an=0.; for(int L=0;L<3;L++){ float l=float(L), a=.5+l*1.1; vec2 q=mat2(cos(a),-sin(a),sin(a),cos(a))*p*(.62+l*.21)+l*17.3, i=floor(q), f=fract(q); float r=fract(sin(dot(i,vec2(12.9898,78.233))+l*3.1)*43758.5), tt=t*(.75+r*.5)+r*9., n=mod(floor(tt),97.), k=fract(tt); /* cada gota cae en otro sitio */ vec3 h=fract(sin(vec3(dot(vec3(i,n),vec3(127.1,311.7,74.7)),dot(vec3(i,n),vec3(269.5,183.3,246.1)),dot(vec3(i,n),vec3(113.5,271.9,124.6))))*43758.5453); float R=.06+.16*h.z; vec2 c=.24+.52*h.xy; an+=step(h.z,.35+rain*.45)*smoothstep(.05,.0,abs(length(f-c)-k*R))*(1.-k)*(1.-k); } col+=vec3(.55)*min(an,1.)*rain*near*light; }
         float fg=smoothstep(120.,900.,D); col=mix(col,fogC,fg); gl_FragColor=vec4(col,al);
 #include <colorspace_fragment>
       }`,

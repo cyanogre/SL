@@ -180,7 +180,7 @@ export const VIDAS2 = {
           ^pLeo, ¿qué te pasa?
           - Quería preguntarte una cosa.
           ^nDime.
-          - La noche del baile, si te hubiera besado, ¿te habría molestado?
+          - La noche del baile, si te hubiera besado${g.S.flags.cl_beso ? ' otra vez' : ''}, ¿te habría molestado?
           ^y¿Al acabar la pieza?
           - Sí.
           ^kEstaba tan segura de que ibas a hacerlo que cerré los ojos.

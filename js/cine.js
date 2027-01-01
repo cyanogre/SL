@@ -4,6 +4,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { Mesher } from './mesher.js';
 import { fijo, viaje } from './camara.js';
 import { AMORES, NPCS, NIV, ITEMS } from './data.js';
+import { alivio } from './clara.js';
 import { CARTA107 } from './caso.js';
 import { HM } from './minutos.js';
 import * as audio from './audio.js';
@@ -332,7 +333,7 @@ export class Cine {
         - Cuéntamela.
         ~ Se guardó el papel en la libreta. Se quedó un rato con la goma estirada entre los dedos.
         ^cEspera. Si mi madre era Lena, tú y yo…
-        - No somos hermanos.
+        - No somos hermanos.${alivio(g)}
         ? No se me daba bien ser tu hermano | a
         ? Te seguiré pelando naranjas igual | b
         ? ¿Quieres que me vaya? | c

@@ -290,38 +290,7 @@ export const T1 = [
       {
         t: 'Preguntarle a Iris qué hora era de verdad', en: { npc: 'iris' }, cond: (g) => g.trama.puedeCareo('iris'), casi: '^p¿Se ha dejado algo? ^nVoy a tener consulta, señor Marsh.\n~ Había gente en la sala de espera. Volvería más tarde.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.iris))) return false; g.S.rel.iris.hoy = g.S.day; g.trato('iris', 5); } },
       {
-        t: 'Enseñarle a Clara la partida', en: { npc: 'clara' }, run: async (g) => {
-          await g.di('clara', `
-            - Clara, ¿tú naciste el dos de marzo del cincuenta y ocho?
-            ^nSí. ^p¿Dónde has visto eso?
-            ~ Le pasé la partida por encima del mostrador. La leyó de pie y luego se sentó a leerla otra vez.
-            ^s«Madre, Ada Marsh.» ^pTiene que haber un error. Mi madre es la del retrato del comedor.
-            - Eso creía yo.
-            ^nMurió cuando yo tenía unos meses. ^tMe lo ha contado mi padre desde que era pequeña.
-            ~ Miró hacia la puerta del despacho.
-            ^p¿Tú has hablado con él?
-            - No. Me ha parecido que tenías que verlo tú primero.
-            ^lDieciséis años con ella, Leo. La llamaba Ada hasta cuando la llamaba a gritos por la noche. ^bPodía habérmelo dicho.
-            - Claro que podía. A ti te tenía allí todos los días.
-            ~ Clara levantó la vista del papel. Me había salido en un tono que no venía a cuento.
-            ^p¿Estás enfadado conmigo?
-            - Un poco. Ya sé que no tienes la culpa.
-            ~ Apartó el libro de entradas para que pudiera apoyar los codos. Nos quedamos un rato leyendo los dos la misma línea.
-            ^bEntonces soy tu hermana.
-            ? Me alegro de que seas tú | a
-            ? No sé qué se hace con una hermana | b
-            =a
-            ^k¿Aunque estés enfadado?
-            - Sí.
-            ~ Me acercó la silla que tenía al lado.
-            * rel clara 2
-            =b
-            ^pPues de momento podrías pasar a este lado y sentarte conmigo. ^iSi quieres.
-            * rel clara 2
-            ==
-            ~ Estuve con ella hasta que apagó la lámpara del mostrador. Le pelé una naranja con el cortaplumas y me fue pasando un gajo de cada dos.
-            ~ A las tres y siete seguía despierto. Esa noche no se oyó nada al otro lado de la pared.`); g.S.rel.clara.hoy = g.S.day; g.S.flags.hermana = 1;
-        },
+        t: 'Enseñarle a Clara la partida', en: { npc: 'clara' }, libre: 1, run: async (g) => { const { muelle } = await import('./clara.js'); await muelle(g); },
       },
     ],
   },

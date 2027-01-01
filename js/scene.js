@@ -1,3 +1,4 @@
+import { mideTechos } from './techos.js';
 import { Mesher } from './mesher.js';
 // Monta renderer, isla, vegetación y vida ambiental.
 import * as THREE from '../vendor/three.module.min.js';
@@ -15,7 +16,7 @@ export async function createScene(canvas, quality, progress = () => {}) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, 0.15, 1600);
   progress(0.1, 'Levantando la montaña…'); await wait(); T.buildTerrainData();
   progress(0.3, 'Construyendo el pueblo…'); await wait();
-  const mats = makeMaterials(), col = new Colliders(), world = buildWorld(scene, mats, col); T.buildTextures();
+  const mats = makeMaterials(), col = new Colliders(), world = buildWorld(scene, mats, col); T.buildTextures(); mideTechos(renderer, scene, quality);
   progress(0.55, 'Extendiendo los senderos…'); await wait(); scene.add(T.terrainMesh());
   progress(0.7, 'Plantando el bosque…'); await wait(); const plants = buildPlants(scene, mats, mats.grad, quality, world.blocked, col);
   const sky = new Sky(scene, quality);

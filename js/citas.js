@@ -167,7 +167,7 @@ export const CITAS = {
       ==` },
   clara: {
     gusta: ['estanque', 'muelle', 'pico'], no: ['bar'], dice: '^iEspera, que lo apunto. ^nYa está. ^cLo he puesto en la página de las averías. No tengo otra.', noes: '^iEn el bar me van a preguntar si ya funciona la caldera. ^n¿Puede ser otro sitio?',
-    planton: '^nNo pasa nada, Leo. ^tDejé la recepción sola por primera vez en seis años y cuando volví no había llamado nadie. ^pEso también está bien saberlo.',
+    planton: '^nNo pasa nada, Leo. ^tDejé la recepción sola por primera vez en ocho años y cuando volví no había llamado nadie. ^pEso también está bien saberlo.',
     pista: 'La hija de Lasalle sólo descansa donde no se oiga el teléfono. En el estanque no se oye.',
     estanque: `
       ~ Clara puso el reloj encima de las tablas, boca abajo.
@@ -387,8 +387,8 @@ const FRENO = ['Con {n}, de momento, hasta aquí. En la isla había un muerto y 
 export const freno = (g, id) => { const f = g.S.flags, k = 'tope_' + id; if (f[k] === g.cap() || !g.started) return; f[k] = g.cap(); (g.avisos ||= []).push(() => g.piensa('~ ' + FRENO[(g.cap() + id.length) % 3].replace('{n}', NPCS[id].c))); };
 
 // ---------- quedar ----------
-const hora = (S) => (S.hour < 5 ? S.hour + 24 : S.hour), H = (h) => `a las ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once'][h > 12 ? h - 12 : h]}`;
-export const puede = (g, id) => { const S = g.S, r = S.rel[id]; return !!CITAS[id] && r?.e >= 2 && g.cap() >= 2 && !S.cita && !S.q[(HISTORIAS[id] || []).find((h) => S.q[h.id])?.id] && (id !== 'clara' || !!S.flags.libre) && S.day - (S.citas?.[id]?.dia ?? -9) >= 3; };
+export const hora = (S) => (S.hour < 5 ? S.hour + 24 : S.hour), H = (h) => `a las ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once'][h > 12 ? h - 12 : h]}`;
+export const puede = (g, id) => { const S = g.S, r = S.rel[id]; return !!CITAS[id] && r?.e >= 2 && g.cap() >= 2 && !S.cita && !S.q[(HISTORIAS[id] || []).find((h) => S.q[h.id])?.id] && (id !== 'clara' || !S.flags.hermana || !!S.flags.libre) && S.day - (S.citas?.[id]?.dia ?? -9) >= 3; };
 export async function propone(g, id) { // ya hablando con ella
   const S = g.S, C = CITAS[id], sabe = S.citas?.[id]?.sabe || [], L = Object.entries(LUGARES).filter(([, l]) => !l.e || S.rel[id].e >= l.e).map(([k, l]) => ({ t: l.n, s: l.s + (sabe.includes(k) ? (C.gusta.includes(k) ? ' · Le gusta' : ' · No le hizo gracia') : ''), e: l.$ ? `$${l.$}` : '', no: l.$ && S.money < l.$ ? 'No me llega el dinero' : 0, v: k }));
   const k = await g.ui.lista(`¿Adónde le digo a ${NPCS[id].c}?`, L); if (!k) return; const o = ((S.citas ||= {})[id] ||= { n: 0, dia: -9, sabe: [] });
@@ -407,14 +407,14 @@ export function vigila(g) { // cada hora: avisa de la cita y cobra los plantones
 export const reproche = (g, id) => g.S.citas?.[id]?.plan; export async function oyeReproche(g, id) { g.S.citas[id].plan = 0; g.S.rel[id].hoy = g.S.day; await g.di(id, CITAS[id].planton); }
 
 // ---------- la cita ----------
-const plano = (g, id, k) => {
+export const plano = (g, id, k) => {
   const r = (s, q) => { const S = g.int.S[s], p = g.int.punto(s, q); return { x: p.x - S.cx, y: p.y - 80, z: p.z - S.cz, yaw: p.yaw, sit: 1 }; };
   if (k === 'benny') { const a = r('benny', 'res1'), b = r('benny', 'res2'); return { sala: 'benny', leo: { ...a, pose: { look: [0, 0.08] } }, con: { [id]: { ...b, look: [0, 0.05] } }, cam: [[-2.7, 1.55, 1.45], [-5.05, 0.98, 1.7], 0.01], fin: { sala: 'benny', x: -3.4, z: 1.7 } }; }
   if (k === 'bar') { const a = r('bar', 'res3'), m = { ...a, x: a.x + 0.02 }; return { sala: 'bar', leo: { ...m, z: a.z - 0.27, pose: { look: [-0.3, 0.05] } }, con: { [id]: { ...m, z: a.z + 0.27, look: [0.3, 0.05] } }, cam: [[a.x + 2.5, 1.5, a.z + 1.7], [a.x + 0.25, 0.98, a.z], 0.012], fin: { sala: 'bar', x: 2.6, z: 0.4 } }; }
   if (k === 'feria') return { leo: { x: -103.55, z: 88.85, yaw: 0.9, y: 0, pose: { look: [-0.35, 0] } }, con: { [id]: { x: -104.1, z: 89.25, yaw: 0.9, look: [0.35, 0] } }, cam: [[-101.2, 1.6, 92.2], [-103.9, 1.15, 89], 0.02], mus: 'dusk', fin: { x: -102, z: 90 } };
   if (k === 'estanque') { const e = g.G.world.inter.find((q) => q.id === 'pantalan'), s = (dx) => ({ x: e.sx + dx, y: e.y + e.sy, z: e.sz, abs: 1, yaw: PI, sit: 1 }); return { leo: { ...s(0.27), pose: { look: [0.3, 0.1] } }, con: { [id]: { ...s(-0.27), look: [-0.3, 0.1] } }, cam: [[63.6, 1.5, -10.2], [66, 0.75, -7.1], 0.02], mus: 'dusk', fin: { x: 66, z: -2 } }; }
   if (k === 'pico') return { leo: { x: -21.55, z: -41.75, yaw: PI + 0.5, pose: { look: [0.2, -0.2] } }, con: { [id]: { x: -22.15, z: -42.05, yaw: PI + 0.4, pose: { look: [-0.2, -0.2] } } }, cam: [[-19, 1.8, -44.6], [-21.9, 1.3, -41.9], 0.02], fin: { x: -21, z: -41 } };
-  if (k === 'muelle') return { leo: { x: 21.9, z: 170.05, yaw: PI / 2, pose: { look: [0.2, 0.05] } }, con: { [id]: { x: 21.9, z: 169.42, yaw: PI / 2, look: [-0.25, 0.05] } }, cam: [[18.6, 2, 167.6], [22.2, 1.3, 169.75], 0.015], fin: { x: 20, z: 168 } };
+  if (k === 'muelle') return { leo: { x: 21.4, z: 170.05, yaw: PI / 2, pose: { look: [0.2, 0.05] } }, con: { [id]: { x: 21.4, z: 169.42, yaw: PI / 2, look: [-0.25, 0.05] } }, cam: [[18.3, 2, 167.5], [21.7, 1.2, 169.75], 0.015], fin: { x: 20, z: 168 } };
   const o = g.G.world.onsen, y = o.y - 0.72; return { leo: { x: o.x - 0.38, y, z: o.z - 0.6, abs: 1, yaw: 0.45, sit: 1, pose: { bath: 1, look: [0.2, 0] } }, con: { [id]: { x: o.x + 0.38, y, z: o.z - 0.55, abs: 1, yaw: -0.45, sit: 1, pose: { bath: 1, sit: 1 } } }, cam: [[o.x + 0.7, 1.4, o.z + 1.6], [o.x, 0.98, o.z - 0.6], 0.01], mus: 'dusk', fin: { x: o.x + 0.4, z: o.z + 4.6 } };
 };
 export async function cita(g, id) {

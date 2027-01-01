@@ -8,7 +8,7 @@ export const NPCS = {
   rox: { n: 'Rox Doyle', c: 'Rox', edad: 31, of: 'Dueña del Medianoche', desc: 'La pelirroja de la barra', color: '#a8432c', r: 1, voz: 230, casa: 'bar', d: 'Sirve copas toda la semana y canta los viernes. Hay una canción que nunca termina.' },
   clara: { n: 'Clara Lasalle', c: 'Clara', edad: 28, of: 'Directora del hotel', desc: 'La mujer del mostrador', color: '#4f6b3f', r: 1, voz: 191, casa: 'hotel', d: 'Lleva el hotel desde los veinte años. Apunta en una libreta verde todo lo que se rompe.' },
   iris: { n: 'Iris Volkov', c: 'Iris', edad: 33, of: 'Médica y forense', desc: 'La mujer de los guantes', color: '#8f2f45', r: 1, voz: 181, casa: 'clinica', d: 'La única médico de la isla. Juega al ajedrez sola y le da la vuelta al tablero en cada jugada.' },
-  sunny: { n: 'Sunny Baptiste', c: 'Sunny', edad: 26, of: 'Mecánica de barcos', desc: 'La chica del pañuelo amarillo', color: '#b07a14', r: 1, voz: 226, casa: 'taller', d: 'Arregla motores y les va contando cómo le ha ido el día.' },
+  sunny: { n: 'Sunny Baptiste', c: 'Sunny', edad: 26, of: 'Mecánica de barcos', desc: 'La chica del peto amarillo', color: '#b07a14', r: 1, voz: 226, casa: 'taller', d: 'Arregla motores y les va contando cómo le ha ido el día.' },
   vivian: { n: 'Vivian Lasalle', c: 'Vivian', edad: 34, of: 'Cantante. Señora de Lasalle', desc: 'La mujer de los guantes negros', color: '#9c1f33', r: 1, voz: 213, casa: 'hotel', d: 'Se casó con Victor hace dos años, en la ciudad. En la isla no lo sabía nadie.' },
   bell: { n: 'August Bell', c: 'El capitán Bell', edad: 63, of: 'Capitán del ferry', desc: 'El capitán', color: '#2f4a6b', voz: 118, casa: 'casabell', d: 'Lleva cuarenta años trayendo y llevando a todo el mundo. Cuesta encontrar a alguien a quien no le haya hecho un favor.' },
   gus: { n: 'Gus Harrow', c: 'Gus', edad: 74, of: 'Pescador', desc: 'El viejo del impermeable', color: '#8a7a1f', voz: 97, casa: 'casagus', d: 'Pescador. Su hijo Danny iba en el Perpetua.' },
@@ -61,7 +61,7 @@ export const ITEMS = {
   crisantemo: { n: 'Crisantemo', p: 1, ic: 'flor', d: 'Crece por los caminos en octubre. Odile los corta en diagonal.' },
   // cosas de la historia
   carta: { n: 'La carta 107', ic: 'carta', k: 1, d: 'De mi madre. Escrita en octubre de 1974, echada al buzón hace dos semanas.' },
-  llave306: { n: 'Llave de la 306', ic: 'llave', k: 1, d: 'Con un llavero de latón que pesa más que la llave.' },
+  llave306: { n: 'Llave de la 306', ic: 'llave', k: 1, d: 'Con una chapa de madera que pesa más que la llave.' },
   llave307: { n: 'Llave de la 307', ic: 'llave', k: 1, d: 'Estaba dentro del reloj, atada en un trapo de cocina.' },
   transistor: { n: 'Transistor', ic: 'radio', k: 1, d: 'De tres a cuatro de la mañana coge una emisora que cerró hace doce años.' },
   bobina: { n: 'La bobina', ic: 'bobina', k: 1, d: 'Siete pulgadas de cinta. Venía envuelta en un paño del hotel.' },

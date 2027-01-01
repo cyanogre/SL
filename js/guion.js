@@ -15,7 +15,7 @@ import { NPCS, AMORES, ATTR, FISHMAP } from './data.js';
 import { PISTAS, DICHOS } from './caso.js';
 import { TRAMA } from './trama.js';
 import { HISTORIAS } from './vidas.js';
-import * as citas from './citas.js';
+import * as citas from './citas.js'; import * as clara from './clara.js';
 import { CHARLA, SALUDO } from './charla.js';
 import { AQUI, AJENO, OIDO } from './entradas.js';
 import { nana, puede } from './nana.js';
@@ -101,12 +101,14 @@ export class Trama {
   tres() { const g = this.g; if (g.ocupado || g.sala === 'h307') return; if (this.orden_().some((q) => this.paso(q)?.en?.tres && !this.espera(q))) { const q = this.orden_().find((q) => this.paso(q)?.en?.tres && !this.espera(q)); return this.corre(q); } if (this.S.inv.transistor && g.mode !== 'fish') { if (g.mode === 'sit') g.standUp(); g.hora.entrar(); } }
   sync() {}
   // ---------- hablar con alguien ----------
+  async solo(f) { const g = this.g; if (g.ocupado) return; g.ocupado = 1; try { return await f(); } finally { g.ocupado = 0; } }
   enSitio(h) { const g = this.g; return g.auto && !g.sitios || aqui(g, INI[h.id]); }
   libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && (h.i === 0 || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
   falta(h) { const r = this.S.rel[h.q]; if (h.i > 0 && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Antes tiene que avanzar lo de la isla.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; if (r.ult != null && this.S.day <= r.ult) return 'Pasar a hablar otro día.'; return INI[h.id] ? `Pasar a hablar ${sitioTxt(INI[h.id])}.` : 'Pasar a hablar un rato.'; }
   habla(id) {
     const g = this.g, S = this.S, n = g.vec.list[id]; if (g.ocupado) return; g.hace('saluda', 0.7);
     if (!S.rel[id]?.met) { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.pres === id && !this.espera(q) && (!p.cond || p.cond(g)); }); if (q) return this.corre(q); if (this.aqui(id)) return this.conoce(id); return this.ajeno(id); }
+    if (id === 'clara' && (!g.auto || g.momentos) && !g.hora.on) { const m = clara.ahora(g); if (m) return this.solo(() => clara.vive(g, m)); }
     const r = S.rel[id]; for (const q of this.orden_()) { const p = this.paso(q); if ((p?.en?.npc !== id && !p?.en?.npcs?.includes(id)) || this.espera(q) || this.S.q[q.id].d?.[id]) continue; const w = delPaso(q.id, this.S.q[q.id].p, id); if (w && !(g.auto && !g.sitios) && !aqui(g, w)) { const k = S.day + '|' + (S.hour | 0); if (S.q[q.id].aun === k) continue; S.q[q.id].aun = k; return this.bloque(() => this.di(id, aun(g, id)), id); } if (!p.cond || p.cond(g)) return this.corre(q, p.en.npcs ? id : undefined); if (p.casi && S.q[q.id].casi !== S.day + '|' + (S.hour | 0)) { S.q[q.id].casi = S.day + '|' + (S.hour | 0); return this.bloque(() => this.di(id, typeof p.casi === 'function' ? p.casi(g) : p.casi), id); } }
     if (citas.reproche(g, id)) return this.bloque(() => citas.oyeReproche(g, id), id);
     if (citas.lista(g, id) && !g.hora.on) return this.bloque(() => citas.cita(g, id), id);
