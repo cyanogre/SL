@@ -33,6 +33,7 @@ function romo(a, b, c) {
 }
 
 export class Mesher {
+  static total = 0;
   constructor(cell = 0) { this.cell = cell; this.stack = [new THREE.Matrix4()]; this.parts = new Map(); this.jitter = 0.05; this.mat = 'base'; this.cajas = []; }
   get top() { return this.stack[this.stack.length - 1]; }
   // apunta un asiento en la postura actual; quien construye la malla lo pasa a coordenadas del mundo
@@ -41,7 +42,7 @@ export class Mesher {
   paso(w, alto, d, x = 0, z = 0) { const m = this.top.elements; (this.pasos ||= []).push({ x: m[12] + m[0] * x + m[8] * z, y: m[13] + alto, z: m[14] + m[2] * x + m[10] * z, ry: Math.atan2(m[8], m[10]), w, d }); }
   at(x, y, z, ry, fn, rx = 0, rz = 0, sc = 1) {
     const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(sc, sc, sc));
-    this.stack.push(this.top.clone().multiply(m)); fn(this); this.stack.pop(); return this;
+    if (this.stack.length === 1) this.num = ++Mesher.total; this.stack.push(this.top.clone().multiply(m)); fn(this); this.stack.pop(); if (this.stack.length === 1) this.num = 0; return this;
   }
   add(g, color, x = 0, y = 0, z = 0, o = {}) {
     const r = o.r || [0, 0, 0], s = o.s || [1, 1, 1];
@@ -57,6 +58,7 @@ export class Mesher {
       uv ? p.uv.push(uv.getX(i), uv.getY(i)) : p.uv.push(0, 0);
     }
     if (g.index) for (let i = 0; i < g.index.count; i++) p.idx.push(base + g.index.getX(i)); else for (let i = 0; i < a.count; i++) p.idx.push(base + i);
+    if (globalThis.LIBRO) globalThis.LIBRO.push({ q: this, n: this.num || 0, m: M2.elements.slice(), g, c: color, mat: o.mat || this.mat }); // sólo en tests/apoyos.mjs
     return this;
   }
   // y = base de la pieza

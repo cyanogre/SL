@@ -6,6 +6,7 @@ export class Colliders {
   _put(s, r) { for (let i = Math.floor((s.x - r) / CELL); i <= Math.floor((s.x + r) / CELL); i++) for (let j = Math.floor((s.z - r) / CELL); j <= Math.floor((s.z + r) / CELL); j++) { const k = i * 1000 + j; if (!this.g.has(k)) this.g.set(k, []); this.g.get(k).push(s); } return s; }
   circle(x, z, r, y0, y1) { return this._put({ x, z, r, y0, y1 }, r + 0.5); }
   box(x, z, hx, hz, ry, y0, y1, m = false) { return this._put({ x, z, hx, hz, c: Math.cos(ry), s: Math.sin(ry), y0, y1, m }, Math.hypot(hx, hz) + 0.5); }
+  mueve(s, x, z, ry, y0, y1) { for (const l of this.g.values()) { const i = l.indexOf(s); if (i >= 0) l.splice(i, 1); } Object.assign(s, { x, z, c: Math.cos(ry), s: Math.sin(ry), y0, y1 }); return this._put(s, Math.hypot(s.hx, s.hz) + 0.5); }
   near(x, z) { return this.g.get(Math.floor(x / CELL) * 1000 + Math.floor(z / CELL)) || []; }
   ground(x, z, y, step = 0.55) {
     let g = heightAt(x, z);

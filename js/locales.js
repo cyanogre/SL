@@ -45,6 +45,8 @@ export const USOS = [
   ['clinica', 'Clínica', 'de ocho a once', 'Que la doctora me vea en la camilla, si no me tengo en pie. Y el ajedrez.'],
   ['capilla', 'Santa Cecilia', 'de siete a doce', 'Una vela por la tarde alarga la hora de las tres. El órgano, si Odile no está.'],
   ['radio', 'Radio Merrow', 'a cualquier hora', 'Desde la mesa de mezclas se limpia el transistor. Cuando vuelva a emitir, se dedican discos.'],
+  ['curva', 'La Curva', 'de siete a diez', 'Al norte. Gasolina, comida caliente y recados para quien tenga coche.'],
+  ['conserva', 'La conservera', 'de siete a ocho', 'Junto a La Curva. Pagan el pescado mejor que en la lonja, y siempre falta alguien en la cinta.'],
   ['faro', 'Faro de Punta Merrow', 'a cualquier hora', 'Desde la linterna se ve dónde hay tierra removida. Se me queda en el mapa ese día.'],
   ['cabana', 'La cabaña de Ada', 'a cualquier hora', 'Arreglarla, cocinar lo que traigo y guardar lo que encuentro.'],
 ];

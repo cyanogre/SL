@@ -12,7 +12,8 @@ const PADS = {
   home: [-30, 96, 11, 3.8, 9], shrine: [10, 47, 17, 17, 12], farm: [102, 44, 11, 12.4, 9], pond: [68, -16, 22, 20, 7],
   light: [146, 16, 14, 15, 8], onsen: [-58, -88, 14, 25, 10], beach: [-116, 72, 19, 1.35, 16], hut: [-100, 61, 6, 1.7, 9], crane: [28, -102, 8, 21, 8],
   wind: [-96, -22, 7, 21, 9], summit: [-20, -46, 8, 62, 7], bamboo: [-62, 21, 5, 13, 14],
-  escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 7, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
+  curva: [-10, -101, 17, 26.5, 10], granja: [93.5, 20, 6, 10.5, 6],
+  escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 9.5, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
 };
 export const POOL = { x: -70.5, z: 96.75, w: 9.5, d: 5, y: 3.46 }; // centrada en la malla: los vértices hundidos caen todos dentro del vaso
 // la cascada: un espolón de la montaña llega hasta la orilla y por encima corre el arroyo. s: metros desde el centro del estanque hacia el Pico; w: a un lado y a otro
@@ -30,21 +31,23 @@ export const PLACES = {
   playa: { x: -110, z: 74, name: 'Playa de la Feria', k: 'Cerrada por temporada' }, abedules: { x: -62, z: 21, name: 'Los abedules', k: 'Camino de abajo' },
   estanque: { x: 68, z: 5, name: 'Estanque Negro', k: 'Prohibido bañarse' }, faro: { x: 138, z: 18, name: 'Faro de Punta Merrow', k: 'Doce millas' },
   banos: { x: -56, z: -80, name: 'Baños de Santa Brígida', k: 'Agua a cuarenta grados' }, perpetua: { x: 28, z: -100, name: 'Mirador del Perpetua', k: 'Cinco hombres' },
-  viento: { x: -95, z: -21, name: 'Roca del Viento', k: 'Desde aquí se ve venir a cualquiera' }, cima: { x: -20, z: -44, name: 'El Pico', k: 'Campana de niebla' },
+  curva: { x: -10, z: -97, name: 'La Curva', k: 'Última gasolina antes del mar' }, viento: { x: -95, z: -21, name: 'Roca del Viento', k: 'Desde aquí se ve venir a cualquiera' }, cima: { x: -20, z: -44, name: 'El Pico', k: 'Campana de niebla' },
   campo: { x: 98, z: 54, name: 'Las calabazas', k: 'Granja Harrow' }, motel: { x: -88, z: 104, name: 'Motel Siesta', k: 'Habitaciones libres' },
   radio: { x: 60, z: -78, name: 'Radio Merrow', k: '88.9 FM' }, cementerio: { x: -16, z: 60, name: 'Cementerio', k: 'Cuarenta nombres' },
 };
 
 const TRAIL_DEF = [
-  { id: 'calle', w: 2.7, asf: 1, p: [[-62, 106], [-46, 107], [-30, 107.5], [-8, 111], [20, 111.5], [62, 111], [84, 106], [100, 95]] },
+  { id: 'calle', w: 2.7, asf: 1, p: [[-62, 106], [-46, 107], [-30, 107.5], [-8, 111], [20, 111.5], [62, 111], [84, 106.8], [93.6, 102], [100.4, 95]] },
   { id: 'capilla', w: 2, p: [[10, 112], [10, 100], [10, 89], [10, 64], [10, 50]] },
   { id: 'cima', w: 1.5, p: [[10, 50], [3.4, 47], [0.6, 38], [-3.5, 30], [-12, 24], [-31, 14], [-24, 0], [6, -3], [28, -14], [15, -27], [-10, -21], [-38, -25], [-47, -44], [-37, -63], [-14, -67], [-4, -56], [-9.6, -51.4], [-13, -46], [-20, -44.4]] },
   { id: 'abedules', w: 1.5, p: [[-31, 14], [-46, 18], [-62, 21], [-78, 35], [-86, 52], [-94, 68]] },
   { id: 'playa', w: 2.2, asf: 1, p: [[-62, 106], [-76, 109], [-88, 108], [-97.4, 102], [-100.9, 95], [-100.7, 88], [-98, 80], [-94, 68], [-102, 70]] },
-  { id: 'campo', w: 1.9, p: [[100, 95], [106, 76], [98, 56], [91, 36], [89, 20], [75, 9], [53, 6], [28, -14]] },
+  { id: 'campo', w: 2.3, asf: 1, p: [[100.4, 95], [106, 76], [98, 56], [93, 48.6], [90.6, 36], [89, 20]] },
+  { id: 'linde', w: 1.8, p: [[89, 20], [75, 9], [53, 6], [28, -14]] },
   { id: 'faro', w: 1.7, p: [[98, 56], [112, 42], [122, 30], [132, 22], [144, 18]] },
   { id: 'banos', w: 1.5, p: [[-47, -44], [-64, -49], [-73, -64], [-66, -78], [-58, -82]] },
-  { id: 'norte', w: 1.5, p: [[-58, -82], [-38, -90], [-8, -92], [14, -94], [28, -100], [42, -92], [48.6, -85], [49.8, -78], [52.4, -74.6], [57.5, -73.9], [64.5, -71.5], [78, -56], [96, -36], [99, -14], [95, 4], [89, 20]] },
+  { id: 'area', w: 3.4, asf: 1, p: [[-30, -91.4], [-22, -96.6], [-10, -97.2], [2, -96.6], [9, -93]] },
+  { id: 'norte', w: 2.3, asf: 1, p: [[-58, -82], [-38, -90], [-8, -92], [14, -94], [28, -98.5], [40, -92], [45.4, -85], [47.2, -77.5], [51.2, -72.9], [57.5, -71.8], [64.5, -69.8], [78, -56], [96, -36], [99, -14], [95, 4], [89, 20]] },
   { id: 'huerta', w: 1.6, p: [[44.5, 111], [44.5, 101], [44, 90], [43, 76], [44, 62], [52, 46], [53, 28], [53, 6]] },
   { id: 'cementerio', w: 1.5, p: [[10, 64], [0, 65], [-9, 62], [-16, 61]] },
   { id: 'viento', w: 1.5, p: [[-73, -64], [-86, -48], [-94, -24], [-83, -12], [-91, 0], [-84, 16], [-78, 35]] },
@@ -136,7 +139,7 @@ export function buildTerrainData() {
     const a = hs[0], b = hs[hs.length - 1];
     if (t.id !== 'capilla') {
       const fix = pts.map(([x, z]) => Object.values(PADS).some((p) => p !== PADS.pond && p !== PADS.beach && p !== PADS.bamboo && Math.hypot(x - p[0], z - p[1]) < p[2]));
-      for (let it = 0; it < 90; it++) hs = hs.map((h, i) => (i === 0 ? a : i === hs.length - 1 ? b : fix[i] ? h : (hs[i - 1] + h * 2 + hs[i + 1]) / 4));
+      for (let it = 0; it < (t.asf ? 500 : 90); it++) hs = hs.map((h, i) => (i === 0 ? a : i === hs.length - 1 ? b : fix[i] ? h : (hs[i - 1] + h * 2 + hs[i + 1]) / 4));
       hs = hs.map((h) => Math.max(h, 1.45));
       carve(pts, t.w, hs);
     }

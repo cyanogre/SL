@@ -30,8 +30,8 @@ export class Juegos {
   }
 
   // ---------- bicicleta ----------
-  montar() { const g = this.g, P = g.player; if (!g.S.tools.includes('bici') || g.bici || P.swim || g.sala || g.mode !== 'play') return; g.bici = true; P.p.root.add(this.bike); this.bike.visible = true; this.bike.scale.setScalar(1 / P.p.s); sfx('timbre'); }
-  apear(q) { const g = this.g; if (!g.bici) return; g.bici = false; this.bike.visible = false; if (this.act?.k === 'carrera') this.fin(null); if (!q) sfx('ui'); }
+  montar() { const g = this.g, P = g.player; if (!g.S.tools.includes('bici') || g.bici || g.coche || P.swim || g.sala || g.mode !== 'play') return; g.bici = true; P.p.root.add(this.bike); this.bike.visible = true; this.bike.scale.setScalar(1 / P.p.s); sfx('timbre'); }
+  apear(q) { const g = this.g; if (g.coche && q) g.coches.baja(true); if (!g.bici) return; g.bici = false; this.bike.visible = false; if (this.act?.k === 'carrera') this.fin(null); if (!q) sfx('ui'); }
   rueda(dt, v) { const w = (v * dt) / 0.34; for (const r of this.ru) r.rotation.x += w; const a = this.g.player.p.ph; this.ped.forEach((p, i) => (p.rotation.x = a + i * Math.PI)); this.bike.rotation.z = clamp(-(this.gir || 0) * 0.16, -0.3, 0.3); if (v > 2 && Math.random() < dt * v * 0.6) sfx('cadena'); }
 
   // ---------- contrarreloj ----------

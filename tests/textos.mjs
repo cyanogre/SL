@@ -4,7 +4,7 @@ const save = fs.readFileSync(new URL('./partida.json', import.meta.url), 'utf8')
 await play(async (p, ok) => {
   const R = await p.evaluate(async (save) => {
     const g = game, mal = new Set(), out = { puertas: 0, cosas: 0, lineas: 0 }, W = g.G.world; g.S = JSON.parse(save); g.arranca(); document.querySelector('#title').classList.add('off'); g.mode = 'cut'; g.ocupado = 1;
-    const S = g.S, base = JSON.stringify(S), CIERRAN = ['bar', 'poli', 'benny', 'clinica', 'capilla']; let donde = '';
+    const S = g.S, base = JSON.stringify(S), CIERRAN = ['bar', 'poli', 'benny', 'clinica', 'capilla', 'fonda', 'conserva']; let donde = '';
     const mira = (t) => { for (const l of [].concat(t)) { out.lineas++; if (l == null || /\b(undefined|NaN)\b|\[object/.test(l)) mal.add(`${donde}: ${l}`); } };
     g.trama.di = async (id, t) => { mira(t); return '0'; }; g.piensa = async (t) => { mira(t); }; g.ui.lee = async (t) => mira(t); g.ui.lista = async () => null; g.ui.toast = mira; let entra = 0; g.entra = async () => { entra = 1; }; g.lupa.abre = async () => {}; g.save = () => {};
     const puertas = W.inter.filter((e) => e.kind === 'puerta'), resto = W.inter.filter((e) => ['obs', 'servicio', 'averia', 'parada', 'lonja', 'recuerdo'].includes(e.kind));

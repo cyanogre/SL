@@ -20,18 +20,18 @@ export const RUTINA = {
 };
 // lo que se dice de alguien cuando se mira el cuaderno
 export const DONDE = { 'poli:mesa': 'En la comisaría, con papeles', 'poli:corcho': 'En la comisaría, mirando el corcho', 'poli:ventana': 'En la comisaría', 'capilla:organo': 'En la capilla, al órgano', 'bar:barra': 'Detrás de la barra', 'bar:micro': 'Cantando en el Medianoche', 'bar:piano': 'Al piano del Medianoche', 'despacho:puerta': 'Con Victor, cantándole para que se duerma', 'hotel:recepcion': 'En la recepción del hotel', 'hotel:ventanilla': 'En la cocina del hotel', 'clinica:mesa': 'En la clínica', 'despacho:mesa': 'En su despacho, si se acuerda', 'benny:caja': 'En la tienda' };
-export const SALA_EN = { hotel: 'En el hotel', bar: 'En el Medianoche', poli: 'En la comisaría', benny: 'En Benny’s', capilla: 'En la capilla', clinica: 'En la clínica', despacho: 'En el despacho de Victor' };
+export const SALA_EN = { hotel: 'En el hotel', bar: 'En el Medianoche', poli: 'En la comisaría', benny: 'En Benny’s', capilla: 'En la capilla', clinica: 'En la clínica', despacho: 'En el despacho de Victor', fonda: 'En La Curva, al otro lado de la isla', conserva: 'En la conservera, al norte' };
 
 // La gente del Medianoche cuando no está en el Medianoche. Duermen en el hotel, menos Pilar, que tiene un cuarto en casa de Nell.
 // 'banco:<id>:<lado>': sentado en un banco de la calle
 export const CASA_PUB = { pilar: [-52, 99.2], noemi: 'hotel', tom: 'hotel', celia: 'hotel', mateo: 'hotel', aldo: 'hotel', hugo: 'hotel' };
 export const RUTINA_PUB = {
-  pilar: (d, ll) => E([[8.2, 'capilla:banco1'], [10, ll ? 'benny:centro' : [60.4, 110.4, 2.7]], [11.3, ll ? 'hotel:centro' : 'banco:b6,139.4:-1'], [13.4, null], [16.4, ll ? 'hotel:centro' : [-46, 101.6, 0.4]], [17.8, 'hotel:centro'], [19, null]]),
+  pilar: (d, ll) => E([[8.2, 'capilla:banco1'], [10, ll ? 'benny:centro' : [60.4, 110.4, 2.7]], [11.3, d % 2 ? 'fonda:tab2' : ll ? 'hotel:centro' : 'banco:b6,139.4:-1'], [13.4, null], [16.4, ll ? 'hotel:centro' : [-46, 101.6, 0.4]], [17.8, 'hotel:centro'], [19, null]]),
   noemi: (d, ll) => E([[7.4, [23.2, 136.9, 0.3]], [10.2, ll ? 'hotel:reloj' : [21.4, 158, -PI / 2]], [12.2, 'benny:centro'], [13.6, [23.2, 136.9, 0.3]], [17.4, ll ? 'hotel:reloj' : 'banco:b33,139.4:-1'], [19, 'hotel:reloj'], [21, null]]),
   tom: (d, ll) => E([[9.4, 'hotel:espera1'], [10.6, ll ? 'hotel:espera1' : [13.4, 112.6, 0.9]], [12, ll ? 'benny:entra1' : 'banco:roble:-1'], [14, null], [15.6, ll ? 'hotel:espera1' : [37.2, 138.2, 0.6]], [17.6, d % 2 ? 'hotel:espera1' : 'benny:entra1'], [19, null]]),
   celia: (d, ll) => E([[9.5, 'hotel:espera2'], [10.6, ll ? 'hotel:espera2' : [14.4, 113.1, -1.3]], [12, ll ? 'benny:entra2' : 'banco:roble:1'], [14, null], [15.6, ll ? 'hotel:espera2' : [38.3, 138.6, -0.9]], [17.6, d % 2 ? 'hotel:espera2' : 'benny:entra2'], [19, null]]),
-  mateo: (d, ll) => E([[6.4, [19.2, 176, -PI / 2]], [9.4, ll ? 'benny:tab4' : [50.6, 141.4, 0.1]], [11.6, 'benny:entra1'], [12.6, ll ? 'hotel:espera1' : 'banco:b33,139.4:1'], [15.2, [21.6, 180.6, PI / 2]], [18.2, null]]),
-  aldo: (d, ll) => E([[10.2, 'hotel:reloj'], [11.6, ll ? 'hotel:centro' : 'banco:b6,139.4:1'], [13.2, null], [14.8, 'hotel:mesa3'], [16.2, d === 6 || d === 2 ? 'capilla:banco3' : ll ? 'hotel:mesa3' : [3.8, 110.6, -2.8]], [18.3, null]]),
+  mateo: (d, ll) => E([[6.4, [19.2, 176, -PI / 2]], [9.4, d % 2 ? 'conserva:mesa' : ll ? 'benny:tab4' : [50.6, 141.4, 0.1]], [11.6, 'benny:entra1'], [12.6, ll ? 'hotel:espera1' : 'banco:b33,139.4:1'], [15.2, [21.6, 180.6, PI / 2]], [18.2, null]]),
+  aldo: (d, ll) => E([[10.2, 'hotel:reloj'], [11.6, d % 2 ? 'hotel:centro' : 'fonda:mesa1'], [13.2, null], [14.8, 'hotel:mesa3'], [16.2, d === 6 || d === 2 ? 'capilla:banco3' : ll ? 'hotel:mesa3' : [3.8, 110.6, -2.8]], [18.3, null]]),
   hugo: (d, ll) => E([[9.2, [44.8, 139.4, 2.6]], [11.4, 'benny:entra2'], [12.8, ll ? 'benny:entra2' : [46.2, 111.8, 2.4]], [14.6, null], [16.6, ll ? 'hotel:centro' : [-3.9, 107.4, 0.7]], [18, null]]),
 };
 DONDE['hotel:reloj'] = 'En el hotel, mirando el reloj';

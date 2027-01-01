@@ -35,6 +35,9 @@ export const MIRAR = {
   tractor: '~ El tractor de los Harrow tenía la llave puesta. La giré un cuarto de vuelta y se encendió un piloto rojo. Me di prisa en dejarla donde estaba.',
   rosa: '~ En la rosa de los vientos habían arrancado la ene. Me orienté por la sombra del campanario y me pareció que faltaba en el sitio equivocado.',
   memorial: '~ «A LOS DEL PERPETUA. 11 de octubre de 1974.» Debajo de cada apellido había una concha.\n~ Puse derecha una de las dos que había debajo de «Pike». En cuanto quité la mano, el viento la volvió a tumbar.',
+  tarro: '~ El tarro había sido de pepinillos. Estaba lleno de billetes doblados y de monedas, y no tenía tapa.\n~ Encima, en la pared, dos ojos pintados. El izquierdo lo habían repasado hacía poco.',
+  mirador: '~ Aquí se acababa la isla. Abajo el mar hacía el mismo ruido que una persona que va a decir algo y se lo piensa mejor.\n~ Con el dedo seguí la carretera hasta donde se metía detrás del monte. Mi madre la había dibujado bien.',
+  sinfonola: '~ La máquina de discos tenía ochenta botones y un solo disco. Lo ponía cualquiera de los ochenta.\n~ En el C-7 había una huella de dedo muy gastada.',
   cochelago: '~ A través del parabrisas del coche hundido vi pasar un pez enorme. Dio la vuelta por el asiento de atrás y se quedó mirándome.\n~ Luego, en el pueblo, me preguntaron si había visto al Alcalde.',
   nofondo: '~ «Prohibido bañarse. Sin fondo.» Debajo habían grabado a punta de navaja «Sí tiene. Yo lo he tocado. T. A.»\n~ Pensé en preguntarle a Nell si era la letra de Tom. Hasta me la copié en la mano.',
   // ---------- cosas sueltas ----------

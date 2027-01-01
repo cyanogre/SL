@@ -67,6 +67,13 @@ export const ITEMS = {
   bobina: { n: 'La bobina', ic: 'bobina', k: 1, d: 'Siete pulgadas de cinta. Venía envuelta en un paño del hotel.' },
   llavero: { n: 'Llave de la cabaña', ic: 'llave', k: 1, d: 'Me la dio Clara. Al salir hay que tirar un poco de la puerta.' },
   petaca: { n: 'La petaca del capitán', ic: 'petaca', k: 1, d: 'Aguardiente de ciruela. Lleva grabada un ancla. Me la regaló el primer día.' },
+  // lo que se lleva por una misión (cuándo, en llevo.js)
+  cajarox: { n: 'La caja de Rox', ic: 'caja', k: 1, d: 'Una cosa de cada marido. Pesa más por el lado de los bolos.' },
+  fotorox: { n: 'Foto de Rox', ic: 'postal', k: 1, d: 'Veinte años, el velo enganchado en la antena de un coche y la boca abierta de risa. Estaba en el fondo de la caja. Debería dársela.' },
+  cartairis: { n: 'La carta de Iris', ic: 'carta', k: 1, d: 'Para el Colegio de Médicos. La doctora ha ido dos veces a Correos y ha vuelto las dos con ella.' },
+  maletaviv: { n: 'La maleta de Vivian', ic: 'caja', k: 1, d: 'El cierre no agarra. Hay que llevarla con una mano debajo.' },
+  fotobenny: { n: 'Foto del Pico', ic: 'postal', k: 1, d: 'Salió sola al caérseme la cámara. Encima de mi mano hay tres puntos verdes.' },
+  carbon: { n: 'Esquina de papel carbón', ic: 'papel', k: 1, d: 'Al trasluz se lee «Lasalle» y, debajo, «segunda llave».' },
   // lo que alguien echa de menos
   mechero: { n: 'Mechero de plata', ic: 'mechero', k: 1, d: 'Con unas iniciales. R. Q.' },
   etiqueta: { n: 'Un programa de club', ic: 'papel', k: 1, d: 'Noviembre de 1984. «Esta noche, Miss Vivian Vale.» Por detrás lleva pegada una etiqueta de Victor.' },
@@ -91,6 +98,7 @@ export const TOOLS = [
   { id: 'bici', n: 'Bicicleta', d: 'Verde. Sunny le ha puesto dos frenos. Me ha visto bajar la cuesta.', ab: 'Montar (B): más rápido y cansa la mitad' },
   { id: 'ganzuas', n: 'Ganzúas', d: 'De Rox. Eran de su primer marido.', ab: 'Abrir cerraduras viejas' },
   { id: 'cizalla', n: 'Cizalla', d: 'Sunny la llama la Señorita. Corta lo que le pongas.', ab: 'Abrir la verja de Radio Merrow' },
+  { id: 'coche', n: 'El coche de mi madre', d: 'Verde, de tres marchas. El asiento está puesto para alguien más bajo.', ab: 'Conducir. Gasta gasolina; los surtidores están en La Curva' },
   { id: 'inglesa', n: 'Llave inglesa', d: 'De Clara. Lleva marcadas las iniciales del hotel.', ab: 'Generadores, calderas y norias' },
   { id: 'walkie', n: 'Walkie-talkie', d: 'El otro lo tiene Vera. A veces lo enciende y no dice nada.', ab: 'Que venga alguien cuando no puedes más' },
   { id: 'lancha', n: 'La «Perdón»', d: 'La lancha de Sunny. El nombre ya venía puesto.', ab: 'Cruzar la bahía: embarcadero, playa y faro' },

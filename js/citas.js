@@ -4,7 +4,7 @@ import { HISTORIAS } from './vidas.js';
 import { clamp } from './util.js';
 const PI = Math.PI;
 export const LUGARES = {
-  benny: { n: 'Cenar en Benny’s', s: 'A las ocho. Con mantel de papel', h: 20, $: 6, en: 'benny:tab2', d: 'en Benny’s', sala: 'benny' },
+  benny: { n: 'Cenar en Benny’s', s: 'A las ocho. Con mantel de papel', h: 20, $: 6, en: 'benny:res2', d: 'en Benny’s', sala: 'benny' },
   bar: { n: 'Una copa en el Medianoche', s: 'A las nueve. Con música', h: 21, $: 4, en: 'bar:res3', d: 'en el Medianoche', sala: 'bar' },
   feria: { n: 'El tiovivo de la feria', s: 'A las cinco, con luz', h: 17, en: [-103.6, 88.2, -2.4], z: [-103.6, 88.2], d: 'en la feria de poniente' },
   estanque: { n: 'El pantalán del estanque', s: 'A las seis, cuando se hace de noche', h: 18, en: [66.4, -5.6, PI], z: [66.4, -5.6], d: 'en el estanque' },
@@ -408,13 +408,14 @@ export const reproche = (g, id) => g.S.citas?.[id]?.plan; export async function 
 
 // ---------- la cita ----------
 const plano = (g, id, k) => {
-  if (k === 'benny') { const s = g.int.S.benny, p = g.int.punto('benny', 'tab2'), x = p.x - s.cx, z = p.z - s.cz; return { sala: 'benny', leo: { x: x + 0.9, z: z + 0.1, yaw: -PI / 2, sit: 1 }, con: { [id]: { x: x - 0.5, z, yaw: PI / 2, sit: 1 } }, cam: [[x + 0.6, 1.75, z + 3.1], [x + 0.2, 0.95, z], 0.012], fin: { sala: 'benny', x: 0, z: 1.4 } }; }
-  if (k === 'bar') { const s = g.int.S.bar, r = (q) => { const p = g.int.punto('bar', q); return { x: p.x - s.cx, y: p.y - 80, z: p.z - s.cz, yaw: p.yaw, sit: 1 }; }, a = r('res3'), b = r('res4'), mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2; return { sala: 'bar', leo: { ...a, pose: { look: [0.3, 0.05] } }, con: { [id]: { ...b } }, cam: [[mx + 1.5, 1.6, mz + 2.9], [mx, 1, mz], 0.012], fin: { sala: 'bar', x: 2.6, z: 0.4 } }; }
-  if (k === 'feria') return { leo: { x: -103.2, z: 88.6, yaw: 0.65, y: 0 }, con: { [id]: { x: -104.5, z: 89.2, yaw: 1.05, look: [0.1, 0] } }, cam: [[-100.4, 1.7, 93.4], [-104, 1.15, 88.6], 0.02], mus: 'dusk', fin: { x: -102, z: 90 } };
-  if (k === 'estanque') return { leo: { x: 65.55, z: -6.6, yaw: PI, pose: { crouch: 0.35, look: [-0.2, 0.3] } }, con: { [id]: { x: 66.55, z: -6.7, yaw: PI, pose: { crouch: 0.35, look: [0.1, 0.3] } } }, cam: [[62.4, 2.2, -10.6], [66.1, 0.7, -6.2], 0.02], mus: 'dusk', fin: { x: 66, z: -2 } };
-  if (k === 'pico') return { leo: { x: -21.2, z: -41.6, yaw: PI + 0.5, pose: { look: [0.2, -0.2] } }, con: { [id]: { x: -22.3, z: -42.1, yaw: PI + 0.3, pose: { look: [-0.2, -0.2] } } }, cam: [[-18.2, 1.9, -45.2], [-21.8, 1.35, -41.8], 0.02], fin: { x: -21, z: -41 } };
-  if (k === 'muelle') return { leo: { x: 21.9, z: 170.4, yaw: PI / 2, pose: { look: [0.2, 0.05] } }, con: { [id]: { x: 21.9, z: 169.3, yaw: PI / 2, look: [-0.25, 0.05] } }, cam: [[17.6, 2.1, 167.2], [22.4, 1.35, 169.8], 0.015], fin: { x: 20, z: 168 } };
-  const o = g.G.world.onsen, y = o.y - 0.72; return { leo: { x: o.x - 0.75, y, z: o.z - 0.6, abs: 1, yaw: 0.35, sit: 1, pose: { bath: 1 } }, con: { [id]: { x: o.x + 0.75, y, z: o.z - 0.5, abs: 1, yaw: -0.35, sit: 1, pose: { bath: 1, sit: 1 } } }, cam: [[o.x + 0.8, 1.45, o.z + 2], [o.x - 0.05, 1.0, o.z - 0.6], 0.01], mus: 'dusk', fin: { x: o.x + 0.4, z: o.z + 4.6 } };
+  const r = (s, q) => { const S = g.int.S[s], p = g.int.punto(s, q); return { x: p.x - S.cx, y: p.y - 80, z: p.z - S.cz, yaw: p.yaw, sit: 1 }; };
+  if (k === 'benny') { const a = r('benny', 'res1'), b = r('benny', 'res2'); return { sala: 'benny', leo: { ...a, pose: { look: [0, 0.08] } }, con: { [id]: { ...b, look: [0, 0.05] } }, cam: [[-2.7, 1.55, 1.45], [-5.05, 0.98, 1.7], 0.01], fin: { sala: 'benny', x: -3.4, z: 1.7 } }; }
+  if (k === 'bar') { const a = r('bar', 'res3'), m = { ...a, x: a.x + 0.02 }; return { sala: 'bar', leo: { ...m, z: a.z - 0.27, pose: { look: [-0.3, 0.05] } }, con: { [id]: { ...m, z: a.z + 0.27, look: [0.3, 0.05] } }, cam: [[a.x + 2.5, 1.5, a.z + 1.7], [a.x + 0.25, 0.98, a.z], 0.012], fin: { sala: 'bar', x: 2.6, z: 0.4 } }; }
+  if (k === 'feria') return { leo: { x: -103.55, z: 88.85, yaw: 0.9, y: 0, pose: { look: [-0.35, 0] } }, con: { [id]: { x: -104.1, z: 89.25, yaw: 0.9, look: [0.35, 0] } }, cam: [[-101.2, 1.6, 92.2], [-103.9, 1.15, 89], 0.02], mus: 'dusk', fin: { x: -102, z: 90 } };
+  if (k === 'estanque') { const e = g.G.world.inter.find((q) => q.id === 'pantalan'), s = (dx) => ({ x: e.sx + dx, y: e.y + e.sy, z: e.sz, abs: 1, yaw: PI, sit: 1 }); return { leo: { ...s(0.27), pose: { look: [0.3, 0.1] } }, con: { [id]: { ...s(-0.27), look: [-0.3, 0.1] } }, cam: [[63.6, 1.5, -10.2], [66, 0.75, -7.1], 0.02], mus: 'dusk', fin: { x: 66, z: -2 } }; }
+  if (k === 'pico') return { leo: { x: -21.55, z: -41.75, yaw: PI + 0.5, pose: { look: [0.2, -0.2] } }, con: { [id]: { x: -22.15, z: -42.05, yaw: PI + 0.4, pose: { look: [-0.2, -0.2] } } }, cam: [[-19, 1.8, -44.6], [-21.9, 1.3, -41.9], 0.02], fin: { x: -21, z: -41 } };
+  if (k === 'muelle') return { leo: { x: 21.9, z: 170.05, yaw: PI / 2, pose: { look: [0.2, 0.05] } }, con: { [id]: { x: 21.9, z: 169.42, yaw: PI / 2, look: [-0.25, 0.05] } }, cam: [[18.6, 2, 167.6], [22.2, 1.3, 169.75], 0.015], fin: { x: 20, z: 168 } };
+  const o = g.G.world.onsen, y = o.y - 0.72; return { leo: { x: o.x - 0.38, y, z: o.z - 0.6, abs: 1, yaw: 0.45, sit: 1, pose: { bath: 1, look: [0.2, 0] } }, con: { [id]: { x: o.x + 0.38, y, z: o.z - 0.55, abs: 1, yaw: -0.45, sit: 1, pose: { bath: 1, sit: 1 } } }, cam: [[o.x + 0.7, 1.4, o.z + 1.6], [o.x, 0.98, o.z - 0.6], 0.01], mus: 'dusk', fin: { x: o.x + 0.4, z: o.z + 4.6 } };
 };
 export async function cita(g, id) {
   const S = g.S, c = S.cita, k = c.l, C = CITAS[id], l = LUGARES[k], o = ((S.citas ||= {})[id] ||= { n: 0, sabe: [] }), esp = C[k], B = k === 'poza'; S.cita = null; if (l.$) g.dinero(-Math.min(l.$, S.money)); const ve = esp && (o.vio ||= []).includes(k) ? 0 : 1; let v = null;

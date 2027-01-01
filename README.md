@@ -33,6 +33,7 @@ La partida se guarda sola en el navegador.
 - **Progresión lenta.** Al principio Leo se cansa enseguida. Piernas, manos, ojo y labia crecen con el uso, y trece herramientas van abriendo la isla: la pala, el hacha, la cizalla, la bicicleta, la barca.
 - **Una casa que levantar.** La cabaña de Ada lleva doce años cerrada. Seis obras, una vitrina que se va llenando y catorce recuerdos que deja la gente.
 - **La hora de las tres.** De noche, con la radio, se buscan los cuarenta minutos que faltan mientras hace su ronda un sereno.
+- **Coches y costa norte.** Los vecinos circulan por la carretera. El coche de Ada se arregla con Sunny, se conduce y gasta gasolina. Al otro lado de la isla está La Curva: fonda, surtidores y conservera, con comidas, turnos y repartos.
 - **Cosas que hacer sin prisa.** Dieciséis peces, siete discos, nueve postales, seis gatos, ajedrez, piedras que rebotan, contrarreloj en bicicleta, cocina y una barca.
 
 ## Aspecto
@@ -108,6 +109,8 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/presencia.mjs` | Que nadie aparezca ni desaparezca a la vista, y que se baje a la piscina y se salga |
 | `node tests/citas.mjs` | Todas las citas, el plantón, el bañador, los topes por capítulo y lo roto |
 | `node tests/retratos.mjs` | Que cada gesto y cada ilustración existan y que nadie se ruborice con un susto |
+| `node tests/apoyos.mjs` | Que nada flote ni se hunda: cada objeto del exterior apoya en el suelo, en el agua o en otra cosa |
+| `node tests/coches.mjs` | El tráfico, arreglar y conducir el coche de Ada, los surtidores, la fonda, la conservera y los repartos |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros

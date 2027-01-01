@@ -466,7 +466,7 @@ export const VIDAS1 = {
           =nada
           ~ Volví a meter la foto por la rendija. Tuve que hacer el camino de vuelta con la caja en brazos.
           * flag rcaja nada
-          ==`); } },
+          ==`); if (g.S.flags.rcaja === 'foto') g.ui.toast('Foto de Rox', 'fotorox'); } },
         { t: 'Volver a hablar con Rox', en: { npc: 'rox' }, run: async (g) => { const c = g.S.flags.rcaja; await g.di('rox', { todo: `
           ^p¿La has tirado?
           - Sí. La corbata se ha quedado flotando.

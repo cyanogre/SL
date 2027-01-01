@@ -49,7 +49,7 @@ def tono(a, z, n=None):  # mismo dibujo, otro color
 def matiz(a):
     m, n = a.max(-1), a.min(-1); d = np.maximum(m - n, 1e-6); r, g, b = a[..., 0], a[..., 1], a[..., 2]; h = np.where(m == r, ((g - b) / d) % 6, np.where(m == g, (b - r) / d + 2, (r - g) / d + 4)) * 60; return h, d / np.maximum(m, 1)
 def haz(id, T):
-    q = QUIEN[id]; L = lambda b: lee(open(G + b + '.js').read() if b != 'nell' else open(T + '/nell0.js').read()); H, R, K = L(q['de']), L(q['ropa']), L(q['pelo']); im = lambda f: np.asarray(Image.open(f).convert('RGB').resize((1024, 1024))).astype(float).copy()
+    q = QUIEN[id]; L = lambda b: lee(open(T + f'/{b}0.js' if os.path.exists(T + f'/{b}0.js') else G + b + '.js').read()); H, R, K = L(q['de']), L(q['ropa']), L(q['pelo']); im = lambda f: np.asarray(Image.open(f).convert('RGB').resize((1024, 1024))).astype(float).copy()
     th = im(f'{T}/{id}.png'); tb = th.copy() if id in PROPIA else im(G + q['ropa'] + '.png'); tk = im(G + q['pelo'] + '.png'); rh, rb, rk = reparte(H), reparte(R), reparte(K)
     cab = saca(H['cuerpo'], rh['craneo'] | rh['oreja']); pelo = saca(K['cuerpo'], rk['pelo']); piel = saca(R['cuerpo'], rb['piel']); ropa = saca(R['cuerpo'], rb['ropa'])
     # las manos van cosidas a la manga: se separan para darles la piel de su dueño

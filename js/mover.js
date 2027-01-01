@@ -15,6 +15,7 @@ export class Mover {
   // gasto con nombre: el trabajo cansa menos con mejores manos; de madrugada todo cansa el doble
   gasta(n, k) { const P = this.g.player; P.st = clamp(P.st - n * (k === 'manos' ? 1 - this.niv('manos') * 0.045 : 1) * (this.g.S.flags.bano === this.g.S.day ? (this.g.S.flags.banoB === this.g.S.day ? 0.7 : 0.82) : 1), 0, this.max()); }
   update(dt) {
+    if (this.g.coche) { const P = this.g.player; P.al = clamp((P.al ?? 1) + dt * 0.25); P.sin = 0; this.lugar(false); return this.g.coches.conduce(dt); }
     const g = this.g, P = g.player, I = g.inp, S = g.S, col = g.G.col, c = g.cam, dentro = P.pos.y > DENTRO;
     if (g.mode === 'sit' || g.mode === 'fish') { P.al = clamp((P.al ?? 1) + dt * 0.25); P.sin = 0; }
     if (g.mode === 'sit') { const s = g.sit; if (!s.ya) { s.ya = 1; g.desliza(s.x, s.y, s.z); } P.pos.set(s.x, s.y, s.z); P.p.update(dt, { sit: 1, bath: s.bath, ...s.pose }); if (P.st < this.max() * (S.inv.termo ? 0.9 : s.tope || 0.6)) P.st += (s.bath ? 2.6 : 0.55) * dt; if (Math.hypot(I.x, I.y) > 0.5 && g.time - (s.t0 ||= g.time) > 0.6) g.standUp(); return; }
@@ -42,6 +43,9 @@ export class Mover {
     const q = Math.max(g.pena && !run ? 0.34 : 0, clamp((0.4 - k) / 0.4), clamp((0.45 - P.al) / 0.45) * (run ? 0.35 : 0.85)), quieto = m < 0.05 && P.speed < 0.3, z = (agot || P.al < 0.45) && quieto ? 0.5 + 0.5 * Math.sin(g.time * (P.al < 0.45 ? 5.5 : 2.1)) : 0; if (k < 0.5 && (this.sus -= dt) < 0) { this.sus = agot ? 7 + Math.random() * 5 : 22 + Math.random() * 20; (g.S.hour >= 22.5 || g.S.hour < 5 ? frase('leo', 'bostezo', 0.8, 0) : agot && frase('leo', 'suspiro', 0.8, 0)) || sfx('suspiro', agot ? 1 : 0.5); }
     P.p.update(dt, { bike: bi, speed: m > 0.05 || P.speed > 0.4 ? P.speed : 0, air: !P.ground && !P.swim, vy: P.vy, swim: P.swim, look: [0, q * 0.42], inc: q * q * 0.26 + z * 0.05, umb: g.par ? 1 : 0, para: g.par ? 1 : 0, ...g.sobresalto(dt, g.gesto(dt) || {}) });
     const ph = Math.floor(P.p.ph / Math.PI); if (ph !== P.sf && !bi && P.speed > 0.8 && (P.ground || P.swim)) { P.sf = ph; const wd = !dentro && P.pos.y < w2 + 0.02 && w2 - th > 0.03, t = P.swim || wd ? 'water' : dentro ? 'wood' : gr > th + 0.05 ? 'wood' : splatAt(P.pos.x, P.pos.z, 3) > 0.4 ? 'stone' : th < 1.9 ? 'sand' : splatAt(P.pos.x, P.pos.z, 0) > 0.4 ? 'dirt' : 'grass'; sfx('step', t); if (t === 'water') g.amb.splash(P.pos.x, w2, P.pos.z, 5, 0.5); else if (run && t !== 'wood') g.amb.puff(P.pos.x, P.pos.y, P.pos.z, 2, t === 'grass' ? '#8f8a5a' : '#a99a7c', { v: 0.5, s: 0.12 }); }
-    let pl = null; if (!dentro) for (const i in PLACES) if (Math.hypot(PLACES[i].x - P.pos.x, PLACES[i].z - P.pos.z) < 15) pl = i; if (pl !== g.pl) { g.pl = pl; if (pl && g.mode === 'play' && g.started) { if (!S.seen.includes(pl)) { S.seen.push(pl); g.sube('ojo', 3, 'lugar'); g.ui.place(pl); } else if (g.time - (g.plT || -99) > 60) g.ui.place(pl); g.plT = g.time; } }
+    this.lugar(dentro);
+  }
+  lugar(dentro) {
+    const g = this.g, P = g.player, S = g.S; let pl = null; if (!dentro) for (const i in PLACES) if (Math.hypot(PLACES[i].x - P.pos.x, PLACES[i].z - P.pos.z) < 15) pl = i; if (pl !== g.pl) { g.pl = pl; if (pl && g.mode === 'play' && g.started) { if (!S.seen.includes(pl)) { S.seen.push(pl); g.sube('ojo', 3, 'lugar'); g.ui.place(pl); } else if (g.time - (g.plT || -99) > 60) g.ui.place(pl); g.plT = g.time; } }
   }
 }
