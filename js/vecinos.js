@@ -16,7 +16,7 @@ import { presentes, sirve, camarero, cantando, rumor } from './bar.js';
 
 const PI = Math.PI;
 
-const PARAGUAS = { vera: '#2c3440', odile: '#17161a', rox: '#7c2f34', clara: '#3f5a3a', iris: '#5a2436', sunny: '#c9a12e', bell: '#2f4a6b', nell: '#6b4a5f', benny: '#2f7a72', lasalle: '#3a2c22', dorian: '#23262c', vivian: '#8a1c2e', gus: null };
+const PARAGUAS = { vera: '#2c3440', odile: '#17161a', rox: '#7c2f34', clara: '#3f5a3a', iris: '#5a2436', sunny: '#c9a12e', bell: '#2f4a6b', nell: '#6b4a5f', benny: '#2f7a72', lasalle: '#3a2c22', dorian: '#23262c', vivian: '#8a1c2e', eddie: '#2f5a44', maud: '#d9a62e', toby: '#b0562a', gus: null };
 export function paraguas(mats, color) { // mango en el origen: la mano lo coge por abajo
   const m = new Mesher(); m.jitter = 0; m.tube(0.013, 0.013, 1.02, '#5a4432', 0, -0.14, 0, { n: 6 }); m.tube(0.022, 0.018, 0.13, '#2b2622', 0, -0.2, 0, { n: 6 }); m.tube(0.66, 0.4, 0.13, color, 0, 0.68, 0, { n: 8 }); m.tube(0.4, 0.03, 0.1, color, 0, 0.81, 0, { n: 8 }); m.tube(0.01, 0.006, 0.09, '#c9c7bb', 0, 0.91, 0, { n: 5 }); return m.build(mats);
 }
@@ -181,7 +181,7 @@ export class Vecinos {
   gatos(dt) {
     const g = this.g, P = g.player.pos; for (const c of this.cats) {
       if (!c.ya) { c.ya = 1; this.casaGato(c); }
-      if (g.hora.on) { c.fue = 1; if (c.name !== 'Cerilla') { c.cat.root.visible = false; continue; } const q = g.hora.meta?.(), d = Math.hypot(P.x - c.x, P.z - c.z); let tx = P.x + 1.6, tz = P.z + 1; if (q) { const a = Math.atan2(q[0] - P.x, q[1] - P.z), D = Math.min(5, Math.hypot(q[0] - P.x, q[1] - P.z)); tx = P.x + Math.sin(a) * D; tz = P.z + Math.cos(a) * D; }
+      if (g.hora.on) { c.fue = 1; if (c.name !== 'Carbonilla') { c.cat.root.visible = false; continue; } const q = g.hora.meta?.(), d = Math.hypot(P.x - c.x, P.z - c.z); let tx = P.x + 1.6, tz = P.z + 1; if (q) { const a = Math.atan2(q[0] - P.x, q[1] - P.z), D = Math.min(5, Math.hypot(q[0] - P.x, q[1] - P.z)); tx = P.x + Math.sin(a) * D; tz = P.z + Math.cos(a) * D; }
         if (d > 15) { let p = null; for (const r of [3, 5, 8]) for (let k = 0; k < 8 && !p; k++) { const a = (g.cam.yaw + Math.PI) + Math.PI + (k % 2 ? 1 : -1) * k * 0.2, x = P.x + Math.sin(a) * r, z = P.z + Math.cos(a) * r, y = this.pisaGato(x, z, P.y); if (y != null) p = [x, y, z]; } if (p) [c.x, c.y, c.z] = p; } // le alcanza por detrás, sin que se vea
         const L = Math.hypot(tx - c.x, tz - c.z), v = L > 0.7 && g.mode === 'play' ? Math.min(9, 2 + L * 1.6) : 0, va = v && this.andaGato(c, tx, tz, v, dt); c.cat.root.visible = Math.hypot(P.x - c.x, P.z - c.z) < 26; c.cat.root.position.set(c.x, c.y, c.z); c.cat.update(dt, { speed: va ? v : 0, sit: !va }); continue; }
       if (c.fue) { c.fue = 0; this.casaGato(c); }

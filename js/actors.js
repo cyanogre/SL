@@ -27,14 +27,16 @@ const UP = [-1, 0, 1, 2, 3, 4, 3, 6, 7, 8, 9, 3, 11, 12, 13, 14, 0, 16, 17, 18, 
 const HECHURA = {
   leo: { ab: 0.17, cad: 0.8, hom: 1.15, paso: 1 }, vera: { ab: 0.24, cad: 1.05, hom: 1, paso: 0.9 }, rox: { ab: 0.17, cad: 1.4, hom: 1, paso: 0.95 }, iris: { ab: 0.24, cad: 1.1, hom: 0.8, paso: 0.8 }, odile: { ab: 0.22, cad: 1.05, hom: 0.7, paso: 0.6, giro: 0.8 }, clara: { ab: 0.2, cad: 1.15, hom: 0.85, paso: 0.72 }, sunny: { ab: 0.2, cad: 1.15, hom: 1.05, paso: 1.05 },
   lena: { ab: 0.24, cad: 1.35, hom: 0.9, paso: 0.62, giro: 0.7 }, bell: { ab: 0.26, cad: 0.75, hom: 1.1, paso: 0.78 }, gus: { ab: 0.22, cad: 0.7, hom: 0.8, paso: 0.78 }, nell: { ab: 0.28, cad: 0.9, hom: 0.7, paso: 0.5 }, benny: { ab: 0.2, cad: 0.8, hom: 1.1, paso: 0.95 }, lasalle: { ab: 0.18, cad: 0.7, hom: 0.7, paso: 0.62 }, dorian: { ab: 0.24, cad: 0.85, hom: 1.2, paso: 0.95 }, vivian: { ab: 0.2, cad: 1.5, hom: 0.95, paso: 0.66, giro: 1.2 },
+  eddie: { ab: 0.17, cad: 1.05, hom: 1.15, paso: 0.9, giro: 1.1 }, maud: { ab: 0.2, cad: 0.9, hom: 0.9, paso: 0.8 }, toby: { ab: 0.2, cad: 1, hom: 1.3, paso: 0.9, giro: 1.3 }, sereno: { ab: 0.2, cad: 0.55, hom: 0.55, paso: 0.58, giro: 0.6 },
 };
-export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'lena', 'bell', 'gus', 'nell', 'benny', 'lasalle', 'dorian', 'vivian'];
+export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'lena', 'bell', 'gus', 'nell', 'benny', 'lasalle', 'dorian', 'vivian', 'eddie', 'maud', 'toby', 'sereno'];
 // quien no tiene modelo propio comparte cuerpo con otro (los de PROPIA sólo comparten los andares: su modelo es suyo)
-export const COMO = { sereno: 'lasalle', mateo: 'dorian', noemi: 'iris', aldo: 'lasalle', celia: 'clara', pilar: 'nell', hugo: 'gus' }, PROPIA = ['mateo', 'noemi', 'aldo', 'celia', 'pilar', 'hugo'];
+export const COMO = { mateo: 'dorian', noemi: 'iris', aldo: 'lasalle', celia: 'clara', pilar: 'nell', hugo: 'gus' }, PROPIA = ['mateo', 'noemi', 'aldo', 'celia', 'pilar', 'hugo'];
 // el público del Medianoche y el vestido de actuar de Rox: se cargan aparte, cuando hacen falta
 export const PUBLICO = ['pilar', 'noemi', 'tom', 'celia', 'mateo', 'aldo', 'hugo'], GALA = 'roxgala'; const DE = { tom: 'leo', roxgala: 'rox' };
 // en bañador (para la poza): la misma cara, otro cuerpo; se carga sólo al ir a meterse
-const sin_ = (id) => (id.endsWith('bano') ? id.slice(0, -4) : id); for (const id of GENTE) DE[id + 'bano'] = id;
+const sin_ = (id) => (id.endsWith('bano') ? id.slice(0, -4) : id); for (const id of GENTE) DE[id + 'bano'] = id; // tallas: los niños y Otis
+export const TALLA = { maud: 0.84, toby: 0.77 };
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -59,11 +61,11 @@ const CABEZ_A = [[0, -0.34], [0.12, 0], [0.55, 0], [0.8, 0.3], [1, 0.86], [1.18,
 function tabla(f, T, ap) { const x = f < ap ? f / ap : 1 + (f - ap) / (1 - ap); let i = 1; while (i < T.length - 1 && T[i][0] < x) i++; const [a, b] = [T[i - 1], T[i]], u = clamp((x - a[0]) / (b[0] - a[0])); return a[1] + (b[1] - a[1]) * u * u * (3 - 2 * u); }
 
 // cómo se sientan ellos: [pies hacia fuera, un pie adelante, el otro atrás, rodillas hacia fuera]
-const ANCHAS = new Set(['leo', 'gus', 'bell', 'benny', 'tom', 'mateo', 'aldo', 'hugo']), ANCHO = [0.045, 0.03, -0.03, 0.24];
+const ANCHAS = new Set(['leo', 'gus', 'bell', 'benny', 'tom', 'mateo', 'aldo', 'hugo', 'eddie', 'toby', 'sereno']), ANCHO = [0.045, 0.03, -0.03, 0.24];
 const Ar_ = (a) => a.arms || a.mano || a.bath;
 export class Person {
   constructor(o) {
-    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, cad: 1, hom: 1, ...(HECHURA[o.id] || HECHURA[COMO[o.id] || DE[o.id]]) }); this.o = o; this.root = new THREE.Group(); this.s = o.h || 1; this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.faseM = Math.random() * 51; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
+    const D = (this.D = DATA[o.id]), J = D.J, H = (this.H = { ab: 0.14, paso: 1, giro: 0.9, cad: 1, hom: 1, ...(HECHURA[o.id] || HECHURA[COMO[o.id] || DE[o.id]]) }); this.o = o; this.root = new THREE.Group(); this.s = (o.h || 1) * (TALLA[o.id] || 1); this.root.scale.setScalar(this.s); this.t = Math.random() * 9; this.faseM = Math.random() * 51; this.acc = 1; this.blink = 2; this.yaw = 0; this.moodT = 0; this.w = {}; this.sway = [0, 0, 0, 0];
     D.as ||= { value: [new THREE.Vector4(), new THREE.Vector4()] }; if (!D.hull) { const hull = (D.hull = new THREE.MeshBasicMaterial({ color: '#2a1a22', side: THREE.BackSide })); hull.onBeforeCompile = (s) => { apoya(s, D); s.uniforms.uPx = px.uPx; s.vertexShader = 'uniform vec2 uPx;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 on=projectionMatrix*vec4(transformedNormal,0.); gl_Position.xy+=normalize(on.xy+1e-5)*uPx*.8*gl_Position.w; gl_Position.z+=.0016*gl_Position.w;'); }; }
     const gradientMap = mats.base.gradientMap; if (!D.skin) { D.skin = new THREE.MeshToonMaterial({ map: D.t, gradientMap, side: THREE.DoubleSide, shadowSide: THREE.FrontSide }); D.skin.onBeforeCompile = (s) => { apoya(s, D); }; } if (!D.decal) { D.decal = new THREE.MeshToonMaterial({ map: D.f, gradientMap, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); D.decal.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 dc = texture2D(map, vMapUv, -.9); diffuseColor *= vec4(dc.rgb * dc.rgb * (1.7 - .7 * dc.rgb), smoothstep(.12, .7, dc.a));'); }; } // rasgos más nítidos y con más tinta de lejos
     // esqueleto: los huesos nacen en la postura de la lámina y cada uno guarda el giro que lo lleva al reposo

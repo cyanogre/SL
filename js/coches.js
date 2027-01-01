@@ -63,6 +63,7 @@ const FLOTA = [['#8a4a3a', { c2: '#d8cba8' }], ['#4f6a78', { t: 'camioneta' }], 
 const ENTREGAS = [['motel', 'el Motel Siesta', -84, 111.5, '~ El del motel abrió con la servilleta puesta. Contó las fiambreras dos veces. «Faltan tenedores. Da igual. Comeré con la cuchara de ayer.»'], ['hotel', 'el Hotel Lasalle', 37.5, 109.4, '~ Nell levantó una tapa, olió y volvió a taparla. «Le pone demasiado laurel», dijo. Se llevó las cuatro.'], ['granja', 'la granja Harrow', 94.5, 21, '~ En la granja no había nadie. Dejé las fiambreras donde decía la nota: encima del pozo, con una piedra encima. Al volverme ya no estaba la piedra.']];
 const PARADO = ['Detrás venía gente. Bueno, venía un coche.', 'Me pitó dos veces, sin enfadarse. Aquí se pita para saludar.'];
 
+import { TAXI } from './trio.js';
 export class Coches {
   constructor(g, Mesher) {
     this.g = g; this.col = g.G.col; const M = g.G.mats, W = g.G.world; this.vid = new THREE.MeshLambertMaterial({ color: '#2b3a40', transparent: true, opacity: 0.55, depthWrite: false }); this.vid2 = new THREE.MeshLambertMaterial({ color: '#50666c', transparent: true, opacity: 0.26, depthWrite: false });
@@ -78,6 +79,8 @@ export class Coches {
     this.L = FLOTA.map(([c, o], i) => ({ ...arma(c, o, 1 + (i % 2)), i, c, o, s: 0, es: 0, vmax: 8.4 + (i % 3) * 0.7, dt: 0 }));
     // el coche de Ada
     this.mio = arma('#3f6b60', { c2: '#e0d5b8' }, 0); this.caja = this.col.box(0, 0, 0.95, 2.35, 0, -9, -8, true); W.inter.push((this.e = { kind: 'coche', id: 'coche', x: 0, z: 0, y: 0, r: 2.9, label: 'El coche' })); this.en = ENTREGAS.map(([id, n, x, z, f]) => { const e = { kind: 'entrega', id, x, z, y: heightAt(x, z), r: 6, label: `Dejar las fiambreras`, off: true, n, f }; W.inter.push(e); return e; });
+    // el taxi de Eddie, siempre en su sitio de la plaza
+    const tx = (this.taxi = arma('#dba52c', { c2: '#2f3a36', extra: (m) => { m.box(0.56, 0.17, 0.2, '#f3ead2', 0, 1.56, -0.1, { j: 0, mat: 'glow' }); m.box(0.6, 0.03, 0.24, '#26282c', 0, 1.53, -0.1, { j: 0 }); for (const s of [-1, 1]) for (let i = 0; i < 14; i++) m.box(0.012, 0.055, 0.1, i % 2 ? '#f0e6cf' : '#1d1f22', s * 0.926, 0.68, -1.3 + i * 0.1, { j: 0 }), m.box(0.012, 0.055, 0.1, i % 2 ? '#1d1f22' : '#f0e6cf', s * 0.926, 0.625, -1.3 + i * 0.1, { j: 0 }); m.sph(0.07, '#efe9dc', -0.1, 1.05, 0.62, { n: 10, s: [1, 0.85, 1.25] }); m.sph(0.045, '#3a3230', -0.1, 1.11, 0.7, { n: 8 }); } }, 0)); asienta(tx.G, ...TAXI); { const y = heightAt(TAXI[0], TAXI[1]); this.col.box(TAXI[0], TAXI[1], 0.95, 2.35, TAXI[2], y - 0.5, y + 1.35); }
     this.ruta = null; this.pon();
   }
   get S() { return this.g.S; }

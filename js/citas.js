@@ -1,4 +1,5 @@
 // Citas: se proponen a partir de cierta confianza, se elige sitio, y al día siguiente hay que estar allí. Cada una tiene sus gustos, su manera de pasarlo bien y su manera de tomarse un plantón.
+import { frio } from './roces.js';
 import { NPCS, AMORES } from './data.js';
 import { HISTORIAS } from './vidas.js';
 import { clamp } from './util.js';
@@ -378,6 +379,35 @@ const TIBIO = {
 };
 const MAL = ['~ Aquello no fue una buena idea. Se le notó desde el principio, y yo se lo noté, y lo notó.', '~ A la media hora dijo que mañana madrugaba. Yo dije que también.'];
 
+// ---------- que no ----------
+// pedírselo antes de tiempo se puede. Otra cosa es que diga que sí. frio: no le cae bien · pronto: todavía no hay confianza · roto: está dolida · pesado: a la tercera
+const NO = {
+  vera: { frio: '^e¿Me está invitando a salir un sospechoso?\n- ¿Soy sospechoso?\n^nHace un minuto era sólo un forastero.\n~ Lo apuntó. Con la hora.', pronto: '^nNo.\n~ Esperé por si había más.\n^nEs una frase completa, Marsh.', roto: '^dSalga, sí. ^nPor esa puerta.', pesado: '^nVan tres. ^pA la cuarta tengo un impreso.' },
+  odile: { frio: '^sUy. ^aYo sólo salgo con gente que se queda.\n~ Miró hacia las tumbas para que no hubiera dudas.', pronto: '^p¿Como una cita? ^iNo, no. Si ni siquiera sabes cómo me llamo de segundo.\n- ¿Cómo?\n^hEso es de la segunda cita.', roto: '^tHoy no me apetece ni que me traigas flores. ^nY fíjate dónde trabajo.', pesado: '^aHarold lo pidió cuatro veces. ^nLa quinta ya no pudo.' },
+  rox: { frio: '^hCielo, me lo pregunta uno cada noche. ^nAl de ayer le cobré la copa doble.\n~ Me llenó el vaso de agua hasta arriba.', pronto: '^aQué mono. ^nNo.\n~ Ya estaba sirviendo al de al lado.', roto: '^eDilo más alto, que los del fondo no te han oído. ^nComo la otra vez.', pesado: '^nA la tercera invita la casa. ^hA que te vayas.' },
+  clara: { frio: '^nLa habitación incluye toallas, desayuno y llave. ^pEso no.\n~ Giró el libro de registro hacia su lado.', pronto: '^i¿Mañana? Mañana tengo… ^nsábanas.\n~ Ninguno de los dos hizo nada por ayudar a la frase.', roto: '^nSi es por la factura, se la preparo.', pesado: '^nLe voy a poner un cartel de «No molestar». ^hA mí.' },
+  iris: { frio: '^nEso que nota se llama insomnio, señor Marsh. ^pLe receto que se vaya.', pronto: '^nNo salgo con pacientes.\n- No soy su paciente.\n^pTodavía no le he dado el alta de eso.', roto: '^nNo.\n~ Ni siquiera me tomó el pulso.', pesado: '^nRepetir la misma dosis esperando otro efecto. ^pEso también tiene nombre.' },
+  sunny: { frio: '^e¿Una cita? ¡Si me has hecho perder una tarde entera buscando la página doce!\n~ Subió el motor para no oír la respuesta.', pronto: '^s¡Ay! ^iNo sé. Es que aún no sé si me caes bien o si es que me gusta cómo suenas.\n- ¿Cómo sueno?\n^nComo un carburador frío.', roto: '^nEstoy ocupada.\n~ Estaba apretando un tornillo que ya no daba más vueltas.', pesado: '^r¡Otra vez! ^nHe puesto una raya en la pared. Pregunta cuántas, anda.' },
+  vivian: { frio: '^hQué rápido. ^nLos hombres que corren tanto suelen estar huyendo, señor Marsh.\n~ Me arregló la corbata y me dio la vuelta hacia la puerta.', pronto: '^aPodría decirle que sí y no aparecer. ^nLe digo que no porque me cae usted un poco bien.', roto: '^aQué detalle. ^nCuando sepa usted con quién quiere cenar, avíseme.', pesado: '^nInsistir es un arte. ^pEn usted se queda en costumbre.' },
+};
+const nivel = (g, id) => { const f = frio(g, id), r = g.S.rel[id]; return !CITAS[id] || !r?.met ? null : f === 'hielo' ? 'frio' : f === 'roto' ? 'roto' : r.e < 2 ? 'pronto' : null; };
+// ¿se le puede pedir, aunque vaya a decir que no? Una vez al día, y no mientras la historia pone otra cosa por medio
+export const tienta = (g, id) => !!nivel(g, id) && !g.S.cita && g.S.flags['nc_' + id] !== g.S.day && !g.hora.on && (id !== 'clara' || !g.S.flags.hermana || !!g.S.flags.libre);
+export async function niega(g, id) { const S = g.S, k = nivel(g, id), n = (S.flags['ncs_' + id] = (S.flags['ncs_' + id] || 0) + 1); S.flags['nc_' + id] = S.day; await g.di(id, n % 3 === 0 && k !== 'roto' ? NO[id].pesado : NO[id][k]); S.rel[id].p = Math.max(0, S.rel[id].p - 1); g.ui.cierra(); g.ui.toast(k === 'pronto' ? `${NPCS[id].c} todavía no me conoce lo bastante` : k === 'roto' ? `Con ${NPCS[id].c} primero hay que arreglar lo otro` : `A ${NPCS[id].c} ni siquiera le caigo bien aún`); }
+
+// ---------- para qué sirve que salga bien ----------
+// a la mañana siguiente se nota: cada una ayuda con lo suyo
+const FAVOR = {
+  vera: { t: ['Al despedirnos, Vera me dijo por dónde empezaría ella.', '«Cuando alguien le mienta, cállese. Cuente hasta cinco. Lo demás lo hacen solos.»'], s: 'Consejo de Vera: un fallo más en los próximos tres careos', f: (g) => { g.S.flags.consejo = 3; } },
+  odile: { t: ['Odile me llenó los bolsillos de lo que había ido cogiendo por el camino. No la había visto agacharse.'], s: 'Odile me ha enseñado a mirar el suelo', f: (g) => { g.give('crisantemo', 2); g.give('castanas', 2); g.sube('ojo', 12, 'cita', 'odile'); } },
+  rox: { t: ['Rox me dio un beso en la mejilla y un billete doblado. «Lo del billete es del bar. Que barres muy bien.»'], s: 'Rox me ha adelantado la paga', f: (g) => { g.dinero(9); } },
+  clara: { t: ['A la mañana siguiente, en el libro de cuentas, la casilla de la 306 tenía dos noches tachadas. Con regla.'], s: 'Clara: dos noches pagadas en el hotel', f: (g) => { g.S.flags.noches = (g.S.flags.noches || 0) + 2; } },
+  iris: { t: ['Iris me miró el fondo de los ojos en el portal. «Hoy va a dormir», dijo. Y dormí.'], s: 'Iris: tres días aguantando mejor el cansancio', f: (g) => { g.S.flags.alta = g.S.day + 3; } },
+  sunny: { t: ['Sunny me metió una bolsa de papel por la ventanilla de la noche. Dentro había tornillos, una tabla y una nota: «Para lo que se te rompa».'], s: 'Sunny me ha enseñado dos trucos', f: (g) => { g.give('chatarra', 3); g.give('tabla', 1); g.sube('manos', 12, 'cita', 'sunny'); } },
+  vivian: { t: ['Vivian me enseñó a decir que no con una sonrisa. Practicamos hasta la puerta. Me lo dijo ella once veces.'], s: 'Vivian me ha enseñado a hablar', f: (g) => { g.sube('labia', 14, 'cita', 'vivian'); } },
+};
+export const buena = (g, id) => !AMORES.includes(id) || (g.auto && !g.sitios) || (g.S.citas?.[id]?.bien || 0) > 0 || g.S.rel[id]?.e >= 3;
+
 // ---------- hasta dónde deja llegar la historia ----------
 const TOPE = [0, 8, 14, 19, 25, 33, 60, 999, 999], ETAPA = [0, 1, 2, 2, 3, 3, 4, 4, 4];
 export const tope = (g, id) => (AMORES.includes(id) ? Math.max(TOPE[g.cap()], ...(HISTORIAS[id] || []).filter((h) => (h.c || 1) <= g.cap()).map((h) => h.p || 0)) : 1e9);
@@ -388,7 +418,7 @@ export const freno = (g, id) => { const f = g.S.flags, k = 'tope_' + id; if (f[k
 
 // ---------- quedar ----------
 export const hora = (S) => (S.hour < 5 ? S.hour + 24 : S.hour), H = (h) => `a las ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once'][h > 12 ? h - 12 : h]}`;
-export const puede = (g, id) => { const S = g.S, r = S.rel[id]; return !!CITAS[id] && r?.e >= 2 && g.cap() >= 2 && !S.cita && !S.q[(HISTORIAS[id] || []).find((h) => S.q[h.id])?.id] && (id !== 'clara' || !S.flags.hermana || !!S.flags.libre) && S.day - (S.citas?.[id]?.dia ?? -9) >= 3; };
+export const puede = (g, id) => { const S = g.S, r = S.rel[id]; return !!CITAS[id] && !frio(g, id) && r?.e >= 2 && g.cap() >= 2 && !S.cita && !S.q[(HISTORIAS[id] || []).find((h) => S.q[h.id])?.id] && (id !== 'clara' || !S.flags.hermana || !!S.flags.libre) && S.day - (S.citas?.[id]?.dia ?? -9) >= 3; };
 export async function propone(g, id) { // ya hablando con ella
   const S = g.S, C = CITAS[id], sabe = S.citas?.[id]?.sabe || [], L = Object.entries(LUGARES).filter(([, l]) => !l.e || S.rel[id].e >= l.e).map(([k, l]) => ({ t: l.n, s: l.s + (sabe.includes(k) ? (C.gusta.includes(k) ? ' · Le gusta' : ' · No le hizo gracia') : ''), e: l.$ ? `$${l.$}` : '', no: l.$ && S.money < l.$ ? 'No me llega el dinero' : 0, v: k }));
   const k = await g.ui.lista(`¿Adónde le digo a ${NPCS[id].c}?`, L); if (!k) return; const o = ((S.citas ||= {})[id] ||= { n: 0, dia: -9, sabe: [] });
@@ -422,6 +452,8 @@ export async function cita(g, id) {
   if (B) await g.banadores.carga(['leo', id]); const q = plano(g, id, k); q.hora = Math.max(hora(S), c.h);
   await g.cine.cita(q, async () => { if (B) g.sfx('splash'); v = esp && ve ? await g.di(id, esp) : await g.di('~', (C.no.includes(k) ? MAL : TIBIO[k]).join('\n')); }, B ? { antes: () => { g.banadores.pon('leo', 1); g.banadores.pon(id, 1); }, luego: () => { g.banadores.pon('leo', 0); g.banadores.pon(id, 0); } } : undefined);
   if (esp && ve) o.vio.push(k); if (!o.sabe.includes(k)) o.sabe.push(k); o.n++; o.dia = S.day; S.rel[id].hoy = S.day; g.trato(id, (C.gusta.includes(k) ? 4 : 2) + (v === 'si' ? 2 : 0)); if (v === 'si') g.sube('labia', 4, 'cita', id); g.avanza(1.5); g.player.st = clamp(g.player.st + 14, 1, g.maxSt()); if (B) S.flags.bano = S.day; S.flags.citas = (S.flags.citas || 0) + 1;
+  const bien = C.gusta.includes(k) && (v === 'si' || !esp || !ve); if (bien) { o.bien = (o.bien || 0) + 1; const F = FAVOR[id]; await g.ui.fade(true, '', 0.5); await g.ui.lee(F.t); await g.ui.fade(false, '', 0.5); F.f(g); g.ui.toast(F.s); g.trama.toca('cita', id); g.sync(); return void g.save?.(); }
+  if (C.no.includes(k) || (esp && ve && v === 'no')) { o.mal = (o.mal || 0) + 1; g.ui.toast(esp ? `El sitio le gustaba a ${NPCS[id].c}. Lo que dije, menos` : `A ${NPCS[id].c} no le ha gustado`); g.trama.toca('cita', id); return void g.save?.(); }
   g.ui.toast(C.gusta.includes(k) ? `A ${NPCS[id].c} le gusta este sitio. Me lo he apuntado` : `Estuvo bien. Pero a ${NPCS[id].c} le gustan más otras cosas`); g.trama.toca('cita', id); g.save?.();
 }
 export const pistas = (g) => AMORES.filter((id) => g.S.rel[id]?.met && CITAS[id]).map((id) => CITAS[id].pista);

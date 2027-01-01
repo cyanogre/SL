@@ -154,6 +154,8 @@ export async function rox(c, g) {
       ~ Se llevó la mano al costado. Se quedó así un momento.
       - ¿Y el imperdible?
       ^nYa. ^p¿Te importa acabar tú? Son sólo los de esa bandeja.
+      ~ Entró un hombre. «¡Hola, guapo!», le dijo ella, con la misma sonrisa exacta con que me lo había dicho a mí. Se le apagó en cuanto él miró para otro lado.
+      ^nNo te lo creas mucho, cielo. ^pViene con la copa.
       ~ Me devolvió el trapo y me acercó el plato un poco más.
       ^tY come, que se te enfría.`); g.presenta('rox'); c.vaso(0); await g.ui.fade(true, '', 0.4);
   }); } finally { apaga?.(); } P.pos.set(...q(-3.4, 0, 0.35)); P.yaw = P.p.yaw = P.md = PI; g.camara.corta(); S.hour = Math.min(23.9, S.hour + 0.5); g.sync(); g.vec.reset(); await g.ui.fade(false, '', 0.5);

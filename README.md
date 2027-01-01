@@ -2,7 +2,7 @@
 
 Octubre de 1986. Una isla fuera de temporada, un hotel, una emisora que cerró hace doce años y un crimen con una hora equivocada.
 
-Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil. Leo, treinta y tres años, baja de un ferry con una carta sin remite y una sola noche pagada. Una novela negra a color, contada en primera persona, en ocho capítulos. Todos los personajes son mayores de edad; lo que pasa entre ellos se cuenta y no se enseña.
+Juego 3D para navegador, en español, con teclado y ratón o pantalla táctil. Leo, treinta y tres años, baja de un ferry con una carta sin remite y una sola noche pagada. Una novela negra a color, contada en primera persona, en ocho capítulos. Los romances son sólo entre personajes adultos, y lo que pasa entre ellos se cuenta y no se enseña.
 
 ## Jugar
 

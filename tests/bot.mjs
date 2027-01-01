@@ -30,11 +30,11 @@ export const prepara = () => {
 export const vidas = () => {
   const g = game, T = window.T, da = (o) => () => { for (const k in o) g.give(k, o[k]); };
   T.carga = async (j) => { g.S = JSON.parse(j); g.arranca(); g.player.st = g.S.st; g.sync(); g.sala = g.S.sala; g.int.mete(g.sala); g.player.pos.set(g.S.pos[0], g.S.pos[3] ?? 80, g.S.pos[1]); g.vec.reset(); g.camara.corta(); g.mode = 'play'; await T.quieto(); };
-  const PV = { 'v2:1': da({ sardina: 3 }), 'o1:0': da({ crisantemo: 5 }), 's1:0': da({ chatarra: 4 }), 'g1:0': da({ trucha: 1 }), 'g2:0': da({ tabla: 3 }), 'n1:0': da({ setas: 4 }), 'n2:0': da({ lena: 5 }), 'y2:0': () => { g.S.post = ['puerto', 'noria', 'hotel', 'capilla']; } };
+  const PV = { 'v2:1': da({ sardina: 3 }), 'o1:0': da({ crisantemo: 5 }), 't1:0': da({ chatarra: 3 }), 's1:0': da({ chatarra: 4 }), 'g1:0': da({ trucha: 1 }), 'g2:0': da({ tabla: 3 }), 'n1:0': da({ setas: 4 }), 'n2:0': da({ lena: 5 }), 'y2:0': () => { g.S.post = ['puerto', 'noria', 'hotel', 'capilla']; } };
   for (const id in g.trama.map) g.trama.map[id].pasos.forEach((p, i) => { if (/noria de la feria/.test(p.t)) PV[id + ':' + i] = () => { g.S.flags.noria = 1; }; });
   T.vida = async (id) => {
     const S = g.S, t = g.trama, h = t.map[id]; for (const x of t.vidas[h.q]) { if (x === h) break; if (!S.done.includes(x.id)) S.done.push(x.id); }
-    g.presenta(h.q); Object.assign(S.rel[h.q], { met: 1, p: 60, ult: null }); g.etapa(h.q); if (!t.libre(h)) throw Error('no se abre ' + id + ': ' + t.falta(h));
+    g.presenta(h.q); Object.assign(S.rel[h.q], { met: 1, p: 60, ult: null }); for (const k of ['hielo_', 'roto_', 'aun_', 'hecho_']) S.flags[k + h.q] = 1; ((S.citas ||= {})[h.q] ||= { n: 1, sabe: [], dia: -9 }).bien = 1; if (id === 'e3') { S.flags.emitido = 0; S.done = [...S.done.filter((x) => x !== "c8"), "c6", "c7"]; } g.etapa(h.q); if (!t.libre(h)) throw Error('no se abre ' + id + ': ' + t.falta(h));
     for (let i = 0; i < 4 && !S.q[id] && !S.done.includes(id); i++) { S.rel[h.q].ult = null; await T.habla(h.q); } if (!S.q[id] && !S.done.includes(id)) throw Error('no empieza ' + id);
     for (let n = 0; S.q[id]; n++) {
       if (n > 20) throw Error('bucle ' + id); const k = S.q[id].p, p = t.paso(h), e = p.en || {};

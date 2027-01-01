@@ -4,6 +4,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { Mesher, drawSign } from './mesher.js';
 import { FISH, POSTALES, DISCOS, GATOS } from './data.js';
 import { rng } from './util.js';
+import { pez3d, tiene } from './pez3d.js';
 
 const PI = Math.PI, LATON = '#c9a24a', NEGRO = '#1f2226', PAPEL = '#efe6cf';
 const ama = (g, id) => !!g.S.flags['amor_' + id];
@@ -59,8 +60,10 @@ export class Casa {
   pinta() {
     const g = this.g, S = g.S; if (!S?.obra) return;
     for (const o of this.R) { const si = this.tiene(o.r), k = si ? 'x' + (S.flags.fin ? 1 : 0) : ''; o.e.off = !si; if (o.b) o.b.off = !si; if (k === o.k) continue; o.k = k; if (o.G) { this.suelta(o.G); o.G = null; } if (si) { const m = new Mesher(20); m.jitter = 0.02; o.r.m(m, this.L, g); this.S.G.add((o.G = m.build(this.mats))); } }
-    const sig = S.obra.vitrina ? [S.post.join(), S.discos.join(), S.min.length, Object.keys(S.fish).join(), S.gatos.join()].join('|') : ''; if (sig === this.sig) return; this.sig = sig; if (this.V) { this.suelta(this.V); this.V = null; } if (sig) { const m = new Mesher(20); m.jitter = 0.03; this.vitrina(m); this.S.G.add((this.V = m.build(this.mats))); }
+    const sig = S.obra.vitrina ? [S.post.join(), S.discos.join(), S.min.length, Object.keys(S.fish).join(), S.gatos.join()].join('|') : ''; if (sig === this.sig) return; this.sig = sig; if (this.V) { this.suelta(this.V); this.V = null; } if (sig) { const m = new Mesher(20); m.jitter = 0.03; this.vitrina(m); this.S.G.add((this.V = m.build(this.mats))); this.peces(); }
   }
+  // los de la balda de abajo son los mismos que se pescan, en pequeño
+  peces() { const n = Math.ceil(FISH.length / 2), R = new THREE.Group(); R.position.set(-4.76, 0, 1.6); R.rotation.y = PI / 2; FISH.forEach((f, i) => { if (!this.g.S.fish[f.id] || !tiene(f.id)) return; const a = i % n, b = (i / n) | 0, q = pez3d(f.id); q.position.set(-0.97 + ((a + 0.5) * 1.94) / n, 0.14 + b * 0.17 + 0.105, 0.09 - b * 0.12); q.rotation.y = -PI / 2; q.scale.setScalar(0.22 + Math.min(0.05, f.s[1] / 4000)); R.add(q); }); this.V.add(R); }
   suelta(G) { this.S.G.remove(G); G.traverse((o) => o.geometry?.dispose()); }
   // cuatro baldas a la izquierda de la puerta: fotos, discos, minutos y peces; encima, los gatos
   vitrina(m) {
@@ -69,7 +72,7 @@ export class Casa {
       POSTALES.forEach((p, i) => { if (!S.post.includes(p.id)) return; m.at(X(i, 9), Y(3), 0.03 + (i % 2) * 0.05, 0, (m) => { m.box(0.19, 0.2, 0.012, '#f3efe2', 0, 0, 0, { r: [-0.16, 0, 0], j: 0.02 }); m.add(this.L.post[i], '#ffffff', 0, 0.118, 0.011 - 0.018, { mat: 'sign', j: 0, r: [-0.16, 0, 0], s: [0.16, 0.12, 1] }); }); });
       DISCOS.forEach((d, i) => { if (!S.discos.includes(d.id)) return; m.at(X(i, 7), Y(2), 0, 0, (m) => { m.box(0.25, 0.25, 0.02, FUNDA[i], 0, 0, 0.02, { r: [-0.14, 0, 0], j: 0 }); m.tube(0.075, 0.075, 0.008, NEGRO, 0, 0.13, 0.013, { r: [PI / 2 - 0.14, 0, 0], n: 16 }); m.tube(0.026, 0.026, 0.012, PAPEL, 0, 0.13, 0.013, { r: [PI / 2 - 0.14, 0, 0], n: 10 }); }); });
       for (let i = 0; i < Math.min(40, S.min.length); i++) { const a = i % 20, b = (i / 20) | 0; m.at(X(a, 20) + b * 0.03, Y(1), 0.09 - b * 0.12, 0, (m) => { m.tube(0.03, 0.03, 0.022, '#7d9a96', 0, 0, 0, { n: 7 }); m.sph(0.03, a % 5 === 3 ? '#ffb765' : '#ffe2a0', 0, 0.062, 0, { mat: 'glow', n: 7, s: [1, 1.45, 1] }); m.tube(0.026, 0.026, 0.024, '#8a6a3a', 0, 0.104, 0, { n: 7 }); }); }
-      FISH.forEach((f, i) => { if (!S.fish[f.id]) return; const n = Math.ceil(FISH.length / 2), a = i % n, b = (i / n) | 0, L = 0.06 + Math.min(0.045, f.s[1] / 4000), [c1, c2, c3] = f.c; m.at(X(a, n), Y(0) + b * 0.17, 0.09 - b * 0.12, 0, (m) => { m.box(0.1, 0.02, 0.05, '#5b3a2a', 0, 0, 0, { j: 0 }); if (b) m.box(0.1, 0.17, 0.05, '#3a2a22', 0, -0.17, 0, { j: 0 }); m.tube(0.006, 0.006, 0.05, LATON, 0, 0.02, 0, { n: 4 }); m.sph(L, c1, 0, 0.1, 0, { n: 8, s: [1, f.f === 'anguila' ? 0.28 : f.f === 'plano' ? 0.75 : 0.48, 0.3] }); m.sph(L * 0.8, c2, 0, 0.088, 0.003, { n: 7, s: [1, 0.36, 0.3] }); m.box(L * 0.5, L * 0.7, 0.01, c3, -L * 1.05, 0.1 - L * 0.35, 0, { r: [0, 0, 0.2], j: 0 }); m.sph(0.007, NEGRO, L * 0.62, 0.108, L * 0.2, { n: 4 }); }); });
+      FISH.forEach((f, i) => { if (!S.fish[f.id]) return; const n = Math.ceil(FISH.length / 2), a = i % n, b = (i / n) | 0, L = 0.06 + Math.min(0.045, f.s[1] / 4000), [c1, c2, c3] = f.c; m.at(X(a, n), Y(0) + b * 0.17, 0.09 - b * 0.12, 0, (m) => { m.box(0.1, 0.02, 0.05, '#5b3a2a', 0, 0, 0, { j: 0 }); if (b) m.box(0.1, 0.17, 0.05, '#3a2a22', 0, -0.17, 0, { j: 0 }); m.tube(0.006, 0.006, 0.05, LATON, 0, 0.02, 0, { n: 4 }); if (tiene(f.id)) return; m.sph(L, c1, 0, 0.1, 0, { n: 8, s: [1, f.f === 'anguila' ? 0.28 : f.f === 'plano' ? 0.75 : 0.48, 0.3] }); m.sph(L * 0.8, c2, 0, 0.088, 0.003, { n: 7, s: [1, 0.36, 0.3] }); m.box(L * 0.5, L * 0.7, 0.01, c3, -L * 1.05, 0.1 - L * 0.35, 0, { r: [0, 0, 0.2], j: 0 }); m.sph(0.007, NEGRO, L * 0.62, 0.108, L * 0.2, { n: 4 }); }); });
       GATOS.forEach((c, i) => { if (!S.gatos.includes(c[0])) return; m.at(X(i, 6, 1.7), 2.1, 0.02, (i % 3 - 1) * 0.3, (m) => { for (const g of figura()) m.add(g, c[1], 0, 0, 0, { s: [0.36, 0.36, 0.36] }); m.sph(0.006, c[3] || c[2], 0, 0.085, 0.05, { n: 6 }); }); });
     });
   }

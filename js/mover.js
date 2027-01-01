@@ -13,7 +13,7 @@ export class Mover {
   niv(k) { return NIV(this.g.S.attr[k] || 0); }
   max() { const S = this.g.S; return Math.min(110, 50 + this.niv('piernas') * 6 + (S.flags.bano === S.day ? 8 : 0) + (S.flags.pescado === S.day ? 8 : 0)); }
   // gasto con nombre: el trabajo cansa menos con mejores manos; de madrugada todo cansa el doble
-  gasta(n, k) { const P = this.g.player; P.st = clamp(P.st - n * (k === 'manos' ? 1 - this.niv('manos') * 0.045 : 1) * (this.g.S.flags.bano === this.g.S.day ? (this.g.S.flags.banoB === this.g.S.day ? 0.7 : 0.82) : 1), 0, this.max()); }
+  gasta(n, k) { const P = this.g.player; P.st = clamp(P.st - n * (k === 'manos' ? 1 - this.niv('manos') * 0.045 : 1) * (this.g.S.flags.alta >= this.g.S.day ? 0.85 : 1) * (this.g.S.flags.bano === this.g.S.day ? (this.g.S.flags.banoB === this.g.S.day ? 0.7 : 0.82) : 1), 0, this.max()); }
   update(dt) {
     if (this.g.coche) { const P = this.g.player; P.al = clamp((P.al ?? 1) + dt * 0.25); P.sin = 0; this.lugar(false); return this.g.coches.conduce(dt); }
     const g = this.g, P = g.player, I = g.inp, S = g.S, col = g.G.col, c = g.cam, dentro = P.pos.y > DENTRO;

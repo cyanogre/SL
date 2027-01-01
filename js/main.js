@@ -1,4 +1,5 @@
 // Las tres y siete — bucle principal, estado, interacción y guardado.
+import { frio, arreglada } from './roces.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { cubierto } from './techos.js';
 import { createScene } from './scene.js';
@@ -13,6 +14,7 @@ import { tope, etapaMax, freno, vigila } from './citas.js';
 import { Vecinos, paraguas } from './vecinos.js';
 import { Fishing } from './fishing.js';
 import { Mover } from './mover.js';
+import { Trio } from './trio.js';
 import { Coches } from './coches.js';
 import { Mesher } from './mesher.js';
 import { Camara } from './camara.js';
@@ -55,7 +57,7 @@ class Juego {
     await Promise.race([Promise.all(['16px "Special Elite"', '16px "Courier Prime"', '700 16px "Courier Prime"'].map((f) => document.fonts.load(f, 'Isla ñ'))), wait(4000)]).catch(() => {}); await loadPeople();
     this.G = await createScene($('#view'), this.quality, (p, t) => { bar.style.width = p * 90 + '%'; tx.textContent = t; }); const G = this.G; initActors(G.mats); this.scene = G.scene; this.pass = new PixelPass(); this.resize(); addEventListener('resize', () => this.resize());
     this.int = new Interiores(this, G.col, G.world, G.mats); this.ui = new Ui(this); Person.salas = () => { const q = this.sala && this.int.S[this.sala]; return (this.salas_ ||= {})[this.sala] ||= q ? [q.G] : []; }; this.player = { pos: new THREE.Vector3(20, 2.35, 184), off: new THREE.Vector3(), vy: 0, yaw: Math.PI, st: 50, ground: true, speed: 0, safe: [20, 137], p: new Person(LEO) }; this.scene.add(this.player.p.root); this.par0 = paraguas(G.mats, '#24262c'); this.par0.visible = false; this.player.p.hand.add(this.par0);
-    this.hora = new Hora(this); this.vec = new Vecinos(this); this.juegos = new Juegos(this); this.amb = new Ambient(G, this.quality); this.fishing = new Fishing(this); this.mover = new Mover(this); this.coches = new Coches(this, Mesher); this.camara = new Camara(this); this.trama = new Trama(this); this.cosas = new Cosas(this); this.averias = new Averias(this); this.banadores = new Banadores(this); this.cine = new Cine(this); this.lupa = new Lupa(this); this.cosas.bosque(); entrada(this); tx.textContent = 'Afilando los lápices…'; await Promise.race([cargaTodos(), wait(15000)]); bar.style.width = '100%';
+    this.hora = new Hora(this); this.vec = new Vecinos(this); this.juegos = new Juegos(this); this.amb = new Ambient(G, this.quality); this.fishing = new Fishing(this); this.mover = new Mover(this); this.coches = new Coches(this, Mesher); this.trio = new Trio(this, Mesher); this.camara = new Camara(this); this.trama = new Trama(this); this.cosas = new Cosas(this); this.averias = new Averias(this); this.banadores = new Banadores(this); this.cine = new Cine(this); this.lupa = new Lupa(this); this.cosas.bosque(); entrada(this); tx.textContent = 'Afilando los lápices…'; await Promise.race([cargaTodos(), wait(15000)]); bar.style.width = '100%';
     const s = store.get(KEY); if (s?.v === 1) this.S = { ...nuevo(), ...s }; Object.assign(audio.vol, this.S.vol); this.ui.vel = this.S.vel || 1; this.vec.reset(); this.sync(); this.toTitle(true); this.last = performance.now();
     const loop = (t) => { if (!this.manual) { const r = (t - this.last) / 1000; this.perf(r); this.last = t; this.step(Math.min(0.05, r)); this.draw(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); addEventListener('pagehide', () => this.save()); document.addEventListener('visibilitychange', () => document.hidden && this.save());
   }
@@ -79,7 +81,7 @@ class Juego {
   async pista(id) { if (this.S.pistas.includes(id)) return; this.S.pistas.push(id); this.sube('ojo', 5, 'pista'); await this.ui.pista(id); }
   // la relación sube de etapa con los puntos y con lo vivido, nunca sólo hablando
   trato(id, n) { const r = this.S.rel[id]; if (!r?.met) return; const t = tope(this, id); if (n > 0 && r.p + n > t) { r.p = Math.max(r.p, t); if (AMORES.includes(id)) freno(this, id); } else r.p += n; this.etapa(id); }
-  etapa(id) { const r = this.S.rel[id], H = this.trama.vidas[id] || [], v = H.filter((h) => this.S.done.includes(h.id)).length, mx = Math.min(AMORES.includes(id) ? 4 : 3, etapaMax(this, id)); let e = 1; for (let i = 2; i <= mx; i++) if (r.p >= ETAPA_PTS[i] && v >= (i === 4 ? (this.S.flags['amor_' + id] ? 0 : 99) : i - 1)) e = i; if (e > r.e) { r.e = e; (this.avisos ||= []).push(() => this.ui.relacion(id, e)); } }
+  etapa(id) { const r = this.S.rel[id], H = this.trama.vidas[id] || [], v = H.filter((h) => this.S.done.includes(h.id)).length, mx = Math.min(AMORES.includes(id) ? 4 : 3, etapaMax(this, id)); let e = 1; for (let i = 2; i <= mx; i++) if (r.p >= ETAPA_PTS[i] && v >= (i === 4 ? (this.S.flags['amor_' + id] ? 0 : 99) : i - 1) && !frio(this, id) && (i < 3 || arreglada(this, id))) e = i; if (e > r.e) { r.e = e; (this.avisos ||= []).push(() => this.ui.relacion(id, e)); } }
   presenta(id) { const r = (this.S.rel[id] ||= { p: 0, e: 0 }); if (r.met) return; r.met = this.S.day; r.e = 1; r.hoy = this.S.day; this.sube('labia', 4, 'conoce', id); this.vec.list[id].sal = this.S.day; this.sync(); }
   async comer(k) { // sin prisa: se saca, se come y luego se sigue
     const it = ITEMS[k], P = this.player; if (!it?.st || !this.S.inv[k] || this.comiendo) return; if (P.st >= this.maxSt() - 2) { this.ui.toast('Ahora mismo no me entra nada'); return; } this.take(k); this.comiendo = 1; const fin = Math.min(this.maxSt(), P.st + it.st), d = (fin - P.st) / 3; if (this.sala || !P.swim) this.hace('come', 2.4, this.bocado(k)); for (let i = 0; i < 3; i++) { await this.cine.pausa(0.62); sfx(k === 'cafe' ? 'sorbo' : 'eat'); P.st = Math.min(fin, P.st + d); } P.st = Math.min(this.maxSt(), Math.max(P.st, fin)); await this.cine.pausa(0.4); this.comiendo = 0; P.p.smile(2); this.sync(); this.save();

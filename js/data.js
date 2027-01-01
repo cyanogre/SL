@@ -3,7 +3,7 @@
 // ---------- personas ----------
 // desc: cómo se la llama hasta que se presenta · color: tinta de su nombre · r: se la puede querer · cuerpo: modelo que usa
 export const NPCS = {
-  vera: { n: 'Vera Quint', c: 'Vera', edad: 30, of: 'Policía', desc: 'La mujer de la gabardina', color: '#3d5a73', r: 1, voz: 210, casa: 'poli', d: 'La única policía de la isla. Lleva una cerilla sin encender en la boca. Dejó de fumar hace dos años.' },
+  vera: { n: 'Vera Quint', c: 'Vera', edad: 30, of: 'Policía', desc: 'La mujer de la gabardina', color: '#3d5a73', r: 1, voz: 210, casa: 'poli', d: 'La única policía de la isla. Lo que lleva en la boca es una piruleta de fresa. Interroga sin sacársela.' },
   odile: { n: 'Odile Crane', c: 'Odile', edad: 25, of: 'Enterradora y organista', desc: 'La chica de negro', color: '#5b3f6b', r: 1, voz: 167, casa: 'casaodile', d: 'Cava por las mañanas y toca el órgano por las tardes. Se ha puesto lápida, por si acaso.' },
   rox: { n: 'Rox Doyle', c: 'Rox', edad: 31, of: 'Dueña del Medianoche', desc: 'La pelirroja de la barra', color: '#a8432c', r: 1, voz: 230, casa: 'bar', d: 'Sirve copas toda la semana y canta los viernes. Hay una canción que nunca termina.' },
   clara: { n: 'Clara Lasalle', c: 'Clara', edad: 28, of: 'Directora del hotel', desc: 'La mujer del mostrador', color: '#4f6b3f', r: 1, voz: 191, casa: 'hotel', d: 'Lleva el hotel desde los veinte años. Apunta en una libreta verde todo lo que se rompe.' },
@@ -16,6 +16,9 @@ export const NPCS = {
   benny: { n: 'Benny Cho', c: 'Benny', edad: 33, of: 'Tendero', desc: 'El tipo de la tienda', color: '#2f7a72', voz: 161, casa: 'benny', d: 'Vende de todo y sospecha de casi todo. En la trastienda tiene un tablón con hilos.' },
   lasalle: { n: 'Victor Lasalle', c: 'Victor', edad: 66, of: 'Dueño del hotel', desc: 'El hombre del bastón', color: '#6b4a34', voz: 134, casa: 'hotel', d: 'Fue el hombre más rico de la isla. Ahora pone etiquetas en las cosas para no perderlas.' },
   dorian: { n: 'Dorian Wells', c: 'Dorian', edad: 37, of: 'Investigador de seguros', desc: 'El huésped de la 204', color: '#5a5f6b', voz: 102, casa: 'hotel', d: 'Lleva tres semanas descansando en la 204. Por las noches toca el piano en el Medianoche.' },
+  eddie: { n: 'Eddie Pym', c: 'Eddie', edad: 32, of: 'Taxista. Único', desc: 'El de la chaqueta verde', color: '#2f6b4a', voz: 128, casa: 'hotel', d: 'Conduce el único taxi de la isla. Antes vendía enciclopedias de puerta en puerta. A mí me vendió una. Le faltaba un tomo.' },
+  maud: { n: 'Maud Ames', c: 'Maud', edad: 11, of: 'Directora de la oficina', desc: 'La niña del tampón', color: '#3f5a78', voz: 268, casa: 'casaames', d: 'Busca cosas perdidas a cinco centavos. Si no aparecen, devuelve el dinero.' },
+  toby: { n: 'Toby', c: 'Toby', edad: 9, of: 'Radio Embudo', desc: 'El niño del embudo', color: '#b0562a', voz: 288, casa: 'hotel', d: 'Hermano pequeño de Hugo, el del bar. Emite a todas horas por un embudo de cocina. Lo oyen seis.' },
 };
 export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 111 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 114 } };
 export const TODOS = { ...NPCS, ...MUERTOS };
@@ -66,6 +69,7 @@ export const ITEMS = {
   transistor: { n: 'Transistor', ic: 'radio', k: 1, d: 'De tres a cuatro de la mañana coge una emisora que cerró hace doce años.' },
   bobina: { n: 'La bobina', ic: 'bobina', k: 1, d: 'Siete pulgadas de cinta. Venía envuelta en un paño del hotel.' },
   llavero: { n: 'Llave de la cabaña', ic: 'llave', k: 1, d: 'Me la dio Clara. Al salir hay que tirar un poco de la puerta.' },
+  tomo7: { n: 'Enciclopedia Meridian, VII', ic: 'libreta', k: 1, d: '«Isla – Ladrón.» Con dos notas a lápiz de Eddie Pym.' },
   petaca: { n: 'La petaca del capitán', ic: 'petaca', k: 1, d: 'Aguardiente de ciruela. Lleva grabada un ancla. Me la regaló el primer día.' },
   // lo que se lleva por una misión (cuándo, en llevo.js)
   cajarox: { n: 'La caja de Rox', ic: 'caja', k: 1, d: 'Una cosa de cada marido. Pesa más por el lado de los bolos.' },
@@ -166,6 +170,6 @@ export const POSTALES = [
 export const DISCOS = [
   { id: 'd0', n: 'Medianoche', a: 'Rox Doyle', bpm: 84, k: 57, prog: 0, voz: 'vibra' }, { id: 'd1', n: 'Fuera de temporada', a: 'Orquesta Lasalle, 1961', bpm: 120, k: 60, prog: 1, voz: 'piano' },
   { id: 'd2', n: 'Un impermeable para dos', a: 'Los Mojados', bpm: 104, k: 55, prog: 2, voz: 'sax' }, { id: 'd3', n: 'Niebla', a: 'Sin intérprete', bpm: 66, k: 58, prog: 3, voz: 'vibra' },
-  { id: 'd4', n: 'La cerilla', a: 'Trío Quint', bpm: 76, k: 62, prog: 0, voz: 'sax' }, { id: 'd5', n: 'Nueve millas', a: 'Baptiste e hijas', bpm: 128, k: 59, prog: 2, voz: 'piano' }, { id: 'd6', n: 'Para la niña que no se duerme', a: 'Lena Marlowe', bpm: 62, k: 60, prog: 1, voz: 'piano' },
+  { id: 'd4', n: 'Fresa', a: 'Trío Quint', bpm: 76, k: 62, prog: 0, voz: 'sax' }, { id: 'd5', n: 'Nueve millas', a: 'Baptiste e hijas', bpm: 128, k: 59, prog: 2, voz: 'piano' }, { id: 'd6', n: 'Para la niña que no se duerme', a: 'Lena Marlowe', bpm: 62, k: 60, prog: 1, voz: 'piano' },
 ];
-export const GATOS = [['Cerilla', '#2f2c35', '#3f3b46', '#c98a35', [26.5, 110.5]], ['Señor Paul', '#5b5a62', '#8b8a92', null, [-3, 107]], ['Sopa', '#fbf6ea', '#fff', '#c97a3a', [36, 104.5]], ['Contable', '#e9e2d0', '#fff', '#5b5a62', [47, 128]], ['Difunta', '#1f1e24', '#2c2a33', null, [-14, 63]], ['Tercera', '#d0a060', '#f3e3c4', null, [-90, 103]]];
+export const GATOS = [['Carbonilla', '#2f2c35', '#3f3b46', '#c98a35', [26.5, 110.5]], ['Señor Paul', '#5b5a62', '#8b8a92', null, [-3, 107]], ['Sopa', '#fbf6ea', '#fff', '#c97a3a', [36, 104.5]], ['Contable', '#e9e2d0', '#fff', '#5b5a62', [47, 128]], ['Difunta', '#1f1e24', '#2c2a33', null, [-14, 63]], ['Tercera', '#d0a060', '#f3e3c4', null, [-90, 103]]];

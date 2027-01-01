@@ -90,16 +90,16 @@ export const VIDAS1 = {
               - ¿Y cómo fue a tirarlo?
               ^pEl día que dejé de fumar bajé aquí con el paquete. Metí el mechero dentro para que pesara y lo tiré todo junto.
               ^kEn cuanto lo solté me acordé de quién era.
-              ~ Al darle a la rueda prendió enseguida. Vera acercó la cara para resguardarlo del viento. La punta de la cerilla que llevaba en la boca casi tocaba la llama.
-              ? Cuidado con la cerilla | a
+              ~ Al darle a la rueda prendió enseguida. Vera acercó la cara para resguardarlo del viento. La piruleta que llevaba en la boca casi tocaba la llama.
+              ? Cuidado, que se derrite | a
               ? No decir nada | b
               =a
               ^s¡Uy!
-              ~ Cerró la tapa de golpe. Se quitó la cerilla y me enseñó la punta, un poco tostada.
+              ~ Cerró la tapa de golpe. Se quitó la piruleta y me enseñó un lado, un poco caramelizado.
               ^rMe he chamuscado hasta las pestañas. ^pA ver, míreme. ¿Se nota?
               * rel vera 1
               =b
-              ~ Retiró la cerilla con la lengua. Estuvimos un rato allí, hasta que cerró la tapa.
+              ~ Cambió la piruleta de lado con la lengua. Estuvimos un rato allí, hasta que cerró la tapa.
               ^aPensé que iba a preguntarme si había vuelto a fumar.
               - Pensé que a lo mejor le apetecía.
               ^kMucho.
@@ -159,7 +159,7 @@ export const VIDAS1 = {
         ^p¿Ha cenado alguna vez en casa de Benny?
         - No. ¿Se come bien?
         ^nRegular. ^c¿Le viene bien a las ocho?
-        ~ Se sacó la cerilla de la boca.
+        ~ Se sacó la piruleta de la boca.
         ^uLe estoy invitando a cenar, Marsh. Por si no ha quedado claro.
         ? A las ocho | si
         ? Mejor otro día | no`,
@@ -191,7 +191,7 @@ export const VIDAS1 = {
               - Una. Se sentaba a oír la novela entre manga y manga. Yo me sentaba con ella.
               ^r¿La de la familia del médico? ^cLa sigo oyendo.
               ==
-              ~ Con el postre, Benny trajo una cerilla en un platillo.
+              ~ Con el postre, Benny trajo una piruleta en un platillo.
               ^s¿Llevo dos horas sin ella?
               @benny ^nTe la has dejado en la otra mesa. ^pÉsa es nueva. La tuya se ha caído al suelo.
               ~ Al salir, Vera me alisó con el pulgar una punta del cuello de la camisa.
@@ -228,7 +228,7 @@ export const VIDAS1 = {
               ^s¿Cómo lo ha sabido?
               - Se rió así en casa de Benny.
               * lamina
-              ~ Se sacó la cerilla de la boca y la dejó encima del mechero de su padre. Cuando volví a mirarla la tenía muy cerca.
+              ~ Se sacó la piruleta de la boca y la dejó encima del mechero de su padre. Cuando volví a mirarla la tenía muy cerca.
               ^yMe daba un poco de vergüenza que lo oyera.
               ? Besarla | si
               ? Decirle que sólo puedo quedarme un rato | no`), 'vera').then(async (v) => {

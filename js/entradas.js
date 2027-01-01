@@ -5,6 +5,7 @@ import * as audio from './audio.js';
 import { clamp, lerp } from './util.js';
 import { viaje } from './camara.js';
 import { rox, abierto } from './cena.js';
+import { ESCENA3, AQUI3, AJENO3 } from './trio.js';
 
 const sfx = audio.sfx, PI = Math.PI, suave = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
 const I = (c, s) => ({ q: (x, y, z) => c.sala(s, x, y, z), en: (x, z, yaw, o) => ({ ...c.enSala(s, { x, z, yaw }), ...o }), leo: (x, z, yaw) => { const p = c.sala(s, x, 0, z), P = c.g.player; P.pos.set(...p); P.yaw = P.p.yaw = yaw; P.speed = 0; }, va: (x, z, v) => { const p = c.sala(s, x, 0, z); return c.leo(p[0], p[2], v); } });
@@ -67,7 +68,11 @@ export const ESCENA = {
         ^n¿Quién?
         ~ Tenía la carta a mano. Me abroché el abrigo.
         - Una persona que trabajó aquí.
-        ^nLleva cerrada desde el setenta y cuatro. No hay llave. ^pPuedo darle la 306, justo al lado.
+        ~ Cerró un poco el cajón del lápiz.
+        ^nCada octubre viene alguno. Con cámara. Fotografían la puerta, se llevan una llave de recuerdo y me piden factura.
+        - Yo no tengo cámara.
+        ^eEso dijo el del año pasado.
+        ^nLleva cerrada desde el setenta y cuatro. No hay llave. ^pPuedo darle la 306, justo al lado. Es la que pide todo el mundo.
         * dicho clara1
         - Me vale.
         ^nFirme aquí, por favor.
@@ -148,7 +153,11 @@ export const ESCENA = {
       sfx('cerrojo'); A.vera.no = 0; P.yaw = 1.55; g.pposa = () => ({ look: [0.1, 0] }); c.corta((t) => [...q(0.05 + t * 0.012, 1.55, 0.95), ...q(2.25, 1.32, -0.75)]); await c.pausa(0.9);
       await c.habla('vera', `
         ^n¿Ha llegado ya a lo del bolsillo?
-        ~ Era la mujer del muelle. Estaba apoyada en los barrotes del calabozo, con la cerilla apagada en la boca.
+        ~ Era la mujer del muelle. Estaba apoyada en los barrotes del calabozo, con el palito blanco en la boca.
+        - Aquí dentro no se puede fumar. Lo pone ahí.
+        ^nLo he puesto yo.
+        ~ Se lo sacó. Al otro extremo había una bola roja.
+        ^nEs una piruleta. De fresa. ^pDejé el tabaco hace dos años. ^hAlgo tenía que llevar en la boca para que me tomaran en serio.
         - Perdone. Venía a hablar con la policía.
         ^nLe escucho.
         ~ Saqué la carta. Ella alargó la mano y yo volví a guardármela.
@@ -191,11 +200,13 @@ export const ESCENA = {
         =n
         ^tCreo que nadie lo comprobó. ^nCuatro folios para dos muertas. Por una bicicleta robada escribo seis.
         ~ Cerré la carpeta. Me costó acertar con la goma.
-        * rel vera 1
         ==
         ~ Me devolvió la carta y el sobre. Había hecho dos copias de cada.
         - Una será para mí.
-        ^nUna es para el expediente. ^pLa otra me la llevo a casa.`); g.sfx('tecla');
+        ^nUna es para el expediente. ^pLa otra me la llevo a casa. ^n¿Me enseña el carné de conducir?
+        ~ Se lo di. Lo miró por los dos lados, abrió el cajón, lo echó dentro y cerró.
+        - ¿Me lo va a devolver?
+        ^pCuando sepa a qué ha venido. ^nEsta isla tiene un asesinato cada doce años, señor Marsh. Y usted ha bajado del barco justo a tiempo.`); g.sfx('tecla');
     }); leo(-0.2, 0.6, 0);
   },
 
@@ -412,7 +423,10 @@ export const ESCENA = {
         ~ Se rió. Se tapó la boca con la mano y se manchó también la barbilla.
         ^g¿Cómo te llamas?
         - Leo Marsh.
-        ^p¿Marsh? ^nPues de ésos no tengo ninguno.`); g.presenta('odile'); c.corta((t) => [-13.05 + t * 0.012, y + 1.7, 64.0, -10.7, y + 1.18, 62.55]); await c.habla('odile', `
+        ~ Dejó de reírse. Se limpió la mano en la falda, la que me había dado.
+        ^nMarsh. ^pDe ésos no tengo ninguno. ^eY sitio le guardo desde que llegué.
+        - Mi madre se ahogó. No apareció.
+        ^nYa lo sé. ^hLo que no sabía es que tuviera un hijo que supiera venir en barco. ^tDoce años llevan preguntándome los turistas. De la familia, nadie.`); g.presenta('odile'); c.corta((t) => [-13.05 + t * 0.012, y + 1.7, 64.0, -10.7, y + 1.18, 62.55]); await c.habla('odile', `
         - Me han dicho que aquí hay una tumba de más.
         ^s¿Quién te lo ha dicho?
         - Uno de seguros. En el libro hay cuarenta y él ha contado cuarenta y una.
@@ -422,7 +436,7 @@ export const ESCENA = {
         - ¿Y las flores?
         ^nNuevas cada semana. Siempre con ese nudo. ^dUn día madrugué para ver quién las traía. A las cinco ya estaban puestas.
         * pista tumba41
-        ^a¿Tienes un rato? Ayúdame a acabar ésta y te enseño la foto. Me han pedido que la tenga para el jueves.
+        ^n¿Tienes brazos? Pues ayúdame a acabar ésta y te enseño la foto. ^hNo es que me caigas bien. Es que quedan dos palmos. Me han pedido que la tenga para el jueves.
         - ¿Quién se ha muerto?
         ^iTodavía nadie. El señor Ames está muy malo. ^pNo se lo digas a su hija.`); g.niebla = undefined;
     }); g.niebla = undefined; W(-10.0, 63.3, -2.2);
@@ -462,8 +476,12 @@ export const ESCENA = {
         - Leo.
         ^p¿Leo… Marsh? ^s¿El de la batidora?
         - ¿Cómo?
-        ^r¡El manual! ¡Lo pone detrás, en letra pequeña! ^lTengo uno tuyo. Página once: «Si el aparato persiste, desenchúfelo». Me la leo mucho. ^iNo por la batidora.
+        ^r¡El manual! ¡Lo pone detrás, en letra pequeña! ^lTengo uno tuyo. Página once: «Si el aparato persiste, desenchúfelo».
+        - Gracias.
+        ^eNo, si no te estoy felicitando. ^p¿Si el aparato persiste en QUÉ? Yo tenía doce tornillos en la mesa y un batido en el techo. ^e¡Y tú, que lo desenchufe!
         ~ Llevaba doce años escribiendo manuales y era la primera vez que conocía a alguien que hubiera leído uno.
+        - Era un límite de espacio. Me daban doce palabras.
+        ^eMe quedé sin abuela y sin batidora el mismo día. ^nLo de la abuela no fue culpa tuya.
         - Necesito subir a Radio Merrow.
         ~ Se quedó seria de golpe.
         ^s¿A la emisora? ^tMi padre la oía todas las noches. ^pLa carretera está cortada por un derrumbe, pero eso con una pala se pasa. Lo malo es la verja. Tiene un candado así.
@@ -472,17 +490,20 @@ export const ESCENA = {
         ^nBujías tiene Benny. ^iLo que pasa es que yo a Benny le debo dinero, y cuando paso por delante me agacho. ^l¿Vas tú?`); g.presenta('sunny');
     }); W(62.35, 140.4, 0.2);
   },
+  ...Object.fromEntries(Object.entries(ESCENA3).map(([k, f]) => [k, (c, g) => f(c, g, I(c, 'hotel'), { oculta, descubre })])),
 };
 
 // las que no dependen de un paso concreto: basta con entrar donde están, si ya hay un motivo
 export const AQUI = {
   benny: { sala: 'benny', si: (g) => g.S.flags.chapuzas }, rox: { sala: 'bar', si: (g) => g.S.flags.chapuzas && abierto(g) }, iris: { sala: 'clinica', si: (g) => g.S.pistas.includes('expediente') },
   dorian: { sala: 'bar', si: (g) => g.S.pistas.includes('registro') && g.S.hour >= 19.4 && g.S.hour < 23 },
+  ...AQUI3,
 };
 
 // acercarse a alguien antes de que le toque: se le ve vivir, y nada más
 export const AJENO = {
-  vera: ['~ Una mujer con gabardina miraba el agua. Al pasar yo, me miró los zapatos.', '~ Llevaba una cerilla en la boca. Pensé en ofrecerle fuego, pero no parecía que lo estuviera esperando.'],
+  ...AJENO3,
+  vera: ['~ Una mujer con gabardina miraba el agua. Al pasar yo, me miró los zapatos.', '~ Le asomaba un palito blanco entre los labios. No echaba humo. La miré un poco más de la cuenta y ella me miró los zapatos.'],
   odile: ['~ Una chica vestida de negro cruzaba la calle con una pala al hombro. Me dio las buenas tardes. Luego se las dio a alguien que yo no vi.', '~ Iba hablando sola, en voz baja. Se paraba de vez en cuando, como si le contestaran.', '~ «Los martes no puedo», iba diciendo. No había nadie con ella.'],
   rox: ['~ Una mujer pelirroja miraba el precio de un bote de kétchup. Lo dejó, volvió a cogerlo y volvió a dejarlo.', '~ Iba tarareando una canción. En cierto punto se callaba y la empezaba otra vez.'],
   iris: ['~ Me crucé con una mujer de guantes granates. No me miró la cara. Me miró el cuello, un segundo.', '~ Llevaba un alfil negro en la mano y le daba vueltas entre los dedos sin darse cuenta.'],

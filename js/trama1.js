@@ -34,7 +34,7 @@ export const T1 = [
             - ¿Cómo sabe quién era mi madre? Ayer sólo firmé.
             ^nPorque firmó «Marsh». ^pY Nell baja a la compra a las siete. A las siete y cuarto ya lo sabía hasta el del ferry.
             - Yo no conozco a nadie aquí.
-            ^nYa. Eso les da igual. ^tVaya a la comisaría. Pídale el expediente a Vera Quint. ^nY no le ofrezca fuego, que está dejándolo.
+            ^nYa. Eso les da igual. ^tVaya a la comisaría. Pídale el expediente a Vera Quint. ^nY no le ofrezca fuego. ^hEso que lleva en la boca es una piruleta.
             ~ Ya en la puerta me llamó.
             ^cSi va a quedarse unos días… Son seis dólares la noche. ^nPero aquí siempre hay algo roto. Por cada cosa que me arregle le apunto una noche.
             - ¿Y si no arreglo nada y se me acaba el dinero?
@@ -201,10 +201,11 @@ export const T1 = [
             ~ Se tapó la boca. Era la primera vez que la oía reírse.
             ^cPerdone. Es que llevo desde el lunes dándole toallas y es usted el de los sellos.
             - ¿El de los sellos?
-            ^nYo echaba sus cartas al buzón. Las de ella. ^tNo sabía ni cómo se llamaba usted. Le preguntaba quién vivía ahí, y ella decía «un chico que colecciona sellos».
+            ^nYo echaba sus cartas al buzón. Las de ella. ^tIban a nombre de una señora. De usted no sabía ni el nombre. Le preguntaba quién vivía ahí, y ella decía «un chico que colecciona sellos».
             - No he coleccionado sellos en mi vida.
             ^a¿No? ^pPues yo se los guardaba.
             ~ Nos quedamos los dos mirando el llavero.
+            * flag hielo_clara 1
             ^c¿Le importa si le tuteo? Se me hace raro tratar de usted a alguien a quien le he pegado con saliva tantos sobres.
             - Por favor.
             ? ¿Era buena contigo? | a

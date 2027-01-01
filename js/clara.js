@@ -2,6 +2,7 @@
 import * as audio from './audio.js';
 import { aqui } from './sitios.js';
 import { plano, hora } from './citas.js';
+import { frio } from './roces.js';
 
 const H = (g, k) => g.int.S.hotel && ((s, p) => ({ x: p.x - s.cx, z: p.z - s.cz, yaw: p.yaw, sit: p.sit }))(g.int.S.hotel, g.int.punto('hotel', k));
 const mesa = (g) => { const a = H(g, 'mesa1'), b = H(g, 'mesa1b'); return { sala: 'hotel', leo: { ...a, pose: { look: [0, 0.06] } }, con: { clara: { ...b, look: [0, 0.06] } }, cam: [[(a.x + b.x) / 2 + 0.35, 1.3, a.z + 1.75], [(a.x + b.x) / 2, 1, a.z], 0.012], mus: 'day', fin: { sala: 'hotel', x: a.x - 0.5, z: a.z + 1 } }; };
@@ -156,7 +157,7 @@ export const RATOS = [
 const UNO = { cine: 'Una película malísima', hotel: 'Dormir en un hotel que no sea tuyo', barco: 'Coger el barco. Ida y vuelta' };
 
 // el que toca hoy, si toca
-export const toca = (g) => { const S = g.S, c = S.rel.clara; if (!c?.met) return null; const r = RATOS.find((r) => !ya(g, r.id) && g.cap() >= r.c && r.si(g)); return r && (aprieta(g) && !S.flags.hermana ? r.id !== 'luces' : S.day > (S.flags.cl_dia ?? -1)) ? r : null; };
+export const toca = (g) => { const S = g.S, c = S.rel.clara; if (!c?.met || frio(g, 'clara')) return null; const r = RATOS.find((r) => !ya(g, r.id) && g.cap() >= r.c && r.si(g)); return r && (aprieta(g) && !S.flags.hermana ? r.id !== 'luces' : S.day > (S.flags.cl_dia ?? -1)) ? r : null; };
 export const ahora = (g) => { const r = toca(g), h = hora(g.S); return r && aqui(g, 'hotel') && ((aprieta(g) && !g.S.flags.hermana) || (h >= r.h[0] && h < r.h[1])) ? r : null; };
 export const pista = (g) => { const r = toca(g); return r ? r.pista + '.' : separados(g) ? 'Desde lo del papel no sabemos cómo tratarnos.' : ''; };
 export async function vive(g, r) { const S = g.S; if ((await r.f(g)) === false) { S.flags.cl_dia = S.day; return; } S.flags['cl_' + r.id] = S.day; S.flags.cl_dia = S.day; S.rel.clara.hoy = S.day; g.avanza(0.5); g.save?.(); }

@@ -180,7 +180,7 @@ export class Cine {
       b.leo = null; P.pos.set(21.9, 2.35, 176); P.yaw = -PI / 2; P.pos.y = g.G.col.ground(21.5, 176, 3.4, 1); g.pposa = () => ({ speed: P.speed }); const V = this.pone({ vera: { x: 18.7, z: 147, yaw: 0.3, look: [0, 0] }, bell: { x: 21.9, z: 173.4, yaw: -0.6 } }); P.pos.x = 20.6; P.yaw = PI;
       this.corta(viaje([15.4, 4.5, 181.4], [16.6, 3.9, 173], [21.2, 3.2, 173.5], [20.2, 3.3, 158], 7)); await g.ui.fade(false, '', 0.8); V.bell.pose = { wave: 1 }; await this.pausa(0.9); V.bell.pose = null; const w = this.leo(20.1, 160, 1.7); await this.pausa(3.2);
       this.corta((t) => [17.3 + t * 0.03, 3.75, 144.6, 19.6, 3.35, 153]); await this.voz(['Llevaba una maleta y la máquina de escribir. En la editorial había dicho que me tomaba unos días.', 'Me palpé el bolsillo del abrigo. Al final del muelle había una mujer con gabardina. Volví a palparme el bolsillo.']); await w;
-      this.corta((t) => [20.0 - t * 0.012, 3.95, 149.2, 18.35, 3.82, 146.7]); V.vera.gira = 0.25; await this.pausa(1.7); await this.voz(['Tenía una cerilla en la boca, sin encender. Me miró los zapatos, luego la maleta y por último la cara. Ahí se quedó un poco más de lo normal. No dijo nada.']); await this.va('vera', 19.4, 139.6, 1.6);
+      this.corta((t) => [20.0 - t * 0.012, 3.95, 149.2, 18.35, 3.82, 146.7]); V.vera.gira = 0.25; await this.pausa(1.7); await this.voz(['Le asomaba un palito blanco entre los labios. Pensé que era un cigarrillo. Me miró los zapatos, luego la maleta y por último la cara. Ahí se quedó un poco más de lo normal. No dijo nada.']); await this.va('vera', 19.4, 139.6, 1.6);
       this.corta(viaje([20, 5.4, 164], [20, 7.5, 161], [20, 4.5, 140], [28, 9, 108], 6)); await this.pausa(2.4); await this.voz(['Detrás de los tejados se encendió un rótulo rojo. HOTEL. Mi madre trabajó dieciocho años ahí dentro. En las cartas decía que limpiaba habitaciones.']); await this.pausa(0.8); await g.ui.fade(true, '', 0.5); this.barco = null;
     });
     P.pos.set(20, 2.35, 160); P.pos.y = g.G.col.ground(20, 160, 3.4, 1); P.yaw = P.md = PI; g.cam.yaw = 0; g.cam.pitch = 0.16; S.flags.llegada = 1; S.hour = 17.3; g.camara.corta(); g.mode = 'play'; await g.ui.fade(false, '', 0.9); S.rel.bell = { p: 2, e: 0 }; g.presenta('bell'); await g.trama.empieza('c1'); g.ui.toast(g.touch ? 'Moverse con el pulgar izquierdo, mirar arrastrando a la derecha' : 'Moverse con WASD o las flechas, mirar con el ratón, correr con Mayúsculas');
@@ -426,7 +426,7 @@ export class Cine {
   }
   async apagon() {
     const g = this.g, P = g.player, S = g.S, q = (x, y, z) => this.sala('hotel', x, y, z), en = (x, z, yaw, o) => { const p = q(x, 0, z); return { x: p[0], z: p[2], y: 80, yaw, esp: 'hotel', ...o }; }, sf = g.int.punto('hotel', 'sofa'); await this.rueda(async () => {
-      await g.ui.fade(true, '', 0.5); const c = q(-0.2, 0, 1.6); P.pos.set(c[0], 80, c[2]); P.yaw = PI; this.pone({ vera: en(0.6, -0.1, 0.1), clara: { ...sf, esp: 'hotel', look: [0, 0.3] }, nell: en(4.3, 0.9, -0.9), rox: en(-2.5, 1.3, 0.9), sunny: en(-3.6, 1.7, 1.3), iris: en(2.1, 1.7, -2.2), odile: en(-1.7, -0.4, 0.4), gus: en(3.2, 2, -2.4), benny: en(-4.6, 0.8, 1.2), bell: en(5.4, 1.7, -1.9), dorian: en(1.7, 0.2, 0.3), ...(S.flags.vivian ? { vivian: en(-0.5, -1.1, 0.2) } : {}) }); g.musica = 'nada'; this.corta(viaje(q(-3.4, 2.5, 5.3), q(2.4, 2.4, 5.3), q(-1.6, 1.1, 0), q(1.6, 1.1, 0), 12)); await g.ui.fade(false, '', 0.9); sfx('trueno'); await this.pausa(1.6);
+      await g.ui.fade(true, '', 0.5); const c = q(-0.2, 0, 1.6); P.pos.set(c[0], 80, c[2]); P.yaw = PI; this.pone({ vera: en(0.6, -0.1, 0.1), clara: { ...sf, esp: 'hotel', look: [0, 0.3] }, nell: en(4.3, 0.9, -0.9), rox: en(-2.5, 1.3, 0.9), sunny: en(-3.6, 1.7, 1.3), iris: en(2.1, 1.7, -2.2), odile: en(-1.7, -0.4, 0.4), gus: en(3.2, 2, -2.4), benny: en(-4.6, 0.8, 1.2), ...(S.rel.eddie?.met ? { eddie: en(-3.2, 2.9, 1.9) } : {}), bell: en(5.4, 1.7, -1.9), dorian: en(1.7, 0.2, 0.3), ...(S.flags.vivian ? { vivian: en(-0.5, -1.1, 0.2) } : {}) }); g.musica = 'nada'; this.corta(viaje(q(-3.4, 2.5, 5.3), q(2.4, 2.4, 5.3), q(-1.6, 1.1, 0), q(1.6, 1.1, 0), 12)); await g.ui.fade(false, '', 0.9); sfx('trueno'); await this.pausa(1.6);
       await this.voz(['Vera los mandó llamar a todos. Nunca los había visto juntos. Los abrigos goteaban en el suelo y nadie quería ser el primero en sentarse.', 'El capitán Bell había hecho café. Lo repartía él mismo, taza por taza, y a cada uno le decía algo en voz baja.']); this.corta((t) => [...q(1.9, 1.75, 2.9), ...q(0.4, 1.35, -0.2)]);
       await this.habla('vera', `
         ^nAnoche alguien estuvo tomando una copa con Victor Lasalle. ^pNecesito saber a qué hora se fue.
@@ -438,7 +438,12 @@ export class Cine {
         @rox ^eBenny, deja que te pregunten.
         @bell ^tVera, ¿te importa que me lleve a Clara un rato a la cocina? ^nSe le ha quedado el café frío.
         @gus ^nDámelo.
-        ~ Le cogió la taza al capitán y fue él quien se sentó al lado de Clara.`); sfx('trueno', 1.3); await this.pausa(0.4); g.apagon = S.flags.apagon = 1; sfx('palanca'); await this.pausa(0.9); await this.habla('sunny', `
+        ~ Le cogió la taza al capitán y fue él quien se sentó al lado de Clara.`); sfx('trueno', 1.3); await this.pausa(0.4); g.apagon = S.flags.apagon = 1; sfx('palanca'); await this.pausa(0.9); await this.habla('sunny', `${S.rel.eddie?.met ? `
+        @eddie ^s¡No he sido yo!
+        @vera ^nNadie le ha preguntado, Pym.
+        @eddie ^i…Es la costumbre.
+        @rox ^eEddie, devuélvemelo.
+        ~ Se oyó una pulsera. Luego, un broche de pulsera al cerrarse.` : ''}
         ^s¡Ay! ¿Quién me ha pisado?
         @odile ^iYo. Perdona. No veo nada.
         @clara ^nEl cuadro de la luz está en el sótano. Hay una trampilla detrás de la escalera. ^tMi padre no dejaba bajar a nadie. Decía que se inundaba.
@@ -457,7 +462,7 @@ export class Cine {
         @benny ^s¡Tengo señal en las dos agujas!
         @vera ^nGus acaba de llamar. Está frente a casa de Bell. ^pSe ve luz en la cocina.
         - ¿Y aquí?
-        ~ Vera apagó la luz. Desde la mesa se veía el pueblo entero.
+        ~ Vera apagó la luz. Desde la mesa se veía el pueblo entero.${S.flags.faros ? '\n        ~ Al pie de la cuesta había dos faros encendidos. Parpadearon una vez. Era Eddie, preguntando si bajaba alguien. Vera les dio a la linterna, una vez también. «Dígale que no. Y que está mal aparcado.»' : ''}
         @vera ^nLas dos y cincuenta y seis. ^pYo le aviso.
         ~ Dejé preparada la segunda cinta. Ensayé el cambio una vez más, a oscuras.`); this.corta((t) => [...q(-1.3, 1.45, -0.35), ...q(-2.6, 1.15, -2.3)]); const v = await g.conversa(() => g.di('~', `
         ~ Se encendió la luz roja. Las tres en punto.
@@ -486,7 +491,7 @@ export class Cine {
         ^gY para la niña que no se duerme…
         ~ Tuve que subir el volumen. Apenas se movía la aguja.
         ^gClara, cariño. ^gBuenas noches.`)); this.niebla(0); await this.pausa(0.8); await this.voz(['En la silla quedó la rebeca, doblada.', { lam: 'radio' }, 'Nell me dijo que Clara, en cuanto oyó su nombre, contestó «buenas noches». Se había sentado en el suelo detrás del mostrador y se quedó dormida allí, con la radio en el regazo.', 'Nell le echó su abrigo por encima.', { lam: '' }]); audio.tema({ voz: 'piano', g: 0.12 }); await g.ui.fade(true, '', 2); await g.ui.lee(['Cuando bajé había dieciséis ventanas encendidas. Las conté.', 'La gente había salido a las puertas, en bata. Nadie hablaba. Miraban todos hacia la casa del capitán.']); audio.tema(null);
-    }); S.flags.emitido = 1; g.sala = 'h306'; g.int.mete('h306'); const e = g.int.punto('h306', 'cama'); P.pos.set(e.x, 80, e.z); S.hour = 4; await g.duerme({ h: 8, st: 0.9 });
+    }); S.flags.emitido = 1; delete S.q.e3; g.sala = 'h306'; g.int.mete('h306'); const e = g.int.punto('h306', 'cama'); P.pos.set(e.x, 80, e.z); S.hour = 4; await g.duerme({ h: 8, st: 0.9 });
   }
   niebla(v) { this.g.niebla = v ? 0.5 : undefined; this.g.hora.k = v ? 0.8 : 0; }
 

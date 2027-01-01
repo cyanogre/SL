@@ -10,6 +10,7 @@
 //   * susto         lo que acaba de oír le hace dar un paso atrás
 //   * lamina <x>    ilustración a toda pantalla (momentos/x.webp); sin nombre, se quita. Al acabar la conversación se va sola
 //   * orden dato    pista, dicho, hilo, give, take, flag, rel, sfx, money, tool, attr, st, minuto, hora
+import * as roces from './roces.js';
 import { aqui, aun, valen, sitioTxt, delPaso, INI, ENCARGO } from './sitios.js';
 import { NPCS, AMORES, ATTR, FISHMAP } from './data.js';
 import { PISTAS, DICHOS } from './caso.js';
@@ -25,6 +26,7 @@ import { clamp, angDiff } from './util.js';
 import { golpea, eco, pesa, desahogo, cuenta } from './peso.js';
 import { plan, hazPlan } from './planes.js'; import { extras } from './retratos.js';
 
+const casaDe = (s) => ({ despacho: 'hotel', h306: 'hotel', h307: 'hotel', bodega: 'hotel' })[s] || s, CUARTO = { hotel: 'Abajo, en el vestíbulo', h306: 'Escaleras arriba, en la 306', h307: 'Escaleras arriba, en la 307', despacho: 'Escaleras arriba, en el despacho de Victor', bodega: 'En el sótano, por la trampilla' };
 const FLE = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 export class Trama {
   constructor(g) { this.g = g; this.vidas = HISTORIAS; this.map = {}; for (const q of TRAMA) this.map[q.id] = q; for (const id in HISTORIAS) HISTORIAS[id].forEach((h, i) => { h.q = id; h.i = i; this.map[h.id] = h; }); }
@@ -50,7 +52,7 @@ export class Trama {
   // ---------- careos ----------
   // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}
   async careo(D) {
-    const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + Math.floor(g.mover.niv('labia') / 2) + (S.day - (S.flags.ronda ?? -9) <= 1 ? 1 : 0) + (S.day - (S.flags.repaso ?? -9) <= 1 ? 1 : 0) }; est.vida = est.max; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = (est.vis = new Set()); est.mal = {}; if (D.intro) await this.di(D.q, D.intro); if (!g.auto && !S.flags.colcareo) { S.flags.colcareo = S.flags.colores = 1; await g.ui.colores(true); } g.musica = 'careo';
+    const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + (S.flags.consejo > 0 ? 1 : 0) + Math.floor(g.mover.niv('labia') / 2) + (S.day - (S.flags.ronda ?? -9) <= 1 ? 1 : 0) + (S.day - (S.flags.repaso ?? -9) <= 1 ? 1 : 0) }; est.vida = est.max; if (S.flags.consejo > 0) S.flags.consejo--; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = (est.vis = new Set()); est.mal = {}; if (D.intro) await this.di(D.q, D.intro); if (!g.auto && !S.flags.colcareo) { S.flags.colcareo = S.flags.colores = 1; await g.ui.colores(true); } g.musica = 'careo';
     try { while (true) { const r = await g.ui.careo(D, est), x = D.dec[r.i]; est.i = r.i; if (r.a === 'presiona') { await this.di(D.q, est.ok.includes(r.i) ? '~ Eso ya me lo había contado. Por insistir no iba a sacar nada más.' : x.pr); if (!vis.has(r.i)) { vis.add(r.i); g.sube('labia', 1, 'careo', D.q); } continue; }
       if (x.p && !est.ok.includes(r.i) && [].concat(x.p).includes(r.p)) { sfx('golpe'); est.ok.push(r.i); g.sube('labia', 4, 'careo', D.q); await this.di(D.q, x.ok); est.pillado = 1; est.i = hacen.find((i) => !est.ok.includes(i)) ?? r.i; if (est.ok.length === hacen.length) { g.musica = null; if (D.fin) await this.di(D.q, D.fin); S.flags['careo_' + D.id] = 1; g.sube('labia', 8, 'careo', D.q); return true; } continue; }
       if (est.ok.includes(r.i)) { await this.di(D.q, '~ En eso ya le había pillado. Tenía que buscar en otra frase.'); continue; }
@@ -70,7 +72,14 @@ export class Trama {
   lista(q) { const p = this.paso(q); return p?.lista && !this.espera(q) ? p.lista(this.g, this.S.q[q.id]) : []; }
   donde(q) { const p = this.paso(q), e = p?.en; if (!p) return ''; if (q.main && p.dia && this.S.day - this.S.q[q.id].dia < p.dia) return this.S.flags.chapuzas ? 'Mientras tanto: la pizarra de la lonja, alguna chapuza en el hotel o un rato en un banco' : ''; if (p.d) return typeof p.d === 'function' ? p.d(this.g) : p.d; if (e?.npc) { const w = delPaso(q.id, this.S.q[q.id].p, e.npc); return w ? `Tiene que ser ${sitioTxt(w)}` : `${this.g.nom(e.npc)}: ${this.g.vec.dondeTxt(e.npc).toLowerCase()}`; } return ''; }
   punto(q) { const g = this.g, p = this.paso(q); if (!p) return null; if (p.a) return typeof p.a === 'function' ? p.a(g) : p.a; const e = p.en || {}; if (e.npc) return g.vec.lugar(e.npc); if (e.npcs) { const F = g.fuera(), L = e.npcs.filter((k) => !this.S.q[q.id].d?.[k]).map((k) => g.vec.lugar(k)).filter(Boolean).sort((a, b) => Math.hypot(a[0] - F[0], a[1] - F[1]) - Math.hypot(b[0] - F[0], b[1] - F[1])); return L[0] || null; } if (e.it) { const i = g.it([].concat(e.it).find((k) => !(this.S.q[q.id].d || {})[k])); if (i) { if (i.sala) { const d = g.vec.puertaDe(i.sala); return [d.x, d.z]; } return [i.x, i.z]; } } if (e.sala) { const d = g.vec.puertaDe(e.sala); return d && [d.x, d.z]; } if (e.zona) return [e.zona[0], e.zona[1]]; return null; }
-  rumbo(q) { const g = this.g, t = this.punto(q); if (!t || this.espera(q)) return ''; const P = g.fuera(), d = Math.hypot(t[0] - P[0], t[1] - P[1]), p = this.paso(q); if (g.sala) { const e = p.en || {}, aq = e.npc ? g.vec.list[e.npc]?.esp === g.sala : e.npcs ? e.npcs.some((k) => !this.S.q[q.id].d?.[k] && g.vec.list[k]?.esp === g.sala) : e.sala ? e.sala === g.sala : e.it ? [].concat(e.it).some((k) => g.it(k)?.sala === g.sala) : false; return aq ? 'Aquí mismo' : 'Fuera de aquí'; } if (d < 6) return 'Aquí mismo'; const a = angDiff(g.cam.yaw + Math.PI, Math.atan2(t[0] - P[0], t[1] - P[1])); return `${FLE[(Math.round(-a / (Math.PI / 4)) + 8) % 8]} ${Math.round(d / 10) * 10 || 5} m`; }
+  rumbo(q) { const g = this.g, t = this.punto(q); if (!t || this.espera(q)) return ''; const P = g.fuera(), d = Math.hypot(t[0] - P[0], t[1] - P[1]), p = this.paso(q); if (g.sala) return this.dentro(q, p); if (d < 6) return 'Aquí mismo'; const a = angDiff(g.cam.yaw + Math.PI, Math.atan2(t[0] - P[0], t[1] - P[1])); return `${FLE[(Math.round(-a / (Math.PI / 4)) + 8) % 8]} ${Math.round(d / 10) * 10 || 5} m`; }
+  // dentro de un edificio: aquí mismo, en otra habitación de la misma casa, o en la calle
+  dentro(q, p) {
+    const g = this.g, e = p.en || {}, s = this.S.q[q.id], D = s.d || {}, yo = g.sala; const L = e.npc ? [e.npc] : e.npcs ? e.npcs.filter((k) => !D[k]) : null; let S = [], fuera = null;
+    if (L) for (const id of L) { const n = g.vec.list[id]; if (!n || !g.vec.esta(id)) continue; if (n.esp) S.push(n.esp); else { const w = delPaso(q.id, s.p, id); if (n.home && n.casa === casaDe(yo)) fuera ||= `${NPCS[id].c} ya se ha encerrado en su cuarto`; else if (w && w.split('|').some((k) => casaDe(k) === casaDe(yo))) fuera ||= `Es aquí, pero ${NPCS[id].c} ha salido. Habrá que esperar`; } }
+    else if (e.it) S = [].concat(e.it).filter((k) => !D[k]).map((k) => g.it(k)?.sala).filter(Boolean); else if (e.sala) S = [e.sala];
+    if (S.includes(yo)) return 'Aquí mismo'; const o = S.find((k) => casaDe(k) === casaDe(yo)); if (o) return CUARTO[o] || 'En este mismo edificio'; return fuera || 'Fuera de aquí';
+  }
   pide(k) { for (const id in this.S.q) { const q = this.map[id], p = q && this.paso(q); if (p?.en?.it && !this.espera(q) && [].concat(p.en.it).includes(k) && !this.S.q[id].d?.[k] && (!p.cond || p.cond(this.g))) return q; } return null; }
   sitio(id) { for (const k in this.S.q) { const q = this.map[k], p = q && this.paso(q); if (p?.sitio) { const o = typeof p.sitio === 'function' ? p.sitio(this.g) : p.sitio; if (o && id in o) return o[id] === null ? [null] : o[id]; } } return citas.sitio(this.g, id); }
   pose(id) { for (const k in this.S.q) { const p = this.map[k] && this.paso(this.map[k]); if (p?.pose?.[id]) return p.pose[id]; } return null; }
@@ -103,8 +112,8 @@ export class Trama {
   // ---------- hablar con alguien ----------
   async solo(f) { const g = this.g; if (g.ocupado) return; g.ocupado = 1; try { return await f(); } finally { g.ocupado = 0; } }
   enSitio(h) { const g = this.g; return g.auto && !g.sitios || aqui(g, INI[h.id]); }
-  libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && (h.i === 0 || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
-  falta(h) { const r = this.S.rel[h.q]; if (h.i > 0 && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Antes tiene que avanzar lo de la isla.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; if (r.ult != null && this.S.day <= r.ult) return 'Pasar a hablar otro día.'; return INI[h.id] ? `Pasar a hablar ${sitioTxt(INI[h.id])}.` : 'Pasar a hablar un rato.'; }
+  libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && !roces.frio(this.g, h.q) && (h.i !== 2 || (roces.arreglada(this.g, h.q) && citas.buena(this.g, h.q))) && (h.i === 0 || h.suelta || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
+  falta(h) { const r = this.S.rel[h.q], fr = roces.falta(this.g, h.q); if (fr) return fr; if (h.i > 0 && !h.suelta && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Antes tiene que avanzar lo de la isla.'; if (h.i === 2 && !citas.buena(this.g, h.q)) return 'Antes, una cita que salga bien. Se le propone después de charlar un rato.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; if (r.ult != null && this.S.day <= r.ult) return 'Pasar a hablar otro día.'; return INI[h.id] ? `Pasar a hablar ${sitioTxt(INI[h.id])}.` : 'Pasar a hablar un rato.'; }
   habla(id) {
     const g = this.g, S = this.S, n = g.vec.list[id]; if (g.ocupado) return; g.hace('saluda', 0.7);
     if (!S.rel[id]?.met) { const q = this.orden_().find((q) => { const p = this.paso(q); return p?.pres === id && !this.espera(q) && (!p.cond || p.cond(g)); }); if (q) return this.corre(q); if (this.aqui(id)) return this.conoce(id); return this.ajeno(id); }
@@ -113,9 +122,10 @@ export class Trama {
     if (citas.reproche(g, id)) return this.bloque(() => citas.oyeReproche(g, id), id);
     if (citas.lista(g, id) && !g.hora.on) return this.bloque(() => citas.cita(g, id), id);
     const en = pendiente(g, id); if (en && (g.auto && !g.sitios || aqui(g, ENCARGO[en.id]))) return this.bloque(() => enMano(g, en), id);
+    const ro = roces.responde(g, id); if (typeof ro === 'function') return ro(); if (ro) { const G = ro === 'seco' ? roces.SECO[id] : roces.HERIDA[id], t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.3; if (citas.tienta(g, id)) return this.bloque(async () => { if (await this.di(t[0] === '~' ? '~' : id, `${t}\n? Invitarla a salir | cita\n? Dejarlo así | no`) === 'cita') await citas.niega(g, id); }, id); if (t[0] === '~') return this.bloque(() => this.di('~', t)); g.ui.globo(n, t); return this.toca('saluda', id); }
     const d = desahogo(g, id); if (d && !g.hora.on) return this.bloque(() => cuenta(g, id, d), id);
     const h = (HISTORIAS[id] || []).find((h) => this.libre(h) && this.enSitio(h)); if (h) return this.bloque(async () => { this.voz(id, 'hola'); const v = await this.di(id, h.ini); if (r.hoy !== S.day) { r.hoy = S.day; g.trato(id, 1); } if (v === 'no') { r.ult = S.day; return; } g.ui.cierra(true); await this.empieza(h.id); }, id);
-    if (r.hoy !== S.day) return this.bloque(async () => { r.hoy = S.day; g.trato(id, 2); g.sube('labia', 3, 'habla', id); this.voz(id, 'hola'); await this.charla(id); this.voz(id, 'adios'); }, id);
+    if (r.hoy !== S.day) return this.bloque(async () => { r.hoy = S.day; g.trato(id, 2); g.sube('labia', 3, 'habla', id); this.voz(id, 'hola'); await this.charla(id); if (r.e < 2 && !g.auto && citas.tienta(g, id) && await this.di(id, '? Invitarla a salir | cita\n? Despedirme | no') === 'cita') return citas.niega(g, id); this.voz(id, 'adios'); }, id);
     const pl = plan(g, id); if (pl) return this.bloque(() => hazPlan(g, id, pl), id);
     const G = valen(g, SALUDO[id] || ['…']), t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.8; g.ui.globo(n, t); this.toca('saluda', id);
   }

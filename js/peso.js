@@ -113,7 +113,7 @@ export const PESO = {
         ^gQue se pegue.`,
       vera: `
         - Lea esto. No se siente todavía.
-        ~ Vera leyó la ficha de pie. Después se quitó la cerilla de la boca y la dejó en el cenicero, con mucho cuidado.
+        ~ Vera leyó la ficha de pie. Después se quitó la piruleta de la boca y la dejó en el cenicero, con mucho cuidado.
         ^s«Entre las 2:40 y las 2:55.»
         - ^jAlguien lo tachó. Alguien cogió una pluma y tachó a mi madre.
         ^nBaje la voz, Marsh, que están las ventanas abiertas. ^fY déjeme que le dé la mano. Hace dos años que quería dársela a alguien por esto.`,

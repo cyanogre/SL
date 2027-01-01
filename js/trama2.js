@@ -95,7 +95,7 @@ export const T2 = [
       {
         t: 'Vestíbulo. Vera ha reunido a todo el mundo', lluvia: 1, en: { sala: 'hotel' }, libre: 1, run: (g) => g.cine.apagon() },
       {
-        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla parpadeó un poco y se quedó encendida.\n~ Había una mesa, dos sillas y unas botas de agua puestas a secar. Las toqué. Estaban mojadas.'); } },
+        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); await g.di('~', '~ Bajé a oscuras, con una mano en la pared. El segundo escalón estaba suelto.\n~ Al llegar abajo toqué algo con el pie. Me agaché. Era una bota de agua. Metí la mano.\n~ ^sEstaba mojada. Y todavía templada.'); g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla parpadeó un poco y se quedó encendida.\n~ Había una mesa, dos sillas y las botas. Alguien las había puesto a secar muy derechas, con las puntas hacia la pared.\n~ Arriba se oyó a todo el mundo decir «ah» a la vez.'); } },
       {
         t: 'Registrar la bodega', lluvia: 1, n: 2, en: { it: ['manifiesto', 'tunel'] }, sitio: { lasalle: [null] }, run: async (g, k) => {
           if (k === 'manifiesto' && !(await g.lupa.mira(k, ['perpetua', 'firmas']))) return false;
@@ -116,7 +116,7 @@ export const T2 = [
             - De diez años.
             @dorian ^aCon tres o cuatro me conformo. ^nEn la compañía las cotejamos con el libro de amarres, a ver qué barco está en puerto cada vez que llega la mercancía. ¿Lo tienen aquí?
             @vera ^nEn la taquilla del ferry. Mañana le pido la llave a…
-            ~ Se le cayó la cerilla de la boca. Rodó por la mesa hasta dar con un termo de café.
+            ~ Se le cayó la piruleta de la boca. Rodó por la mesa hasta dar con un termo de café.
             - Son sus iniciales, Vera.
             ~ Apartó el termo con un dedo, despacio, hasta el otro extremo de la mesa.
             ^tMe lo ha traído esta mañana. Para que entrara en calor. ^nMe lo he bebido entero.

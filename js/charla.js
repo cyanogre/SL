@@ -1,3 +1,4 @@
+import { CHARLA3, SALUDO3 } from './trio.js';
 // Comidas, conversaciones del día, saludos al pasar y ratos juntos.
 // CHARLA: t guion · e/e2 etapa mínima/máxima · c/c2 capítulo mínimo/máximo · si condición · pri antes que nada · rep se puede repetir · en dónde se puede decir (sitios.js)
 
@@ -20,6 +21,7 @@ export const TRAGOS = {
   cafe: ['Me había propuesto tomarme el café y subir a acostarme. Acabé pidiendo el periódico.', 'Rox me giró la taza para que cogiera el asa sin dejar el lápiz.', 'Al soplar se me derramó un poco en el platillo. Esperé a que se volviera Rox para bebérmelo.'],
 };
 export const SALUDO = {
+  ...SALUDO3,
   vera: ['Marsh. Un segundo.', '[poli]Puede pasar. Ya he terminado.', '¿Sabe que lleva el bolsillo descosido?', 'Hoy salgo a las seis. En principio.', 'Átese el cordón, que lo va pisando.'],
   odile: ['¡Leo! ¿Me quitas una hojita del pelo?', 'Hoy he subido por la tapia. Se me han quedado las llaves dentro.', 'A Harold ya le he dado recuerdos tuyos.', '¿Vas con tiempo? Tengo un rato hasta el entierro.', '¿Te gustan los crisantemos? Me han sobrado un montón.'],
   rox: ['[bar]¿Qué te pongo, cielo?', '[bar]Ah, eres tú. Pasa por aquí detrás.', '[bar]Dime que no he salido a cantar con esto en los dientes.', '[bar]Siéntate un rato, anda. Te hago sitio.', '[bar]¿Tú me oyes bien desde el fondo?', '[fuera|benny]¿Adónde vas tan serio, cielo?', '[fuera|benny]Ay, qué luz. ¿Siempre hay tanta?', '[fuera|benny]Luego te veo, ¿no?'],
@@ -33,12 +35,13 @@ export const SALUDO = {
 };
 const R = (t, en) => ({ t, rep: 1, en });
 export const CHARLA = {
+  ...CHARLA3,
   vera: [
     { pri: 1, si: (g) => g.S.flags.vivian, t: `
       ^pLa señora Lasalle me ha pedido fuego.
       - A mí también.
       ^nLe he dicho que no tenía.
-      ~ Se sacó la cerilla de la boca y miró la punta.
+      ~ Se sacó la piruleta de la boca y la miró al trasluz.
       ^p¿A usted le ha preguntado qué se oye a través de la pared?
       - No.
       ^nCompruébelo. Y si le pide que le guarde algo, ábralo delante de ella.` },
@@ -65,20 +68,20 @@ export const CHARLA = {
       - ¿Y aquí?
       ^pAquí hay uno. De hace doce años. ^nMe lo llevo a casa los fines de semana. Y aquí los fines de semana son larguísimos.` },
     { e: 2, t: `
-      ~ A Vera se le cayó la cerilla. La recogí yo.
-      ^nTírela.
-      - Está limpia.
-      ^cYa. Llevo toda la mañana con la misma. ^pQuería ver si aguantaba sin abrir la caja.
-      ? ¿Hace mucho que dejó de fumar? | a
+      ~ A Vera se le cayó la piruleta. Rodó hasta mi zapato.
+      ^nEra la última.
+      - Está casi entera.
+      ^cYa. Llevaba toda la mañana sin morderla. ^pEs cuestión de disciplina.
+      ? ¿Siempre son de fresa? | a
       ? ¿Quiere un chicle? | b
       =a
-      ^pVa para dos años. ^nHoy le he pedido un cigarrillo al cartero.
-      - ¿Y se lo ha dado?
-      ^hNo ha querido.
+      ^pProbé las de limón. Un detenido me preguntó si estaba triste.
+      - ¿Y qué le dijo?
+      ^hLe quité dos días.
       =b
       ^s¿Tiene?
       ~ Partí el último por la mitad.
-      ^aGracias. ^pDeme también el papel, que envuelvo la cerilla.
+      ^aGracias. ^pDeme también el papel, que envuelvo a la difunta.
       * rel vera 1
       ==` },
     { e: 2, c: 4, t: `
@@ -623,7 +626,7 @@ export const CHARLA = {
   ],
 };
 export const RATO = {
-  vera: [['[fuera]Acompañé a Vera en la ronda. Al llegar a la farola de la esquina se quitó la cerilla de la boca.', '«Aquí me fumaba el último.» Nos quedamos un rato allí, hasta que dijo que ya se lo habría acabado.'], ['Vera me enseñó a distinguir por los zapatos a los que venían de trabajar en la lonja. Le dije que a ése lo habría reconocido yo también. Era Gus.']],
+  vera: [['[fuera]Acompañé a Vera en la ronda. Al llegar a la farola de la esquina se quitó la piruleta de la boca.', '«Aquí se decide si se chupa o se muerde.» Nos quedamos un rato allí. Al final la mordió. Sonó en toda la calle.'], ['Vera me enseñó a distinguir por los zapatos a los que venían de trabajar en la lonja. Le dije que a ése lo habría reconocido yo también. Era Gus.']],
   odile: [['[fuera]Tumbados en la hierba, vimos pasar una nube igualita a Harold, según Odile. Le pregunté cómo sabía qué cara tenía. Se lo pensó. «Por la nariz», dijo.'], ['[capilla]Me encargué del fuelle mientras Odile tocaba. De vez en cuando asomaba la cabeza por un lado del órgano para ver si seguía allí.'], ['[dentro]Odile me preguntó qué música querría yo «para luego». Le dije que no lo había pensado. Sacó un papelito del bolsillo. «Yo te había apuntado dos.»']],
   rox: [['[bar]Mientras secaba los vasos le conté a Rox una cosa de mi abuela. Se sentó en el fregadero a escucharme con las manos llenas de espuma.'], ['[bar]Rox puso un disco y se quitó los zapatos. Al llegar al estribillo bajó el volumen de golpe. Me dio un poco de corte que me oyera cantar. «Sigue, cielo, que aquí entro yo.»'], ['[fuera|benny]Dimos un paseo hasta el final de la acera. Cuando pitó el ferry, Rox le puso letra al pitido. Rimaba casi todo.', '«De día canto fatal», dijo. Le dije que no se notaba. «Porque es de día, cielo.»']],
   clara: [['[hotel]Para doblar las sábanas teníamos que andar el uno hacia el otro con los brazos abiertos. A la cuarta nos entró la risa.', 'Clara contó las que quedaban. «Todavía hay para un rato», dijo.'], ['[hotel]Clara me dejó tachar de la libreta lo que ya estaba arreglado. Al llegar a mi nombre me quitó el lápiz y siguió tachando ella.'], ['[fuera|capilla]Dimos la vuelta al pueblo. Desde cada esquina Clara contaba las ventanas encendidas del hotel. Siempre le faltaba una.', '«Es la mía», caí yo al rato. «Ya», dijo ella. «Es que me gusta contarla la última.»']],
@@ -632,7 +635,7 @@ export const RATO = {
   sunny: [['[taller|embarcadero]Con la lancha amarrada, Sunny me enseñó a atracar. «¡Ahora despacio, que hay un señor pescando!» Gus, desde el muelle, recogió la caña para dejarnos pasar.'], ['[taller|embarcadero]Pintamos la quilla a medias. Al ir a lavarme, Sunny me dijo que esperara, que quería ver de qué color me quedaban los ojos con el pelo azul.'], ['[fuera|benny|bar]Sunny me enseñó a distinguir los coches por el ruido, de espaldas a la carretera. Acerté uno. Era el que estaba aparcado.']],
 };
 export const SOMBRA = {
-  vera: ['Iba a proponerle a Vera que me dejase acompañarla en la ronda. Desde la esquina vi en la persiana la sombra de un hombre quitándose el sombrero.', 'Vera se lo probó. Se lo vi hacer dos veces antes de que se apagara la luz.', 'A la mañana siguiente lo vi salir de comisaría. Llevaba en la boca una cerilla usada.', 'Ella se quedó a la puerta y me saludó desde allí. «Buenos días, Marsh.» Hacía tiempo que me llamaba Leo, incluso delante de la gente.'],
+  vera: ['Iba a proponerle a Vera que me dejase acompañarla en la ronda. Desde la esquina vi en la persiana la sombra de un hombre quitándose el sombrero.', 'Vera se lo probó. Se lo vi hacer dos veces antes de que se apagara la luz.', 'A la mañana siguiente lo vi salir de comisaría. Llevaba en la boca un palito blanco.', 'Ella se quedó a la puerta y me saludó desde allí. «Buenos días, Marsh.» Hacía tiempo que me llamaba Leo, incluso delante de la gente.'],
   odile: ['Desde abajo se oía el órgano de la capilla. A la mitad de la cuesta me di cuenta de que tocaban dos.', 'Al llegar al último escalón oí a Odile reírse. «Es que se me va el pie», decía. Él le pidió que se corriera un poco en el banco.', 'Estaba esperando a que volvieran a tocar cuando oí a Odile echar el cerrojo.', 'Bajé contando los escalones. Me salieron ciento seis y estuve a punto de volver a subir por el que me faltaba.'],
   rox: ['El Medianoche había cerrado temprano. Dentro, Dorian le estaba sacando al piano la melodía de la canción que Rox dejaba a medias.', '«Hasta ahí ya me la sé, cielo.» Él siguió tocando y Rox probó a cantar el final sin letra.', 'Me habría quedado a escucharla un rato más. Entonces le oí decir muy bajito «A ver, quítate eso, que te estás ahogando».', 'Al día siguiente, al descorrer Rox las cortinas, vi que había sujetado una de ellas con la corbata de Dorian.'],
   clara: ['Al pasar por la segunda planta vi la libreta verde en el suelo, junto a la puerta de la 204. Me agaché a recogerla.', 'Dentro se oyó una risa. Por un momento habría jurado que era Lena. Luego oí a Clara decir que tenía que bajar, que llevaba una hora la recepción sola.', 'La esperé abajo. Cuando llegó se estaba abrochando el puño de la blusa con los dientes.', 'Le di la libreta. La abrió por la mitad y se puso a apuntar algo. Al cabo de un rato me pidió un lápiz.'],

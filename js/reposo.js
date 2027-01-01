@@ -4,7 +4,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { Mesher } from './mesher.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), suave = (u) => u * u * (3 - 2 * u), q_ = new THREE.Quaternion();
 // posturas de cada uno, de la más suya a la que menos
-const SUYAS = { mateo: ['copa', 'bolsillo'], aldo: ['espalda', 'copa'], hugo: ['bolsillos', 'cruza'], vera: ['cruza', 'bolsillos'], bell: ['espalda', 'bolsillo'], gus: ['bolsillos', 'bolsillos'], dorian: ['bolsillo', 'espalda'], iris: ['bolsillos', 'cruza'], rox: ['cadera', 'cruza'], nell: ['cadera', 'suelto'], benny: ['cruza', 'suelto'], odile: ['espalda', 'suelto'], sunny: ['cadera', 'bolsillo'], vivian: ['suelto', 'cadera'], clara: ['suelto', 'espalda'], lasalle: ['espalda', 'suelto'], sereno: ['espalda', 'espalda'] };
+const SUYAS = { mateo: ['copa', 'bolsillo'], aldo: ['espalda', 'copa'], hugo: ['bolsillos', 'cruza'], vera: ['cruza', 'bolsillos'], bell: ['espalda', 'bolsillo'], gus: ['bolsillos', 'bolsillos'], dorian: ['bolsillo', 'espalda'], iris: ['bolsillos', 'cruza'], rox: ['cadera', 'cruza'], nell: ['cadera', 'suelto'], benny: ['cruza', 'suelto'], odile: ['espalda', 'suelto'], sunny: ['cadera', 'bolsillo'], vivian: ['suelto', 'cadera'], clara: ['suelto', 'espalda'], lasalle: ['espalda', 'suelto'], eddie: ['bolsillo', 'cadera'], maud: ['espalda', 'cruza'], toby: ['suelto', 'espalda'], sereno: ['espalda', 'espalda'] };
 // por mano: [hueso, x hacia fuera, y, z hacia delante]; la derecha y la izquierda no hacen lo mismo
 const POS = {
   bolsillos: { R: ['pelvis', 0.2, -0.05, 0.075], L: ['pelvis', 0.2, -0.05, 0.075], codo: 1.1 }, bolsillo: { R: null, L: ['pelvis', 0.2, -0.05, 0.075], codo: 1.1 },
