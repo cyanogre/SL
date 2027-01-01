@@ -17,7 +17,7 @@ export const NPCS = {
   lasalle: { n: 'Victor Lasalle', c: 'Victor', edad: 66, of: 'Dueño del hotel', desc: 'El hombre del bastón', color: '#6b4a34', voz: 134, casa: 'hotel', d: 'Fue el hombre más rico de la isla. Ahora pone etiquetas en las cosas para no perderlas.' },
   dorian: { n: 'Dorian Wells', c: 'Dorian', edad: 37, of: 'Investigador de seguros', desc: 'El huésped de la 204', color: '#5a5f6b', voz: 102, casa: 'hotel', d: 'Lleva tres semanas descansando en la 204. Por las noches toca el piano en el Medianoche.' },
   eddie: { n: 'Eddie Pym', c: 'Eddie', edad: 32, of: 'Taxista. Único', desc: 'El de la chaqueta verde', color: '#2f6b4a', voz: 137, casa: 'hotel', d: 'Conduce el único taxi de la isla. Antes vendía enciclopedias de puerta en puerta. A mí me vendió una. Le faltaba un tomo.' },
-  maud: { n: 'Maud Ames', c: 'Maud', edad: 11, of: 'Directora de la oficina', desc: 'La niña del tampón', color: '#3f5a78', voz: 268, casa: 'casaames', d: 'Busca cosas perdidas a cinco centavos. Si no aparecen, devuelve el dinero.' },
+  maud: { n: 'Maud Ames', c: 'Maud', edad: 11, of: 'Directora de la oficina', desc: 'La niña del tampón', color: '#3f5a78', voz: 225, casa: 'casaames', d: 'Busca cosas perdidas a cinco centavos. Si no aparecen, devuelve el dinero.' },
   toby: { n: 'Toby', c: 'Toby', edad: 9, of: 'Radio Embudo', desc: 'El niño del embudo', color: '#b0562a', voz: 288, casa: 'hotel', d: 'Hermano pequeño de Hugo, el del bar. Emite a todas horas por un embudo de cocina. Lo oyen seis.' },
 };
 export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 111 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 114 } };

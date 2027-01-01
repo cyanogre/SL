@@ -2,6 +2,7 @@
 // Todas van en sonidos/voces.mp3, una detrás de otra: [segundo, duración]. Quien no está aquí sólo tiene el sonidito al hablar.
 // Van tal como se grabaron, sólo recortadas y niveladas: cambiarles el tono las deforma. Es el sonidito (voz, en data.js) el que se ajusta a ellas.
 export const VOCES = {
+  maud: {hola:[[381.315,0.45]],adios:[[381.885,0.68]],mmm:[[382.685,1.05]],ya:[[383.855,0.47]],eh:[[384.445,0.39]],no:[[384.955,0.47]],risa:[[385.545,0.93]],suspiro:[[386.595,0.51]]},
   eddie: {hola:[[307.094,1.0]],adios:[[341.024,1.07]],mmm:[[342.214,0.78]],ya:[[343.114,0.48]],eh:[[343.714,0.39]],no:[[344.224,1.33]],risa:[[345.674,0.78]],suspiro:[[346.574,0.71]]},
   gus: {hola:[[0,0.663]],adios:[[0.783,0.553]],mmm:[[1.456,0.727]],ya:[[2.303,0.381]],risa:[[2.804,0.359]],suspiro:[[3.283,0.68]],eh:[[4.084,0.31]],no:[[4.513,0.358]],tos:[[4.991,0.311]]},
   leo: {hola:[[5.422,0.39]],adios:[[5.932,0.649]],mmm:[[6.701,0.793]],ya:[[7.614,0.464]],risa:[[8.198,0.724]],suspiro:[[9.042,0.693]],ejem:[[11.332,0.559]],jadeo:[[12.877,0.77]]},
@@ -22,6 +23,26 @@ export const VOCES = {
 };
 // Frases enteras de la historia, tal como salen escritas: [texto, segundo, duración]. Para añadir una basta con grabarla y apuntarla aquí
 export const FRASES = {
+  maud: [
+    ["El siguiente.", 347.655, 0.9],
+    ["¿Nombre?", 348.675, 0.63],
+    ["¿Motivo?", 349.425, 0.71],
+    ["Cinco centavos.", 350.255, 1.25],
+    ["Las preguntas son a cinco centavos.", 351.625, 2.48],
+    ["Maud Ames. Directora.", 354.225, 2.02],
+    ["Hoy hay cola. Soy yo.", 356.365, 1.67],
+    ["Eso es una pregunta. Cinco centavos.", 358.155, 2.74],
+    ["Firme aquí. No, aquí.", 361.015, 1.98],
+    ["Su caso sigue arriba del todo.", 363.115, 1.91],
+    ["Una cosa que no pasó no se cobra.", 365.145, 2.25],
+    ["¿Desde cuándo está perdida?", 367.515, 1.54],
+    ["Yo no había nacido.", 369.175, 1.13],
+    ["En casa hay que hablar bajito.", 370.425, 1.9],
+    ["Esa pregunta es buena.", 372.445, 1.38],
+    ["Es una norma de mi madre. No es miedo.", 373.945, 2.49],
+    ["Entonces es legal.", 376.555, 1.3],
+    ["Es mentira, pero queda muy bien.", 377.975, 2.11],
+  ],
   eddie: [
     ["¡Buenos días! Bienvenido al Hotel Lasalle.", 298.074, 2.72],
     ["¡Jefe! ¿Libre? Yo siempre.", 302.024, 2.48],
@@ -137,12 +158,13 @@ export const DIARIO = {
   iris: { 'Ah. Usted': 'hola', 'Cuídese': 'adios', 'Bien': 'ya', '¿Ah, sí': 'eh', 'En absoluto': 'no' },
   benny: { 'Buenas': 'hola', 'Yo no he dicho nada': 'adios', 'Ya, ya': 'ya', '¿Qué': 'eh', 'Que no': 'no' },
   eddie: { 'Hasta luego, jefe': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No, no': 'no', 'Buenas noches': [300.914, 0.99] },
+  maud: { 'Hola': 'hola', 'Adiós': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No': 'no', 'Buenas noches': [380.205, 0.99] },
   sereno: { 'Caballero': 'hola', 'Buenas noches': 'adios', 'Ya': 'ya' },
 };
 const BUSCA = Object.entries(DIARIO).reduce((o, [id, D]) => { o[id] = Object.entries(D).map(([x, c]) => { const [s, d] = Array.isArray(c) ? c : VOCES[id][c][0]; return { x, s, d, k: id + x, r: new RegExp(`(?<=^|[.!?…:;,«"“(—¡]\\s*¡?)${x}(?=[.!?…,;:»"”]|$)`, 'i') }; }); return o; }, {});
 const dichas = new Set(), hace = {}, RATO = 25e3; // una frase de la historia se oye una vez por partida abierta: repetida suena a disco. Lo de diario, cada rato
 export function frasesDe(id, t, ya = performance.now()) {
-  const F = (FRASES[id] || []).flatMap(([x, s, d]) => { const i = t.indexOf(x); return i < 0 || dichas.has(x) ? [] : [{ x, s, d, i, n: x.length }]; }); let u = 0;
+  const F = (FRASES[id] || []).flatMap(([x, s, d]) => { const i = t.indexOf(x); return i < 0 || dichas.has(x) ? [] : [{ x, s, d, i, n: x.length }]; }).filter((f, _, L) => !L.some((o) => o !== f && o.n > f.n && f.i >= o.i && f.i + f.n <= o.i + o.n)); let u = 0;
   for (const b of BUSCA[id] || []) { if (u || ya - (hace[b.k] ?? -1e9) < RATO) continue; const m = b.r.exec(t); if (!m || F.some((f) => m.index < f.i + f.n && m.index + b.x.length > f.i)) continue; F.push({ x: m[0], s: b.s, d: b.d, i: m.index, n: m[0].length, k: b.k }); u = 1; }
   return F.sort((a, b) => a.i - b.i);
 }
