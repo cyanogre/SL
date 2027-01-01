@@ -71,7 +71,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js`, `js/visiones.js` (las apariciones) |
 | Opening | `js/opening.js` (planos, letra, lluvia y montaje), `js/opening_gl.js` (gotas sobre el cristal, cortinas, agua y hierba), `opening/` (dibujos clave, encargados y recortados con `tools/encargo/opening.py`; el andar de Ada se monta por piezas con `tools/encargo/anda.py`, y los letreros con `tools/encargo/letras.py`) |
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
-| Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
+| Tema principal | `musica/tema.mp3`: título, ferry, créditos y una vez al día al aire libre, al caer la tarde. El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | «Medianoche» | `musica/medianoche.mp3` y `js/medianoche.js` («Your Usual, Midnight»): la acompaña Leo al piano en la misión de Rox, suena en la gramola y es lo que más canta ella de fondo en el bar |
@@ -80,6 +80,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Opening | `musica/opening.mp3`: «Missing Hour», hasta el silencio del minuto y medio |
 | La hora que falta | `musica/hora.mp3`: entre las 3:00 y las 4:00, con el final atenuado y unos segundos de niebla entre vuelta y vuelta |
 | «Nine Miles» | `musica/millas.mp3` y `js/millas.js`: el disco que el padre de Sunny grabó con sus hijas. Se oye entero, con la letra, en la historia «Baptiste e hijas», y luego en la gramola |
+| El paseo de la mañana | `musica/dia.mp3` («Autumn Island Walk»): en la calle, de seis a dos, si no llueve; entre vuelta y vuelta toca el trío |
 | La lluvia | `musica/lluvia.mp3`: suena cuando llueve, y entre vuelta y vuelta toca el trío. `giraPista` en `js/audio.js` |
 | Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
 | Voces | `sonidos/voces.mp3`: saludos, risas, suspiros, toses y frases enteras del guion, una voz de ElevenLabs por persona. En `js/voces.js`: `VOCES` son los ruidos y `FRASES`, las frases (el texto tiene que ser igual, letra por letra, al del guion; cada una suena una vez por partida abierta); `DIARIO` son los saludos y muletillas, que se repiten con un descanso. Los maullidos van en `gente.gato`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
