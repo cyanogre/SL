@@ -50,11 +50,16 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Terreno, edificios, lugares e interiores | `js/terrain.js`, `js/world.js`, `js/arquitectura.js`, `js/lugares.js`, `js/interiores.js`, `js/casa.js` |
 | Motor de la historia y su formato de guion | `js/guion.js` |
 | Trama principal | `js/trama1.js`, `js/trama2.js`, `js/caso.js`, `js/careos.js`, `js/final.js` |
-| Historias personales y charla | `js/vidas1.js` a `js/vidas3.js`, `js/charla.js`, `js/entradas.js` |
+| Historias personales y charla | `js/vidas1.js` a `js/vidas4.js`, `js/charla.js`, `js/entradas.js` |
 | Escenas filmadas | `js/cine.js` |
 | Rutinas de los vecinos | `js/rutinas.js`, `js/vecinos.js` |
 | Cuerpos, caras y animación | `js/actors.js`, `js/retratos.js` |
 | Encargos de la lonja, nasa, bancos e invitaciones | `js/encargos.js` |
+| La cuenta del hotel, las noches a cambio de arreglos y perder la partida | `js/pension.js` |
+| La vida del bar: gente, camarero, Rox de fondo, rumores y rondas | `js/bar.js` |
+| Lo que le pesa a Leo de lo que averigua: a quién se lo cuenta y qué le escribe a su madre | `js/peso.js` |
+| Planes con cada vecino según dónde esté | `js/planes.js` |
+| Frases al mejorar, según lo que se acaba de hacer | `js/frases.js` |
 | Para qué sirve cada local | `js/locales.js` |
 | Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js` |
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
@@ -88,8 +93,9 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/caras.mjs` | Que no haya dos superficies peleándose por el mismo sitio |
 | `node tests/cimientos.mjs` | Que ningún edificio flote ni asome por debajo |
 | `node tests/objetos.mjs` | Abre cada objeto de cerca, pulsa todos sus sitios y arrastra sus piezas (puertas, tapas, manivelas), con ratón y con el dedo |
-node tests/textos.mjs    # ningún texto en blanco: puertas a todas las horas y cosas
+| `node tests/textos.mjs` | Que ningún texto salga en blanco: todas las puertas a todas las horas y todo lo que se mira |
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
+| `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros

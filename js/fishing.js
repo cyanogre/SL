@@ -45,7 +45,7 @@ export class Fishing {
   caught() {
     const g = this.g, S = g.S, id = this.id, f = FISHMAP[id]; this.state = 'show'; g.ui.reel(false); g.ui.fishTip(null); this.bob.visible = false; sfx('catch'); g.amb.splash(this.sp.x, this.sp.l, this.sp.z, 20, 1.2); g.buzz(80); g.player.p.hand.remove(this.r); let size = 0, isNew = false, rec = false;
     if (f) { const q = Math.pow(Math.random(), 1.35 - g.mover.niv('manos') * 0.05); size = Math.round((f.s[0] + (f.s[1] - f.s[0]) * q) * 10) / 10; const e = S.fish[id]; isNew = !e; rec = e && size > e.max; S.fish[id] = { n: (e?.n || 0) + 1, max: Math.max(e?.max || 0, size) }; }
-    if (this.bait) g.take('cebo', 1); g.gasta(3 + (f?.dif || 0) * 0.6, 'manos'); g.sube('manos', 3 + (f?.dif || 0)); if (id !== 'bota') g.give(id, 1, true); this.fishM = this.mesh(id); this.fishM.scale.setScalar(f ? clamp(0.6 + size / 55, 0.7, 2.6) : 1); g.G.scene.add(this.fishM); g.player.p.smile(9);
+    if (this.bait) g.take('cebo', 1); g.gasta(3 + (f?.dif || 0) * 0.6, 'manos'); g.sube('manos', 3 + (f?.dif || 0), 'pesca'); if (id !== 'bota') g.give(id, 1, true); this.fishM = this.mesh(id); this.fishM.scale.setScalar(f ? clamp(0.6 + size / 55, 0.7, 2.6) : 1); g.G.scene.add(this.fishM); g.player.p.smile(9);
     g.ui.catchCard(id, size, isNew, rec).then(() => { g.G.scene.remove(this.fishM); this.fishM = null; this.state = null; g.mode = 'play'; if (f) g.trama.toca('pez', id); g.save(); });
   }
   end() { this.state = null; this.nd = 0; this.bob.visible = this.line.visible = false; this.g.player.p.hand.remove(this.r); this.g.ui.reel(false); this.g.ui.excl(false); this.g.mode = 'play'; setTimeout(() => this.state || this.g.ui.fishTip(null), 1100); }

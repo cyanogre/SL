@@ -282,6 +282,14 @@ export const VIDAS3 = {
           ~ Desde mi cuarto se oían los cajones que abría y cerraba en el suyo. A las diez y veinte la oí decir muy bajito «Bueno, vamos allá».
           ~ Esperé a que llamara para abrir.
           ~ Se había puesto hasta el sombrero. Traía la maleta verde.
+          ~ Del asa colgaba una etiqueta nueva, sujeta con un hilo verde.
+          - ¿Se la ha puesto Clara?
+          ^aSí. ^pLéala, por favor.
+          ~ «Vivian Lasalle. Si se pierde, devolver al Hotel Lasalle. Habitación 305.»
+          - Va a tener que avisarla cuando llegue.
+          ^lMe ha pedido que llame.
+          ~ Le dio la vuelta a la etiqueta. Detrás estaba escrito el número del hotel.
+          ^vMe lo sé de memoria. He hecho como que buscaba un lápiz para apuntármelo.
           ^vEs que si la dejo en mi cuarto, mañana tengo que volver a por ella.` + (g.S.flags.vmaleta === 'no' ? `
                 - ¿Le ha servido el cinturón?
                 ^aSí. ^vY ahora que le veo puesto el mío, si le parece, nos los cambiamos.` : '') + `

@@ -8,8 +8,8 @@ export const VIDAS1 = {
       id: 'v1', n: 'La barca número cuarenta y seis', c: 1, p: 1, pts: 5, ini: `
         ^nMarsh, ¿va usted hacia la Feria?
         - Puedo ir.
-        ^pBusco una barca verde.
-        - ¿La de los cuarenta y cinco expedientes?
+        ^pBusco una barca verde. Tengo cuarenta y cinco denuncias por la misma barca.
+        - ¿Cuarenta y cinco?
         ^nYa son cuarenta y seis. El señor Pruitt acaba de denunciar otro robo.
         - ¿Y dónde suele dejarla?
         ^nA la sombra, boca abajo. ^tTiene ochenta y un años. Últimamente va a buscarla donde la dejó el día anterior.
@@ -211,6 +211,16 @@ export const VIDAS1 = {
           t: 'Pasar por la comisaría después de las diez', en: { sala: 'poli' }, libre: 1, h: [21.6, 26], esp: 'Después de las diez de la noche.', sitio: { vera: 'poli:ventana', dorian: [null] }, run: async (g) => {
             await g.conversa(() => g.di('vera', `
               ~ Llamé en el cristal. Vera abrió enseguida. Llevaba el jersey azul.
+              ~ En la máquina de escribir había una declaración a nombre de Vera Quint.
+              - ¿La de las cuatro y diez?
+              ^nSí. He puesto también lo que contesté yo.
+              - ¿Se acuerda?
+              ^t«Muy bien, señor. Buenas noches.»
+              ~ Sacó la hoja, la firmó y la metió en una carpeta.
+              ^vHe tenido que hacerla tres veces. En las dos primeras me salía «la telefonista».
+              - ¿Y en ésta?
+              ^nYo.
+              ~ Apartó la máquina para hacer sitio al tocadiscos.
               ^vYa lo he puesto una vez. Hacía años que no lo sacaba de la funda.
               ~ Dejó caer la aguja. Un hombre preguntó desde muy cerca si se oía bien y al fondo alguien se echó a reír.
               - ¿Es usted?
@@ -334,6 +344,16 @@ export const VIDAS1 = {
                 ~ Seguía tocando. Al llegar al último renglón me miró de reojo.
                 ^pFíjate. Aquí ya empiezo a ir más despacio. ^vMe sale solo.
                 ~ La página pasó un poco tarde. Esta vez vi la marca de un pulgar en la esquina.
+                * susto
+                ~ Me levanté tan deprisa que el banco dio contra la pared. Odile dejó de tocar.
+                - ^sHay alguien aquí.
+                ^nSí.
+                - Espera.
+                ~ Miré detrás del órgano. Pasé la mano por debajo del atril y luego por encima.
+                ~ Me sequé el pulgar en el pantalón. Lo puse junto a la marca. El mío era bastante más ancho.
+                ^v¿Quieres que encienda la luz de arriba?
+                - Sí, por favor.
+                ~ Esperé a que volviera a sentarse antes de acercarme otra vez.
                 - ¿Qué le pasó a Paul?
                 ^tSe cayó de la moto un día que llovía. ^nYo tenía diecinueve años. Nos íbamos a casar en junio.
                 ~ Llegó al final de la página y esperó. La hoja no se movió.
@@ -374,6 +394,15 @@ export const VIDAS1 = {
                 * rel odile 2
                 ==
                 ~ Nos sentamos en el borde de la plataforma, con los pies colgando.
+                - Se lo he contado a Nell.
+                ^p¿Lo de Paul?
+                - Lo de las hojas. Me ha preguntado si te las pasaba siempre por el mismo lado.
+                ^aPor la derecha.
+                - Eso le he dicho. Luego me ha preguntado si tú estabas contenta de que fuera.
+                ~ Odile se quedó mirando sus zapatos.
+                ^lSí. Mucho.
+                - Pues la próxima vez que suba me siento a tu izquierda.
+                ~ Odile acercó un poco el pie hasta tocar el mío.
                 ^p¿Tú ya tienes billete de vuelta?
                 - No.
                 ^vEs que por las mañanas, cuando oigo salir el ferry, me quedo pensando si habrás subido. Y hasta que no te veo…
@@ -588,6 +617,15 @@ export const VIDAS1 = {
           ^p¿Has echado el cerrojo?
           - Sí.
           ^vPues deja la escoba un momento.
+          ~ Me tendió un telegrama. «LLEGAMOS MARTES CON EQUIPO. CONFIRME SI DISPONE DE PIANO.»
+          - ¿Has contestado?
+          ^aSí.
+          ~ Me enseñó el resguardo. Había pagado por una sola palabra.
+          - «Dos».
+          ^rBueno, el otro hay que bajarlo del monte.
+          ~ Se echó a reír. A mitad de la risa se tapó la cara con el telegrama.
+          ^vCielo, me han dicho que sí.
+          ~ Esperé a que lo doblara. Lo guardó dentro de la caja registradora, debajo de los billetes grandes.
           ~ Cantó sin acompañamiento. Me sabía tan bien el sitio donde se paraba que cogí aire para seguir yo.
           ^l¿A qué hora vuelves, Leo?
           ~ Había cantado mi nombre en las dos notas que yo le había sacado al piano.

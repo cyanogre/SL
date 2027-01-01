@@ -132,7 +132,7 @@ export const CHARLA = {
       ^nDe pequeña enterraba los bichos en una caja de puros. ^vMi madre me llevó al médico.
       - ¿Por eso?
       ^aEs que la guardaba en la mesilla. ^nMe dejaron hacerles un sitio en el jardín.` },
-    { e: 2, c: 4, t: `
+    { e: 2, c: 5, si: (g) => g.S.done.includes('o3'), t: `
       ^p¿Me sujetas el libro por abajo?
       - ¿Te paso las páginas?
       ^aDe eso ya se ocupan.
@@ -182,8 +182,8 @@ export const CHARLA = {
     { e: 2, c: 3, t: `
       ^nEn el setenta y seis iba a grabar un disco en la ciudad. Hasta el muelle llegué.
       - ¿Qué pasó?
-      ^pBajó del barco un hombre con un canario. Me preguntó dónde podía desayunar.
-      - Y le abriste.
+      ^pBajó del barco un hombre con una jaula de canarios. Me preguntó dónde podía desayunar.
+      - Y lo acompañaste al hotel.
       ^tSí. ^nYa había vuelto a casa a dejar la maleta antes de que llegara el barco.` },
     { e: 2, t: `
       ^nBájale la tapa al piano, ¿quieres?
@@ -230,11 +230,11 @@ export const CHARLA = {
       - Sesenta y una.
       ^nUn momento. ^pAda me hacía parar aquí para mirar por la ventana. Decía que se me iba a estropear la vista.
       ~ Miré yo también. Se veía un trozo de tejado.` },
-    { t: `
+    { c2: 5, t: `
       ^nPapá quiere saber si la orquesta cena antes de tocar o después.
       - ¿Y qué le ha dicho?
       ^aQue antes. ^pAhora me hacen falta ocho nombres para la mesa. Llevo desde el lunes con los mismos cuatro.` },
-    { c: 2, e: 2, t: `
+    { c: 2, e: 2, si: (g) => g.S.flags.cabana, t: `
       ^pOye, ¿a ti Ada te ponía números en los calcetines?
       - Me lo hacía mi abuela. Por carta se lo mandaba ella.
       ^r¡Anda! ^aA mí me faltaba el nueve. ^lMe miraba los pies cada vez que iba a tirar uno por si lo llevaba puesto.` },
@@ -352,7 +352,7 @@ export const CHARLA = {
       ^p¿Tú a veces te imaginas a tu madre de vieja?
       - Con gafas. Las de mi abuela.
       ^lYo a mi padre con toda la barba blanca. ^vAyer hasta le vi una calva aquí detrás.` },
-    { e: 2, t: `
+    { e: 2, si: (g) => !g.S.done.includes('s2') && !g.S.q.s2, t: `
       ^a¡Mi padre grabó un disco aquí, en el taller! Nosotras hacíamos los coros. ^pOye, si das con él, no lo pongas sin mí, ¿eh?
       - Te aviso.
       ^lEs que en un trozo me río y él para de cantar.` },
@@ -404,7 +404,7 @@ export const CHARLA = {
       ^nVéngase a cenar a casa una noche. ^aYo ceno tarde.
       ~ Me dejó la mano en el hombro mientras yo pensaba qué excusa darle.
       - A mí me viene bien tarde.` },
-    { c: 5, c2: 6, t: `
+    { c: 5, c2: 6, si: (g) => !!g.S.flags.lapida, t: `
       ^pMe ha dicho Nell que ya le han puesto el nombre a la tumba de Ada.
       - Sí. Creí que le habían avisado.
       ^tNo, hijo. ^p¿Fue mucha gente?` },
@@ -463,7 +463,7 @@ export const CHARLA = {
       ^pTom se calzaba en el rellano, por no despertarme. ^aY yo a las cuatro menos diez ya tenía los ojos abiertos.
       - ¿A qué hora salía?
       ^nA las cuatro. ^tDoce años oyéndole dar con el codo en la puerta al atarse las botas.` },
-    { c: 5, e: 2, t: `
+    { c: 5, e: 2, si: (g) => !!g.S.flags.lapida, t: `
       ^nHe subido a ver a tu madre esta mañana. ^pLe he contado que comes aquí.
       - ¿Le has dicho que me lo acabo todo?
       ^lEso lo primero, hijo.` },
@@ -587,8 +587,8 @@ export const CHARLA = {
       - ¿Conocía usted a la señora Lasalle?
       ~ Dorian terminó de tocar con la izquierda. La derecha la tenía en el bolsillo.
       ^p¿Le ha hablado de mí?
-      - Me ha contado lo de la tienda de sombreros.
-      ^aAllí nos conocimos. Entré a comprarle uno a mi madre. ^tDos años estuve con Vivian y no llegué a presentárselas.` },
+      - ¿Dónde se conocieron?
+      ^aEn una tienda de sombreros. Entré a comprarle uno a mi madre. ^tDos años estuve con Vivian y no llegué a presentárselas.` },
     { pri: 1, si: (g) => g.S.flags.vpoliza, t: `
       ^pDoscientos mil dólares. «Beneficiaria, Lena Marlowe.» ^nLea lo que le puse al margen.
       - «Consultar con el señor Lasalle. Posible error.»

@@ -34,7 +34,7 @@ export const VIDAS2 = {
           ~ Le dio con la uña a una miga de pan que se había quedado pegada en la última palabra.
           ^l¿A que parece que se está riendo?
           - Sí.
-          ^p¿Me lo puede leer en voz alta?
+          ^p¿Podríamos leerlo en voz alta?
           ~ La primera vez lo leí sin más. La segunda alargué un poco la o de «boba» y Clara me apretó el brazo.
           * rel clara 1`); hoy(g, 'clara'); } },
       ],
@@ -79,9 +79,9 @@ export const VIDAS2 = {
     {
       id: 'l3', n: 'La cama de la 307', c: 5, p: 17, pts: 7, si: (g) => g.S.flags.libre, falta: 'Volver a hablar con Clara más adelante.', ini: `
         ~ Clara llevaba un juego de sábanas debajo del brazo.
-        ^nVoy a la 307. ^vFui yo la que hizo la cama antes de que llegaras. La hago todos los años por estas fechas.
-        - Ya me lo imaginaba.
-        ^s¿Sí? ^pPues podías haberme dicho algo. ^nAnda, ven a ayudarme, que llevo media hora aquí abajo.
+        ^nVoy a la 307. ^vEs la primera vez en doce años que voy a entrar por la puerta con las sábanas.
+        - ¿Quieres que te abra?
+        ^aPara algo te dejé la llave. ^nAnda, ven a ayudarme, que llevo media hora aquí abajo.
         ? Vamos, dame eso | si
         ? Ahora no puedo subir | no`,
       pasos: [
@@ -133,11 +133,27 @@ export const VIDAS2 = {
           ^aPues vamos hasta el ascensor y allí cambiamos.
           ~ A medio camino me apretó el brazo.
           ^lLeo, en el sofá. Está papá.
+          * susto
+          ~ Di un paso atrás y le pisé un pie.
+          - ^sPerdona.
+          ~ En el sofá había un hombre con las manos apoyadas en un bastón. Cerré los ojos. Al abrirlos seguía allí.
+          - Clara, dime cómo va vestido.
+          ^pCon la chaqueta gris. La tiene mal abrochada.
+          ~ Le conté los botones desde arriba. Le sobraba uno abajo.
+          - ^vYo también lo veo.
+          ~ Clara me cogió por la cintura. Hasta entonces llevaba yo el paso.
           - ¿Paramos?
           ^nNo. ^lNos está marcando el paso con el bastón. Mira.
           ~ Vi la punta de goma en la alfombra. La levantaba muy poco. Cuando acabó la pieza se oyeron aplausos en el disco y Clara se volvió a saludarlo.
           ^tYa se ha ido.
           ~ Seguía con la mano en alto. Se la cogí.
+          ~ Fui hasta el sofá. En la alfombra quedaban cuatro redondeles del bastón.
+          - ¿Tú lo habías visto antes?
+          ^tNo. Le había oído andar.
+          - Yo también.
+          ^s¿Y por qué no me lo dijiste?
+          - Porque me daba miedo que me preguntaras por dónde.
+          ~ Aparté la mesita para que se viera bien el sofá desde la pista.
           - ¿Le doy la vuelta al disco?
           ^lEspera. ^v¿Te importa que bailemos ésta otra vez?`); hoy(g, 'clara', 4); }); } },
       ],
@@ -338,6 +354,16 @@ export const VIDAS2 = {
     {
       id: 'i5', n: 'Tablas', c: 6, p: 34, pts: 8, si: (g) => g.S.done.includes('c6'), falta: 'Que pase el temporal.', ini: `
         ^nEsta noche termino a las nueve. Si le apetece jugar, tengo el tablero puesto.
+        ~ Sacó del bolsillo de la bata un resguardo de Correos.
+        ^nAl Colegio de Médicos. Certificada. He escrito otra, de mi puño y letra.
+        - ¿Ha ido usted sola?
+        ^vHasta la puerta. Luego he tenido que pedirle a la chica que saliera.
+        - ¿Para qué?
+        ^tPara que me cogiera el sobre. Si llego a entrar con él en la mano me vuelvo a casa.
+        ~ En el resguardo había un sello violeta. Iris lo alisó sobre mi rodilla.
+        ^nMe ha preguntado si quería acuse de recibo.
+        - ¿Y qué le ha dicho?
+        ^lQue sí. Quiero saber cuándo la lean.
         - Le advierto que juego bastante mal.
         ^aEntonces acabaremos pronto. ^v¿Se quedaría un rato después?
         ? A las nueve estoy aquí | si
@@ -485,6 +511,17 @@ export const VIDAS2 = {
       pasos: [
         { t: 'Ir al taller cuando anochezca', d: 'A partir de las nueve', en: { zona: [60, 138.4, 6] }, libre: 1, h: [20.6, 26], esp: 'A partir de las nueve de la noche, en el taller.', sitio: { sunny: [60, 139.4, 0.4] }, run: async (g) => { const v = await g.conversa(() => g.di('sunny', `
           ~ Había arrimado los motores a la pared. Del techo colgaban las bombillas de repuesto de la noria, encendidas todas. Sunny llevaba un vestido amarillo y las botas de trabajo.
+          ~ Se apagaron todas a la vez.
+          - Sunny.
+          ^vEstoy aquí. ^nTú quédate ahí, que hay un motor a tu derecha.
+          ~ Oí abrirse un cajón. Luego otro.
+          - Tengo la linterna.
+          ^vEspera un poquito.
+          ~ Estuve a punto de encenderla dos veces. A la tercera volvió la luz.
+          ~ Sunny seguía junto al interruptor, con una mano agarrada al marco de la puerta.
+          ^a¡Ocho segundos!
+          - Nueve.
+          ^r¡Pues nueve! ^lEn el hotel no pude ni soltarle la manga a Nell.
           ^vSe me sale el talón de los zapatos de mi hermana. ^p¿Te importa que baile con éstas?
           - Con que me dejes quitarme el abrigo…
           ^s¡Ay, sí! ¡Dame!
@@ -682,7 +719,7 @@ export const VIDAS2 = {
   ],
   lasalle: [
     {
-      id: 'z1', n: 'Las etiquetas', c: 2, p: 2, pts: 5, si: (g) => g.cap() < 6, ini: `
+      id: 'z1', n: 'Las etiquetas', c: 2, p: 2, pts: 5, si: (g) => g.S.flags.cabana && g.cap() < 6, ini: `
         ^pDisculpe, ¿cómo se llama esto?
         ~ Levantó un poco el bastón.
         - Bastón.

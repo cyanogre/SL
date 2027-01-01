@@ -1,4 +1,5 @@
 // Escenas filmadas: planos, movimientos de actores y los momentos grandes de la historia.
+import { enTumba } from './peso.js';
 import * as THREE from '../vendor/three.module.min.js';
 import { Mesher } from './mesher.js';
 import { fijo, viaje } from './camara.js';
@@ -188,9 +189,9 @@ export class Cine {
   async primeraNoche() {
     const g = this.g, P = g.player, S = g.S, q = (x, y, z) => this.sala('h306', x, y, z); await this.rueda(async () => {
       g.musica = 'nada'; await g.ui.fade(true, '', 1); await g.ui.lee(['Me dormí vestido, con la carta en la mano. Antes de acostarme había probado la llave de la 306 en la puerta de al lado.', 'A las tres y seis me despertó una radio. Se oía tan baja que tuve que arrimar la oreja a la pared.']); if (S.hour >= 5) S.day++; S.hour = 3.1; const c = q(-1.35, 0, -1.3); P.pos.set(c[0], 80, c[2]); P.yaw = PI / 2; g.pposa = () => this.alborde(); this.corta((t) => [...q(1.9 - t * 0.02, 1.65, 1.9), ...q(-1.1, 0.95, -1.6)]); await g.ui.fade(false, '', 1.4); await this.pausa(1.2);
-      audio.radio(0.4, 0.3); await this.pausa(0.7); audio.radio(0, 0); this.mir = 0.6; await g.ui.susurro('…son las tres y siete. Aquí, Radio Merrow…', g.auto ? 5 : 2600); await this.voz(['Una mujer. Hablaba desde la 307.', 'En el plano que me habían dado en el barco venía una foto de la emisora. La habían cerrado en el setenta y cuatro.']);
-      for (let i = 0; i < 2; i++) { sfx('tel', 0.55); await this.pausa(1.7); } g.pposa = () => ({ speed: P.speed }); const w = this.leo(q(3.35, 0, -0.95)[0], q(0, 0, -0.95)[2], 1.3); this.corta((t) => [...q(1.4, 1.75, 1.6), ...q(3.5, 1.3, -1.6)]); for (let i = 0; i < 3; i++) { sfx('tel', 0.7); await this.pausa(1.7); } await w; P.yaw = 1.9; g.pposa = () => ({ look: [0.3, 0], arms: [-0.9, 0.2, -1.2, 0, 0, 0.05, -0.1, 0, 0, 0] });
-      await this.voz(['Entonces empezó a sonar un teléfono. En la 307, que llevaba doce años cerrada.', 'Conté los tonos. Al quinto ya estaba de pie. Al sexto tenía la mano puesta en la pared, y la pared estaba templada.']); sfx('clac'); await this.pausa(0.6); await this.voz(['Al séptimo, alguien descolgó.']); await g.ui.susurro('¿Leo?', g.auto ? 5 : 2200); await g.ui.fade(true, '', 1.2); await g.ui.lee(['Acerqué la boca a la pared y dije «Soy Leo». Esperé un poco y lo repetí más alto.', 'Al amanecer seguía allí, sentado en el suelo. Tenía la mejilla marcada con el dibujo del papel.']); this.mir = 0; const s = q(1.4, 0, 1.2); P.pos.set(s[0], 80, s[2]);
+      audio.radio(0.4, 0.3); await this.pausa(0.7); audio.radio(0, 0); this.mir = 0.6; await g.ui.susurro('…son las tres y siete. Aquí, Radio Merrow…', g.auto ? 5 : 2600); g.susto(0.5); sfx('clac', 0.6); await this.voz(['Me senté de golpe y le di con el codo a la lámpara.', 'Era una mujer. Hablaba desde la 307. En el vestíbulo, Nell me había dicho que allí no dormía nadie desde hacía doce años.', 'En el plano que me habían dado en el barco venía una foto de la emisora. La habían cerrado en el setenta y cuatro.']);
+      for (let i = 0; i < 2; i++) { sfx('tel', 0.55); if (!i) g.susto(1); await this.pausa(1.7); } g.pposa = () => ({ speed: P.speed }); const w = this.leo(q(3.35, 0, -0.95)[0], q(0, 0, -0.95)[2], 1.3); this.corta((t) => [...q(1.4, 1.75, 1.6), ...q(3.5, 1.3, -1.6)]); for (let i = 0; i < 3; i++) { sfx('tel', 0.7); await this.pausa(1.7); } await w; P.yaw = 1.9; g.pposa = () => ({ look: [0.3, 0], arms: [-0.9, 0.2, -1.2, 0, 0, 0.05, -0.1, 0, 0, 0] });
+      await this.voz(['Entonces empezó a sonar un teléfono. En la 307, que llevaba doce años cerrada.', 'Con el primero había dado un salto que me dejó en mitad de la alfombra. Me quedé allí, descalzo de un pie, esperando a que alguien lo cogiera.', 'No lo cogía nadie. Fui a dar un golpe en la pared, para que pararan. Apoyé la mano y la pared estaba templada.']); sfx('clac'); await this.pausa(0.6); await this.voz(['Al séptimo, alguien descolgó.']); await g.ui.susurro('¿Leo?', g.auto ? 5 : 2200); g.susto(1); sfx('golpes', 0.5); await this.pausa(0.7); await this.voz(['Retiré la mano como si quemara. Tropecé con la silla y fui a parar contra el armario.', 'En aquella isla no me conocía nadie. Había llegado hacía nueve horas.']); await g.ui.fade(true, '', 1.2); await g.ui.lee(['Salí al pasillo con la lámpara en la mano, desenchufada. En la 307 no había luz por debajo de la puerta. Moví el picaporte. Estaba cerrada con llave. Llamé con los nudillos y pregunté quién era. Me salió una voz de niño.', 'No contestó nadie. Volví andando hacia atrás, para no darle la espalda. Puse la silla contra la puerta de mi cuarto, y encima de la silla, la maleta.', 'Repasé lo que podía ser. Una cañería. Otro huésped. El vino del barco. En el barco no había bebido vino.', 'Hacia las cinco acerqué la boca a la pared y dije «Soy Leo». Esperé un poco y lo repetí más alto.', 'Al amanecer seguía allí, sentado en el suelo, con la lámpara encima de las piernas. Tenía la mejilla marcada con el dibujo del papel.']); this.mir = 0; const s = q(1.4, 0, 1.2); P.pos.set(s[0], 80, s[2]);
     }); await g.duerme({ h: 7.6, st: 0.9 });
   }
 
@@ -201,7 +202,12 @@ export class Cine {
       await g.conversa(() => g.di('lena', `
         ^nDiecinueve de octubre de 1974. ^pEnsayo. Son las once de la noche del dieciocho, por si alguien se toma la molestia de escuchar esto.
         ~ Era la mujer que había oído al otro lado de la pared.
-        ^nMe llamo Lena Marlowe. El once de octubre leí aquí un parte que decía «mar en calma».
+        ^nMe llamo Lena Marlowe.
+        * susto
+        ~ Paré la cinta de un manotazo. Se quedó dando vueltas el carrete solo.
+        ~ Era el nombre que venía en el expediente. ^vLlevaba doce años muerta, y la primera noche me había dado la hora a través de la pared.
+        ~ Me levanté a comprobar que la puerta seguía cerrada con llave. Seguía. Miré también debajo de la cama. Luego volví a sentarme, limpié el botón con la manga y lo apreté.
+        ^nEl once de octubre leí aquí un parte que decía «mar en calma».
         ^pDesde esta mesa se ve el espigón. El agua pasaba por encima. ^tY yo leí el parte dos veces. La segunda, más despacio, para que lo copiaran.
         ^nEsa noche salió el *Perpetua*. Se ahogaron Tom Abbott, Danny Harrow, Eli Pike, Sam Pike y…
         ~ Cogió aire. Oí el roce de un papel.
@@ -209,7 +215,8 @@ export class Cine {
         ^pAda, si estás oyendo esto, la otra cinta está en la caja B. ^nPonla tú si ves que yo…
         ~ Se abrió una puerta. Un hombre se echó a reír.
         ^s¡Qué susto me has dado! ^aAnda, pasa. Estaba calentando la voz.
-        ~ Un clic. Después, sólo cinta.`)); await g.pista('bobinaA'); this.corta((t) => [...q(1.1, 1.5, -0.6), ...q(2.5, 1.05, -2)]);
+        ~ Un clic. Después, sólo cinta.
+        ~ ^vMe di cuenta de que estaba mirando a la puerta yo también.`)); await g.pista('bobinaA'); this.corta((t) => [...q(1.1, 1.5, -0.6), ...q(2.5, 1.05, -2)]);
       await this.voz(['Volví atrás para oír cómo decía el nombre de mi madre. Me pasé y tuve que escuchar otra vez la lista entera. Tom Abbott era el marido de Nell.', 'A la tercera subí el volumen en la risa. Aquel hombre me sonaba. Me habría gustado oírle decir una palabra.']);
       await g.conversa(() => g.di('~', `
         ~ Debajo del magnetófono, sujeto con cinta aislante, había un transistor pequeño y un papel doblado. La letra era la de las cartas.
@@ -280,7 +287,7 @@ export class Cine {
         ? ADA MARSH. Nunca quemó una tostada | tostada
         ? ADA MARSH. Tenía billete para el lunes | contesta
         ? ADA MARSH. Ven tú | ven`)); S.flags.lapida = v; for (let i = 0; i < 4; i++) { sfx('golpe'); await this.pausa(0.5); }
-      await this.voz([{ tostada: 'Nell lo leyó y se tapó la boca con el delantal. Le temblaban los hombros. No supe si se reía, y me parece que ella tampoco.', contesta: 'Gus bajó la cabeza. Clara me preguntó si lo del billete era verdad y le dije que sí. Que iba a venir a verme.', ven: 'Las letras me salieron torcidas. Clara pasó el dedo por encima y dijo que parecía escrito con prisa. Le dije que lo estaba.' }[v], 'Pusimos las velas. Gus dejó las flores con su nudo de siempre. Le hice sitio a mi lado y nos quedamos hasta que se fueron las demás.', 'En el setenta y cuatro mandé una corona. La encargué por teléfono. Cuando me preguntaron qué quería que pusieran en la cinta, dije que lo de siempre.', 'Se lo conté a Gus.']);
+      await this.voz([{ tostada: 'Nell lo leyó y se tapó la boca con el delantal. Le temblaban los hombros. No supe si se reía, y me parece que ella tampoco.', contesta: 'Gus bajó la cabeza. Clara me preguntó si lo del billete era verdad y le dije que sí. Que iba a venir a verme.', ven: 'Las letras me salieron torcidas. Clara pasó el dedo por encima y dijo que parecía escrito con prisa. Le dije que lo estaba.' }[v], 'Pusimos las velas. Gus dejó las flores con su nudo de siempre. Le hice sitio a mi lado y nos quedamos hasta que se fueron las demás.', ...enTumba(S), 'En el setenta y cuatro mandé una corona. La encargué por teléfono. Cuando me preguntaron qué quería que pusieran en la cinta, dije que lo de siempre.', 'Se lo conté a Gus.']);
       audio.tema({ voz: 'piano', g: 0.1, hueco: 0 }); this.corta(viaje([-20.2, y + 2.4, 54.6], [-16.5, y + 5.6, 60.5], [-22.5, y + 0.9, 49.5], [-22, y + 2.2, 46], 14)); await this.pausa(2.5); await this.voz(['En la capilla no quedaba nadie. Odile estaba conmigo, abajo. Y aun así empezó a sonar el órgano.', 'Era la pieza que ella tocaba todas las tardes. Esta vez, con el fa sostenido en su sitio.', 'Odile me agarró de la manga. «Cuando toco sola, alguien me pasa las páginas —me dijo al oído—. Siempre llega un poco tarde. Hoy no.»']); await this.pausa(2); await g.ui.fade(true, '', 1.6); audio.tema(null);
       await g.ui.lee(['Cuarenta y una tumbas. Cuarenta y un nombres.', 'Al bajar, Clara fue contando los escalones en voz alta. Hay ciento siete. Yo también los iba contando, pero no dije nada hasta que llegó al último.']);
     }); P.pos.set(9.6, 0, 97.6); P.pos.y = g.G.col.ground(9.6, 97.6, 12, 12); P.yaw = 0; S.hour = Math.max(S.hour, 19.4); for (const id of ['gus', 'odile', 'nell', 'clara']) if (S.rel[id]) { S.rel[id].hoy = S.day; g.trato(id, 4); } g.camara.corta(); await g.ui.fade(false, '', 1);
@@ -400,7 +407,7 @@ export class Cine {
         ^nTiene la manta al revés.
         ~ Se la quitó, le dio la vuelta y se la volvió a poner. Le arregló el cuello de la camisa. Entonces vio la etiqueta, la leyó y siguió arreglándole el cuello, aunque ya estaba bien.
         ^t¿Qué hora es?
-        - Las nueve y veinte.
+        - Espera. Se me ha parado el reloj.
         ^nBaja siempre a las ocho y cuarto. ^tHe estado una hora esperando en la puerta. Por no molestarle.`); await g.ui.fade(true, '', 1.2); await g.ui.lee(['Vera llegó en cuatro minutos y la doctora en seis. Llovía tanto que dejaron un charco en la alfombra.', 'El ferry no podía salir con aquel mar. Eso quería decir que quien hubiera estado con él seguía en la isla.', S.flags.vivian ? 'Vivian se quedó en el pasillo. No quiso entrar. Preguntó si alguien sabía si anoche le habían cantado, y como nadie la entendió no volvió a preguntarlo.' : '']);
       this.pone({ lasalle: en(0, -2.3, 0, { sit: 1, look: [0.12, 0.62], sin: 1 }), vera: en(1.7, 0.6, -2.3), iris: en(-0.5, -0.5, PI) }); P.yaw = PI; this.corta((t) => [...q(3.1, 1.75, 2.8), ...q(0.5, 1.1, -0.9)]); await g.ui.fade(false, '', 0.8);
       await this.habla('vera', `
@@ -408,7 +415,7 @@ export class Cine {
         - La mano.
         @iris ^nEntre las dos y las cuatro de la madrugada.
         ^p¿Puede precisar más?
-        @iris ^nNo. ^p¿Ve las dos copas? A ésta se le ha quedado vino en el fondo. La otra está mojada hasta el pie.
+        @iris ^nNo. ^p¿Ve las dos copas? En ésta queda un poco de bebida. La otra está mojada hasta el pie.
         ~ Vera se agachó a mirar.
         ^nMarsh, tengo que hablar con Clara. Eche un vistazo. ^pLas manos en los bolsillos, por favor.`);
     }); g.sala = 'despacho'; g.int.mete('despacho');

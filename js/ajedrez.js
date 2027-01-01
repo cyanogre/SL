@@ -43,7 +43,7 @@ export async function ajedrez(J) {
   };
   const tecla = (k) => { if (k === 'esc') return J.salir(); const m = { left: -1, right: 1, up: -8, down: 8 }[k]; if (m) { const n = A.c + m; if (n >= 0 && n < 64 && !(Math.abs(m) === 1 && n >> 3 !== A.c >> 3)) A.c = n; sfx('ui'); return pinta(); } if (k === 'ok') toca(A.c); };
   d.querySelector('.tab').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) toca(+b.dataset.i); }; pinta(); A.sol = () => { const s = sol.split(' ')[0]; A.c = idx(s.slice(0, 2)); tecla('ok'); A.c = idx(s.slice(2)); tecla('ok'); };
-  if (!(await new Promise((r) => (A.fin = r)))) return; R.n++; R.d = S.day; g.avanza(0.4); g.sube('ojo', A.mal ? 2 : 4); const n = R.n, fin = n >= L.length;
+  if (!(await new Promise((r) => (A.fin = r)))) return; R.n++; R.d = S.day; g.avanza(0.4); g.sube('ojo', A.mal ? 2 : 4, 'ajedrez'); const n = R.n, fin = n >= L.length;
   await g.piensa(fin ? `~ Tumbé al rey blanco con un dedo. Era el de ella.\n~ Dentro de la caja de las piezas había un papel doblado. «Ha tardado catorce días en ganarme. Yo tardé once años en dejarme ganar. I. V.»` : [A.mal ? '~ Mate. A la primera no, pero mate. Le di la vuelta a la tarjeta y dejé la hora apuntada.' : '~ Mate. Dejé al rey tumbado. Es la costumbre. También es la costumbre de la casa.', '~ Al día siguiente habría otra. Era como tener correspondencia con alguien muy callado.', '~ Escribí «mate» en la tarjeta. Ella había dejado el hueco justo para la palabra.'][n % 3]);
   if (iris) await g.di('~', `* rel iris ${fin ? 6 : 1}`); g.save();
 }

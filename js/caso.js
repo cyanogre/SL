@@ -13,7 +13,7 @@ export const PISTAS = {
   temperatura: { n: 'La ficha tachada', d: 'Letra de la doctora, 1974: «Temperatura compatible con muerte entre las 2:40 y las 2:55». Está tachado. Encima, a máquina: «3:07».' },
   partida: { n: 'Una partida de nacimiento', d: '«Clara, nacida el 2 de marzo de 1958. Madre: Ada Marsh. Padre: no consta.»' },
   reloj: { n: 'El reloj de la emisora', d: 'No se rompió en ningún forcejeo. Lo pararon por detrás, a mano, con una horquilla del pelo.' },
-  cajaB: { n: 'La caja B', d: 'Vacía. El polvo de la estantería dibuja un hueco limpio: se la han llevado este mes. Huele un poco a ciruela.' },
+  cajaB: { n: 'La caja B', d: 'No está. El polvo de la estantería dibuja un hueco limpio: se la han llevado este mes.' },
   faro: { n: 'El diario del faro', d: '«19 oct. 1974. Niebla, 40 minutos. Al despejar se ve la barca de Harrow junto a las rocas.» Al margen: «2:50. Llama L. desde el hotel. Pregunta si hay niebla». Nadie más lo apuntó.' },
   partida2: { n: 'La partida verdadera', d: '«Clara, nacida el 2 de marzo de 1958. Madre: Lena Marlowe. Padre: Victor Lasalle.» Mi madre dijo que era suya para que Lena no perdiera el trabajo.' },
   copas: { n: 'Dos copas', d: 'En la mesa de Victor. La suya, con sus huellas y un resto de aguardiente de ciruela. La otra, fregada, sin ninguna. Huele a jabón.' },

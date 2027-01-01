@@ -55,7 +55,7 @@ export const CAREOS = {
     dec: [
       { t: 'Examiné a Lena Marlowe a las seis de la mañana del día diecinueve.', pr: `
         - ¿Quién la avisó?
-        ^nEl capitán Bell. Vino a buscarme a casa. ^pPara cuando me vestí ya había sacado la camilla.` },
+        ^nMe llamaron de la comisaría. ^pCuando llegué a la emisora ya habían sacado la camilla.` },
       { t: 'Murió a las tres y siete, la hora en que se paró el reloj durante el forcejeo.', pr: `
         - ¿Había señales de forcejeo?
         ^pEn el cuerpo, ninguna. ^nEsa parte del informe la redactó la policía.`, p: ['silencio', 'reloj'], ok: `
@@ -119,7 +119,7 @@ export const CAREOS = {
       { t: 'Los partes se los enviaban a la señorita Marlowe desde el continente. Por aquí no pasaban.', pr: `
         - ¿La veía a menudo?
         ^aA diario. Al salir de la emisora venía a cenar. ^p¿Le han puesto ya el cubierto? Es la mesa pequeña, la que cojea.`, p: 'bobinaA', ok: `
-            - Tengo una cinta en la que Lena dice que aquel día le llevaron el parte en mano.
+            - Tengo una cinta de Lena. Dice que leyó «mar en calma» mientras veía pasar el agua por encima del espigón.
             ^s¿La tiene aquí? ^l¿Podría oírla un momento?
             - Se oye también la risa de un hombre.
             ^pAh, ya sé qué día me dice. ^tLe presté mi pluma para que lo escribiera. Estaba sentado ahí, donde está usted.`, des: 'El parte que leyó Lena aquel día se escribió aquí, en mi despacho.' },
@@ -161,10 +161,10 @@ export const CAREOS = {
         ^nSe me metió en la cocina.
         ~ Se quedó con la aguja en el aire.
         ^e…Joder.`, p: 'faro', ok: `
-            - El farero apuntó su barca. A las tres y veinte, rumbo al norte, sin luces.
+            - El farero apuntó su barca. Al levantarse la niebla estaba junto a las rocas.
             ^p¿Puso que iba solo?
             - No.
-            ^nIba solo.`, des: 'Salí con la barca a las tres y veinte.' },
+            ^nIba solo.`, des: 'Salí con la barca. El farero la vio junto a las rocas.' },
       { t: 'De la tumba sin nombre no sé nada.', pr: `
         - Odile se levanta a las cinco para ver quién lleva las flores.
         ^s¿A las cinco?

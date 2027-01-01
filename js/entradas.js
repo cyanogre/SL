@@ -158,7 +158,7 @@ export const ESCENA = {
         - Leo Marsh.
         ~ Borró los dos signos de interrogación.
         ^nVera Quint. ^p¿De quién es la carta?
-        - De mi madre. Llegó hace once días.
+        - De mi madre. Llegó el veinticinco de septiembre.
         ~ Dejó la goma encima de la mesa.
         ^s¿Me permite?
         ~ Le di sólo el sobre. Lo acercó a la lámpara.

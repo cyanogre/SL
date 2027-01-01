@@ -3,6 +3,7 @@ import * as audio from './audio.js';
 import { clamp, damp } from './util.js';
 
 const PI = Math.PI, URL_ = new URL('../musica/cena.mp3', import.meta.url).href, DURA = 258.8;
+export { DURA };
 // [entra, sale, como se canta, lo que dice]
 export const VERSOS = [
   [8.83, 13.37, "Rain kept time on the hallway glass", "La lluvia llevaba el compás en el cristal"],
@@ -63,6 +64,7 @@ const BOCA = [[0,0],[9.01,5],[9.8,1],[9.93,5],[10.06,0],[10.18,1],[10.31,2],[10.
 const boca = (t) => { let a = 0, b = BOCA.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (BOCA[m][0] <= t) a = m; else b = m - 1; } return BOCA[a][1]; };
 const CIERRA = [[12.6, 13.6], [23.4, 25.0], [38.6, 41.0], [48, 48.7], [59.2, 61], [74, 82.6], [96.4, 99], [112.6, 115.3], [148, 157], [163.4, 165.8], [187, 190.9], [197, 198.8], [213.4, 215.4], [234, 235.8], [245.6, 251]]; // los finales de frase los canta con los ojos cerrados
 const entre = (u, L) => L.some(([a, b]) => u >= a && u < b);
+export const labios = (u) => ({ boca: boca(u), ojos: entre(u, CIERRA) ? 2 : null, u }), CANCION = URL_;
 export const abierto = (g) => { const h = g.S.hour; return h >= 19.5 && h < 24; };
 
 export async function rox(c, g) {
@@ -82,7 +84,7 @@ export async function rox(c, g) {
     leo(0.15, 2.85, PI + 0.2); g.pposa = () => ({ speed: P.speed }); c.corta((u) => [...q(-1.5 - u * 0.03, 2.05, 3.75), ...q(1.7, 1.1, -1.2)]);
     await g.ui.lee(['Desde la acera se oía el murmullo. Dentro no cabía nadie más, y aun así se apretaron un poco y entré.']); await g.ui.fade(false, '', 1); await c.pausa(1.2); await c.leo(q(-1.72, 0, 0)[0], q(0, 0, 0.2)[2], 1.0); P.yaw = PI - 0.75;
     c.corta((u) => [...q(-3.7 + u * 0.02, 1.62, 0.95), ...q(-1.95, 1.15, -0.45)]); Object.assign(HUGO(), en(-2.95, 0.15, 1.35)); HUGO().sit = 0; HUGO().pose = () => ({ look: [0.1, 0.02], talk: g.habla === 'hugo' || g.hugo });
-    g.hugo = 1; await c.voz(['Un chico con un gorro verde quitó su abrigo del último taburete. «Siéntate, hombre, que tapas.»', '«¿Es la primera vez? Pues no aplaudas hasta que suelte el micro. Hay un trozo que parece el final y no lo es.»']); g.hugo = 0;
+    g.hugo = 1; await c.voz(['Un pelirrojo con el abrigo puesto quitó su abrigo del último taburete. «Siéntate, hombre, que tapas.»', '«¿Es la primera vez? Pues no aplaudas hasta que suelte el micro. Hay un trozo que parece el final y no lo es.»']); g.hugo = 0;
     await g.ui.fade(true, '', 0.4); leo(-2.3, -0.7, 1.72); g.pposa = () => ({ sit: 1, look: [0.12, 0.02 + 0.02 * Math.sin(g.time)], ...(fin ? aplaude(4)() : {}) }); HUGO().pose = oye('hugo', 6);
     if (!g.auto) {
       audio.calla(true); K = await audio.cancionLarga(URL_, DURA, 1.35); const L = g.ui.canto(VERSOS, t, () => K.para()), hasta = async (u) => { while (!K.acabo && t() < u) await new Promise((r) => setTimeout(r, 40)); return !K.acabo; }, corta = (f) => { if (!K.acabo) c.corta(f); };

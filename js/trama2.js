@@ -123,7 +123,7 @@ export const T2 = [
             ^nCon dos iniciales no puedo detener a nadie. ^tY en cuanto empiece a hacer preguntas, ¿a quién cree que van a llamar para contárselo?
             - A Lena sí la creerían.
             ^p¿Dice en la cinta quién le dio el parte?
-            - En la que tengo yo, no. En la de la caja B.`); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
+            - En la que tengo yo, no. Habría que oír la de la caja B.`); g.trato('vera', 4); g.S.rel.vera.hoy = g.S.day;
         },
       },
     ],
@@ -135,7 +135,7 @@ export const T2 = [
       {
         t: 'Juntarlo todo en la pared de la 307', d: 'Con todos los papeles delante', en: { it: 'papeles307' }, run: async (g) => {
           await g.di('~', '~ Descolgué los partes de mi madre. Al colgar los míos procuré no hacer más agujeros en la pared.\n~ Anoté las tres preguntas que iba a hacerme Vera.');
-          const P = [['¿Quién me dijo que aquella noche durmió en el continente?', 'bell', '~ El ferry estuvo tres días seguidos amarrado en Merrow. Lo apuntó el propio Bell.'], ['¿Quién me dijo cuánto duró la niebla?', 'bell', '~ «Cuarenta minutos, ni uno más.» Se lo contaron al llegar con el pan, dijo. Aquella mañana tampoco hubo viaje.', '* hilo continente'], ['¿Quién hace el único aguardiente de ciruela de la isla?', 'bell', '~ Abrí la petaca. Era lo que había olido en la copa de Victor y en la caja vacía de la emisora.', '* hilo socio']];
+          const P = [['¿Quién me dijo que aquella noche durmió en el continente?', 'bell', '~ El ferry estuvo tres días seguidos amarrado en Merrow. Lo apuntó el propio Bell.'], ['¿Quién me dijo cuánto duró la niebla?', 'bell', '~ «Cuarenta minutos, ni uno más.» Se lo contaron al llegar con el pan, dijo. Aquella mañana tampoco hubo viaje.', '* hilo continente'], ['¿Quién hace el único aguardiente de ciruela de la isla?', 'bell', '~ Abrí la petaca. La cerré y volví a abrirla. Era lo que había olido en la copa de Victor.', '* hilo socio']];
           for (const [q, r, t] of P) { while (true) { const v = await g.di('~', `~ ${q}\n? Dorian Wells | dorian\n? El capitán Bell | bell\n? Gus Harrow | gus\n? Iris Volkov | iris`); if (v === r) break; g.sfx('no'); g.gasta(3); await g.di('~', '~ Lo puse con chinchetas y lo miré un rato. No encajaba. Lo quité.'); } g.sfx('golpe'); await g.di('~', t); }
           await g.di('~', `
             ~ Las tres veces había escrito August Bell.
