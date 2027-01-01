@@ -80,6 +80,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Opening | `musica/opening.mp3`: «Missing Hour», hasta el silencio del minuto y medio |
 | La hora que falta | `musica/hora.mp3`: entre las 3:00 y las 4:00, con el final atenuado y unos segundos de niebla entre vuelta y vuelta |
 | «What Time Will You Be Home» | `musica/vuelve.mp3` y `js/vuelve.js`: Rox se la canta a Leo con el bar cerrado, en «Después de cerrar». La última frase es hablada |
+| «Whatever You Need, Boss» | `musica/eddie.mp3`, `js/partitura.js` (letra, bocas y compás), `js/baile.js` (los pasos) y `js/numero.js` (el teatro): el número de Eddie, en «Adonde quiera ir». Después se repite desde el taxi, de noche |
 | «Nine Miles» | `musica/millas.mp3` y `js/millas.js`: el disco que el padre de Sunny grabó con sus hijas. Se oye entero, con la letra, en la historia «Baptiste e hijas», y luego en la gramola |
 | El paseo de la mañana | `musica/dia.mp3` («Autumn Island Walk»): en la calle, de seis a dos, si no llueve; entre vuelta y vuelta toca el trío |
 | La lluvia | `musica/lluvia.mp3`: suena cuando llueve, y entre vuelta y vuelta toca el trío. `giraPista` en `js/audio.js` |

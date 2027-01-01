@@ -326,6 +326,39 @@ export const VIDAS5 = {
         ^aBueno. ^nPues ya soy del ayuntamiento, jefe. ^p¿Usted cree que me darán una gorra?
         * rel eddie 2`); g.avanza(0.3); } },
     ] },
+    { id: 'e5', n: 'Adonde quiera ir', c: 2, p: 3, pts: 8, si: (g) => g.S.done.includes('e1'), falta: 'Eddie todavía tiene que arreglar lo de las multas.', ini: `
+        ~ Eddie limpiaba el retrovisor con el aliento y la manga.
+        ^nJefe. ^pMedio año lleva usted subiéndose a este coche con la misma cara.
+        - Llevo días.
+        ^nPues la cara es de medio año. ^cVéngase esta noche. ^aInvita la casa.
+        - ¿Adónde?
+        ^hEso me lo tiene que decir usted. ^nA partir de las ocho, que de día se ven los cables.
+        ? Esta noche, entonces | si
+        ? Otro día, Eddie | no`, pasos: [
+      { t: 'Subir de noche al taxi de Eddie', d: 'En la parada del taxi, delante del hotel', en: { npc: 'eddie' }, h: [20, 23], sitio: (g) => (g.S.hour >= 19 && g.S.hour < 23.2 ? { eddie: [32.6, 118.7, 0.15] } : null), esp: 'De noche, a partir de las ocho, en la parada del taxi.', run: async (g) => { await g.di('eddie', `
+        ~ Me abrió la puerta con una reverencia. El asiento olía a pino y a tabaco de otra persona.
+        ^nCinturón, jefe.
+        - Está roto.
+        ^hPor eso se lo digo. ^pPara que lo agarre con la mano.`); await g.trio.numero(); await g.di('eddie', `
+        ~ La plaza estaba donde siempre. El motor no había llegado a arrancar. El taxímetro marcaba tres dólares con siete.
+        - Eddie. No nos hemos movido.
+        ^c¿No? ^pPues se ha despeinado usted mucho para estar quieto.
+        ~ Me pasé la mano por el pelo. Me cayó en la rodilla un papelito de color, recortado a mano.
+        - Ese foco. El del final.
+        ^nQué foco.
+        - El de la silla. No había nadie.
+        ~ Eddie apagó la luz del cartel. Tardó un momento en quitar el dedo del interruptor.
+        ^sÉse no lo puse yo, jefe.
+        ? ¿Quién falta, Eddie? | a
+        ? Cóbrese | b
+        =a
+        ^tUno hace la lista de quién ha venido. ^pY siempre sobra una silla. ^nEn este pueblo llevamos años sin decir de quién es.
+        =b
+        ^nTres con siete. ^pNo, guárdeselo. ^tPor ese precio, aquí, a la gente se le quitan las ganas de cantar.
+        ==
+        ~ Me guardé el papelito en el bolsillo del abrigo. Abroché el botón que quedaba.
+        * rel eddie 3`); g.S.flags.numero = 1; g.avanza(0.5); g.save(); } },
+    ] },
     { id: 'e2', n: 'Robar al revés', c: 3, p: 6, pts: 7, si: (g) => ['nell', 'benny', 'gus'].every((k) => g.S.rel[k]?.met), falta: 'Eddie tiene algo en el maletero. Todavía no conozco a la gente que hace falta.', ini: `
         ~ Eddie abrió el maletero y lo cerró otra vez. Miró a los dos lados y lo volvió a abrir.
         ^cHay una caja de zapatos. No se asuste.
@@ -601,6 +634,10 @@ export class Trio {
     this.cartel(b); G.world.inter.push({ kind: 'taxi', id: 'taxi', x: TAXI[0], z: TAXI[1] + 1.3, y: G.col.ground(TAXI[0], TAXI[1] + 1.3, 6, 1), r: 2.2, label: 'El taxi de Eddie' });
   }
   async cartel(b) { const T = await import('../vendor/three.module.min.js'), c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#c9a878'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#2b2622'; x.textAlign = 'center'; x.font = '700 46px "Courier Prime", "Special Elite", monospace'; x.save(); x.translate(128, 46); x.rotate(-0.02); x.fillText('OFICINA', 0, 0); x.font = '400 20px "Courier Prime", "Special Elite", monospace'; x.fillText('HAY QUE HACER COLA', 3, 32); x.restore(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const q = new T.Mesh(new T.PlaneGeometry(0.84, 0.31), new T.MeshLambertMaterial({ map: t })); q.position.set(0, 0.42, 0.285); q.userData.sinCaras = 1; b.add(q); }
+  // «Whatever You Need, Boss»: el número entero, y de vuelta a la misma plaza de la que no salió nadie
+  async numero() {
+    const g = this.g, P = g.player, p = P.pos.clone(), y = P.yaw, h = g.S.hour; if (g.auto) return; sfx('portazo', 0.5); await (await import('./numero.js')).numero(g); g.S.hour = h; P.pos.copy(p); P.yaw = P.md = P.p.yaw = y; P.speed = 0; g.camara.corta(); g.sync(); await g.ui.fade(false, '', 1.2);
+  }
   // los dos sentados dentro, el motor que arranca y el taxi que sale de la plaza
   async subida() {
     const g = this.g, c = g.cine, P = g.player, { G, ru } = g.coches.taxi, p0 = G.position.clone(), R = TAXI[2], s = Math.sin(R), k = Math.cos(R); if (g.auto) return; await g.ui.fade(true, '', 0.4); sfx('portazo', 0.5);
@@ -614,7 +651,7 @@ export class Trio {
   async taxi() {
     const g = this.g, S = g.S, e = g.vec.list.eddie; if (!S.rel.eddie?.met) return g.piensa('~ Un taxi amarillo con una oveja de peluche en el salpicadero. El cartel decía LIBRE. Debajo habían escrito, con otra letra: «casi siempre».');
     if (S.hour >= 23.5 || S.hour < 7 || (S.q.e3 && S.q.e3.p === 0)) return g.piensa('~ El taxi estaba cerrado. En el parabrisas había una nota: «Estoy durmiendo. Si es urgente, también».');
-    const gratis = !S.flags.carrera || S.done.includes('e4'), aqui = e.p.root.visible && !e.home, L = VIAJES.filter((v) => !v[3] || S.flags[v[3]]), i = await g.ui.lista(aqui ? '«¿Adónde, jefe?»' : 'Eddie no está. Dejó dicho que silbara.', L.map((v, k) => ({ t: v[0], s: gratis ? (S.done.includes('e4') ? 'Los socios no pagan' : 'La primera es gratis') : '', e: gratis ? '' : `$${v[2]}`, no: !gratis && S.money < v[2] ? 'No me llega el dinero' : 0, v: k + 1 }))); if (!i) return; const v = L[i - 1], [x, z, ry] = v[1];
+    const gratis = !S.flags.carrera || S.done.includes('e4'), aqui = e.p.root.visible && !e.home, L = VIAJES.filter((v) => !v[3] || S.flags[v[3]]), i = await g.ui.lista(aqui ? '«¿Adónde, jefe?»' : 'Eddie no está. Dejó dicho que silbara.', L.map((v, k) => ({ t: v[0], s: gratis ? (S.done.includes('e4') ? 'Los socios no pagan' : 'La primera es gratis') : '', e: gratis ? '' : `$${v[2]}`, no: !gratis && S.money < v[2] ? 'No me llega el dinero' : 0, v: k + 1 })).concat(S.flags.numero && (S.hour >= 20 || S.hour < 4) ? [{ t: 'Adonde quiera ir', s: '«Whatever You Need, Boss»', v: -1 }] : [])); if (!i) return; if (i < 0) return this.numero(); const v = L[i - 1], [x, z, ry] = v[1];
     if (!gratis) g.dinero(-v[2]); S.flags.carrera = (S.flags.carrera || 0) + 1; await this.subida(); g.avanza(0.2); const D = DICHOS[(S.flags.carrera - 1) % DICHOS.length]; await g.ui.lee([D]); const P = g.player; let px = x, pz = z; for (let d = 0, ok = 0; d < 6 && !ok; d += 0.5) for (let a = 0; a < 6.2 && !ok; a += 0.78) { const X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (!g.G.col.blocked(X, Z, 0.5)) { px = X; pz = Z; ok = 1; } } P.pos.set(px, g.G.col.ground(px, pz, 60, 60), pz); P.yaw = P.md = ry; P.speed = 0; g.cam.yaw = ry + PI; g.camara.corta(); g.vec.reset?.(); g.sync(); sfx('portazo', 0.5); await g.ui.fade(false, '', 0.6); g.trato('eddie', 0.3); g.save();
   }
 }
