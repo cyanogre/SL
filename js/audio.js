@@ -20,8 +20,8 @@ export function start() {
 // una canción entera por encima de todo lo demás (el opening): devuelve cómo ponerla, por dónde va y cómo quitarla
 export async function pistaSola(k) {
   start(); if (!C) return null; const a = new Audio(), g = C.createGain(); C.createMediaElementSource(a).connect(g).connect(master); g.gain.value = vol.music * 0.95; const baja = (on) => { for (const b of [busM, busA]) { b.gain.cancelScheduledValues(C.currentTime); b.gain.setTargetAtTime(on ? 0 : b === busM ? vol.music * 0.55 : vol.amb * 0.8, C.currentTime, on ? 0.25 : 0.9); } };
-  const ok = await fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); return 1; }).catch(() => 0); if (!ok) return null; baja(1); let va = 0; const para = () => { if (document.hidden) a.pause(); else if (va) a.play().catch(() => {}); }; document.addEventListener('visibilitychange', para);
-  return { play: () => { va = 1; a.play().catch(() => {}); }, t: () => (a.paused || !a.currentTime ? null : a.currentTime), fin: () => { va = 0; document.removeEventListener('visibilitychange', para); g.gain.setTargetAtTime(0, C.currentTime, 0.18); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); }, 900); baja(0); } };
+  const ok = await fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); return 1; }).catch(() => 0); if (!ok) return null; baja(1); SOLA = C.currentTime + 1.2; let va = 0; const para = () => { if (document.hidden) a.pause(); else if (va) a.play().catch(() => {}); }; document.addEventListener('visibilitychange', para);
+  return { play: () => { va = 1; a.play().catch(() => {}); }, t: () => (a.paused || !a.currentTime ? null : a.currentTime), fin: () => { va = 0; document.removeEventListener('visibilitychange', para); g.gain.setTargetAtTime(0, C.currentTime, 0.18); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); }, 900); SOLA = 0; if (quiere.q > 1) deCero(); baja(0); } };
 }
 // en las apariciones la música se oye como desde otro cuarto, y cada ruido tiene eco
 export function lejana(on) { if (!C) return; velo.frequency.setTargetAtTime(on ? 620 : 20000, C.currentTime, on ? 0.35 : 0.8); eco.gain.setTargetAtTime(on ? 0.7 : 0, C.currentTime, 0.3); }
@@ -138,10 +138,12 @@ export function tema(o) { TM = o || null; ti = 0; tt = 0; }
 // entero en memoria y sin descodificar: hay navegadores que no reproducen por trozos si el servidor no los da
 const TEMA = new URL('../musica/tema.mp3', import.meta.url).href; let CARGA = null; export function carga() { return (CARGA ||= fetch(TEMA).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' }))).catch(() => TEMA)); }
 let PR = null; const quiere = { q: 0, g: 1 }; export function principal(q, g = 1) { quiere.q = q; quiere.g = g; return !!PR?.viva; }
-export function deCero() { if (PR) { PR.a.currentTime = 0; PR.tras = 0; } }
+let SOLA = 0; export function deCero() { if (PR) { PR.a.currentTime = 0; PR.tras = 0; } }
 function suena() { PR.viva = 1; PR.a.play().catch((e) => { if (e.name !== 'AbortError') PR.no = 1; }); }
 function giraPrincipal() { // true mientras el trío tenga que callarse
-  if (!PR || PR.no) return false; const { q, g } = quiere, si = q && !TM && !mudo && (PR.viva || q > 1); PR.g.gain.setTargetAtTime(si ? 1.05 * g : 0, C.currentTime, si ? 0.7 : 0.35);
+  if (!PR || PR.no) return false; if (SOLA) { if (!PR.a.paused && C.currentTime > SOLA) PR.a.pause(); return true; } const { q, g } = quiere, si = q && !TM && !mudo && (PR.viva || q > 1); PR.g.gain.setTargetAtTime(si ? 1.05 * g : 0, C.currentTime, si ? 0.7 : 0.35);
+  // mientras no se pida otra cosa da vueltas: la cola ya se ha apagado sola, así que se empieza otra vez sin hueco ni subida de volumen
+  if (si && q > 1 && PR.viva && PR.a.duration - PR.a.currentTime < 1.3) PR.a.currentTime = 0;
   if (si) { PR.fuera = 0; if (!PR.viva && C.currentTime < PR.tras) return q > 1; if (PR.a.paused) suena(); return true; }
   if (!PR.a.paused && C.currentTime > (PR.fuera ||= C.currentTime + 1.6)) PR.a.pause(); return false;
 }
