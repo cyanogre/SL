@@ -615,8 +615,8 @@ export const VIDAS1 = {
         ? Me quedo a recoger contigo | si
         ? Hoy me tendré que ir pronto | no`,
       pasos: [
-        { t: 'Estar en el Medianoche a la hora de cerrar', d: 'A partir de las once', en: { sala: 'bar', hora: [22.8, 27] }, h: [22.8, 27], esp: 'Por la noche, a partir de las once.', libre: 1, sitio: { rox: 'bar:barra', dorian: [null], vera: [null], gus: [null] }, run: async (g) => { const v = await g.conversa(() => g.di('rox', `
-          ~ Rox se había quitado los zapatos. Estaba sentada en la barra con los talones apoyados en la puerta de la nevera.
+        { t: 'Estar en el Medianoche a la hora de cerrar', d: 'A partir de las once', en: { sala: 'bar', hora: [22.8, 27] }, h: [22.8, 27], esp: 'Por la noche, a partir de las once.', libre: 1, sitio: { rox: 'bar:barra', dorian: [null], vera: [null], gus: [null] }, run: async (g) => { await g.conversa(() => g.di('rox', `
+          ~ Rox se había quitado los zapatos y los había puesto encima de la barra, uno al lado del otro.
           ^p¿Has echado el cerrojo?
           - Sí.
           ^uPues deja la escoba un momento.
@@ -629,13 +629,14 @@ export const VIDAS1 = {
           ~ Se echó a reír. A mitad de la risa se tapó la cara con el telegrama.
           ^zCielo, me han dicho que sí.
           ~ Esperé a que lo doblara. Lo guardó dentro de la caja registradora, debajo de los billetes grandes.
+          ^nMe han mandado la música en un disco. Sin voz, para que practique. ^uSiéntate.
+          ~ Lo puso en la gramola y se subió al taburete de al lado.`), 'rox'); await (await import('./vuelve.js')).vuelve(g); const v = await g.conversa(() => g.di('rox', `
           * lamina rox
-          ~ Cantó sin acompañamiento. Me sabía tan bien el sitio donde se paraba que cogí aire para seguir yo.
-          ^y¿A qué hora vuelves, Leo?
-          ~ Había cantado mi nombre en las dos notas que yo le había sacado al piano.
+          ~ Me sabía tan bien el sitio donde se paraba siempre que había cogido aire para seguir yo.
+          ~ Pero lo último no lo había cantado. Me lo había preguntado.
           ^yPara el disco puedo cambiarlo. ^pSi no quieres que se sepa.
           ? Besarla | si
-          ? Pedirle que vuelva a cantarla | no`), 'rox'); if (v !== 'si') { await g.conversa(() => g.di('rox', '~ La segunda vez me señaló con el dedo un poco antes del final. Entré a tiempo. A la tercera ya hacíamos cada uno una voz.\n^aBajito, cielo, que a estas horas se oye hasta en la calle. ^gVenga, otra vez.'), 'rox'); hoy(g, 'rox', 3); return; } await g.cine.noche('rox', ['Al besarla oí caer la escoba. Rox se rió un poco y me dijo al oído que ya la recogeríamos mañana.', 'En el rellano me pidió que esperase. La oí abrir la ventana de su cuarto de par en par. «Es que fumo aquí arriba», dijo.', 'Abajo se puso en marcha la gramola. Yo mismo la había desenchufado al barrer. Rox reconoció el disco por el ruido del principio.'], ['Ya medio dormida me preguntó a qué hora tenía que levantarme. Le dije que a ninguna en particular. «Ah, qué bien», dijo, y me acercó un poco más a ella.', 'Por la mañana, desde su almohada, se leía el letrero del bar al revés. EHCONAIDEM.', 'Encontré a Rox en la cocina, con mi abrigo puesto, friendo huevos. Me preguntó cómo los quería y tuve que decírselo dos veces. Seguía sonando el mismo disco.'], { sala: 'bar', sitio: 'barra2' }); hoy(g, 'rox', 5); } },
+          ? Pedirle que vuelva a cantarla | no`), 'rox'); if (v !== 'si') { await g.conversa(() => g.di('rox', '~ La segunda vez me señaló con el dedo un poco antes del final. Entré a tiempo. A la tercera ya hacíamos cada uno una voz.\n^aBajito, cielo, que a estas horas se oye hasta en la calle. ^gVenga, otra vez.'), 'rox'); hoy(g, 'rox', 3); return; } await g.cine.noche('rox', ['Al besarla oí caer la escoba. Rox se rió un poco y me dijo al oído que ya la recogeríamos mañana.', 'En el rellano me pidió que esperase. La oí abrir la ventana de su cuarto de par en par. «Es que fumo aquí arriba», dijo.', 'Abajo se puso en marcha la gramola. Yo mismo la había desenchufado al acabar la canción. Rox reconoció el disco por el ruido del principio.'], ['Ya medio dormida me preguntó a qué hora tenía que levantarme. Le dije que a ninguna en particular. «Ah, qué bien», dijo, y me acercó un poco más a ella.', 'Por la mañana, desde su almohada, se leía el letrero del bar al revés. EHCONAIDEM.', 'Encontré a Rox en la cocina, con mi abrigo puesto, friendo huevos. Me preguntó cómo los quería y tuve que decírselo dos veces. Seguía sonando el mismo disco.'], { sala: 'bar', sitio: 'barra2' }); hoy(g, 'rox', 5); } },
       ],
     },
   ],
