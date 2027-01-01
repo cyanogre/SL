@@ -14,6 +14,7 @@ const PADS = {
   wind: [-96, -22, 7, 21, 9], summit: [-20, -46, 8, 62, 7], bamboo: [-62, 21, 5, 13, 14],
   escuela: [-88, 100, 13, 3.4, 9], meteo: [60, -80, 7, 22, 8], cementerio: [-16, 60, 7.5, 13.5, 7], te: [44, 62, 9, 11, 8],
 };
+export const POOL = { x: -70.5, z: 96.75, w: 9.5, d: 5, y: 3.46 }; // centrada en la malla: los vértices hundidos caen todos dentro del vaso
 const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
 // casas en cuesta: el terreno se allana bajo la planta y delante de la puerta, a la altura de la calle [x, z, giro, ancho, fondo]
 const SOLARES = [[86, 96.6, -0.35, 9, 7], [-52, 96, 0, 7, 6], [-55.5, 84, 0.4, 6, 5.4], [-36, 84, -0.2, 6, 5.4], [-47.6, 62.5, 1.3, 6, 5.4], [-32, 57.6, 0.55, 6.4, 5.6], [136, 7, 0, 6.5, 5], [60, -83.5, 0, 11, 6]];
@@ -143,6 +144,11 @@ export function buildTerrainData() {
       for (const t of TRAILS) for (let i = 0; i < t.pts.length - 1 && k > 0; i++) k *= smooth(t.w, t.w + 1.8, distSeg(px, pz, ...t.pts[i], ...t.pts[i + 1]));
       return lerp(a, h, k);
     });
+  }
+  { // piscina del motel: la ladera se nivela y el vaso se cava, con el talud escondido bajo el borde de losas
+    const { x, z, w, d, y } = POOL;
+    region(x - 14, x + 14, z - 12, z + 12, (px, pz, a) => { let k = 1 - smooth(0, 4.5, Math.hypot(Math.max(0, Math.abs(px - x) - w / 2 - 2.2), Math.max(0, Math.abs(pz - z) - d / 2 - 2.2))); for (const t of TRAILS) for (let i = 0; i < t.pts.length - 1 && k > 0; i++) k *= smooth(t.w, t.w + 1.8, distSeg(px, pz, ...t.pts[i], ...t.pts[i + 1])); return lerp(a, y - 0.06, k); });
+    region(x - w / 2, x + w / 2, z - d / 2, z + d / 2, (px, pz, a) => (Math.abs(px - x) < w / 2 && Math.abs(pz - z) < d / 2 ? y - 2.3 : a));
   }
   buildSplat(); buildGraph();
 }

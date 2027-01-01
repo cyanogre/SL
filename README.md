@@ -99,6 +99,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
 | `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
 | `node tests/puertas.mjs` | Que pegado a una puerta se siga pudiendo entrar o salir |
+| `node tests/presencia.mjs` | Que nadie aparezca ni desaparezca a la vista, y que se baje a la piscina y se salga |
 | `node tests/retratos.mjs` | Que cada gesto y cada ilustración existan y que nadie se ruborice con un susto |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 

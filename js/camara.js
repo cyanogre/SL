@@ -1,6 +1,6 @@
 // Cámara: detrás del jugador al aire libre, de teatro en los interiores, y viajes suaves entre planos.
 import * as THREE from '../vendor/three.module.min.js';
-import { heightAt } from './terrain.js';
+import { heightAt, POOL } from './terrain.js';
 import { waterLevel } from './fishing.js';
 import { clamp, lerp, damp, dampAng, angDiff } from './util.js';
 export class Camara {
@@ -19,6 +19,7 @@ export class Camara {
     c.idle += dt; const mv = g.mode === 'play' && P.speed > 1.5; g.ampl = damp(g.ampl || 0, g.bici && g.mode === 'play' ? P.speed / 11 : 0, 2.4, dt); if (mv && c.idle > 1.6) { const d = angDiff(c.yaw + Math.PI, P.yaw); if (Math.abs(d) < 2.4) c.yaw += d * Math.min(1, dt * (g.touch ? 1.15 : 0.7)); c.pitch = damp(c.pitch, clamp(0.22 - (heightAt(P.pos.x + Math.sin(P.yaw) * 4, P.pos.z + Math.cos(P.yaw) * 4) - heightAt(P.pos.x, P.pos.z)) * 0.045, 0.05, 0.6), 0.8, dt); }
     let yaw = c.yaw, pitch = c.pitch, dist = c.dist * (1 + g.ampl * 0.3), ty = P.pos.y + 1.32, tx = P.pos.x, tz = P.pos.z;
     if (n) { tx = (tx + n.pos.x) / 2; tz = (tz + n.pos.z) / 2; ty = (P.pos.y + n.pos.y) / 2 + 1.16; const a = Math.atan2(n.pos.x - P.pos.x, n.pos.z - P.pos.z), b = a - Math.PI / 2 - 0.62, e = a + Math.PI / 2 + 0.62; yaw = Math.abs(angDiff(c.yaw, b)) < Math.abs(angDiff(c.yaw, e)) ? b : e; pitch = 0.11; dist = est ? 5.4 : 3.8; if (bajo) { ty -= 0.35; dist = 4.6; } ty -= est ? 0.8 : 0.2; }
+    else if (P.pos.y < POOL.y - 0.3 && Math.abs(P.pos.x - POOL.x) < POOL.w / 2 && Math.abs(P.pos.z - POOL.z) < POOL.d / 2) { pitch = Math.max(pitch, 0.72); ty += 0.5; } // dentro de la piscina se mira desde arriba: el borde taparía
     if (g.mode === 'fish') { const f = g.fishing; if (f.state === 'show') { yaw = P.yaw + 0.35; dist = bajo ? 4.6 : 4; pitch = 0.08; ty += est ? 0.25 : bajo ? -0.25 : -0.42; } else { yaw = P.yaw + Math.PI + 0.42; pitch = 0.42; dist = 6.2; tx += Math.sin(P.yaw) * 2.8; tz += Math.cos(P.yaw) * 2.8; ty -= est ? 1 : 1.35; } }
     if (g.mode === 'sit') { pitch = clamp(c.pitch, -0.1, 0.5); dist = g.sit.bath ? 5 : 6; if (c.idle > 3) yaw = c.yaw = c.yaw + dt * 0.03; }
     const k = c.snap ? 1 : 1 - Math.exp(-9 * dt), bl = n || g.mode === 'fish'; c.ay = c.snap ? yaw : bl || c.was ? dampAng(c.ay ?? yaw, yaw, 5, dt) : yaw; if (!bl && c.was && Math.abs(angDiff(c.ay, yaw)) < 0.02) c.was = 0; if (bl) c.was = 1; c.ap = c.snap ? pitch : damp(c.ap ?? pitch, pitch, bl ? 5 : 14, dt); T.set(tx, ty, tz); if (!c.t || c.snap) c.t = T.clone(); else { const j = bl ? k : Math.min(1, k * 1.7); c.t.x = lerp(c.t.x, tx, j); c.t.z = lerp(c.t.z, tz, j); c.t.y = lerp(c.t.y, ty, k * 0.8); } c.snap = 0;
