@@ -1,6 +1,8 @@
 // Voces de la gente: palabras sueltas, risas, suspiros y toses, grabadas con ElevenLabs. Una voz por persona.
 // Todas van en sonidos/voces.mp3, una detrás de otra: [segundo, duración]. Quien no está aquí sólo tiene el sonidito al hablar.
 // Van tal como se grabaron, sólo recortadas y niveladas: cambiarles el tono las deforma. Es el sonidito (voz, en data.js) el que se ajusta a ellas.
+// el «¿Leo?» de la primera noche: la voz de Ada pasada por la pared, con un eco que llega antes que ella (1,2 s)
+export const PARED = { s: 437.333, d: 4.98 };
 export const VOCES = {
   toby: {hola:[[431.135,0.59]],adios:[[431.845,0.82]],mmm:[[432.785,0.93]],ya:[[433.835,0.49]],eh:[[434.445,0.41]],no:[[434.975,0.55]],risa:[[435.645,0.7]],suspiro:[[436.465,0.52]]},
   maud: {hola:[[381.315,0.45]],adios:[[381.885,0.68]],mmm:[[382.685,1.05]],ya:[[383.855,0.47]],eh:[[384.445,0.39]],no:[[384.955,0.47]],risa:[[385.545,0.93]],suspiro:[[386.595,0.51]]},

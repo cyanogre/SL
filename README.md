@@ -76,6 +76,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | «Medianoche» | `musica/medianoche.mp3` y `js/medianoche.js` («Your Usual, Midnight»): la acompaña Leo al piano en la misión de Rox, suena en la gramola y es lo que más canta ella de fondo en el bar |
 | Careos y escenas tristes | `musica/careo.mp3` suena mientras dura un careo y `musica/triste.mp3` cuando la escena pide `g.musica = 'tristeza'`. `giraPista` en `js/audio.js` |
+| Las tres partidas | `js/partidas.js`: cada hueco con su llave en el navegador. Desde el cuaderno se puede copiar la que se juega a otro hueco. `js/despierta.js` evita que se apague la pantalla durante el opening |
 | Opening | `musica/opening.mp3`: «Missing Hour», hasta el silencio del minuto y medio |
 | La hora que falta | `musica/hora.mp3`: entre las 3:00 y las 4:00, con el final atenuado y unos segundos de niebla entre vuelta y vuelta |
 | «Nine Miles» | `musica/millas.mp3` y `js/millas.js`: el disco que el padre de Sunny grabó con sus hijas. Se oye entero, con la letra, en la historia «Baptiste e hijas», y luego en la gramola |
@@ -113,6 +114,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/objetos.mjs` | Abre cada objeto de cerca, pulsa todos sus sitios y arrastra sus piezas (puertas, tapas, manivelas), con ratón y con el dedo |
 | `node tests/textos.mjs` | Que ningún texto salga en blanco: todas las puertas a todas las horas y todo lo que se mira |
 | `node tests/clinica.mjs` | La clínica se cierra cuando sale la doctora, y nadie duerme en el trabajo |
+| `node tests/huecos.mjs` | Que las tres partidas no se mezclen y que la pantalla no se apague con el opening |
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
 | `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
 | `node tests/puertas.mjs` | Que pegado a una puerta se siga pudiendo entrar o salir |

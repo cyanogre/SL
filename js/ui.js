@@ -9,6 +9,7 @@ import { RECUERDOS } from './casa.js';
 import { llevo } from './llevo.js';
 import { PLACES, mapCanvas, SIZE } from './terrain.js';
 import { PISTAS, DICHOS, HILOS } from './caso.js';
+import { guarda } from './partidas.js';
 import { HISTORIAS } from './vidas.js';
 import * as citas from './citas.js';
 import { USOS } from './locales.js';
@@ -159,7 +160,7 @@ export class Ui {
   }
   p_ajustes(b, a) {
     const g = this.g, S = g.S, R = (k, n) => `<label>${n}<input type="range" min="0" max="1" step=".05" data-v="${k}" value="${audio.vol[k]}"></label>`; b.innerHTML = `<section class="aju"><h2>Sonido</h2>${R('music', 'Música')}${R('voz', 'Voces')}${R('sfx', 'Efectos')}${R('amb', 'Ambiente')}<h2>Texto</h2><div class="seg" data-g="vel">${[[0.7, 'Lento'], [1, 'Normal'], [2.2, 'Rápido']].map(([v, n]) => `<button data-x="${v}" class="${this.vel === v ? 'on' : ''}">${n}</button>`).join('')}</div><h2>Calidad</h2><div class="seg" data-g="q">${['Baja', 'Media', 'Alta'].map((n, i) => `<button data-x="${i}" class="${g.quality === i ? 'on' : ''}">${n}</button>`).join('')}</div><p class="mut">Cambiar la calidad vuelve a cargar la isla. La partida se guarda.</p><h2>Controles</h2><p class="tec"><kbd>WASD</kbd> andar <kbd>Mayús</kbd> correr <kbd>E</kbd> hablar y usar <kbd>F</kbd> pescar <kbd>B</kbd> bici <kbd>Tab</kbd> cuaderno <kbd>M</kbd> mapa <kbd>P</kbd> foto. Con el ratón se gira la cámara. En el móvil, el pulgar izquierdo anda y el derecho mira.</p><h2>Lo que dice cada color</h2>${leyenda(true)}<p class="mut">En los careos, una mentira se desmonta con una pista de su mismo color.</p><div class="bts"><button class="bt" data-a="foto">Modo foto</button><button class="bt" data-a="guardar">Guardar</button><button class="bt" data-a="salir">Volver al título</button></div></section>`;
-    for (const i of b.querySelectorAll('input')) i.oninput = () => { audio.vol[i.dataset.v] = +i.value; audio.setVol(); S.vol = { ...audio.vol }; }; for (const q of b.querySelectorAll('.seg button')) q.onclick = () => { if (q.parentNode.dataset.g === 'q') return g.setQuality(+q.dataset.x); this.vel = S.vel = +q.dataset.x; a.pinta(); }; for (const q of b.querySelectorAll('[data-a]')) q.onclick = () => { const k = q.dataset.a; if (k === 'guardar') { g.save(); this.toast('Guardado'); return; } a.cierra(); if (k === 'foto') g.photo(true); else g.toTitle(); };
+    for (const i of b.querySelectorAll('input')) i.oninput = () => { audio.vol[i.dataset.v] = +i.value; audio.setVol(); S.vol = { ...audio.vol }; }; for (const q of b.querySelectorAll('.seg button')) q.onclick = () => { if (q.parentNode.dataset.g === 'q') return g.setQuality(+q.dataset.x); this.vel = S.vel = +q.dataset.x; a.pinta(); }; for (const q of b.querySelectorAll('[data-a]')) q.onclick = () => { const k = q.dataset.a; if (k === 'guardar') { void guarda(g); return; } a.cierra(); if (k === 'foto') g.photo(true); else g.toTitle(); };
   }
 
   // ---------- tienda, cocina y obras ----------
