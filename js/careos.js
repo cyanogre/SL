@@ -22,23 +22,23 @@ export const CAREOS = {
         - Eso creía yo hasta hace poco.`, p: 'tarjeta', ok: `
             ~ Desdoblé la tarjeta y se la puse en el atril.
             - Había que agacharse mucho para verla.
-            ^nSí, es que la metí debajo de la pata más corta. ^vMe estaba volviendo loco el golpeteo.`, des: 'Estuve en la cabaña. Puede comprobar que no falta nada.' },
+            ^nSí, es que la metí debajo de la pata más corta. ^iMe estaba volviendo loco el golpeteo.`, des: 'Estuve en la cabaña. Puede comprobar que no falta nada.' },
       { t: 'El hotel me da la habitación a cambio de que toque el piano. A eso he venido.', pr: `
         - En la cabaña no hay piano.
-        ^aSi quiere saber si me gano la vida con la música, señor Marsh, le diré que en julio y agosto, bastante bien.
+        ^hSi quiere saber si me gano la vida con la música, señor Marsh, le diré que en julio y agosto, bastante bien.
         - Estamos en octubre.
         ^nYa.` },
       { t: 'Si le preocupa que ande haciendo averiguaciones sobre su madre, puede estar tranquilo.', pr: `
         - Preferiría que las hiciera.
         ^s¿Ah, sí? ^pEn ese caso, ¿me dejaría echar un vistazo a los papeles que encontrase en la cabaña?` },
     ],
-    mal: ['^pPerdone, ¿qué parte quería que leyese?', '^nSí, pero eso puedo explicárselo sin necesidad de haber estado allí.', '^aSi quiere tomarse un momento, me quedan dos páginas.'],
+    mal: ['^pPerdone, ¿qué parte quería que leyese?', '^nSí, pero eso puedo explicárselo sin necesidad de haber estado allí.', '^hSi quiere tomarse un momento, me quedan dos páginas.'],
     cae: '^nLo dejamos para otro rato, ¿le parece? ^aTengo una petición de la mesa del fondo.\n~ En la mesa del fondo estaban recogiendo las sillas.',
     fin: `
       ^p¿Sabe si se ha ido ya la señora Abbott?
       ~ Miré hacia la barra. Negué con la cabeza y se lo tuve que aclarar.
       - No la veo.
-      ^nSoy investigador de Halcyon Mutual. Nosotros asegurábamos el Perpetua. ^tSe hundió, y a los tres días estaba pagado. A una sociedad. Las familias de los cinco hombres no vieron un centavo.
+      ^fSoy investigador de Halcyon Mutual. Nosotros asegurábamos el Perpetua. ^fSe hundió, y a los tres días estaba pagado. A una sociedad. Las familias de los cinco hombres no vieron un centavo.
       - ¿Y Nell lo sabe?
       ^tSabe que a ella no le llegó nada. Cada mañana me sirve el desayuno y me pregunta dónde he aprendido a tocar tan bien.
       ~ Sacó del bolsillo interior del abrigo una copia de la póliza.
@@ -46,7 +46,7 @@ export const CAREOS = {
       - La sociedad se llama «L. y B.».
       ^nLasalle y un señor cuyo nombre esperaba encontrar en la cabaña de su madre. ^pMe vendría bien un poco de ayuda, señor Marsh.
       - Puedo volver a mirar.
-      ^nGracias. ^p¿Le importaría subir también al cementerio? He cotejado el libro con las lápidas y me sale una de más. Cuarenta en el libro y cuarenta y una allí arriba.`,
+      ^qGracias. ^p¿Le importaría subir también al cementerio? He cotejado el libro con las lápidas y me sale una de más. Cuarenta en el libro y cuarenta y una allí arriba.`,
   },
   iris: {
     id: 'iris', q: 'iris', n: 'La hora de la muerte', intro: `
@@ -62,7 +62,7 @@ export const CAREOS = {
             - A las tres Lena tenía que hablar por la radio. Tengo la grabación. Se oye arrastrar una silla y nada más.
             ^nEstaba de guardia. Tuve la radio puesta toda la noche. ^tA las tres no se oyó nada.
             - Y cuando le enseñaron el reloj, ¿qué pensó?
-            ^tQue le sobraban siete minutos.`, des: 'A las tres Lena ya había muerto.' },
+            ^fQue le sobraban siete minutos.`, des: 'A las tres Lena ya había muerto.' },
       { t: 'La temperatura que tomé a las seis permitía dar por buena la hora del informe.', pr: `
         - ¿La apuntó en alguna parte?
         ^nEn la ficha de la paciente. ^pDebajo de la temperatura anoté mi cálculo. ¿Tiene la ficha?`, p: 'temperatura', ok: `
@@ -82,7 +82,7 @@ export const CAREOS = {
     cae: '^nTengo pacientes en la sala de espera. ^pCuando vuelva, traiga los papeles.',
     fin: `
       ~ Dejó la ficha encima del tablero, entre dos peones.
-      ^nEl médico se había ido en septiembre. Yo tenía veintiún años y en noviembre me caducaba el visado. ^tPregunté si iba a poder quedarme.
+      ^nEl médico se había ido en septiembre. Yo tenía veintiún años y en noviembre me caducaba el visado. ^iPregunté si iba a poder quedarme.
       - ¿A quién?
       ^nA Victor Lasalle. Me leyó lo que debía poner en el informe. ^pEn mitad de la frase se atascó y me pasó el papel para ver si yo entendía la letra.
       - ¿Quién lo había escrito?
@@ -99,7 +99,7 @@ export const CAREOS = {
       ^tPara que se la llevara usted. ^nYo he ido cuatro veces a comisaría con esa ficha en el bolso y las cuatro me la he vuelto a traer.
       * rel iris 3
       ==
-      ^nQuiero que vea esto también. Me mandaron quemar unos documentos de la clínica. Aparté éste porque vi el apellido de su madre.
+      ^fQuiero que vea esto también. Me mandaron quemar unos documentos de la clínica. Aparté éste porque vi el apellido de su madre.
       * pista partida
       ~ Dos de marzo de 1958. En la casilla de la madre, Ada Marsh.
       ~ Volví a mirar el nombre de la niña. Había leído Clara y me empeñaba en que ponía otra cosa.`,
@@ -115,12 +115,12 @@ export const CAREOS = {
             - Aquí abajo, donde dice «L. y B.». La ele es de Lasalle, ¿verdad?
             ^pDéjeme ver. ^tSí. Vino en un sobre, a los tres días. Yo no sabía que pagaran tan deprisa.
             - ¿Se lo dijo a Nell?
-            ^vLe dije que estas cosas suelen tardar.`, des: 'El seguro del Perpetua lo cobramos nosotros. A los tres días.' },
+            ^iLe dije que estas cosas suelen tardar.`, des: 'El seguro del Perpetua lo cobramos nosotros. A los tres días.' },
       { t: 'Los partes se los enviaban a la señorita Marlowe desde el continente. Por aquí no pasaban.', pr: `
         - ¿La veía a menudo?
         ^aA diario. Al salir de la emisora venía a cenar. ^p¿Le han puesto ya el cubierto? Es la mesa pequeña, la que cojea.`, p: 'bobinaA', ok: `
             - Tengo una cinta de Lena. Dice que leyó «mar en calma» mientras veía pasar el agua por encima del espigón.
-            ^s¿La tiene aquí? ^l¿Podría oírla un momento?
+            ^s¿La tiene aquí? ^k¿Podría oírla un momento?
             - Se oye también la risa de un hombre.
             ^pAh, ya sé qué día me dice. ^tLe presté mi pluma para que lo escribiera. Estaba sentado ahí, donde está usted.`, des: 'El parte que leyó Lena aquel día se escribió aquí, en mi despacho.' },
       { t: 'El hotel lo he llevado siempre solo. Nunca he tenido socios.', pr: `
@@ -131,14 +131,14 @@ export const CAREOS = {
             ^s¡La be, claro! ^aSi hasta le hice hacer una llave. Entraba por abajo para no despertar al sereno.` },
       { t: 'Mi hija podría ayudarnos. Tiene una memoria estupenda.', pr: `
         ~ Me enseñó una foto de Clara de pequeña. En el cristal había pegado un papelito. «Hija».
-        ^tAyer le pregunté si tenía novio. ^lPor lo visto se lo había preguntado ya durante toda la comida y me volvió a contestar.` },
+        ^tAyer le pregunté si tenía novio. ^gPor lo visto se lo había preguntado ya durante toda la comida y me volvió a contestar.` },
     ],
-    mal: ['^p¿Ha venido usted por la habitación?', '^vPerdone, he perdido el hilo. ¿Por dónde íbamos?', '^eEso ya se lo he pagado. Tengo el recibo en alguna parte.'],
+    mal: ['^p¿Ha venido usted por la habitación?', '^iPerdone, he perdido el hilo. ¿Por dónde íbamos?', '^eEso ya se lo he pagado. Tengo el recibo en alguna parte.'],
     cae: '^aPase, por favor. ¿En qué puedo servirle?\n~ Llevábamos un buen rato sentados el uno enfrente del otro.',
     fin: `
       ^pLéame lo que lleva apuntado, haga el favor.
       - De su socio sólo tengo la be.
-      ^t¿Todavía? ^pEs que la cara no la veo. La risa sí. Se reía en la escalera de la bodega y yo desde aquí ya sabía que había venido. ^lMe quedaba tan tranquilo, fíjese.
+      ^k¿Todavía? ^pEs que la cara no la veo. La risa sí. Se reía en la escalera de la bodega y yo desde aquí ya sabía que había venido. ^lMe quedaba tan tranquilo, fíjese.
       * dicho victor1
       ^nLa noche de la niebla vino muy serio. Me dijo «Tú quédate en el hotel, Victor. Que te vean».
       - ¿Dónde se quedó?
@@ -156,15 +156,15 @@ export const CAREOS = {
     dec: [
       { t: 'Esa noche me acosté pronto. No salí de casa.', pr: `
         - ¿Ni cuando se fue la luz?
-        ^nDormía.
+        ^dDormía.
         - Entonces no vio la niebla.
-        ^nSe me metió en la cocina.
+        ^dSe me metió en la cocina.
         ~ Se quedó con la aguja en el aire.
         ^e…Joder.`, p: 'faro', ok: `
             - El farero apuntó su barca. Al levantarse la niebla estaba junto a las rocas.
             ^p¿Puso que iba solo?
             - No.
-            ^nIba solo.`, des: 'Salí con la barca. El farero la vio junto a las rocas.' },
+            ^dIba solo.`, des: 'Salí con la barca. El farero la vio junto a las rocas.' },
       { t: 'De la tumba sin nombre no sé nada.', pr: `
         - Odile se levanta a las cinco para ver quién lleva las flores.
         ^s¿A las cinco?
@@ -172,15 +172,15 @@ export const CAREOS = {
         ^pTodavía es de noche.`, p: 'tumba41', ok: `
             - Las ata así, ¿verdad? Con ese nudo.
             ~ Había hecho uno igual en la red. Lo deshizo y volvió a hacerlo.
-            ^tSi no, se sueltan. ^nAllí arriba hace mucho aire.`, des: 'Soy yo el que lleva las flores a la cuarenta y uno. Sé quién está allí.' },
+            ^kSi no, se sueltan. ^nAllí arriba hace mucho aire.`, des: 'Soy yo el que lleva las flores a la cuarenta y uno. Sé quién está allí.' },
       { t: 'Tu madre se fue en una barca. Al día siguiente apareció la barca vacía.', pr: `
         - ¿Dónde apareció?
         ^nEn el puerto.
         - ¿A la deriva?
-        ^tAmarrada.` },
+        ^ñAmarrada.` },
       { t: 'Lo que hice por ella me lo guardo.', pr: `
         - Me dijo que en este puerto el que más ayuda es el que más debe.
-        ^n¿Y?
+        ^q¿Y?
         - ¿Hablaba de usted?
         ~ Se lo pensó más de lo que yo esperaba.
         ^tOjalá.` },
@@ -189,23 +189,23 @@ export const CAREOS = {
     cae: '^tHoy no puedo, chico. ^nVuelve mañana.',
     fin: `
       ~ Dejó la red entre los dos.
-      ^tHabía ido a ponerle unas velas a Danny. A la vuelta vi una barca contra las rocas del norte. Cogí la mía y salí.
+      ^kHabía ido a ponerle unas velas a Danny. A la vuelta vi una barca contra las rocas del norte. Cogí la mía y salí.
       - ¿Llegó a hablar con ella?
       ^nSí. ^tMe pidió que la enterrara sin decir dónde. Si la encontraban iban a registrar la casa. Y luego irían a por la niña.
       - La barca la trajo usted.
-      ^nSí.
+      ^oSí.
       ~ Sacó del bolsillo una lata de anzuelos. Cabía justo el sobre de mi madre. Hasta la mancha de óxido de la esquina coincidía.
       - La ha tenido usted todo este tiempo.
       ^tMe la dio para que la echara. ^p¿Tú qué habrías hecho si llegas a recibirla entonces?
       - Habría venido.
       ^tYa.
       ~ Me pasó la lata. En el fondo quedaba un sello pegado.
-      ^nEn septiembre fui al médico, al continente. ^tMe queda poco, Leo. Y a ver quién te iba a contar lo que faltaba.
+      ^oEn septiembre fui al médico, al continente. ^oMe queda poco, Leo. Y a ver quién te iba a contar lo que faltaba.
       - ¿De la carta?
       ^nDijo que le faltaba el tres. Que te lo dijera yo.
       ~ Tuve que pedirle que esperara un poco.
       - Ahora.
-      ^l«Que me perdone. Pero que no se dé prisa.»
+      ^k«Que me perdone. Pero que no se dé prisa.»
       ~ Se puso a recoger la red, aunque no la había terminado.
       ^tEstá arriba, con las demás. La cuarenta y uno. ^nYo aviso a Nell y a la chica. ^pMañana. Al caer la tarde.
       ~ Estuve un rato intentando encajar la tapa. Al final me la cerró él.`,
@@ -219,7 +219,7 @@ export const CAREOS = {
     dec: [
       { t: 'El dieciocho hice el último viaje de la tarde y me quedé a dormir en el continente.', pr: `
         - ¿A qué hora salió de aquí?
-        ^pEn octubre, a las seis. ^nAunque aquel día, con la avería, no sé yo si… ^vEspera, que me estoy liando.`, p: 'amarre', ok: `
+        ^pEn octubre, a las seis. ^nAunque aquel día, con la avería, no sé yo si… ^iEspera, que me estoy liando.`, p: 'amarre', ok: `
             - Del dieciocho al veinte, amarrado en Merrow por avería. Lo firmó usted.
             ^pA ver, acércamelo un poco. ^tSí, hijo. Esa noche me quedé aquí.`, des: 'El ferry se quedó en el muelle de Merrow y yo pasé la noche en la isla.' },
       { t: 'Cuando se echó la niebla yo ya dormía. Me lo contaron por la mañana.', pr: `
@@ -231,7 +231,7 @@ export const CAREOS = {
             * hilo continente`, des: 'Estaba fuera. Sé que fueron cuarenta minutos porque los pasé mirando el reloj.' },
       { t: 'A Victor le traía los encargos del hotel. Los negocios de la bodega los llevaba él.', pr: `
         - Conocía usted hasta el escalón que está suelto.
-        ^a¡Anda que no le habré dicho veces que lo arreglara! ^tY al final se ha quedado sin arreglar.`, p: ['manifiesto', 'poliza'], ok: `
+        ^a¡Anda que no le habré dicho veces que lo arreglara! ^kY al final se ha quedado sin arreglar.`, p: ['manifiesto', 'poliza'], ok: `
             - «V. L.» y «A. B.». Llevaban diez años metiendo cajas en la bodega. Podían haberse saltado una noche.
             ^tSí. ^nHasta nos salía más barato dejar la barca en tierra. Con mala mar había que pagarles el doble.
             - Y a los del Perpetua, ¿no se le ocurrió avisarlos?
@@ -239,7 +239,7 @@ export const CAREOS = {
             * hilo socio`, des: 'El negocio de la bodega era de los dos. Victor y yo íbamos a medias.' },
       { t: 'La última vez que vi a Victor me dio las buenas noches y me fui a casa.', pr: `
         - ¿Estaba en condiciones de levantarse?
-        ^nQuiso acompañarme a la puerta. ^aLe dije que como se levantara se nos iban a caer las copas.
+        ^nQuiso acompañarme a la puerta. ^hLe dije que como se levantara se nos iban a caer las copas.
         ~ Alargó el brazo para sujetar una hoja que ya tenía yo bien sujeta.`, p: ['petaca', 'copas'], ok: `
             - Usted fregó su copa. En la de Victor quedaba un poco de aguardiente de ciruela.
             ~ Desenrosqué el tapón de la petaca y se la dejé abierta al lado del timón.
@@ -248,23 +248,23 @@ export const CAREOS = {
             ^tNo hará falta, hijo. Lo llevé yo.`, des: 'Tomé una copa con Victor la noche en que murió.' },
     ],
     mal: ['^pEso tiene que ser de otro viaje. A ver si encuentras la fecha.', '^nNo tengas prisa, hombre. Todavía se ve el hotel desde aquí.', '^aDame los que hayas mirado ya, que te los voy guardando.'],
-    cae: '^pEstás blanco, hijo. Siéntate aquí. ^nVoy a dar la vuelta. Ya hablaremos mañana.\n~ Antes de que pudiera decirle que se me iba a pasar, estábamos otra vez de cara a la isla.',
+    cae: '^pEstás blanco, hijo. Siéntate aquí. ^qVoy a dar la vuelta. Ya hablaremos mañana.\n~ Antes de que pudiera decirle que se me iba a pasar, estábamos otra vez de cara a la isla.',
     fin: `
       - Y cuando dejó de contestarle, ¿qué hizo usted?
-      ^tLe subí la manta. ^nDespués fregué mi copa y me fui.
+      ^tLe subí la manta. ^qDespués fregué mi copa y me fui.
       ~ Me devolvió los papeles. Todavía tenía yo que preguntarle por Lena.
       - Cuando llegó a la emisora, ¿estaba sola?
       ^nSí. Le pedí que me dejara explicarle lo del parte. ^tMe arrimó una silla y me puso delante el micrófono. Quería que lo explicara por la radio.
       - ¿Y usted?
-      ^tLa maté, Leo. ^lY a tu madre le di la mano para subir a la barca, que resbalaba. Y luego le corté el cabo.
+      ^qLa maté, Leo. ^kY a tu madre le di la mano para subir a la barca, que resbalaba. Y luego le corté el cabo.
       ~ Me quedé mirando el agua por el cristal. Bell me puso una mano en la espalda.
-      ^tAnda, hijo. Respira por la nariz, que por la boca te vas a ahogar.
+      ^qAnda, hijo. Respira por la nariz, que por la boca te vas a ahogar.
       ~ Lo había dicho con las mismas pausas. Hasta el «anda».
       - Yo le pregunté si le quedaba suelto.
       ^s¿Cómo?
       - Para el teléfono. Me daba apuro que se le acabaran las monedas por mi culpa.
-      ^lTe dije que llamaba desde casa.
+      ^kTe dije que llamaba desde casa.
       - Fue usted el que me llamó.
-      ^tSí, hijo. Fui yo.`,
+      ^qSí, hijo. Fui yo.`,
   },
 };

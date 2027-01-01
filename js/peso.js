@@ -7,7 +7,7 @@ export const PESO = {
   tel: {
     tras: 'c1:3', n: 'La voz de la 307',
     ya: ['Antes de salir volví a subir. Me arrodillé en el pasillo y miré por debajo de la puerta de la 307. Había polvo hasta el umbral. Ni una pisada.', 'En mis manuales hay una lista para los ruidos. La repasé en voz alta. Las tuberías. La radio de otro huésped. Un sueño. Cuando llegué al final me di cuenta de que estaba hablando en susurros, para que no me oyeran desde dentro.', 'Bajé la escalera de dos en dos. En la acera se me doblaron las rodillas y tuve que agarrarme al farol.'],
-    eco: { poli: '~ ^pDesde la comisaría se veía la ventana de la 307. Me cambié de sitio para no tenerla delante.', bar: '~ Detrás de la barra había un teléfono. Estuve todo el rato pendiente de que no sonara.', benny: '~ En la tienda había un expositor de teléfonos de juguete. Uno tenía el auricular descolgado. ^vLo colgué.' },
+    eco: { poli: '~ ^pDesde la comisaría se veía la ventana de la 307. Me cambié de sitio para no tenerla delante.', bar: '~ Detrás de la barra había un teléfono. Estuve todo el rato pendiente de que no sonara.', benny: '~ En la tienda había un expositor de teléfonos de juguete. Uno tenía el auricular descolgado. ^dLo colgué.' },
     con: {
       nell: `
         - Nell, usted no cree en esas cosas, ¿verdad?
@@ -15,12 +15,12 @@ export const PESO = {
         - Anoche me llamaron por mi nombre desde la 307. Y ese teléfono no tiene cable.
         ~ Siguió picando cebolla. Picaba cada vez más fino.
         ^n¿Y cómo te llamaron?
-        - ^vLeo.
+        - ^iLeo.
         ^n¿Largo o corto?
         ~ Se lo dije como lo había oído. Dejó el cuchillo en la tabla.
         ^tAsí te llamaba ella cuando me leía tus cartas.
         - ^s¿Me está diciendo que es mi madre?
-        ^nTe estoy diciendo que esta noche cenas aquí conmigo. ^lY que si te da miedo subir, te acompaño hasta el rellano. A mí también me lo da, no te creas.`,
+        ^nTe estoy diciendo que esta noche cenas aquí conmigo. ^gY que si te da miedo subir, te acompaño hasta el rellano. A mí también me lo da, no te creas.`,
       vera: `
         - Quiero denunciar una cosa y no sé cómo se llama.
         ^nDígala y ya le pongo yo el nombre.
@@ -29,15 +29,15 @@ export const PESO = {
         ^p¿Le ha amenazado?
         - Me ha llamado por mi nombre.
         - ^eNo me lo estoy inventando.
-        ^nYo no he dicho eso. ^tHay tres denuncias como la suya en ese cajón, Marsh. La última es mía. ^vNo la cursé.`,
+        ^nYo no he dicho eso. ^tHay tres denuncias como la suya en ese cajón, Marsh. La última es mía. ^iNo la cursé.`,
       benny: `
         - Benny, ¿un teléfono puede sonar sin línea?
         ^s¡Ven aquí!
         ~ Me metió detrás del expositor y bajó la persiana hasta la mitad.
         ^p¿Cuántos tonos?
         - Siete.
-        ^v¿Y se te pusieron los pelos de punta? ^n¿Aquí, o aquí?
-        - ^vAquí. Y me temblaban las piernas. No sé cómo volví a la cama.
+        ^d¿Y se te pusieron los pelos de punta? ^n¿Aquí, o aquí?
+        - ^mAquí. Y me temblaban las piernas. No sé cómo volví a la cama.
         ~ Me dio una chocolatina sin cobrármela.
         ^lMenos mal. Pensaba que era yo solo.`,
       bell: `
@@ -55,16 +55,16 @@ export const PESO = {
   expediente: {
     tras: 'c1:4', n: 'Dicen que mi madre mató a Lena',
     ya: ['Salí de la comisaría sin despedirme y me dejé el abrigo en la silla. Tuve que volver a por él. Vera me lo tendió desde la puerta y no dijo nada.', 'Me senté en el bordillo. Cuando llamaron para decirme que mi madre se había ahogado yo tenía veintiún años. Le pregunté a la telefonista si la conferencia la pagaba yo.', '«Ada Marsh mató». Probé a decirlo entero, en voz baja. No me salía el final de la frase. Vomité detrás de un seto y me limpié con el sobre de la editorial.'],
-    eco: { hotel: '~ ^tDos huéspedes dejaron de hablar cuando entré. Hasta ayer habría pensado que era por los zapatos.', bar: '~ En el espejo de la barra vi que tenía la misma arruga que ella entre las cejas. ^vMe la aplasté con el dedo.', benny: '~ Benny vendía el plano de la isla con la emisora marcada con una cruz. ^tHabía creído que era un adorno.' },
+    eco: { hotel: '~ ^dDos huéspedes dejaron de hablar cuando entré. Hasta ayer habría pensado que era por los zapatos.', bar: '~ En el espejo de la barra vi que tenía la misma arruga que ella entre las cejas. ^iMe la aplasté con el dedo.', benny: '~ Benny vendía el plano de la isla con la emisora marcada con una cruz. ^tHabía creído que era un adorno.' },
     con: {
       nell: `
         - He leído el expediente.
         ~ Nell apagó el fuego antes de volverse.
         ^tYa. ^p¿Has comido?
-        - ^ePone que la mató, Nell. Lo pone con la hora. ¿Por qué no me lo dijo nadie? ¿Por qué no me lo dijo usted anoche, cuando me sentó ahí a cenar?
+        - ^jPone que la mató, Nell. Lo pone con la hora. ¿Por qué no me lo dijo nadie? ¿Por qué no me lo dijo usted anoche, cuando me sentó ahí a cenar?
         ^tPorque cogiste la cuchara igual que ella. ^nY no me atreví.
         ~ Me había puesto de pie y no sabía para qué. Nell me empujó por el hombro hasta que volví a sentarme.
-        ^eTu madre no mató a nadie. ^nEso te lo digo yo, y se lo dije a aquel guardia, y no lo apuntó.
+        ^jTu madre no mató a nadie. ^fEso te lo digo yo, y se lo dije a aquel guardia, y no lo apuntó.
         - ¿Está segura?
         ^lEstoy segura de que sacó un pan del horno a las diez para que te lo llevaran el lunes. ^tSe quedó ahí encima hasta que se puso verde.`,
       vera: `
@@ -74,27 +74,27 @@ export const PESO = {
         ~ Aguantó la mirada. Luego abrió un cajón y puso encima de la mesa una carta con mi dirección. Estaba sin echar.
         ^tLa empecé once veces. ^nNo se me ocurría ninguna manera de preguntarle si su madre era capaz.
         - No lo sé. ^tÉsa es la verdad. Hace una semana le habría dicho que no la conocía tanto.
-        ^nPues empecemos por ahí. ^lSiéntese un rato. No hace falta que hable.`,
+        ^nPues empecemos por ahí. ^gSiéntese un rato. No hace falta que hable.`,
       benny: `
         ~ Benny me vio la cara y le dio la vuelta al cartel de la puerta.
         ^tTe lo han enseñado.
-        - ^eTú también lo sabías. Lo sabía toda la isla menos yo.
-        ^vEl día que bajaste del barco iba a decírtelo. Te hice la foto y luego no me salió.
+        - ^jTú también lo sabías. Lo sabía toda la isla menos yo.
+        ^iEl día que bajaste del barco iba a decírtelo. Te hice la foto y luego no me salió.
         - ¿Tú qué crees que pasó?
-        ^nQue mi padre tenía una cinta y nadie quiso oírla. ^lYo no creo que fuera ella, Leo. Y yo soy de los que se lo creen todo.`,
+        ^nQue mi padre tenía una cinta y nadie quiso oírla. ^fYo no creo que fuera ella, Leo. Y yo soy de los que se lo creen todo.`,
       rox: `
         - ¿En el bar se habla de mi madre?
-        ^nCuando entra alguien nuevo. ^tLes gusta contarlo.
+        ^nCuando entra alguien nuevo. ^iLes gusta contarlo.
         - ^e¿Y usted qué hace?
         ^nSubo el piano, cielo.
         ~ Me puso delante un vaso de agua. Lo cogí con las dos manos, porque con una se movía.
-        ^lA mí me cosió un vestido la noche que dicen que mató a alguien. Le temblaba menos el pulso que a ti ahora.`,
+        ^fA mí me cosió un vestido la noche que dicen que mató a alguien. Le temblaba menos el pulso que a ti ahora.`,
       bell: `
         - Acabo de leer lo de mi madre, capitán.
         ~ Se quitó la gorra.
-        ^tLo siento de veras, hijo. ^nYo me enteré al llegar con el pan. ^lCosas así no tendrían que escribirse.
+        ^kLo siento de veras, hijo. ^nYo me enteré al llegar con el pan. ^lCosas así no tendrían que escribirse.
         - Alguien tuvo que ver algo.
-        ^pCon aquella niebla, nadie. ^nHágame caso. Le llevo yo mismo en el primer barco, sin billete. Hay cosas que duelen menos desde lejos.
+        ^pCon aquella niebla, nadie. ^qHágame caso. Le llevo yo mismo en el primer barco, sin billete. Hay cosas que duelen menos desde lejos.
         ~ Me dejó la mano en el hombro un buen rato. Se lo agradecí.`,
     },
     carta: { q: 'Escribí «Mamá» y dos puntos. Estuve media hora mirando los dos puntos.', op: [['No me lo creo', 'Mamá: Dicen que mataste a tu amiga. No me lo creo, y no sé si no me lo creo porque te conozco o porque no te conozco.'], ['Dime si fuiste tú', 'Mamá: Dime si fuiste tú. No me voy a enfadar. Eso es lo que me decías tú a mí, y luego te enfadabas.'], ['¿Por qué no me avisaste?', 'Mamá: Tenías billete para el lunes. Si estabas metida en algo, podías haberme llamado el domingo. Yo estaba en casa. Estaba siempre en casa.']] },
@@ -108,63 +108,63 @@ export const PESO = {
         - Nell. No fue ella.
         ~ Estaba de espaldas. Se agarró al borde del fregadero.
         - Está escrito. Lena murió antes. ^sMi madre no pudo ser.
-        ^tDoce años diciéndolo. ^eDoce años, Leo, y me traían a casa porque gritaba en la plaza.
+        ^bDoce años diciéndolo. ^wDoce años, Leo, y me traían a casa porque gritaba en la plaza.
         ~ Se sentó en el suelo de la cocina, con el delantal y todo. Me senté con ella. Estuvimos allí hasta que se pegó el guiso.
-        ^lQue se pegue.`,
+        ^gQue se pegue.`,
       vera: `
         - Lea esto. No se siente todavía.
         ~ Vera leyó la ficha de pie. Después se quitó la cerilla de la boca y la dejó en el cenicero, con mucho cuidado.
         ^s«Entre las 2:40 y las 2:55.»
-        - ^eAlguien lo tachó. Alguien cogió una pluma y tachó a mi madre.
-        ^nBaje la voz, Marsh, que están las ventanas abiertas. ^lY déjeme que le dé la mano. Hace dos años que quería dársela a alguien por esto.`,
+        - ^jAlguien lo tachó. Alguien cogió una pluma y tachó a mi madre.
+        ^nBaje la voz, Marsh, que están las ventanas abiertas. ^fY déjeme que le dé la mano. Hace dos años que quería dársela a alguien por esto.`,
       odile: `
         - Odile, ¿a los muertos se les puede pedir perdón?
-        ^nClaro. ^vEs casi lo único que se puede hacer con ellos.
-        - Creí lo que ponía en un papel. ^tDos semanas enteras.
-        ^l¿Y antes?
+        ^dClaro. ^iEs casi lo único que se puede hacer con ellos.
+        - Creí lo que ponía en un papel. ^kDos semanas enteras.
+        ^g¿Y antes?
         - Antes no creía nada. Eso es peor.
         ~ Arrancó una margarita que había salido torcida y me la metió en el ojal.
-        ^aA mí me dijo una vez que los jueves no te echaba de menos. Que los otros seis días, sí. ^vBueno, lo puso en el libro de los ensayos.`,
+        ^aA mí me dijo una vez que los jueves no te echaba de menos. Que los otros seis días, sí. ^iBueno, lo puso en el libro de los ensayos.`,
       clara: `
         - Clara, Ada no fue. Tengo el papel.
         ~ Se le cayó el llavero. Las llaves se abrieron en abanico por el suelo y ninguno de los dos se agachó.
         ^s¿Seguro?
         - Seguro.
-        ^tYo le tenía puesta una vela, por si acaso. ^vUna por si no había sido y otra por si sí.`,
+        ^tYo le tenía puesta una vela, por si acaso. ^iUna por si no había sido y otra por si sí.`,
     },
     carta: { q: 'Esta vez empecé a teclear antes de sentarme del todo.', op: [['Perdona', 'Mamá: Perdona. He tardado doce años en preguntar y medio minuto en creérmelo cuando me lo dijeron.'], ['Voy a encontrar a quien lo hizo', 'Mamá: No fuiste tú. Ahora quiero saber quién ha dejado que lo pareciera. No sé qué haré cuando lo tenga delante. En eso no he salido a ti, creo.'], ['Se lo voy a contar a todos', 'Mamá: Se lo voy a contar a todos, uno por uno, aunque no me pregunten.']] },
   },
   partida: {
     tras: 'c3:7', n: 'Una niña en la cabaña',
     ya: ['Saqué todas las cartas de mi madre y las puse por orden encima de la cama. Busqué la del invierno del cincuenta y ocho.', '«Por aquí todo igual. Abrígate.» Ocho años me había tenido preocupado que no contara nada. No contaba nada porque había algo que contar.', 'Le di un puñetazo al colchón. Rebotaron las cartas y volvieron a caer desordenadas. Tuve que empezar otra vez por la primera.'],
-    eco: { cabana: '~ ^tEn el marco de la puerta había unas rayas hechas a lápiz, con fechas. Me puse de espaldas contra ellas. Ninguna era mía.', benny: '~ Una mujer le ataba los cordones a una niña en la puerta de la tienda. ^vEsperé a que terminasen para entrar.', bar: '~ ^pMe preguntaron si tenía familia. Dije que no, luego que sí, y acabé pidiendo otra cosa.' },
+    eco: { cabana: '~ ^tEn el marco de la puerta había unas rayas hechas a lápiz, con fechas. Me puse de espaldas contra ellas. Ninguna era mía.', benny: '~ Una mujer le ataba los cordones a una niña en la puerta de la tienda. ^iEsperé a que terminasen para entrar.', bar: '~ ^pMe preguntaron si tenía familia. Dije que no, luego que sí, y acabé pidiendo otra cosa.' },
     con: {
       nell: `
         - ^eUsted sabía que mi madre crio a una niña.
         ^tSí.
-        - ^eAnoche me preguntó qué cenaba de pequeño. ¿Y ella qué cenaba? ¿Lo mismo que le ponía a la otra?
+        - ^bAnoche me preguntó qué cenaba de pequeño. ¿Y ella qué cenaba? ¿Lo mismo que le ponía a la otra?
         ~ Nell dejó que terminara. Luego me acercó el plato del pan.
-        ^nTe ponía a ti primero. ^lPreparaba la cena y antes de servir decía: «Ahora Leo estará cenando». Y miraba el reloj. ^tTodas las noches, hijo. La niña aprendió a esperar.`,
+        ^nTe ponía a ti primero. ^lPreparaba la cena y antes de servir decía: «Ahora Leo estará cenando». Y miraba el reloj. ^kTodas las noches, hijo. La niña aprendió a esperar.`,
       rox: `
         - ¿Alguna vez ha tenido celos de alguien que no tiene la culpa?
         ^aDe casi todos mis maridos, cielo.
         ~ No me reí. Rox dejó el trapo.
         ^t¿Es por Clara?
         - Yo tenía un cajón de cartas. Ella tenía a mi madre.
-        ^lElla tenía a una mujer que se levantaba de la mesa cada vez que llegaba el correo. ^nPregúntale quién iba a mirar el buzón.`,
+        ^gElla tenía a una mujer que se levantaba de la mesa cada vez que llegaba el correo. ^nPregúntale quién iba a mirar el buzón.`,
       odile: `
         - ¿Has enterrado a alguien con dos familias?
-        ^nMuchas veces. ^vSe ponen cada una a un lado y no se miran.
+        ^nMuchas veces. ^iSe ponen cada una a un lado y no se miran.
         - ¿Y qué haces tú?
         ^aMe equivoco a propósito con las sillas. Así tienen que sentarse mezclados.`,
       gus: `
         - Gus, ¿tú sabías lo de la niña?
         ^nLe hice la cuna.
         ~ Me lo dijo mirando el sedal.
-        - ^e¿Y no pensaste que en otro sitio había un niño?
-        ^tSí.
+        - ^j¿Y no pensaste que en otro sitio había un niño?
+        ^iSí.
         ~ Tardó tanto en seguir que creí que ya estaba.
-        ^tPor eso no cobré.`,
+        ^iPor eso no cobré.`,
     },
     carta: { q: 'Metí la hoja torcida y la dejé torcida.', op: [['Estoy enfadado contigo', 'Mamá: Estoy enfadado. Es la primera vez que te lo digo. En las cartas ponía siempre «estoy bien» porque costaba lo mismo de sello.'], ['¿Me echabas de menos?', 'Mamá: ¿Me echabas de menos cuando la acostabas a ella? No hace falta que contestes. Nell dice que mirabas el reloj.'], ['La has criado bien', 'Mamá: La has criado bien. Me ha costado media botella escribir esta línea.']] },
   },
@@ -176,42 +176,42 @@ export const PESO = {
       odile: `
         - Hace dos semanas me apoyé en la lápida de mi madre para quitarme un zapato.
         ~ Odile no se rió. Se sentó a mi lado en la tapia.
-        ^tYo le decía todos los días «y a usted también». ^vSi llego a saber que eras tú el que venía, te habría avisado de que estabas hablando delante de ella.
-        - ^t¿Qué dije?
-        ^lQue el sitio era bonito.`,
+        ^tYo le decía todos los días «y a usted también». ^iSi llego a saber que eras tú el que venía, te habría avisado de que estabas hablando delante de ella.
+        - ^k¿Qué dije?
+        ^gQue el sitio era bonito.`,
       vera: `
         - ¿Va a detener a Gus por enterrarla?
         ^pHabría que abrir un expediente. ^nSe me ha acabado el papel.
         ~ Tenía un paquete entero en la balda, a su espalda. Le puso la gorra encima.
-        - ^tNo sé qué hacer con las manos, Vera. Me las miro y no sé qué hacer.
+        - ^wNo sé qué hacer con las manos, Vera. Me las miro y no sé qué hacer.
         ~ Me dio a pelar un lápiz. Luego otro. Afilé la caja entera.`,
       nell: `
         ~ Entré en la cocina y Nell supo que lo sabía. Nos quedamos los dos de pie, uno a cada lado de la mesa.
-        ^t¿Está entera?
+        ^w¿Está entera?
         - Gus dice que parecía dormida.
-        ^eDoce años poniéndole el plato. ^t¿Tú sabes la de veces que he tirado sopa por el fregadero?
-        - ^lEsta noche nos la comemos nosotros.
+        ^wDoce años poniéndole el plato. ^t¿Tú sabes la de veces que he tirado sopa por el fregadero?
+        - ^gEsta noche nos la comemos nosotros.
         ~ Sacó el tercer plato del escurridor, lo secó por los dos lados y lo guardó en el armario.`,
       clara: `
         - Clara, está arriba. Ha estado siempre arriba.
         ^sYo paso por ahí todos los domingos.
         - Ya.
         ~ Se tapó la cara con la libreta verde. Le puse la mano en la espalda y noté cómo intentaba respirar sin hacer ruido.
-        ^tLe llevaba flores a la de al lado porque a ésa no le llevaba nadie. Me sobraban dos o tres y se las dejaba a ella. ^vLas que me sobraban, Leo.`,
+        ^tLe llevaba flores a la de al lado porque a ésa no le llevaba nadie. Me sobraban dos o tres y se las dejaba a ella. ^iLas que me sobraban, Leo.`,
     },
     carta: { q: 'Escribí la fecha. Escribí el sitio. Era el mismo sitio.', op: [['Ya sé dónde estás', 'Mamá: Ya sé dónde estás. Son ciento siete escalones. He contado mal mucho rato.'], ['No fui a tu entierro', 'Mamá: No fui a tu entierro porque no hubo. Me dijeron que no había cuerpo y pensé, menos mal, así no tengo que ir. Te lo cuento a ti porque no se lo puedo contar a nadie.'], ['¿Tuviste frío?', 'Mamá: Gus dice que te envolvió en su abrigo. No tiene otro, por eso va siempre con el impermeable. Quería que supieras que me lo ha contado.']] },
   },
   cuna: {
     tras: 'c5:4', n: '¿De quién es la cuna?',
     ya: ['Siempre había contado aquel verano de la misma manera. Que me porté mal y mi madre se cansó de mí. Lo conté en el colegio, lo conté en la mili y se lo conté a una mujer con la que estuve a punto de casarme.', 'Había hecho una pregunta. Nada más. Y para que no volviera a hacerla me metieron en un barco con una bolsa de ciruelas.', 'Se me fue el calor de la cara. Estuve un rato en la escalera de la clínica, agarrado a la barandilla, mirándome los zapatos. Me seguían pareciendo pequeños.'],
-    eco: { hotel: '~ ^tEn la cocina del hotel había una silla más baja que las demás. Me senté en ella. Me acordaba del dibujo del hule.', cabana: '~ ^tMedí con las manos el hueco que quedaba entre la cama y la pared. Sí. Ahí cabía.', benny: '~ ^vBenny vendía cubos rojos, de playa. Compré… no, no lo compré. Lo volví a poner en la pila.' },
+    eco: { hotel: '~ ^tEn la cocina del hotel había una silla más baja que las demás. Me senté en ella. Me acordaba del dibujo del hule.', cabana: '~ ^tMedí con las manos el hueco que quedaba entre la cama y la pared. Sí. Ahí cabía.', benny: '~ ^iBenny vendía cubos rojos, de playa. Compré… no, no lo compré. Lo volví a poner en la pila.' },
     con: {
       nell: `
         - Nell, usted estaba en la cocina aquel día.
         ~ No me preguntó qué día.
-        ^tEstaba pelando guisantes.
-        - ^eY al siguiente me mandaron a casa. Tenía siete años. ¿Nadie pudo decirme que no era por mí?
-        ^tYo te di un bollo.
+        ^kEstaba pelando guisantes.
+        - ^bY al siguiente me mandaron a casa. Tenía siete años. ¿Nadie pudo decirme que no era por mí?
+        ^kYo te di un bollo.
         - Me acuerdo del bollo.
         ~ Se le llenaron los ojos. Se los secó con el codo, porque tenía las manos mojadas.
         ^tTendría que haberte dicho algo. ^lLo pensé cuando ya no se veía el barco.`,
@@ -220,40 +220,40 @@ export const PESO = {
         ^a¿Cuál?
         - Hice una pregunta.
         ~ Rox dio la vuelta a la barra, me agarró la cara con las dos manos y me miró como si buscara dónde estaba la avería.
-        ^lNo hay nada que perdonarte, cielo. ^nY ahora dilo tú.
+        ^gNo hay nada que perdonarte, cielo. ^gY ahora dilo tú.
         - No hay nada que…
         ~ No pude acabar la frase. Rox la terminó por mí.`,
       vera: `
         - ¿Un niño de siete años puede estropear una cosa así?
         ^nUn niño de siete años puede ser testigo. ^tY los mayores le tuvieron miedo, Marsh. Eso es lo que pasó.
         - Nunca lo había pensado al revés.
-        ^lPues lleve usted la cuenta. De momento es la única persona de este caso que preguntó lo que había que preguntar.`,
+        ^gPues lleve usted la cuenta. De momento es la única persona de este caso que preguntó lo que había que preguntar.`,
     },
     carta: { q: 'Me costó encontrar la eme.', op: [['Creí que te habías cansado de mí', 'Mamá: Creí que te habías cansado de mí. Llevo veintiséis años procurando no cansar a nadie.'], ['Podías habérmelo explicado', 'Mamá: Podías habérmelo explicado. Yo sabía guardar secretos. Te guardé el de que fumabas.'], ['Ya lo entiendo', 'Mamá: Ya lo entiendo. No digo que me guste. Digo que lo entiendo.']] },
   },
   victor: {
     tras: 'c6:8', n: 'La butaca de Victor',
     ya: ['Aquella noche me senté en el vestíbulo y oí dos golpes y un paso. Me levanté para abrirle la puerta. Era la persiana.', 'Le había dado la mano el día anterior. Estaba tibia y él me había preguntado, muy educado, si me quedaba a comer.', 'Había leído «asesinato» en cuatro folios, y era una palabra. Esta vez había sujetado yo la puerta mientras su hija lo miraba.'],
-    eco: { hotel: '~ ^tEn el sofá del vestíbulo seguía hundido el lado de la derecha. Nadie se sentaba. Yo tampoco.', bar: '~ ^tHabía una copa servida y nadie delante. Rox me vio mirarla y la vació en la pila.', benny: '~ Debajo del mostrador Benny guardaba una bolsa con el nombre de Victor. Eran etiquetas nuevas. ^vLas pagué yo.' },
+    eco: { hotel: '~ ^kEn el sofá del vestíbulo seguía hundido el lado de la derecha. Nadie se sentaba. Yo tampoco.', bar: '~ ^kHabía una copa servida y nadie delante. Rox me vio mirarla y la vació en la pila.', benny: '~ Debajo del mostrador Benny guardaba una bolsa con el nombre de Victor. Eran etiquetas nuevas. ^iLas pagué yo.' },
     con: {
       clara: (g) => (g.S.done.includes('z2') ? `
         ~ Clara estaba sentada en el sofá del vestíbulo, en el lado izquierdo. Tenía en las rodillas el cuadernillo que le habíamos escrito a su padre.
-        ^t«Manual de uso de Victor Lasalle.» ^pNo sabía que lo había subrayado.
+        ^k«Manual de uso de Victor Lasalle.» ^pNo sabía que lo había subrayado.
         ~ Me lo enseñó. En la página tres, donde ponía «Clara es su hija», había una raya doble. Al margen, con letra muy pequeña: «Sí».
         - Lo sabía.
-        ^lLo sabía muchas veces. ^t¿Me lees lo de cómo se hace el café? Con tu voz de manual.
+        ^lLo sabía muchas veces. ^k¿Me lees lo de cómo se hace el café? Con tu voz de manual.
         ~ Se lo leí. Se quedó dormida en «espere a que deje de sonar».` : `
         ~ Clara estaba sentada en el sofá del vestíbulo, en el lado izquierdo.
-        ^t¿Te importa no sentarte ahí todavía?
+        ^k¿Te importa no sentarte ahí todavía?
         ~ Me senté en el suelo, a sus pies. Me puso la mano en la cabeza como si fuera un mueble, y la dejó allí.
-        ^tLleva todo el día sonándome en los oídos. Dos golpes y un paso.
+        ^kLleva todo el día sonándome en los oídos. Dos golpes y un paso.
         - A mí también.
-        ^l¿Sí? ^vCreía que era yo.`),
+        ^l¿Sí? ^cCreía que era yo.`),
       nell: `
         - Le oigo andar, Nell.
-        ^tYo le he puesto el desayuno. ^eDos tostadas, con la corteza quitada. Las he tenido que tirar.
-        - ^eQuien lo haya hecho se sentó con él. Brindó con él.
-        ^nCállate un momento, hijo. ^tAhora cállate y ponme la mano aquí, que se me pase.`,
+        ^kYo le he puesto el desayuno. ^wDos tostadas, con la corteza quitada. Las he tenido que tirar.
+        - ^qQuien lo haya hecho se sentó con él. Brindó con él.
+        ^nCállate un momento, hijo. ^kAhora cállate y ponme la mano aquí, que se me pase.`,
       rox: `
         - ¿Cuánta gente tiene una copa como las de Victor?
         ^nEsta noche no te voy a contestar a eso. ^tEsta noche se bebe por él y mañana preguntas.
@@ -261,33 +261,33 @@ export const PESO = {
         ^lSe la escribí yo, cielo. Me lo pidió con una vergüenza…`,
       iris: `
         - ¿Sufrió?
-        ^nNo.
+        ^fNo.
         ~ Lo dijo demasiado deprisa. Se quitó los guantes y volvió a empezar.
         ^tUn poco. Al principio. ^nLe he prometido a usted no volver a escribir una hora falsa, así que tampoco le voy a decir una mentira pequeña.
         - Gracias.
-        ^lNo me las dé. Siéntese conmigo.`,
+        ^gNo me las dé. Siéntese conmigo.`,
     },
     carta: { q: 'Me sudaban los dedos. Me los sequé en el pantalón.', op: [['Ha vuelto a pasar', 'Mamá: Ha vuelto a pasar. Y esta vez estaba yo.'], ['Cuida de él', 'Mamá: Va para allá un señor con chaleco. Si no se acuerda de ti, dile que mire en el bolsillo.'], ['Tengo miedo', 'Mamá: Tengo miedo. No se lo he dicho a nadie, y eso que aquí me preguntan mucho.']] },
   },
   bell: {
     tras: 'c7:1', n: 'August Bell',
     ya: ['Me lavé las manos. Me las lavé otra vez. Me había llevado la maleta. Me había dado ciruelas, y yo me había comido las más grandes.', 'Había traído en su barco la corona de mi madre, a la sombra, para que llegara fresca. Me lo contó él, y yo me había emocionado.', 'Rompí una silla de la 307. No fue queriendo; quise apartarla. Luego recogí los trozos y los fui encajando en el suelo, hasta que volvieron a parecer una silla.'],
-    eco: { hotel: '~ ^eEn el perchero del vestíbulo estaba colgada la gorra del capitán. Había entrado a tomar café. Dije «buenos días». Me salió igual que siempre, y eso fue lo peor.', bar: '~ ^tEl segundo taburete. Ahí se sentaba todas las noches. ^eMe había invitado tres veces.', benny: '~ ^vBenny me preguntó si había visto al capitán. «Hoy no», le dije. Me temblaba un párpado.' },
+    eco: { hotel: '~ ^qEn el perchero del vestíbulo estaba colgada la gorra del capitán. Había entrado a tomar café. Dije «buenos días». Me salió igual que siempre, y eso fue lo peor.', bar: '~ ^tEl segundo taburete. Ahí se sentaba todas las noches. ^qMe había invitado tres veces.', benny: '~ ^dBenny me preguntó si había visto al capitán. «Hoy no», le dije. Me temblaba un párpado.' },
     con: {
       vera: `
-        - Esta mañana me lo he cruzado. ^eMe ha preguntado por el reuma de Nell.
+        - Esta mañana me lo he cruzado. ^qMe ha preguntado por el reuma de Nell.
         ^p¿Y usted qué ha hecho?
-        - Le he dicho que mejor. ^eVera, he tenido que meterme las manos en los bolsillos.
+        - Le he dicho que mejor. ^qVera, he tenido que meterme las manos en los bolsillos.
         ~ Cerró la puerta de la comisaría y echó el cerrojo.
-        ^eYo me bebí su café. ^nGrite si quiere. Las paredes de esta casa son gordas.
+        ^qYo me bebí su café. ^qGrite si quiere. Las paredes de esta casa son gordas.
         ~ No grité. Le di una patada al archivador. Vera esperó un poco y le dio otra.`,
       nell: `
         ~ Nell me sirvió y se quedó mirándome.
         ^pTú tienes algo atravesado.
-        - ^vNo he dormido bien.
+        - ^oNo he dormido bien.
         ~ Abrí la boca. «Tom», pensé. Se me quedó ahí, entre los dientes y la sopa.
         ^nYa me lo contarás.
-        - Sí. ^tPronto, Nell.
+        - Sí. ^fPronto, Nell.
         ~ Me echó otro cazo. Comí mirando el plato, porque si la miraba a ella se lo decía.`,
     },
     carta: { q: 'Escribí su nombre y apellido. Luego le di a la equis hasta que no se leía.', op: [['Quiero hacerle daño', 'Mamá: Quiero hacerle daño. Te lo escribo para no ir.'], ['Me cae bien', 'Mamá: Lo peor es que me cae bien. Me ha cuidado. Te juro que me ha cuidado.'], ['Lo van a oír todos', 'Mamá: Voy a hacer que lo oigan todos, a las tres, con la voz de Lena. Ponte algo para salir.']] },

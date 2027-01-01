@@ -1,0 +1,10 @@
+#!/bin/bash
+# Hojas extra de nueve gestos y su capa de hablar, con ChatGPT: bash tools/encargo/caras2.sh <carpeta> <hoja: 2 o 3> <ids>. De tres en tres; lo ya hecho no se repite.
+# 2: matices (miedo, inquietud, apuro, rubor leve, ternura, ironía, llanto, agotamiento, firmeza) · 3: extremos (terror, furia, odio, desgarro, enamoramiento, seducción, júbilo, traición, desprecio)
+D=$(cd "$(dirname "$0")" && pwd); O=$1; H=$2; shift 2; mkdir -p "$O"
+una() { k=$1; w="$O/$k"; mkdir -p "$w"; cd "$w" || exit; c=caras$H; pide() { timeout 900 codex exec --skip-git-repo-check -s workspace-write -i "$w/$1" - > "$2.log" 2>&1; }
+  case $k in bell|gus|nell|benny|lasalle|dorian|lena) s="irresistible knowing charm with dignity: one brow slightly raised, half-closed amused eyes, slow crooked smile, chin a little raised. NO blush.";; *) s="confident film-noir seduction with the eyes only, elegant and adult, never vulgar: half-lidded steady gaze, one brow slightly raised, slow closed-lip smile to one side, chin slightly lowered. NO blush.";; esac
+  [ -f ref.png ] || python3 -c "from PIL import Image; Image.open('$D/../../arte/referencias/lapiz/$k.webp').convert('RGB').save('ref.png')"
+  [ -f $c.png ] || { sed "s/{sed}/$s/" "$D/$c.txt"; python3 -c "import json; print('THIS CHARACTER, AND HOW THIS PERSON IN PARTICULAR SHOWS EACH FEELING (follow these acting notes over the generic description of each cell; nobody else in the cast would do it the same way; small differences of head tilt, shoulders and, where the notes ask for it, one hand near the face are welcome, always inside the cell and without covering the mouth or both eyes completely):', json.load(open('$D/actua.json'))['$k'])"; } | pide ref.png $c; [ -f $c.png ] || { echo "MAL $k $H: $(tail -1 $c.log)"; return; }
+  [ -n "$SOLO" ] || [ -f habla$H.png ] || sed "s/habla.png/habla$H.png/" "$D/caras2-habla.txt" | pide $c.png habla$H; [ -n "$SOLO" ] || [ -f habla$H.png ] || { echo "MAL $k habla $H: $(tail -1 habla$H.log)"; return; }; echo "bien $k $H"; }
+export -f una; export D O H SOLO; printf '%s\n' "$@" | xargs -P 3 -I{} bash -c 'una {}'

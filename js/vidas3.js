@@ -7,7 +7,7 @@ export const VIDAS3 = {
       id: 'x1', n: 'Cinco maletas', c: 4, p: 1, pts: 5, ini: `
         ^aSeñor Marsh, ¿tendría usted la bondad de subir una maleta a mi cuarto?
         - Claro. ¿Dónde la tiene?
-        ^vEn el muelle.
+        ^iEn el muelle.
         ~ Esperó a ver si seguía pareciéndome bien.
         - La que le faltaba a Clara.
         ^nSí. El capitán dice que la dejó al final del pantalán. Es pequeña, de piel verde. ^p¿Podría ir cuando ya no quede nadie?
@@ -43,13 +43,13 @@ export const VIDAS3 = {
           =a
           ^nPorque se lo pedí yo. ^pCon Dorian tenía la confianza de poder pedirle un favor un domingo a la hora de comer.
           - No sabía que fueran amigos.
-          ^tVivíamos juntos. ^nCuando lo dejamos siguió viniendo a comer los domingos. Durante bastante tiempo.
+          ^kVivíamos juntos. ^nCuando lo dejamos siguió viniendo a comer los domingos. Durante bastante tiempo.
           * rel vivian 2
           =b
-          ^eDevuélvame la foto.
+          ^qDevuélvame la foto.
           - Perdone.
           ~ Se la di. Alisó con el pulgar una esquina que se había doblado al caer.
-          ^tEstá muy guapo aquí, ¿verdad? ^nFue el día que nos casamos.
+          ^kEstá muy guapo aquí, ¿verdad? ^nFue el día que nos casamos.
           * rel vivian 1
           ==` : `
                 ^r¡Ay, señor Marsh! ^nPase, por Dios, que le van a ver desde la escalera.
@@ -59,14 +59,14 @@ export const VIDAS3 = {
                 ^n¿Y qué ha visto?
                 - El forro. Es de flores.
                 ~ Levantó la tapa para verlo.
-                ^sPues sí. ^vMire que he hecho veces esta maleta y nunca me había fijado.
+                ^sPues sí. ^iMire que he hecho veces esta maleta y nunca me había fijado.
                 ~ Se sentó en la cama. Todavía tenía el cinturón en la mano.
                 ^lGracias. ^pOiga, ¿me lo prestaría para el viaje de vuelta? Tengo uno negro que a usted le iría bien.
                 * rel vivian 4`) + `
                 ^nAntes de irse, ¿me ayuda a poner las otras encima del armario?
                 ~ A la primera le di con la esquina en el techo. Las otras tres las levanté con una mano.
                 - Clara ya se había dado cuenta.
-                ^v¿De que estaban vacías? ^tQué vergüenza. Y yo preguntándole en cada descansillo si quería parar un rato.
+                ^i¿De que estaban vacías? ^iQué vergüenza. Y yo preguntándole en cada descansillo si quería parar un rato.
                 - ¿Para qué trajo tantas?
                 ^nIba a conocer a la hija de mi marido. ^pQuería que viera que venía a quedarme.`); hoy(g, 'vivian'); } },
       ],
@@ -75,7 +75,7 @@ export const VIDAS3 = {
       id: 'x2', n: 'Con otro nombre', c: 5, p: 8, pts: 6, si: (g) => g.S.flags.libre || g.cap() > 5, falta: 'Volver a hablar con Vivian más adelante', ini: `
         ^a«Y esta noche, en el Medianoche, la señorita Vivian Vale.» ^p¿Le suena bien?
         - Sí.
-        ^nPues así me va a presentar Rox. Me deja cantar dos canciones. ^v¿Vendrá usted?
+        ^nPues así me va a presentar Rox. Me deja cantar dos canciones. ^c¿Vendrá usted?
         - Si quiere que vaya, sí.
         ^lQuiero. ^nY siéntese delante, por favor. Que al salir pueda verle.
         ? Allí estaré | si
@@ -85,39 +85,39 @@ export const VIDAS3 = {
               await g.cine.voz(['Rox me apagó la lamparita de la mesa y presentó a Vivian tal y como habían quedado. Al verme, Vivian me hizo un saludo muy pequeño con la mano, a la altura de la falda.', 'Cantaba tan bajo que en la barra dejaron de echar hielo en los vasos.', 'Un hombre se equivocaba de puerta todas las noches. La mujer que le abría le explicaba por dónde se iba a su casa. La última noche le preguntaba si había cenado y él se quedaba.', 'A Vivian le faltó el aire justo antes de la pregunta. Dorian repitió un compás, sin volverse, y le dio tiempo a terminar.']);
               Object.assign(V.vivian, { ...g.cine.enSala('bar', D), sit: 1, pose: null }); g.cine.corta((t) => [...g.cine.sala('bar', 3.4 + t * 0.012, 1.5, 3.7), ...g.cine.sala('bar', 5.2, 1.05, 2)]);
               await g.di('vivian', `
-                @rox ^lAnda, cielo, canta la otra.
+                @rox ^gAnda, cielo, canta la otra.
                 ~ Vivian negó con la cabeza. Dorian ya había empezado a tocarla y siguió él solo mientras ella venía a mi mesa.
                 ^p¿Se ha notado mucho?
                 - Un poco. El pianista ha estado muy bien.
                 ^aSí. Siempre me dice que coja aire antes de abrir la puerta.
                 ~ Me pidió un sorbo de agua. Le di la vuelta al vaso para que bebiera por el lado limpio.
                 - Me ha gustado que al final le dé de cenar.
-                ^nEso lo cambié cuando me casé. ^aAntes le mandaba a su casa todas las noches, hasta la última.
+                ^nEso lo cambié cuando me casé. ^hAntes le mandaba a su casa todas las noches, hasta la última.
                 ^pVictor vino a oírme cuatro noches seguidas, en un club de la ciudad. Hace dos años. ^nSe sentaba donde estaba usted hoy, con un clavel en la solapa.
-                ^lLa cuarta me cogió la mano al bajar del escenario y me dijo «Por fin, Lena. Cásate conmigo antes de que se haga tarde».
+                ^gLa cuarta me cogió la mano al bajar del escenario y me dijo «Por fin, Lena. Cásate conmigo antes de que se haga tarde».
                 - ¿Ya entonces la llamaba Lena?
                 ^nSí.
                 - Y le dijo usted que sí.
-                ^tLe dije que sí allí mismo. Con la mano todavía cogida.
+                ^kLe dije que sí allí mismo. Con la mano todavía cogida.
                 ~ Buscó a Dorian con la vista. Seguía al piano.
                 ^pYo vivía en un quinto. Cuando Victor me acompañaba a casa, se quedaba abajo, en el portal. ^nLa luz de la escalera se apagaba en cuanto llegaba al tercero y él volvía a darle al botón.
-                ^vUna noche tardé un poco más en subir, a ver cuánto se quedaba.
+                ^hUna noche tardé un poco más en subir, a ver cuánto se quedaba.
                 ? ¿Sabía ya quién era Lena? | a
                 ? ¿Y el dinero de Victor? | b
                 ? Me gustaría oír la otra canción | c
                 =a
                 ^nNo. Me enteré después, de viaje de novios. ^tMe llevó en el coche hasta donde cogía bien la radio de la isla. Estuvimos allí toda la tarde.
                 - Esperando el programa.
-                ^lSí. ^tAl final le dije que a lo mejor ese día libraba.
+                ^kSí. ^iAl final le dije que a lo mejor ese día libraba.
                 * rel vivian 3
                 =b
                 ^nSabía que tenía un hotel. ^pY me gustó, claro que me gustó. Tenía treinta y dos años y todavía fregaba los platos en el lavabo.
                 * rel vivian 1
                 =c
-                ^vAquí no. ^pLa otra es la que me pedía Victor. Hace tiempo que sólo la canto para él.
+                ^iAquí no. ^pLa otra es la que me pedía Victor. Hace tiempo que sólo la canto para él.
                 * rel vivian 2
                 ==` + (viuda(g) ? `
-                ^vIba a pedirle que me acompañara arriba y me he puesto a echar la cuenta de los días que llevo viuda.` : `
+                ^iIba a pedirle que me acompañara arriba y me he puesto a echar la cuenta de los días que llevo viuda.` : `
                 ^a¿Me acompaña arriba? ^vHasta la escalera, quiero decir. ^nMi marido se acuesta temprano.`)); hoy(g, 'vivian', 4); }); } },
       ],
     },
@@ -130,7 +130,7 @@ export const VIDAS3 = {
         - Eran más de las dos cuando la vi bajar.
         ^tYa lo sé. ^nQuiero que le diga que estuve con usted.
         - Vivian…
-        ^vPor favor. ^tSi se entera Clara de lo que iba a hacer aquella noche…
+        ^mPor favor. ^kSi se entera Clara de lo que iba a hacer aquella noche…
         ? Hablaré con Vera | si
         ? No me pida eso | no`,
       pasos: [
@@ -170,22 +170,22 @@ export const VIDAS3 = {
           - He metido la pata. Le he dicho que su colcha es verde.
           ^s¿Le ha preguntado por la colcha?
           - Sí.
-          ^aEs granate. ^pEspere. ¿Entonces le ha dicho que estuvo conmigo?
+          ^hEs granate. ^pEspere. ¿Entonces le ha dicho que estuvo conmigo?
           ~ Asentí.
-          ^lCreí que en cuanto saliera por esa puerta se lo iba a pensar mejor.
+          ^kCreí que en cuanto saliera por esa puerta se lo iba a pensar mejor.
           * rel vivian 3` : `
-                ^e¡Le ha faltado tiempo para ir a contárselo!
+                ^j¡Le ha faltado tiempo para ir a contárselo!
                 - Le he dicho que la vi bajar. Es lo único que sabía.
                 ^eLe pedí que… ^tYa sé lo que le pedí. ^nSiéntese, por favor.
                 * rel vivian 1`) + `
-                ^tMe iba con Dorian. ^nEl jueves me dijo que ya tenía los dos billetes y esa misma tarde hice la maleta.
+                ^fMe iba con Dorian. ^nEl jueves me dijo que ya tenía los dos billetes y esa misma tarde hice la maleta.
                 - ¿Y por qué a las dos de la mañana?
                 ^pQueríamos estar a bordo antes de que se levantara Clara. ^tYo a esa chica no me veía capaz de decirle adiós.
                 - ¿Dónde estaba Wells?
                 ^nNo lo sé. Al muelle no vino.
                 ~ Se quitó un guante tirando de la punta de los dedos. La alianza le quedaba grande y se le salió hasta el nudillo.
                 ^pAllí, esperando, me acordé de que me había ido sin cantarle a Victor.
-                ^lEn cuanto me veía acercarle la manta ya empezaba. «Bajito, Lena, que la niña duerme.» ^tEl que se dormía era él. A veces con la primera estrofa.
+                ^gEn cuanto me veía acercarle la manta ya empezaba. «Bajito, Lena, que la niña duerme.» ^tEl que se dormía era él. A veces con la primera estrofa.
                 - Por eso volvió.
                 ^nSí. Subí corriendo y me encontré la puerta cerrada por dentro. ^pOí chocar dos copas. Luego se rio un hombre.
                 - ¿Su marido?
@@ -193,11 +193,11 @@ export const VIDAS3 = {
                 * dicho vivian1
                 ~ Me acordé del hombre que entraba en el estudio mientras Lena grababa la cinta.
                 ^tMe alegré de que tuviera visita. Pensé que así podía irme a la cama.
-                ^lY dormí de un tirón, Leo. ^tHasta que vinieron a avisarme.
+                ^lY dormí de un tirón, Leo. ^kHasta que vinieron a avisarme.
                 ? Usted no podía saber lo que iba a pasar | a
                 ? Darle la mano | b
                 =a
-                ^tNo, claro. ^p¿Sabe lo que hice al despertarme? ^tMe estiré en la cama pensando en lo bien que había dormido.
+                ^bNo, claro. ^p¿Sabe lo que hice al despertarme? ^kMe estiré en la cama pensando en lo bien que había dormido.
                 * rel vivian 1
                 =b
                 ~ Me dio la mano que llevaba el guante. Al cabo de un rato la retiró y me dio la otra.
@@ -216,7 +216,7 @@ export const VIDAS3 = {
         - ¿Vino para que lo cambiara?
         ^s¿El seguro? ^nNo.
         ~ Se quitó el sombrero y estuvo tirando de un hilo negro que le colgaba por dentro.
-        ^vYo me había hecho la idea de que al verme aquí, en su casa, delante de su hija, a lo mejor me llamaba Vivian. ^tUna vez siquiera.
+        ^kYo me había hecho la idea de que al verme aquí, en su casa, delante de su hija, a lo mejor me llamaba Vivian. ^kUna vez siquiera.
         ^p¿Ha visto la cantidad de etiquetas que dejó? Hasta a las gafas de cerca les puso una. ^tAnoche descosí la badana del sombrero por si había algo para mí.
         ? Déjeme buscar en el despacho | si
         ? Yo lo dejaría ya, Vivian | no`,
@@ -239,10 +239,12 @@ export const VIDAS3 = {
           ~ Pasó el dedo por debajo del último renglón. Al llegar al final volvió al principio.
           ^pUn día, desayunando, empezó a decir mi nombre. ^tLlegó hasta la segunda uve y ahí se quedó, mirándome, con la boca puesta para decir la i.
           - ¿Y usted?
-          ^vYo le dije «Lena, cariño». ^tMe dio tanta pena pensar en la vergüenza que iba a pasar cuando se diera cuenta de que llevaba un año llamándome Lena…
+          ^iYo le dije «Lena, cariño». ^kMe dio tanta pena pensar en la vergüenza que iba a pasar cuando se diera cuenta de que llevaba un año llamándome Lena…
           ~ Levantó la vista del papel.
-          ^lY él me dijo «Gracias».
+          ^zY él me dijo «Gracias».
+          * lamina vivian
           ~ Se le escapó un poco de risa al decirlo. Se arrimó a mí y al cabo de un rato noté que me estaba mojando la camisa a través del abrigo.
+          * lamina
           ~ Cuando se apartó me secó la solapa con el guante. Luego sacó del bolso el seguro de Victor.
           ^n¿Tiene fuego?
           ~ Ya había doblado una punta del papel para que prendiera mejor.
@@ -260,11 +262,11 @@ export const VIDAS3 = {
           ~ «Si la beneficiaria fallece antes que el asegurado, percibirán el capital los herederos de aquélla.»
           ^pDe aquélla. ^sDe Lena.
           - Sí.
-          ^lClara.
+          ^gClara.
           ~ Desde allí se veía la recepción. Clara estaba de pie en una silla, cambiando una bombilla.
           ^aMañana a primera hora le dejo esto en el mostrador, antes de que baje. ^nEn un sobre, sin firma.
           - Podría dárselo en mano.
-          ^tPrefiero que lo abra a solas. ^lQue vea la letra de su padre.
+          ^tPrefiero que lo abra a solas. ^gQue vea la letra de su padre.
           ~ Me pidió que le guardara la póliza en el bolso. Llevó el programa todo el camino cogido por las dos esquinas para que no se doblara con el viento.`); g.S.flags.vpoliza = 1; hoy(g, 'vivian', 5); }) },
       ],
     },
@@ -287,16 +289,16 @@ export const VIDAS3 = {
           ^aSí. ^pLéala, por favor.
           ~ «Vivian Lasalle. Si se pierde, devolver al Hotel Lasalle. Habitación 305.»
           - Va a tener que avisarla cuando llegue.
-          ^lMe ha pedido que llame.
+          ^kMe ha pedido que llame.
           ~ Le dio la vuelta a la etiqueta. Detrás estaba escrito el número del hotel.
-          ^vMe lo sé de memoria. He hecho como que buscaba un lápiz para apuntármelo.
+          ^yMe lo sé de memoria. He hecho como que buscaba un lápiz para apuntármelo.
           ^vEs que si la dejo en mi cuarto, mañana tengo que volver a por ella.` + (g.S.flags.vmaleta === 'no' ? `
                 - ¿Le ha servido el cinturón?
-                ^aSí. ^vY ahora que le veo puesto el mío, si le parece, nos los cambiamos.` : '') + `
+                ^aSí. ^uY ahora que le veo puesto el mío, si le parece, nos los cambiamos.` : '') + `
                 ~ Se sacó del guante el cigarrillo. Estaba un poco torcido y lo enderezó entre los dedos antes de ofrecérmelo para que se lo encendiera.
-                ^v¿Tiene fuego, Leo?
+                ^u¿Tiene fuego, Leo?
                 ? Quitarle el cigarrillo de la mano | si
-                ? Encendérselo | no`), 'vivian'); if (v !== 'si') { await g.conversa(() => g.di('vivian', '~ Estrené el mechero que había comprado esa tarde. A la primera calada le entró tal tos que tuve que quitarle el cigarrillo y apagarlo en mi taza.\n^r¡Qué asco! ^vPerdone, es la primera vez que fumo.\n~ Pasó la noche en mi silla, con los pies recogidos debajo de la falda. Me enseñó a darle forma al ala de un sombrero con el vapor de la tetera. Para cuando nos salió bien ya era de día.\n~ A las ocho y media sonó la sirena. Diez minutos antes me había pedido la hora.\n^l¿Cree que Nell me subiría a mí también el desayuno?'), 'vivian'); hoy(g, 'vivian', 3); return; } await g.cine.noche('vivian', ['Dejé el cigarrillo en el platillo de mi taza. Al volverme vi que ya se había quitado los guantes y estaba echando la llave.', '«Apaga tú, que estás más cerca.» Tardé un poco en encontrar el interruptor. Estaba pensando en aquel «tú». «Ven», le dije a oscuras.', 'A las tres y siete sonaron dos golpes en la pared de la 307. Vivian alargó el brazo por encima de mí y dio otros dos con los nudillos. «Duerme —me dijo—. Ya está.»'], ['A las ocho y media nos despertó la sirena. Me contaron después que Dorian esperó en el pantalán hasta que retiraron la pasarela. Al volver al hotel se sentó a desayunar en la mesa de siempre.', '—Vivian.', '—¿Qué?', '—Nada. Me apetecía llamarte.', 'Me puso la mano en la boca. La tuvo ahí un momento y luego la quitó. «Otra vez.»'], { h: 9.2 }); hoy(g, 'vivian', 5); } },
+                ? Encendérselo | no`), 'vivian'); if (v !== 'si') { await g.conversa(() => g.di('vivian', '~ Estrené el mechero que había comprado esa tarde. A la primera calada le entró tal tos que tuve que quitarle el cigarrillo y apagarlo en mi taza.\n^r¡Qué asco! ^iPerdone, es la primera vez que fumo.\n~ Pasó la noche en mi silla, con los pies recogidos debajo de la falda. Me enseñó a darle forma al ala de un sombrero con el vapor de la tetera. Para cuando nos salió bien ya era de día.\n~ A las ocho y media sonó la sirena. Diez minutos antes me había pedido la hora.\n^k¿Cree que Nell me subiría a mí también el desayuno?'), 'vivian'); hoy(g, 'vivian', 3); return; } await g.cine.noche('vivian', ['Dejé el cigarrillo en el platillo de mi taza. Al volverme vi que ya se había quitado los guantes y estaba echando la llave.', '«Apaga tú, que estás más cerca.» Tardé un poco en encontrar el interruptor. Estaba pensando en aquel «tú». «Ven», le dije a oscuras.', 'A las tres y siete sonaron dos golpes en la pared de la 307. Vivian alargó el brazo por encima de mí y dio otros dos con los nudillos. «Duerme —me dijo—. Ya está.»'], ['A las ocho y media nos despertó la sirena. Me contaron después que Dorian esperó en el pantalán hasta que retiraron la pasarela. Al volver al hotel se sentó a desayunar en la mesa de siempre.', '—Vivian.', '—¿Qué?', '—Nada. Me apetecía llamarte.', 'Me puso la mano en la boca. La tuvo ahí un momento y luego la quitó. «Otra vez.»'], { h: 9.2 }); hoy(g, 'vivian', 5); } },
       ],
     },
   ],

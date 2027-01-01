@@ -86,7 +86,7 @@ class Juego {
 
   // ---------- conversación ----------
   async conversa(f, id) { // envuelve cualquier escena hablada
-    const m = this.mode; this.mode = 'dialog'; if (id) { this.talking = id; this.ultimoHabla = id; this.talkCam = id; this.hueco(id); } try { return await f(); } finally { this.ui.cierra(); this.talking = this.talkCam = null; this.habla = null; if (this.mode === 'dialog') this.mode = m === 'dialog' || m === 'cut' ? m : 'play'; }
+    const m = this.mode; this.mode = 'dialog'; if (id) { this.talking = id; this.ultimoHabla = id; this.talkCam = id; this.hueco(id); } try { return await f(); } finally { this.ui.cierra(); void this.ui.lamina(); this.talking = this.talkCam = null; this.habla = null; if (this.mode === 'dialog') this.mode = m === 'dialog' || m === 'cut' ? m : 'play'; }
   }
   di(id, txt) { return this.trama.di(id, txt); } sfx(k, a) { sfx(k, a); }
   piensa(txt) { return this.conversa(() => this.di('~', txt)); }

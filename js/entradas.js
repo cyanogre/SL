@@ -45,7 +45,7 @@ export const ESCENA = {
       Object.assign(A.clara, en(-5.2, -2.42, -1.2), { pose: { crouch: 0.7 } }); leo(-5.05, -0.72, PI); g.pposa = () => ({}); c.corta((t) => [...q(-4.3 - t * 0.012, 1.5 + t * 0.004, -0.85 - t * 0.02), ...q(-5.2, 1.3, -2.42)]); await c.pausa(0.35); A.clara.pose = null; A.clara.gira = 0.12; await c.pausa(1.1); g.musica = 'dusk';
       await c.voz(['Cuando volvió la luz se quedó un momento parpadeando. Tendría unos años menos que yo. Llevaba una mancha de hollín en la frente y no lo sabía.', 'Se colocó al otro lado del mostrador, abrió una libreta verde y apuntó la hora de la avería. Entonces me miró como si acabara de verme entrar.']); void g.ui.rotulo('clara'); await c.pausa(1.6); c.corta((t) => [...q(-4.05 - t * 0.012, 1.6, 0.25), ...q(-5.2, 1.36, -2.4)]);
       await c.habla('clara', `
-        ^nBuenas noches. ^vPerdone el recibimiento. ¿Quería una habitación?
+        ^nBuenas noches. ^iPerdone el recibimiento. ¿Quería una habitación?
         - Si está abierto.
         ^nSí. ^p¿Cuántas noches?
         ? No lo sé todavía | f
@@ -76,7 +76,7 @@ export const ESCENA = {
         - Sí.
         ~ Me di cuenta después de contestar.
         - Perdone, ¿nos conocemos?
-        ^vNo. ^nSon seis dólares.
+        ^iNo. ^nSon seis dólares.
         ~ Me dio la llave y volvió a coger el lápiz.
         ^p¿A qué se dedica, señor Marsh?
         - Escribo manuales de electrodomésticos.
@@ -110,12 +110,12 @@ export const ESCENA = {
         ~ Al dejar el plato me vio la cara. Se inclinó un poco más.
         ^pVuélvete hacia la luz.
         - ¿Pasa algo?
-        ^sAy, Dios mío. ^lSi tienes hasta las orejas de Ada.
+        ^sAy, Dios mío. ^gSi tienes hasta las orejas de Ada.
         ~ Me toqué una. Mi madre se las tapaba siempre con el pelo.
         - Soy Leo. ¿Nos conocemos?
-        ^nDos semanas, cuando tenías siete años. No te acabaste ni un plato. ^tLo demás me lo contó ella. Dieciocho años oyendo hablar de ti en esta cocina.
+        ^nDos semanas, cuando tenías siete años. No te acabaste ni un plato. ^kLo demás me lo contó ella. Dieciocho años oyendo hablar de ti en esta cocina.
         ~ Yo no me acordaba de su cara. Me acordaba del delantal.
-        ^lPerdona si te hablo como si te hubiera criado. ^nSopla, hijo, que te vas a quemar.`); g.presenta('nell');
+        ^gPerdona si te hablo como si te hubiera criado. ^nSopla, hijo, que te vas a quemar.`); g.presenta('nell');
       c.mesa.empieza(); g.pposa = () => c.mesa.cucharada(g.dtf); c.corta((t) => [...q(6.35 - t * 0.02, 1.34, 0.75), ...q(5.12, 1.06, -1.0)]); const s0 = P.st = Math.min(P.st, g.maxSt() - 34); for (let i = 0; i < 2; i++) { await c.pausa(1.95); sfx('sorbo'); await c.pausa(1.35); P.st = s0 + 12 * (i + 1); }
       await c.voz(['Estaba buenísima y tenía demasiada sal. Me la comí entera.']); P.st = Math.min(g.maxSt(), s0 + 36);
       Object.assign(A.nell, en(6.4, -0.8, -PI / 2), { sit: 1, gira: null, pose: { arms: [-0.72, -0.1, -1.0, 0, -0.72, -0.1, -1.0, 0, 0.5, 0.5] } }); c.corta((t) => [...q(5.6 + t * 0.01, 1.5, 1.7), ...q(5.6, 0.92, -0.85)]); void g.ui.rotulo('nell'); await c.pausa(0.8);
@@ -133,7 +133,7 @@ export const ESCENA = {
         - La creo.
         ^tTodavía no has leído lo que pone.
         ~ Me retiró el plato. Debajo había un papel doblado en cuatro. «306. CALIENTE».
-        ^nTrae eso mañana y te doy el desayuno. ^aY si no bajas, subo yo. Con lo mal que tengo las rodillas.`); await g.ui.fade(true, '', 0.6); g.avanza(0.6);
+        ^nTrae eso mañana y te doy el desayuno. ^hY si no bajas, subo yo. Con lo mal que tengo las rodillas.`); await g.ui.fade(true, '', 0.6); g.avanza(0.6);
     }); leo(0.9, 0.35, PI); g.camara.corta(); await g.ui.fade(false, '', 0.6); g.ui.toast('La barra de abajo son las fuerzas del día. Vuelven solas al parar un rato, y mejor comiendo o durmiendo. La línea fina es el aliento');
   },
 
@@ -216,7 +216,7 @@ export const ESCENA = {
         - Estoy arreglando el reloj.
         ^nAh, muy bien. Yo estoy esperando al señor Lasalle. Me han dicho que baja enseguida.`); Object.assign(A.clara, en(-2.62, -2.36, 1.0)); A.clara.gira = 1.05; A.lasalle.gira = 2.5; c.corta((t) => [...q(-2.25 + t * 0.012, 1.66, 0.55), ...q(-1.75, 1.2, -2.3)]); sfx('step', 'wood'); await c.pausa(0.8); g.talking = null;
       await c.habla('lasalle', `
-        @clara ^tPapá.
+        @clara ^kPapá.
         ~ Clara estaba a un par de metros, con la libreta apretada contra el pecho.
         @clara ^nEl señor Lasalle eres tú.
         ^s¿Yo? ^pEntonces el que falta es mi socio. ¿Cómo se llama este hombre, por el amor de Dios?
@@ -254,14 +254,14 @@ export const ESCENA = {
         ^aVale. Subo.`); descubre(g, 'benny'); c.corta((t) => [...q(-2.2, 1.5, 0.3), ...q(-1.15, 1.32, -1.9)]); await c.pausa(0.35); A.benny.no = 0; let t0 = 0; c.cada = (dt) => { t0 += dt; const u = clamp(t0 / 0.32); A.benny.y = 78.6 + 1.4 * (1 - (1 - u) ** 3) + Math.sin(u * PI) * 0.1; if (u >= 1) { A.benny.y = 80; c.cada = null; } }; sfx('jump'); g.pposa = () => ({ inc: -0.25 }); await c.pausa(0.9); g.pposa = () => ({}); if (g.auto) A.benny.y = 80;
       await c.habla('benny', `
         ~ Estaba debajo del mostrador. Había estado ahí todo el rato, con un micrófono. Llevaba gafas de sol y una etiqueta de precio pegada en la camisa: «BENNY. $0,75».
-        ^nSon sesenta centavos, lo del bote. ^v¿Te he asustado?
+        ^nSon sesenta centavos, lo del bote. ^i¿Te he asustado?
         - Un poco.
-        ^vPerdona. Es que no entra casi nadie, y cuando entra alguien me pongo nervioso. ^pVen un momento. Tengo una cosa que me parece que es tuya.`); void g.ui.rotulo('benny'); g.presenta('benny'); await g.ui.fade(true, '', 0.3); Object.assign(A.benny, en(3.15, -2.45, -2.5), { gira: -2.3 }); leo(1.25, -2.2, PI - 0.25); c.corta(viaje(q(2.1, 1.7, 0.7), q(1.85, 1.75, -1.0), q(2, 1.6, -3.3), q(1.8, 1.78, -3.3), 5)); await g.ui.fade(false, '', 0.3); await c.pausa(0.5);
+        ^iPerdona. Es que no entra casi nadie, y cuando entra alguien me pongo nervioso. ^pVen un momento. Tengo una cosa que me parece que es tuya.`); void g.ui.rotulo('benny'); g.presenta('benny'); await g.ui.fade(true, '', 0.3); Object.assign(A.benny, en(3.15, -2.45, -2.5), { gira: -2.3 }); leo(1.25, -2.2, PI - 0.25); c.corta(viaje(q(2.1, 1.7, 0.7), q(1.85, 1.75, -1.0), q(2, 1.6, -3.3), q(1.8, 1.78, -3.3), 5)); await g.ui.fade(false, '', 0.3); await c.pausa(0.5);
       await c.habla('benny', `
         ~ En la pared del fondo tenía un tablón lleno de recortes unidos con hilo rojo. En el centro, con una chincheta nueva, había una foto mía bajando del ferry.
         * rotulo foto
         - Ése soy yo.
-        ^vSí. Hago fotos a todo el que baja. ^nTe puse en medio porque no sabía con quién unirte.
+        ^iSí. Hago fotos a todo el que baja. ^nTe puse en medio porque no sabía con quién unirte.
         ~ Al lado había otra foto, muy vieja: una mujer de espaldas con un cubo de fregar. Debajo, a lápiz, ponía: «A. MARSH. ¿DÓNDE ESTÁ?».
         - Con ella. Es mi madre.
         ~ Se quitó las gafas de sol. Tenía cara de dormir poco.
@@ -351,7 +351,7 @@ export const ESCENA = {
         ~ Iba ya por la mitad del pantalán cuando me llamó.
         ^n¡Leo!
         ~ Me volví. No le había dicho cómo me llamaba.
-        ^vHarrow. Soy yo.`); delete g.apodo.gus; g.presenta('gus'); void g.ui.rotulo('gus'); c.corta(viaje([23, 3.6, 189], [30, 4.4, 196], [20.2, 3.2, 185], [20.4, 3.6, 184.6], 6)); await c.pausa(2.6);
+        ^iHarrow. Soy yo.`); delete g.apodo.gus; g.presenta('gus'); void g.ui.rotulo('gus'); c.corta(viaje([23, 3.6, 189], [30, 4.4, 196], [20.2, 3.2, 185], [20.4, 3.6, 184.6], 6)); await c.pausa(2.6);
     }); W(19.7, 180.6, PI);
   },
 
@@ -387,24 +387,24 @@ export const ESCENA = {
       await c.habla('odile', `
         ^n¿Te importa apartarte un poco? Es que me tapas la luz.
         - Perdone.
-        ^aY estás pisando a Harold.
+        ^hY estás pisando a Harold.
         ~ Miré al suelo y di un paso atrás.
         - Perdón, Harold.
         ~ La pala se paró.
-        ^s…A él no le pide perdón casi nadie. ^lEspera, que salgo. ¿Me das la mano?`); descubre(g, 'odile'); A.odile.no = 0; A.odile.y = y - 0.92; A.odile.pose = { look: [0, -0.45], arms: [-2.35, 0.1, -0.2, 0, null, 0, 0, 0, 0.1, 0] }; g.pposa = () => ({ bow: 0.9, look: [0, 0.4], arms: [-1.3, 0.1, -0.05, 0, null, 0, 0, 0, 0.2, 0] }); c.corta((t) => [-9.05, y + 2.25, 64.3 - t * 0.02, X, y + 0.3, Z + 0.4]); await c.pausa(1.2);
+        ^s…A él no le pide perdón casi nadie. ^gEspera, que salgo. ¿Me das la mano?`); descubre(g, 'odile'); A.odile.no = 0; A.odile.y = y - 0.92; A.odile.pose = { look: [0, -0.45], arms: [-2.35, 0.1, -0.2, 0, null, 0, 0, 0, 0.1, 0] }; g.pposa = () => ({ bow: 0.9, look: [0, 0.4], arms: [-1.3, 0.1, -0.05, 0, null, 0, 0, 0, 0.2, 0] }); c.corta((t) => [-9.05, y + 2.25, 64.3 - t * 0.02, X, y + 0.3, Z + 0.4]); await c.pausa(1.2);
       await c.voz(['Una cara muy blanca, una mancha de tierra en la mejilla y los labios pintados de oscuro. Tendría veintitantos años.']); sfx('jump'); let k = 0; const x0 = X, z0 = Z + 0.1; g.pposa = () => ({ inc: -0.2, pull: 0.5, arms: [-0.9, 0, -0.9, 0, null, 0, 0, 0, 1.2, 0] }); await new Promise((r) => { const fin = () => { c.cada = null; Object.assign(A.odile, { x: -11.35, z: 62.35, y: H(-11.35, 62.35), pose: null }); r(); }; if (g.auto) return fin(); c.cada = (dt) => { k += dt / 0.55; const e = suave(k); A.odile.x = lerp(x0, -11.35, e); A.odile.z = lerp(z0, 62.35, e); A.odile.y = lerp(y - 0.92, H(-11.35, 62.35), Math.min(1, e * 1.25)) + Math.sin(e * PI) * 0.18; if (k >= 1) fin(); }; }); sfx('land'); A.odile.gira = 1.05; W(-10.0, 63.15, -2.2); g.pposa = () => ({}); c.corta((t) => [-8.75 + t * 0.01, y + 1.66, 60.35, -10.85, y + 1.12, 62.85]); g.musica = 'dusk'; await c.pausa(1);
       await c.habla('odile', `
         ~ Me había dejado la mano negra hasta la muñeca.
-        ^vUy. Con limón se va. ^nNormalmente aviso antes. Hay gente que no me la quiere dar cuando sabe a qué me dedico.
+        ^iUy. Con limón se va. ^nNormalmente aviso antes. Hay gente que no me la quiere dar cuando sabe a qué me dedico.
         - ¿Lo hace usted todo?
         ^aLos entierro y luego les toco el órgano. Somos pocos y nos repartimos los trabajos.`); c.corta((t) => [-12.55 - t * 0.012, y + 1.0, 61.75, -12.92, y + 0.6, 63.45]); sfx('pala'); await c.pausa(1.8);
       await c.habla('odile', `
         ~ Junto a la tapia había una lápida pequeña, muy nueva. «ODILE CRANE. 1961 –».
         - ¿Ésa es la suya?
-        ^nMe sobró piedra y me daba pena tirarla. ^pA la gente le pareció fatal. ^v¿A ti te da miedo?
+        ^nMe sobró piedra y me daba pena tirarla. ^pA la gente le pareció fatal. ^i¿A ti te da miedo?
         - Me parece práctico.
         ~ Se rió. Se tapó la boca con la mano y se manchó también la barbilla.
-        ^l¿Cómo te llamas?
+        ^g¿Cómo te llamas?
         - Leo Marsh.
         ^p¿Marsh? ^nPues de ésos no tengo ninguno.`); g.presenta('odile'); c.corta((t) => [-13.05 + t * 0.012, y + 1.7, 64.0, -10.7, y + 1.18, 62.55]); await c.habla('odile', `
         - Me han dicho que aquí hay una tumba de más.
@@ -414,11 +414,11 @@ export const ESCENA = {
         ~ Señaló una piedra sin nombre.
         ^pCuando llegué, en el ochenta y uno, ya estaba. Hay una foto de Todos los Santos del setenta y cuatro en la sacristía. Ahí se ve la tierra recién removida.
         - ¿Y las flores?
-        ^nNuevas cada semana. Siempre con ese nudo. ^vUn día madrugué para ver quién las traía. A las cinco ya estaban puestas.
+        ^nNuevas cada semana. Siempre con ese nudo. ^dUn día madrugué para ver quién las traía. A las cinco ya estaban puestas.
         * pista tumba41
         ^a¿Tienes un rato? Ayúdame a acabar ésta y te enseño la foto. Me han pedido que la tenga para el jueves.
         - ¿Quién se ha muerto?
-        ^vTodavía nadie. El señor Ames está muy malo. ^pNo se lo digas a su hija.`); g.niebla = undefined;
+        ^iTodavía nadie. El señor Ames está muy malo. ^pNo se lo digas a su hija.`); g.niebla = undefined;
     }); g.niebla = undefined; W(-10.0, 63.3, -2.2);
   },
 
@@ -443,7 +443,7 @@ export const ESCENA = {
         ^r¡Con ésa no, que arranco el muelle! ¡La del doce!
         ==
         ~ Se la puse en la mano y la mano desapareció. Se oyeron tres golpes.
-        ^pOye. ^vSeas quien seas: échate un poquito para atrás.`); sfx('motor'); await c.pausa(1.7); sfx('boom', 0.8); for (let i = 0; i < 3; i++) amb?.puff?.(63.9, y + 0.5, 137.6, 14, '#2b2a2c', { v: 1.4 }); g.pposa = () => ({ inc: -0.35, arms: [-1.3, 0.5, -1.4, 0, -1.3, 0.5, -1.4, 0, 0.2, 0.2] }); await c.pausa(0.25);
+        ^pOye. ^iSeas quien seas: échate un poquito para atrás.`); sfx('motor'); await c.pausa(1.7); sfx('boom', 0.8); for (let i = 0; i < 3; i++) amb?.puff?.(63.9, y + 0.5, 137.6, 14, '#2b2a2c', { v: 1.4 }); g.pposa = () => ({ inc: -0.35, arms: [-1.3, 0.5, -1.4, 0, -1.3, 0.5, -1.4, 0, 0.2, 0.2] }); await c.pausa(0.25);
       descubre(g, 'sunny'); W(64.05, 140.75, PI); g.pposa = () => ({ look: [0, 0.4] }); void c.va('sunny', 63.85, 140.05, 4.2); c.corta((t) => [62.75 + t * 0.012, y + 2.25, 141.7, 63.8, y + 0.3, 138.9]); A.sunny.pose = { arms: [-0.35, 0.5, -0.5, 0, -0.35, 0.5, -0.5, 0, 0.3, 0.3] }; await c.pausa(1.3); if (g.auto) A.sunny.z = 140.05;
       await c.habla('sunny', `
         ~ Salió rodando boca arriba y se paró a mis pies. Tenía la cara negra, menos los ojos.
@@ -452,18 +452,18 @@ export const ESCENA = {
         ^l¿Sólo un poco? ^r¡La última vez rompí dos cristales!`); g.pposa = () => ({}); Object.assign(A.sunny, { x: 63.75, z: 139.3, yaw: -1.2, rx: 0, y: undefined, pose: null, sin: 0, go: null }); W(62.35, 139.75, 1.95); c.corta((t) => [61.5 + t * 0.012, y + 1.62, 142.2, 63.1, y + 1.12, 139.4]); g.musica = 'day'; void g.ui.rotulo('sunny'); await c.pausa(0.8);
       await c.habla('sunny', `
         ~ Se limpió la mano en el mono, la miró, vio que estaba peor que antes y me ofreció el codo.
-        ^aSunny. Lo pone aquí, me lo bordé yo. ^vLa ene está del revés. Me di cuenta al acabar.
+        ^aSunny. Lo pone aquí, me lo bordé yo. ^iLa ene está del revés. Me di cuenta al acabar.
         - Leo.
         ^p¿Leo… Marsh? ^s¿El de la batidora?
         - ¿Cómo?
-        ^r¡El manual! ¡Lo pone detrás, en letra pequeña! ^lTengo uno tuyo. Página once: «Si el aparato persiste, desenchúfelo». Me la leo mucho. ^vNo por la batidora.
+        ^r¡El manual! ¡Lo pone detrás, en letra pequeña! ^lTengo uno tuyo. Página once: «Si el aparato persiste, desenchúfelo». Me la leo mucho. ^iNo por la batidora.
         ~ Llevaba doce años escribiendo manuales y era la primera vez que conocía a alguien que hubiera leído uno.
         - Necesito subir a Radio Merrow.
         ~ Se quedó seria de golpe.
         ^s¿A la emisora? ^tMi padre la oía todas las noches. ^pLa carretera está cortada por un derrumbe, pero eso con una pala se pasa. Lo malo es la verja. Tiene un candado así.
         - ¿Y con qué se corta un candado así?
-        ^aCon la Señorita. ^vEs una cizalla. ^nTe la presto, pero me hace falta una bujía. Ésta lleva cuatro días sin arrancar. ^aSe llama *Perdón*. Venía ya con el nombre puesto.
-        ^nBujías tiene Benny. ^vLo que pasa es que yo a Benny le debo dinero, y cuando paso por delante me agacho. ^l¿Vas tú?`); g.presenta('sunny');
+        ^aCon la Señorita. ^iEs una cizalla. ^nTe la presto, pero me hace falta una bujía. Ésta lleva cuatro días sin arrancar. ^aSe llama *Perdón*. Venía ya con el nombre puesto.
+        ^nBujías tiene Benny. ^iLo que pasa es que yo a Benny le debo dinero, y cuando paso por delante me agacho. ^l¿Vas tú?`); g.presenta('sunny');
     }); W(62.35, 140.4, 0.2);
   },
 };

@@ -8,6 +8,7 @@
 //   ? Texto | valor | labia 2     opción (la tercera parte es la condición)
 //   =valor … ==     lo que pasa si se elige ese valor
 //   * susto         lo que acaba de oír le hace dar un paso atrás
+//   * lamina <x>    ilustración a toda pantalla (momentos/x.webp); sin nombre, se quita. Al acabar la conversación se va sola
 //   * orden dato    pista, dicho, hilo, give, take, flag, rel, sfx, money, tool, attr, st, minuto, hora
 import { NPCS, AMORES, ATTR, FISHMAP } from './data.js';
 import { PISTAS, DICHOS } from './caso.js';
@@ -20,7 +21,7 @@ import { pendiente, enMano, CENA } from './encargos.js';
 import * as audio from './audio.js'; const { sfx } = audio; import { dijo } from './voces.js';
 import { clamp, angDiff } from './util.js';
 import { golpea, eco, pesa, desahogo, cuenta } from './peso.js';
-import { plan, hazPlan } from './planes.js';
+import { plan, hazPlan } from './planes.js'; import { extras } from './retratos.js';
 
 const FLE = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 export class Trama {
@@ -32,7 +33,7 @@ export class Trama {
     if (!c) return ''; const [k, a, b] = c.split(/\s+/), g = this.g, S = this.S; if (ATTR[k]) return g.mover.niv(k) >= +a ? '' : `${ATTR[k].n} ${a}`; if (k === 'pista') return S.pistas.includes(a) ? '' : null; if (k === 'tiene') return (S.inv[a] || 0) >= (+b || 1) ? '' : 'No lo llevo'; if (k === 'money') return S.money >= +a ? '' : `Cuesta $${a}`; if (k === 'flag') return S.flags[a] ? '' : null; if (k === 'no') return S.flags[a] ? null : ''; return '';
   }
   async di(id, txt) {
-    const g = this.g, ui = g.ui, L = Array.isArray(txt) ? txt : txt.trim().split('\n').map((s) => s.trim()).filter(Boolean), nar = id === '~', con = nar ? (g.talking || null) : id; let i = 0, last;
+    const g = this.g, ui = g.ui, L = Array.isArray(txt) ? txt : txt.trim().split('\n').map((s) => s.trim()).filter(Boolean), nar = id === '~', con = nar ? (g.talking || null) : id; let i = 0, last; for (const l of L) { const m = /^\* lamina (\w+)/.exec(l); if (m) void ui.traeLamina(m[1]); } if (!g.auto) for (const q of new Set([nar ? 'leo' : id, 'leo', ...L.map((l) => /^@(\w+)/.exec(l)?.[1])])) if (q) void extras(q);
     while (i < L.length) {
       const l = L[i];
       if (l == null || (/\b(undefined|NaN)\b/.test(l) && !/^[?*]/.test(l))) { console.error('Falta un texto:', id, l); i++; continue; } // nunca se enseña un hueco
@@ -42,7 +43,7 @@ export class Trama {
     } return last;
   }
   async orden(c) {
-    const g = this.g, S = this.S, [k, a, b] = c.split(/\s+/), n = +b || 1; if (k === 'pista') { g.ui.cierra(true); await g.pista(a); } else if (k === 'dicho') { if (!S.dichos.includes(a)) { S.dichos.push(a); sfx('hoja'); g.ui.toast(`Apuntado: «${DICHOS[a].t.length > 46 ? DICHOS[a].t.slice(0, 44).replace(/[\s,;:.…]*\S*$/, '') + '…' : DICHOS[a].t}»`); } } else if (k === 'hilo') { if (!S.hilos.includes(a)) { S.hilos.push(a); sfx('pista'); g.ui.toast('Una cosa encaja con otra. Está en el cuaderno.'); g.sube('ojo', 6, 'pista'); } } else if (k === 'give') g.give(a, n); else if (k === 'take') g.take(a, n); else if (k === 'flag') S.flags[a] = b == null ? 1 : isNaN(b) ? b : +b; else if (k === 'rel') g.trato(a, +b); else if (k === 'sfx') sfx(a, b && +b); else if (k === 'money') g.dinero(+a); else if (k === 'tool') { g.ui.cierra(true); await g.herramienta(a); } else if (k === 'attr') g.sube(a, n); else if (k === 'st') g.player.st = clamp(g.player.st + +a, 1, g.maxSt()); else if (k === 'minuto') g.hora.dar(+a || 1); else if (k === 'hora') g.avanza(+a); else if (k === 'met') g.presenta(a); else if (k === 'susto') g.susto(a == null ? 1 : +a); else if (k === 'rotulo') void g.ui.rotulo(a);
+    const g = this.g, S = this.S, [k, a, b] = c.split(/\s+/), n = +b || 1; if (k === 'pista') { g.ui.cierra(true); await g.pista(a); } else if (k === 'dicho') { if (!S.dichos.includes(a)) { S.dichos.push(a); sfx('hoja'); g.ui.toast(`Apuntado: «${DICHOS[a].t.length > 46 ? DICHOS[a].t.slice(0, 44).replace(/[\s,;:.…]*\S*$/, '') + '…' : DICHOS[a].t}»`); } } else if (k === 'hilo') { if (!S.hilos.includes(a)) { S.hilos.push(a); sfx('pista'); g.ui.toast('Una cosa encaja con otra. Está en el cuaderno.'); g.sube('ojo', 6, 'pista'); } } else if (k === 'give') g.give(a, n); else if (k === 'take') g.take(a, n); else if (k === 'flag') S.flags[a] = b == null ? 1 : isNaN(b) ? b : +b; else if (k === 'rel') g.trato(a, +b); else if (k === 'sfx') sfx(a, b && +b); else if (k === 'money') g.dinero(+a); else if (k === 'tool') { g.ui.cierra(true); await g.herramienta(a); } else if (k === 'attr') g.sube(a, n); else if (k === 'st') g.player.st = clamp(g.player.st + +a, 1, g.maxSt()); else if (k === 'minuto') g.hora.dar(+a || 1); else if (k === 'hora') g.avanza(+a); else if (k === 'met') g.presenta(a); else if (k === 'susto') g.susto(a == null ? 1 : +a); else if (k === 'lamina') await g.ui.lamina(a); else if (k === 'rotulo') void g.ui.rotulo(a);
   }
   // ---------- careos ----------
   // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}

@@ -50,7 +50,8 @@ def hoja(p, marcos=None):  # marcos: si se pasa una lista, recibe el encuadre de
 
 
 if __name__ == '__main__':
-    os.makedirs(R + '/retratos', exist_ok=True); ids = sys.argv[1:] or [os.path.basename(f)[:-5] for f in sorted(glob.glob(R + '/arte/referencias/lapiz/*.webp'))]
+    os.makedirs(R + '/retratos', exist_ok=True); ids = sys.argv[1:] or [os.path.basename(f)[:-5] for f in sorted(glob.glob(R + '/arte/referencias/lapiz/*.webp')) if 'habla' not in f]
     for k in ids:
         o = hoja(f'{R}/arte/referencias/lapiz/{k}.webp'); d = f'{R}/retratos/{k}.webp'; o.save(d, quality=80, alpha_quality=80, method=6)
+        if k[-1].isdigit(): print(k, os.path.getsize(d)); continue  # las hojas 2 y 3 no dan miniatura
         a = np.asarray(o.crop((0, 0, N, N)).getchannel('A')); y = np.where((a > 128).sum(1) > 6)[0][0]; ca = a[y:y + int(N * .42)]; xs = np.where((ca > 128).sum(0) > 3)[0]; m = (xs[0] + xs[-1]) / 2; L = N * .56; o.crop((int(m - L / 2), int(y - 4), int(m + L / 2), int(y - 4 + L))).resize((112, 112), Image.LANCZOS).save(f'{R}/retratos/{k}-m.webp', quality=82, method=6); print(k, os.path.getsize(d))

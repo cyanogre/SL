@@ -1,0 +1,12 @@
+Use your image generation tool in EDIT mode on the attached image, a 3x3 sheet of nine coloured pencil busts of the SAME adult person on a flat pure green background. Produce a NEW 3x3 sheet of the same person with NINE EXTREME emotions, for the most intense moments of a mature noir drama. Keep identical: sheet size and square format, grid and approximate head position and head size in each cell, face identity and age, hair, clothes and accessories, three-quarter view turned to the right, pencil hatching style, paper-white highlights, line weight, flat pure green background (#00ff00) without shadows. No text, no lines between cells.
+Expressions, left to right, top to bottom. Each must read instantly and be far stronger than an everyday expression, like a great film actor at the peak of a scene:
+1 TERROR: eyes huge, whites showing all round, mouth open in a stifled scream, deathly pale, neck tendons tense. NO blush.
+2 FURY: shouting, teeth bared, brows crushed down, flared nostrils, veins and strain. NO blush.
+3 COLD HATRED: perfectly still, chin lowered, eyes fixed from under the brows with dark shadows, lips tight. Dangerous and serious, not shouting. NO blush.
+4 DEVASTATED: uncontrollable sobbing, face crumpled, eyes squeezed half shut with streaming tears, mouth twisted open. NO blush.
+5 IN LOVE: completely smitten, shining wide soft eyes gazing at someone, lips slightly parted in a dazed smile, gentle warm colour on cheeks.
+6 SEDUCTION: {sed}
+7 JOY: overwhelming happiness, laughing and crying at once, tears of joy.
+8 BETRAYED: heart breaking in silence, disbelief, wet red-rimmed eyes wide on someone, mouth open without words, brows lifted in the middle. NO blush.
+9 CONTEMPT: looking down the nose, upper lip curled on one side, disgust. NO blush.
+Realistic anatomy and expression wrinkles, still clearly the same person and the same age; no cartoon symbols, no sweat drops. Save the result as caras3.png in the current directory.

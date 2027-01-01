@@ -130,7 +130,7 @@ export async function rox(c, g) {
       - ¿Perdón?
       ^aQue si has cenado, cielo.
       - Unas galletas.
-      ^tEso no es cenar. ^nEspera ahí.
+      ^oEso no es cenar. ^nEspera ahí.
       ~ Se volvió a decirle algo al chico del gorro. En la espalda del vestido, justo donde le acababa el pelo, llevaba un imperdible.
       - Perdone, lleva usted un imperdible.
       ^pYa lo sé.

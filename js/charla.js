@@ -45,7 +45,7 @@ export const CHARLA = {
     { t: `
       ^n¿Le importa quedarse aquí cinco minutos?
       - Claro que no. ¿A quién esperamos?
-      ^pA nadie. ^vLlevo desde las ocho sin hablar con nadie.
+      ^pA nadie. ^cLlevo desde las ocho sin hablar con nadie.
       - Pues dígame dónde me siento.` },
     { t: `
       ^nVamos a ensayar. Pregúnteme a qué hora llegué a casa.
@@ -68,13 +68,13 @@ export const CHARLA = {
       ~ A Vera se le cayó la cerilla. La recogí yo.
       ^nTírela.
       - Está limpia.
-      ^vYa. Llevo toda la mañana con la misma. ^pQuería ver si aguantaba sin abrir la caja.
+      ^cYa. Llevo toda la mañana con la misma. ^pQuería ver si aguantaba sin abrir la caja.
       ? ¿Hace mucho que dejó de fumar? | a
       ? ¿Quiere un chicle? | b
       =a
       ^pVa para dos años. ^nHoy le he pedido un cigarrillo al cartero.
       - ¿Y se lo ha dado?
-      ^aNo ha querido.
+      ^hNo ha querido.
       =b
       ^s¿Tiene?
       ~ Partí el último por la mitad.
@@ -86,7 +86,7 @@ export const CHARLA = {
       - ¿Se puede saber qué?
       ^n«De paso».
       - No sé cuánto voy a quedarme.
-      ^vYa. ^nSi hace falta lo vuelvo a poner.` },
+      ^iYa. ^nSi hace falta lo vuelvo a poner.` },
     { e: 3, t: `
       ~ Me quitó una pelusa del cuello del abrigo. Le quedó la mano apoyada en el hombro.
       ^vPerdone.
@@ -96,7 +96,7 @@ export const CHARLA = {
       ^nLeo, venga un…
       ~ Pasaron dos hombres. Vera esperó a que doblaran la esquina.
       - Ya se han ido.
-      ^vSí. ^p¿Le importa que le llame así delante de la gente?` },
+      ^cSí. ^p¿Le importa que le llame así delante de la gente?` },
     R(`
       ^p¿Ha oído un silbido?
       - He sido yo.
@@ -109,7 +109,7 @@ export const CHARLA = {
     { pri: 1, si: (g) => g.S.flags.vivian, t: `
       ^a¡Ya sé cómo se hace! Pisas primero con la punta y así no se te clava el tacón en la hierba.
       - ¿Quién te ha enseñado?
-      ^nLa del sombrero. Iba a ver a Lena. ^pMe ha pedido que me aparte un poquito. ^lY a Lena le ha dicho «Perdona, que es un momento».` },
+      ^nLa del sombrero. Iba a ver a Lena. ^pMe ha pedido que me aparte un poquito. ^kY a Lena le ha dicho «Perdona, que es un momento».` },
     { t: `
       - ¿No te da miedo quedarte aquí de noche?
       ^pUn poco, al cerrar la verja. ^nHasta que llego a las casas no hay luz. ^a¿Bajas conmigo?` },
@@ -123,13 +123,13 @@ export const CHARLA = {
       ? Claro, te lo ha tirado a ti | a
       ? Habrá sido el viento | b
       =a
-      ^l¿Me lo pones aquí? ^aCon el rabito detrás de la oreja aguanta.
+      ^g¿Me lo pones aquí? ^aCon el rabito detrás de la oreja aguanta.
       * rel odile 1
       =b
       ^pPuede ser. ^nSe lo voy a dejar en agua de todas formas.
       ==` },
     { e: 2, t: `
-      ^nDe pequeña enterraba los bichos en una caja de puros. ^vMi madre me llevó al médico.
+      ^nDe pequeña enterraba los bichos en una caja de puros. ^iMi madre me llevó al médico.
       - ¿Por eso?
       ^aEs que la guardaba en la mesilla. ^nMe dejaron hacerles un sitio en el jardín.` },
     { e: 2, c: 5, si: (g) => g.S.done.includes('o3'), t: `
@@ -141,15 +141,15 @@ export const CHARLA = {
       ^s¡Anda, a ti también te sale aquí!
       ~ Juntó la palma de su mano con la mía. Teníamos un callo en el mismo sitio.
       - Será de la pala.
-      ^lSí. ^vEspera un poquito.` },
+      ^gSí. ^yEspera un poquito.` },
     { e: 3, t: `
       ^pLeo, ¿tú tienes sitio en el cementerio de tu pueblo?
       - Que yo sepa, no.
-      ^vAh. ^p¿Te importa que deje libre el de al lado del mío?` },
+      ^cAh. ^p¿Te importa que deje libre el de al lado del mío?` },
     { e: 4, t: `
-      ^vAnoche soñé que éramos viejísimos. Me acompañabas a comprar cortinas.
+      ^yAnoche soñé que éramos viejísimos. Me acompañabas a comprar cortinas.
       - ¿Y cuáles cogimos?
-      ^lUnas de cuadritos. ^aEsta mañana he visto unas iguales. Ven, que te las enseño.` },
+      ^gUnas de cuadritos. ^aEsta mañana he visto unas iguales. Ven, que te las enseño.` },
     R(`^aHoy tengo la tarde libre. ^p¿Tú también?`), R(`~ Tarareaba una de misa. Me sabía la segunda voz y la hice muy bajito. Odile volvió a empezar.`), R(`^nHoy se cava estupendamente. ^a¿Te apetece un rato? Te dejo la grande.`),
   ],
   rox: [
@@ -161,7 +161,7 @@ export const CHARLA = {
       ^p¿Te has fijado en los zapatos que lleva? Los ha cosido ella. ^nYo también he andado de gira con un solo par.` },
     { t: `
       - ¿Y el nombre de Medianoche?
-      ^aA esa hora cerraba yo antes.
+      ^hA esa hora cerraba yo antes.
       - ¿Y qué pasó?
       ^nQue me quedaba a tomar la última con los que se quedaban a ayudarme a cerrar.` },
     { t: `
@@ -178,26 +178,26 @@ export const CHARLA = {
       - Octubre.
       ^nAh, pues éste es del año pasado.
       ~ Me enseñó un sobre con matasellos de marzo.
-      ^aEs mi tercer marido. Me felicita por mi cumpleaños. ^pDebo de haberle dicho veinte veces que es en julio.` },
+      ^hEs mi tercer marido. Me felicita por mi cumpleaños. ^pDebo de haberle dicho veinte veces que es en julio.` },
     { e: 2, c: 3, t: `
       ^nEn el setenta y seis iba a grabar un disco en la ciudad. Hasta el muelle llegué.
       - ¿Qué pasó?
       ^pBajó del barco un hombre con una jaula de canarios. Me preguntó dónde podía desayunar.
       - Y lo acompañaste al hotel.
-      ^tSí. ^nYa había vuelto a casa a dejar la maleta antes de que llegara el barco.` },
+      ^oSí. ^nYa había vuelto a casa a dejar la maleta antes de que llegara el barco.` },
     { e: 2, t: `
       ^nBájale la tapa al piano, ¿quieres?
       - ¿Se ha acabado por hoy?
-      ^pYo sí. ^vY si lo dejo abierto me siento ahí hasta las tantas a ver si me sale.` },
+      ^pYo sí. ^iY si lo dejo abierto me siento ahí hasta las tantas a ver si me sale.` },
     { e: 3, t: `
       ~ Al ir a coger la copa le cogí dos dedos. Aflojé la mano. Ella no.
-      ^vCielo, tengo gente esperando.
+      ^uCielo, tengo gente esperando.
       - Ya voy.
       ~ Me quedé un poco más.` },
     { e: 4, t: `
       ^aAnoche te quedaste frito. Hasta roncaste un poco.
       - Haberme despertado.
-      ^vTe desperté, cielo. ^lDijiste que te quedabas y te diste la vuelta.` },
+      ^hTe desperté, cielo. ^gDijiste que te quedabas y te diste la vuelta.` },
     { e: 3, c: 5, t: `
       ^pAquella noche Victor invitó a todos. Yo estaba cantando.
       - ¿Te acuerdas de a quién invitó?
@@ -208,19 +208,19 @@ export const CHARLA = {
     { c: 7, pri: 1, si: (g) => g.S.discos.includes('d6'), t: `
       ^p¿Qué llevas ahí? Te vas a cargar la funda.
       ~ Se la di. Sin sacar el disco, fue leyendo los títulos con la uña. Se paró en el último.
-      ^s¡Anda! ^tSi hasta tengo bien el título.
+      ^s¡Anda! ^iSi hasta tengo bien el título.
       - ¿Es la que cantas tú?
-      ^lLa cantaba mi madre. Yo ya no sé si el final me lo he inventado o qué.
+      ^gLa cantaba mi madre. Yo ya no sé si el final me lo he inventado o qué.
       - Salimos de dudas en un momento.
       ^s¡Espera!
       ~ Tenía el brazo del tocadiscos levantado.
-      ^vDéjamelo aquí, ¿quieres? ^pMañana ven un poco antes de que abra y lo oímos juntos.` },
+      ^cDéjamelo aquí, ¿quieres? ^pMañana ven un poco antes de que abra y lo oímos juntos.` },
     { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
       ^nVivian está en la 305.
       - La de la gotera.
-      ^vSí. ^nMañana la cambio.
+      ^cSí. ^nMañana la cambio.
       ~ Abrió la libreta por el plano de las habitaciones.
-      ^pAnoche le cantó a papá. A la mitad de la canción ya estaba dormido. ^tY yo llevo cuatro años subiéndole la pastilla y el vaso de agua.` },
+      ^pAnoche le cantó a papá. A la mitad de la canción ya estaba dormido. ^oY yo llevo cuatro años subiéndole la pastilla y el vaso de agua.` },
     { c2: 2, t: `
       ^n¿Mucha prisa?
       - Depende.
@@ -237,7 +237,7 @@ export const CHARLA = {
     { c: 2, e: 2, si: (g) => g.S.flags.cabana, t: `
       ^pOye, ¿a ti Ada te ponía números en los calcetines?
       - Me lo hacía mi abuela. Por carta se lo mandaba ella.
-      ^r¡Anda! ^aA mí me faltaba el nueve. ^lMe miraba los pies cada vez que iba a tirar uno por si lo llevaba puesto.` },
+      ^r¡Anda! ^aA mí me faltaba el nueve. ^gMe miraba los pies cada vez que iba a tirar uno por si lo llevaba puesto.` },
     { c: 3, c2: 4, si: (g) => g.S.flags.hermana, t: `
       ^pHabríamos dormido en el mismo cuarto, ¿sabes?
       - ¿Tú y yo?
@@ -248,7 +248,7 @@ export const CHARLA = {
     { c: 5, si: (g) => g.S.flags.libre, t: `
       ~ Clara me puso el café y se quedó de pie con su taza en la mano.
       - ¿Vas a sentarte?
-      ^vNo sé. ^pDesde lo del banco no sé muy bien qué hacer cuando te veo.
+      ^iNo sé. ^pDesde lo del banco no sé muy bien qué hacer cuando te veo.
       - Siéntate aquí.` },
     { e: 3, c: 5, si: (g) => g.S.flags.libre, t: `
       ^nMira, donde pone «persona a la que avisar».
@@ -256,21 +256,21 @@ export const CHARLA = {
       - Déjame ahí, de todas formas.
       ^l¿Sí? ^nPues ponme el teléfono de la editorial también.` },
     { e: 4, t: `
-      ^vNo va a sonar el despertador.
+      ^uNo va a sonar el despertador.
       - ¿Qué le pasa?
-      ^aLe he quitado yo la campanilla. ^vSigue durmiendo.` },
+      ^aLe he quitado yo la campanilla. ^cSigue durmiendo.` },
     { c: 6, pri: 1, si: (g) => g.S.done.includes('c6'), t: `
-      ^tNell ha vuelto a ponerle el plato a papá.
+      ^kNell ha vuelto a ponerle el plato a papá.
       - ¿Se lo has dicho?
-      ^nNo. En cuanto se vuelve, lo quito. ^lHoy ha sido el gato el que ha llegado antes.
+      ^nNo. En cuanto se vuelve, lo quito. ^gHoy ha sido el gato el que ha llegado antes.
       ~ Se rio un poco. Le acerqué la silla.` },
     R(`^nYa está todo. ^pUn momento, ¿he cerrado la puerta de atrás?`), R(`^aDe momento funciona todo. ^nHasta el ascensor.`), R(`~ Clara me dio los buenos días sin dejar de sumar. Le oí repetir en voz baja la última cifra.`),
     { pri: 1, si: (g) => g.S.flags.nana === 'a' && g.S.flags.cabana, t: `
       ^pLa otra noche no te lo dije. ^nLo de la canción.
       - Te la cantaba ella.
-      ^tCuando me preguntaste dónde la había aprendido, por poco te digo que en casa de tu madre. ^vY luego no te lo dije.
+      ^iCuando me preguntaste dónde la había aprendido, por poco te digo que en casa de tu madre. ^iY luego no te lo dije.
       - Yo creía que se la había inventado para mí.
-      ^tYo también lo creía.
+      ^iYo también lo creía.
       ~ Dobló una servilleta en cuatro. Me di cuenta de que la estaba tarareando otra vez, y de que paraba donde paraba mi madre a coger aire.` },
   ],
   iris: [
@@ -305,11 +305,11 @@ export const CHARLA = {
       ~ Sin dejar de mirar por la ventana, me tomó el pulso.
       ^pSetenta y dos. Cuando ha entrado tenía sesenta.
       - He venido deprisa.
-      ^nLleva diez minutos sentado. ^aVoy a soltarle la mano y repetimos.` },
+      ^nLleva diez minutos sentado. ^gVoy a soltarle la mano y repetimos.` },
     { e: 3, t: `
       ^p¿Le molesta que le explore con guantes?
       - Me extraña que los lleve también para jugar al ajedrez.
-      ^vEs que tengo las manos muy frías. ^nEn cuanto toco a alguien se aparta. Sobre todo los niños.
+      ^iEs que tengo las manos muy frías. ^nEn cuanto toco a alguien se aparta. Sobre todo los niños.
       ~ Le ofrecí la mano. Se quitó el guante derecho y me la cogió. Tuve que hacer un esfuerzo para dejarla donde estaba.
       ^pEstá usted apretando los dientes.
       - Un poco.
@@ -322,14 +322,14 @@ export const CHARLA = {
     { e: 4, t: `
       ^nEsta noche he dormido siete horas seguidas.
       - ¿Y eso?
-      ^vNo lo sé. ^aMe apetecía contárselo.` },
+      ^cNo lo sé. ^gMe apetecía contárselo.` },
     R(`^nHoy tiene usted mejor color. ^pAcérquese.`), R(`^pSi enroco ahora… ^nPerdone. ¿Decía usted?`), R(`^nAbra la boca. ^aTiene un hilo en el labio.`),
   ],
   sunny: [
     { pri: 1, si: (g) => g.S.flags.vivian, t: `
       ^s¡Me ha llamado «encanto»! La del sombrero. ^aMe ha visto con la biela en la mano y me ha dicho «¿Me dejas pasar, encanto?».
       - Estás empapada.
-      ^vYa. ^r¡Es que he probado a andar por el pantalán igual que ella!` },
+      ^cYa. ^r¡Es que he probado a andar por el pantalán igual que ella!` },
     { t: `
       ^a¡A ver qué tal vas de motores! ¿Esto qué es?
       ~ Me enseñó una pieza llena de grasa.
@@ -347,27 +347,27 @@ export const CHARLA = {
       ^a¿Me hago otro?
       * rel sunny 1
       ==` },
-    { t: `^e¡Ahora no me hagas esto, bonita, que está Leo! ^vAyer arrancó a la primera. Te lo juro.` },
+    { t: `^e¡Ahora no me hagas esto, bonita, que está Leo! ^iAyer arrancó a la primera. Te lo juro.` },
     { t: `
       ^p¿Tú a veces te imaginas a tu madre de vieja?
       - Con gafas. Las de mi abuela.
-      ^lYo a mi padre con toda la barba blanca. ^vAyer hasta le vi una calva aquí detrás.` },
+      ^gYo a mi padre con toda la barba blanca. ^iAyer hasta le vi una calva aquí detrás.` },
     { e: 2, si: (g) => !g.S.done.includes('s2') && !g.S.q.s2, t: `
       ^a¡Mi padre grabó un disco aquí, en el taller! Nosotras hacíamos los coros. ^pOye, si das con él, no lo pongas sin mí, ¿eh?
       - Te aviso.
-      ^lEs que en un trozo me río y él para de cantar.` },
+      ^gEs que en un trozo me río y él para de cantar.` },
     { e: 2, c: 4, t: `
       ^pOye, lo de «Con un uso razonable, durará muchos años», ¿es tuyo también?
       - Sí. Va al final, donde la garantía.
-      ^vPues una temporada que estuve bastante mal lo tuve puesto ahí, en el espejo.
+      ^iPues una temporada que estuve bastante mal lo tuve puesto ahí, en el espejo.
       - ¿Recortaste el manual?
       ^s¡No! ^aLo copié a mano, hombre.` },
     { e: 3, t: `
       ~ Me limpió una mancha de la mejilla con el pulgar.
-      ^s¡Huy! ^vEspera, que con éste ha sido peor.
+      ^s¡Huy! ^iEspera, que con éste ha sido peor.
       ~ Se miró las dos manos.
       - Aquí tienes el pañuelo.
-      ^lYa lo veo.
+      ^gYa lo veo.
       ~ Siguió con el pulgar.` },
     { e: 3, t: `
       ^vOye, mañana ya no hace falta que me ayudes.
@@ -379,17 +379,17 @@ export const CHARLA = {
       ^v¿Y se me oía cantar desde ahí?
       - Sí.
       ^aAh, bueno. ^lPues sigo.` },
-    R(`^a¡A la primera! ^l¿Ves, bonita? ¡Y hoy con gente delante!`), R(`^s¿Grasa en la oreja? ^r¿En cuál?`), R(`~ Sunny le pedía a un tornillo que aguantara un poquito más. Me agaché para darle luz.`),
+    R(`^a¡A la primera! ^g¿Ves, bonita? ¡Y hoy con gente delante!`), R(`^s¿Grasa en la oreja? ^r¿En cuál?`), R(`~ Sunny le pedía a un tornillo que aguantara un poquito más. Me agaché para darle luz.`),
   ],
   bell: [
     { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
       ^a¿Qué tal se ha instalado la señora Lasalle? ^p¿Le llegaron bien las cinco maletas?
       - Yo en el vestíbulo vi cuatro.
-      ^nPues bajé cinco. ^aLas podía haber bajado todas de un viaje, con lo poco que pesaban. ^pOiga, ¿y de verdad se ha casado con Victor?
+      ^nPues bajé cinco. ^hLas podía haber bajado todas de un viaje, con lo poco que pesaban. ^pOiga, ¿y de verdad se ha casado con Victor?
       - Creí que usted lo sabría.
       ^tEs la primera noticia que tengo, hijo. Y eso que a Victor lo acompañé yo a comprar el traje.` },
     { c2: 6, t: `
-      ^nAl salir, en cuanto pasamos el espigón, aflojo un poco. ^aDesde el puente se ve a los de abajo correr a la otra banda para seguir diciendo adiós.
+      ^nAl salir, en cuanto pasamos el espigón, aflojo un poco. ^gDesde el puente se ve a los de abajo correr a la otra banda para seguir diciendo adiós.
       - Desde ahí todavía se ve el muelle.
       ^lSí, hijo. Todavía se ve.` },
     { c2: 6, t: `^aMi mujer me pidió que la sacara a bailar porque yo no me atrevía. ^pDiecinueve años estuvimos casados y siempre me lo tuvo que pedir ella.` },
@@ -397,11 +397,11 @@ export const CHARLA = {
       ~ Bell me dio pan para las gaviotas. Me señaló una que tenía una pata encogida.
       ^nA ésa no, que ya ha comido.
       - Parece que está coja.
-      ^aEspere a que me vuelva de espaldas.` },
+      ^hEspere a que me vuelva de espaldas.` },
     { c: 3, c2: 6, t: `
       ^p¿Cómo va lo de su madre, Leo? ¿Ha encontrado a alguien que le cuente algo?
       - Sí. Lo que pasa es que luego me voy al hotel y me quedo dándole vueltas.
-      ^nVéngase a cenar a casa una noche. ^aYo ceno tarde.
+      ^nVéngase a cenar a casa una noche. ^hYo ceno tarde.
       ~ Me dejó la mano en el hombro mientras yo pensaba qué excusa darle.
       - A mí me viene bien tarde.` },
     { c: 5, c2: 6, si: (g) => !!g.S.flags.lapida, t: `
@@ -427,7 +427,7 @@ export const CHARLA = {
       ~ Recogió un poco de sedal y me devolvió la caña. Ya se veía la sardina.` },
     { c: 3, t: `
       ~ Gus apartó un cangrejo con la punta de la bota.
-      ^pA Danny le daban miedo. ^lLes decía «perdona» para que le dejaran pasar.` },
+      ^pA Danny le daban miedo. ^kLes decía «perdona» para que le dejaran pasar.` },
     { c: 5, e: 2, t: `
       ^nHoy me han despertado los de la lonja.
       - Hacen un ruido de mil demonios.
@@ -435,11 +435,11 @@ export const CHARLA = {
     { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `
       ^pAnoche, cuando Lena dijo lo de Danny…
       - Sí.
-      ^lHacía tiempo que no oía yo el apellido detrás.
+      ^gHacía tiempo que no oía yo el apellido detrás.
       ~ Siguió limpiando el pescado.
       ^nHoy uno de la lonja me ha dado el pésame.
       - ¿Y usted?
-      ^vLe he dado un abadejo.` },
+      ^iLe he dado un abadejo.` },
     R('^nNo.'), R(`
       ^nAjá.
       ~ Sin levantar la vista, me acercó el termo.`), R(`~ Gus recogió el sedal de mi lado del bolardo para que pudiera sentarme.`),
@@ -458,11 +458,11 @@ export const CHARLA = {
     { t: `
       ^nPrueba a ver cómo está de sal.
       - Un poco…
-      ^r¡Ay, esa ceja! ^lTu madre tampoco se atrevía a decírmelo.` },
+      ^r¡Ay, esa ceja! ^kTu madre tampoco se atrevía a decírmelo.` },
     { c: 3, t: `
-      ^pTom se calzaba en el rellano, por no despertarme. ^aY yo a las cuatro menos diez ya tenía los ojos abiertos.
+      ^pTom se calzaba en el rellano, por no despertarme. ^oY yo a las cuatro menos diez ya tenía los ojos abiertos.
       - ¿A qué hora salía?
-      ^nA las cuatro. ^tDoce años oyéndole dar con el codo en la puerta al atarse las botas.` },
+      ^nA las cuatro. ^kDoce años oyéndole dar con el codo en la puerta al atarse las botas.` },
     { c: 5, e: 2, si: (g) => !!g.S.flags.lapida, t: `
       ^nHe subido a ver a tu madre esta mañana. ^pLe he contado que comes aquí.
       - ¿Le has dicho que me lo acabo todo?
@@ -471,7 +471,7 @@ export const CHARLA = {
       ^p¿Le falta algo a la sopa?
       ~ Me tomé otra cucharada.
       - Un poco de sal.
-      ^l¿A que sí? ^aHacía doce años que nadie me pedía la sal.
+      ^z¿A que sí? ^aHacía doce años que nadie me pedía la sal.
       ~ Se sentó a mi lado a tomarse un plato.` },
     R(`^nTraga, hijo, que no te entiendo.`), R(`^n¿Otra vez sopa? ^aSi hay croquetas, hombre. Mira en el horno.`), R(`~ Sin dejar de hablar con la mujer que traía los huevos, me metió una patata asada en el bolsillo del abrigo.`),
   ],
@@ -481,7 +481,7 @@ export const CHARLA = {
       - ¿Qué hace?
       ^pMira por encima de mi hombro.
       - Tienes ahí el espejo.
-      ^vYa. ^p¿Tú crees que desde aquí se ve bien?` },
+      ^cYa. ^p¿Tú crees que desde aquí se ve bien?` },
     { t: `
       ^p¿A ti te han dado alguna vez un billete de autobús de éstos?
       - Aquí no he visto pasar ninguno.
@@ -489,33 +489,33 @@ export const CHARLA = {
     { t: `
       ^pAnoche la luz del faro de enfrente me daba aquí. En el ojo.
       - ¿Y eso?
-      ^pSe está moviendo la isla, Leo. ^vAl principio pensé que se me había movido la cama.` },
+      ^pSe está moviendo la isla, Leo. ^dAl principio pensé que se me había movido la cama.` },
     { c: 2, t: `
       ^p¿La doctora te ha dicho para qué quiere tanto helado de vainilla?
       - Supongo que se lo come.
       ^nSe lleva dos cucharillas.
       ~ Hablaba tan bajo que tuve que inclinarme por encima del mostrador.
-      ^v¿La otra es para ti?` },
+      ^c¿La otra es para ti?` },
     { e: 2, t: `
       ^aMira lo que me ha mandado mi niña. En noviembre cumple doce.
       ~ Lo desplegó en el mostrador. En el dibujo apenas se le veía a él, de lo grande que era el tablón.
       - ¿Y ésta de aquí?
-      ^lElla. ^vBueno, ahora vive con su madre. Se la llevó al continente.` },
+      ^gElla. ^iBueno, ahora vive con su madre. Se la llevó al continente.` },
     { c: 7, pri: 1, si: (g) => g.S.flags.emitido, t: `
       - ¿Y el tablón?
       ^nLo he quitado.
       ~ En la pared, sujeto con dos chinchetas, estaba el dibujo.
-      ^vVoy a mandarle a mi niña una foto de cómo ha quedado.` },
-    R(`^pCógeme una lata de atún. ^nLa voy a pesar ahora y otra vez esta noche.`), R(`^vLo de la oferta era hasta ayer. ^aEspera, que te lo paso igual.`), R(`
+      ^gVoy a mandarle a mi niña una foto de cómo ha quedado.` },
+    R(`^pCógeme una lata de atún. ^nLa voy a pesar ahora y otra vez esta noche.`), R(`^iLo de la oferta era hasta ayer. ^aEspera, que te lo paso igual.`), R(`
       ^p¿Te han seguido?
       - No.
-      ^sEntonces viene a la tienda. ^vQuédate un momento, anda.`),
+      ^sEntonces viene a la tienda. ^cQuédate un momento, anda.`),
   ],
   lasalle: [
     { pri: 1, si: (g) => g.S.flags.vivian && g.cap() < 6, t: `
-      ^lLa señora que viene a cantarme por las noches… ^p¿Recuerda usted su nombre de pila?
+      ^gLa señora que viene a cantarme por las noches… ^p¿Recuerda usted su nombre de pila?
       - Vivian.
-      ^vVivian. ^n¿Sería tan amable de escribírmelo aquí, en el puño? ^tAyer me lo apunté en un papel y se llevaron la bandeja.` },
+      ^iVivian. ^n¿Sería tan amable de escribírmelo aquí, en el puño? ^tAyer me lo apunté en un papel y se llevaron la bandeja.` },
     { c2: 5, t: `
       ^a¿Baila usted?
       - Bastante mal.
@@ -523,27 +523,27 @@ export const CHARLA = {
     { c2: 5, t: `
       ^p¿Conoce usted a la señorita de la libreta? ^nHa tenido la gentileza de subirme las zapatillas. Le he dado una propina y se ha echado a llorar.
       ~ Clara seguía allí, al otro lado del mostrador.
-      ^t¿Habrá sido poco?` },
+      ^k¿Habrá sido poco?` },
     { c: 3, c2: 5, t: `
       ^nCuando Ada tiraba la cucharilla al suelo, había que cambiar de conversación. ^p¿Lo ha oído usted?
       - No, señor.
-      ^tPues ya van tres. ^nHábleme usted de otra cosa, por favor.` },
+      ^oPues ya van tres. ^nHábleme usted de otra cosa, por favor.` },
     { c2: 5, rep: 1, t: `^a¡Hombre, el pequeño de los Marsh! ^p¿En qué curso está usted ya?` }, { c2: 5, rep: 1, t: `^p¿Sigue lloviendo? ^nEs por mandar a alguien al muelle con paraguas.` },
   ],
   vivian: [
-    { t: `^aHe ido a ver qué ponían en el cine. ^vYa, ya he visto la cadena. ^p¿Lleva mucho cerrado? Me parece que vine una vez con una película.` },
+    { t: `^aHe ido a ver qué ponían en el cine. ^iYa, ya he visto la cadena. ^p¿Lleva mucho cerrado? Me parece que vine una vez con una película.` },
     { t: `
       ~ Vivian se quitó el sombrero para arreglarse el pelo. Tenía una marca roja en la frente.
       - Le queda pequeño.
       ^aUna talla. ^nAntes de cantar vendía sombreros. ^pMe quedé éste el día que cerramos. Llevaba seis meses viéndomelo puesto en el espejo.` },
     { c2: 5, t: `
-      ^aHoy mi marido me ha preguntado si estoy casada.
+      ^hHoy mi marido me ha preguntado si estoy casada.
       - ¿Qué le ha dicho?
-      ^nQue sí, que muy bien casada. ^lHa querido ver una foto de la boda.
+      ^nQue sí, que muy bien casada. ^kHa querido ver una foto de la boda.
       - ¿Se la ha enseñado?
       ^tSólo la parte en que salgo yo.` },
-    { c2: 5, t: `^pA las nueve y media subo a cantarle. Bajito, por si se ha dormido. ^lAyer me salté una estrofa y me la cantó él con los ojos cerrados.` },
-    { t: `^aClara me ha dejado dos toallas oscuras para el pelo. ^p¿Se me nota mucho la raíz? ^vAcerque la lámpara, hombre, desde ahí qué va a ver.` },
+    { c2: 5, t: `^pA las nueve y media subo a cantarle. Bajito, por si se ha dormido. ^gAyer me salté una estrofa y me la cantó él con los ojos cerrados.` },
+    { t: `^aClara me ha dejado dos toallas oscuras para el pelo. ^p¿Se me nota mucho la raíz? ^iAcerque la lámpara, hombre, desde ahí qué va a ver.` },
     { t: `
       ^aQué amable, señor Marsh. ^p¿Me deja pasar?
       ~ Le estaba sujetando la puerta desde el medio.` },
@@ -557,30 +557,30 @@ export const CHARLA = {
       - No sale.
       ^nYa lo sé.` },
     { e: 2, c: 5, t: `
-      ^pMíreme de perfil. ^v¿También usted me encuentra parecido con Lena?
+      ^pMíreme de perfil. ^i¿También usted me encuentra parecido con Lena?
       - No, Vivian.
       ~ Se quedó de perfil un rato más.` },
     { e: 3, t: `
       ^pSeñor Marsh, ¿le molestaría separar un poquito la cama de la pared?
       - Perdone. Anoche no pegué ojo.
-      ^vYa. ^aA la vuelta número cuarenta y dos estuve por darle las buenas noches.` },
-    { e: 3, c: 7, t: `^nMe han estrechado el anillo. ^pPensé en venderlo, ¿sabe? ^lLuego, al ir a quitármelo, tuve que sentarme un rato.` },
+      ^iYa. ^aA la vuelta número cuarenta y dos estuve por darle las buenas noches.` },
+    { e: 3, c: 7, t: `^nMe han estrechado el anillo. ^pPensé en venderlo, ¿sabe? ^kLuego, al ir a quitármelo, tuve que sentarme un rato.` },
     { c: 7, pri: 1, si: (g) => g.S.flags.vpoliza, t: `
       ^p¿Ha visto a Clara? Cuando ha leído el papel que había en el mostrador se ha sentado en el suelo. ^nMe he sentado con ella.
       - ¿Le ha preguntado algo?
       ^nSi lo había dejado yo. Le he dicho que no sabía nada.
       ~ Se quitó una pelusa de la falda.
-      ^lAl levantarme me ha dicho «Gracias, Vivian». ^vDos veces esta semana, Leo.
+      ^zAl levantarme me ha dicho «Gracias, Vivian». ^gDos veces esta semana, Leo.
       - ¿Le ha dado las gracias dos veces?
-      ^tUsted el otro día. Y hoy ella. ^lVivian.` },
+      ^tUsted el otro día. Y hoy ella. ^kVivian.` },
     { e: 4, t: `
       ~ Encendí una cerilla y se la acerqué al cigarrillo.
       ^s¡Espera!
       ~ Ya le había chamuscado el filtro.
       - Perdona.
-      ^aDos años llevaba yo con este cigarrillo. ^v¿Me lo dices otra vez?
+      ^aDos años llevaba yo con este cigarrillo. ^y¿Me lo dices otra vez?
       - Perdona, Vivian.` },
-    R(`^aVoy a tomarme una copa al Medianoche. ^p¿Nos vemos allí?`), R(`^aHoy hasta he traído cerillas. ^p¿Dónde las habré puesto?`), R(`^tHoy preferiría estar sola. ^vUn momento, que se me está pasando.`),
+    R(`^aVoy a tomarme una copa al Medianoche. ^p¿Nos vemos allí?`), R(`^aHoy hasta he traído cerillas. ^p¿Dónde las habré puesto?`), R(`^oHoy preferiría estar sola. ^iUn momento, que se me está pasando.`),
   ],
   dorian: [
     { pri: 1, si: (g) => g.S.flags.vivian, t: `
@@ -592,8 +592,8 @@ export const CHARLA = {
     { pri: 1, si: (g) => g.S.flags.vpoliza, t: `
       ^pDoscientos mil dólares. «Beneficiaria, Lena Marlowe.» ^nLea lo que le puse al margen.
       - «Consultar con el señor Lasalle. Posible error.»
-      ^tSí. ^pTuve el nombre delante todo ese tiempo y ni siquiera me molesté en averiguar quién era.` },
-    { t: `^aOiga, ¿me pasaría usted la página? ^vLlevo un buen rato repitiendo estos dos compases a ver si se anima.` },
+      ^iSí. ^pTuve el nombre delante todo ese tiempo y ni siquiera me molesté en averiguar quién era.` },
+    { t: `^aOiga, ¿me pasaría usted la página? ^iLlevo un buen rato repitiendo estos dos compases a ver si se anima.` },
     { t: `
       ~ Dorian abrió la pitillera de plata y me ofreció un cigarrillo.
       - Gracias. No fumo.
@@ -604,7 +604,7 @@ export const CHARLA = {
       - ¿Quién?
       ^pEn el bar, por ejemplo, me han preguntado si salía usted con alguien.
       - ¿Y qué ha dicho?
-      ^nQue por qué no se lo preguntaban a usted. ^aPor lo visto, no se deja ver.
+      ^nQue por qué no se lo preguntaban a usted. ^hPor lo visto, no se deja ver.
       ~ Dorian juntó las hojas de la partitura y les dio un par de golpes contra la tapa del piano.
       ^pEn fin. Esta noche me han invitado a mí.` },
     R(`^aAquí me tiene, de vacaciones. ^n¿Me alcanza esa carpeta, por favor?`), R(`^p¿Se va ya? ^aEspere, hombre, que me he aprendido la que le gusta.`),

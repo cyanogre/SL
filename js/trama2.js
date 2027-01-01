@@ -7,7 +7,7 @@ export const T2 = [
       {
         t: 'Leer el diario del faro', en: { it: 'diariofaro' }, run: async (g) => { if (!(await g.lupa.mira('diariofaro', ['niebla', 'margen']))) return false; await g.di('~', '~ Copié el renglón de la barca para enseñárselo a Gus. En la isla sólo hay una barca de Harrow.'); } },
       {
-        t: 'Hablar con Gus de aquella noche', en: { npc: 'gus' }, cond: (g) => g.trama.puedeCareo('gus'), casi: '^nNo.\n~ Lo dijo antes de que yo abriera la boca. Necesitaba algo que enseñarle.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.gus))) return false; g.S.rel.gus.hoy = g.S.day; g.trato('gus', 6); } },
+        t: 'Hablar con Gus de aquella noche', en: { npc: 'gus' }, cond: (g) => g.trama.puedeCareo('gus'), casi: '^dNo.\n~ Lo dijo antes de que yo abriera la boca. Necesitaba algo que enseñarle.', run: async (g) => { const { CAREOS } = await import('./careos.js'); if (!(await g.trama.careo(CAREOS.gus))) return false; g.S.rel.gus.hoy = g.S.day; g.trato('gus', 6); } },
       { t: 'Ir a la tumba cuarenta y uno al caer la tarde', d: 'En el cementerio. Gus ha dicho que avisaría', h: [16.4, 20], esp: 'Gus me ha pedido que espere a que caiga la tarde. A partir de las cuatro y media.', dia: 1, espd: 'Gus ha quedado conmigo mañana, al caer la tarde', en: { zona: [-22.6, 50, 6] }, libre: 1, sitio: { gus: [-20.6, 49.6, -2.2], odile: [-24.4, 49.4, 2.2], nell: [-20.2, 51.6, -2.4], clara: [-24.8, 51.8, 2.4] }, run: (g) => g.cine.nombre() },
       {
         t: 'Pasar por la clínica. Iris quiere verme', dia: 1, esp: 'Dormir. Mañana, a la clínica', en: { npc: 'iris' }, run: async (g) => {
@@ -39,7 +39,7 @@ export const T2 = [
             ~ Iris se quitó los guantes y me puso dos dedos en la muñeca. Esta vez no miró el reloj.
             ^nQuédese el rato que quiera. No tengo a nadie hasta las doce.
             ~ Me quedé hasta las doce menos diez.
-            ^pSeñor Marsh. ^nUsted y Clara Lasalle no son parientes. ^vPor si no había caído en eso.
+            ^pSeñor Marsh. ^nUsted y Clara Lasalle no son parientes. ^iPor si no había caído en eso.
             ~ Había caído. Le dije que no.`); g.trato('iris', 3); g.S.rel.iris.hoy = g.S.day; g.ui.cierra(); await g.trama.orden('hilo clara');
         },
       },
@@ -55,14 +55,14 @@ export const T2 = [
           await g.di('clara', `
             ^sMi padre no ha bajado.
             - ¿Has llamado?
-            ^nSiete veces. ^tHasta las nueve no he querido llamarle, por si estaba dormido.
+            ^oSiete veces. ^tHasta las nueve no he querido llamarle, por si estaba dormido.
             ~ Probé el picaporte. Estaba cerrado con llave.
             - ¿Y la copia?
-            ^nSe la hice el martes. Le puse una etiqueta de las suyas. «Por si pierdo la otra.»
+            ^kSe la hice el martes. Le puse una etiqueta de las suyas. «Por si pierdo la otra.»
             ~ Clara dejó de buscar en el llavero.
-            ^eSe la di a él, Leo. Le di las dos.
+            ^wSe la di a él, Leo. Le di las dos.
             - Voy a buscar algo para abrir.
-            ^nVe a ver a Rox. Me abrió una vez el cuarto de la ropa blanca. ^tCorre, por favor.
+            ^nVe a ver a Rox. Me abrió una vez el cuarto de la ropa blanca. ^mCorre, por favor.
             ~ Desde la escalera la oí decirle a su padre que iba a entrar yo.`);
         },
       },
@@ -81,14 +81,14 @@ export const T2 = [
             - Gracias.
             ^p¿Dónde está Clara?
             - En la puerta.
-            ^tPues métete tú delante, Leo. En cuanto abras.`); g.trato('rox', 2);
+            ^xPues métete tú delante, Leo. En cuanto abras.`); g.trato('rox', 2);
         },
       },
       { t: 'Abrir el despacho de Victor', lluvia: 1, en: { sala: 'despacho' }, libre: 1, sitio: { clara: 'hotel:sofa', lasalle: [null] }, run: (g) => g.cine.victor() },
       {
         t: 'Mirar bien el despacho', lluvia: 1, n: 3, en: { it: ['mesavictor', 'caja', 'retratoclara'] }, sitio: { vera: 'despacho:puerta', iris: 'despacho:mesa', clara: [null], lasalle: [null] }, run: async (g, k) => {
           if (k === 'mesavictor' && !(await g.lupa.mira(k, ['copa1', 'copa2', 'gotas']))) return false;
-          if (k === 'caja') await g.di('~', '~ La caja fuerte estaba abierta, sin forzar. En el polvo del estante se veía un rectángulo limpio del tamaño de una caja de zapatos.\n~ En el canto, una etiqueta de Victor. Había escrito «Socio» muy a la izquierda, en letra pequeña.\n@vera ^pMire la esquina. De tanto despegarla ya no se sujeta. ^tDejó sitio para el nombre.');
+          if (k === 'caja') await g.di('~', '~ La caja fuerte estaba abierta, sin forzar. En el polvo del estante se veía un rectángulo limpio del tamaño de una caja de zapatos.\n~ En el canto, una etiqueta de Victor. Había escrito «Socio» muy a la izquierda, en letra pequeña.\n@vera ^pMire la esquina. De tanto despegarla ya no se sujeta. ^dDejó sitio para el nombre.');
           if (k === 'retratoclara') { if (!(await g.lupa.mira(k, ['borde']))) return false; await g.di('~', '~ Yo conocía ese gesto. Lo había visto muchas veces al otro lado del mostrador.'); }
         },
       },
@@ -105,14 +105,14 @@ export const T2 = [
       {
         t: 'Ver a Vera en la comisaría', lluvia: 1, en: { npc: 'vera' }, sitio: { vera: 'poli:visita', dorian: 'poli:puerta' }, run: async (g) => {
           await g.di('vera', `
-            ^nCierre la puerta. ^pHe detenido al señor Wells.
+            ^fCierre la puerta. ^pHe detenido al señor Wells.
             - No ha sido él.
             ^nYa lo sé.
             ~ Dorian me saludó desde el calabozo con dos dedos. Había doblado el abrigo y lo tenía en las rodillas.
-            ^nDiscutió con Victor a las nueve, por el seguro del *Perpetua*. Y el frasco vacío ha aparecido en su maleta. ^eEncima de los calcetines. Ni siquiera debajo.
+            ^oDiscutió con Victor a las nueve, por el seguro del *Perpetua*. Y el frasco vacío ha aparecido en su maleta. ^eEncima de los calcetines. Ni siquiera debajo.
             - Entonces, ¿por qué lo ha detenido?
-            ^nPara que quien puso ahí el frasco se vaya tranquilo a la cama. ^pY para que no le pase nada al señor Wells.
-            @dorian ^aHasta me ha dado a elegir la manta. ^nMarsh, ¿tiene usted las fechas de las entregas?
+            ^qPara que quien puso ahí el frasco se vaya tranquilo a la cama. ^pY para que no le pase nada al señor Wells.
+            @dorian ^hHasta me ha dado a elegir la manta. ^nMarsh, ¿tiene usted las fechas de las entregas?
             - De diez años.
             @dorian ^aCon tres o cuatro me conformo. ^nEn la compañía las cotejamos con el libro de amarres, a ver qué barco está en puerto cada vez que llega la mercancía. ¿Lo tienen aquí?
             @vera ^nEn la taquilla del ferry. Mañana le pido la llave a…
@@ -157,11 +157,11 @@ export const T2 = [
             ~ Al limpiarse la nariz se dejó una raya negra.
             ^n¿A qué hora?
             - A las tres.
-            ^s¡Voy ya! ^v¿Estarás tú todo el rato?
+            ^s¡Voy ya! ^c¿Estarás tú todo el rato?
             ? Todo el rato | a
             ? ¿Quieres que esté? | b
             =a
-            ^lVale. ^vEs que si se para nos quedamos a oscuras.
+            ^lVale. ^cEs que si se para nos quedamos a oscuras.
             =b
             ^v¡No! O sea, sí. ¡Me da igual! ^aTráete un jersey, que hace frío.
             ==`,
@@ -170,13 +170,13 @@ export const T2 = [
             ^p¿Para escuchar o para que te escuchen?
             - Para que toda la isla oiga a Lena contar lo del *Perpetua*. Esta noche.
             ~ Bajó la persiana y pisó el borde hasta que dejó de verse la calle.
-            ^s¿Tenía yo razón? ^lEspera, que voy a llamar a mi mujer.
+            ^z¿Tenía yo razón? ^gEspera, que voy a llamar a mi mujer.
             ~ Descolgó, se quedó con el dedo en el disco y colgó.
-            ^vBueno, luego. ^p¿Quién le dio el parte?
+            ^iBueno, luego. ^p¿Quién le dio el parte?
             - Creemos que fue Bell.
             ^a¿El capitán?
             ~ Se le escapó la risa.
-            ^eNo, Leo. ^tCuando nació mi niña nos quedamos sin leche. Había temporal y ese hombre cruzó a buscarme un bote. ^nUn bote, ¿eh? En el ferry.
+            ^eNo, Leo. ^fCuando nació mi niña nos quedamos sin leche. Había temporal y ese hombre cruzó a buscarme un bote. ^nUn bote, ¿eh? En el ferry.
             - Ya.
             ^e¿Cómo que ya?
             ~ Se volvió hacia el tablón de los hilos rojos.
@@ -193,11 +193,11 @@ export const T2 = [
             ~ Se lo indiqué con las manos.
             ^nVen un momento. Ten cuidado con Harold.
             ~ Al pie de la tumba de la señora Bell sobresalía un cuadrado de césped.
-            ^pLa lápida baila. El domingo lo vi de rodillas y fui a ayudarlo a ponerla derecha. ^tMe pidió que los dejara solos.
+            ^pLa lápida baila. El domingo lo vi de rodillas y fui a ayudarlo a ponerla derecha. ^kMe pidió que los dejara solos.
             - ¿Y esto estaba así?
-            ^nHabía tierra encima de la hierba. Yo nunca dejo tierra encima de la hierba.
+            ^dHabía tierra encima de la hierba. Yo nunca dejo tierra encima de la hierba.
             ~ Me dio la pala.
-            ^tCava tú. Yo le voy a explicar a ella lo que estamos haciendo.
+            ^kCava tú. Yo le voy a explicar a ella lo que estamos haciendo.
             ~ A un palmo encontré una caja de zapatos. Odile seguía hablando con la señora Bell cuando levanté la tapa. Dentro había una bobina con una B a lápiz.
             ^sEstá entera.
             - Sí.

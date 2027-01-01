@@ -20,7 +20,7 @@ export const VIDAS2 = {
           ~ Sacó la cuña que sujetaba la puerta del horno. Debajo del trapo asomaban unas tapas verdes.
           ^nMe la dejó tu madre por la tarde, para que se la diera a la niña en el desayuno.
           - ¿Y qué pasó?
-          ^tQue por la mañana ya se sabía lo de tu madre, hijo. ^nTen. Y arrímame esa silla, que se abre el horno.
+          ^kQue por la mañana ya se sabía lo de tu madre, hijo. ^nTen. Y arrímame esa silla, que se abre el horno.
           * give libreta`); hoy(g, 'nell', 1); } },
         { t: 'Darle a Clara el tomo nueve', en: { npc: 'clara' }, run: async (g) => { await g.di('clara', `
           ^s¿Y esa quemadura?
@@ -43,7 +43,7 @@ export const VIDAS2 = {
       id: 'l2', n: 'Dos averías y un huésped', c: 3, p: 8, pts: 6, ini: `
         ^pLeo, ¿y si mañana cambiamos la 306 por la 112?
         - ¿Qué le pasa a la mía?
-        ^vNada. Es la única que me atrevo a enseñarle al de la guía. ^pViene mañana. El año pasado nos puso «Cerrado por reformas».
+        ^iNada. Es la única que me atrevo a enseñarle al de la guía. ^pViene mañana. El año pasado nos puso «Cerrado por reformas».
         - ¿Qué hay que arreglar?
         ^s¿Hay tiempo? ^nTengo tres cosas urgentes. Lo demás puedo disimularlo.
         ? Vamos a ver la lista | si
@@ -60,12 +60,12 @@ export const VIDAS2 = {
           - ¿Qué ponía?
           ^l«Hotel Lasalle. Abierto todo el año.»
           ~ Me quedé con el tenedor en la boca.
-          ^vYa ves. ^tEn febrero me iba a la cabina a llamar aquí por si se había estropeado el teléfono. Todos los días.
+          ^iYa ves. ^kEn febrero me iba a la cabina a llamar aquí por si se había estropeado el teléfono. Todos los días.
           * st 18
           ? Menos mal que seguiste abriendo | a
           ? Este febrero te llamo yo | b
           =a
-          ^tPor mí habría cerrado. Nell se empeñó en que aguantáramos hasta Semana Santa.
+          ^oPor mí habría cerrado. Nell se empeñó en que aguantáramos hasta Semana Santa.
           ^pOye, cuando salga la guía, si la ves en algún quiosco…
           - Te mando un ejemplar.
           ^lDos. Uno para Nell.
@@ -79,9 +79,9 @@ export const VIDAS2 = {
     {
       id: 'l3', n: 'La cama de la 307', c: 5, p: 17, pts: 7, si: (g) => g.S.flags.libre, falta: 'Volver a hablar con Clara más adelante.', ini: `
         ~ Clara llevaba un juego de sábanas debajo del brazo.
-        ^nVoy a la 307. ^vEs la primera vez en doce años que voy a entrar por la puerta con las sábanas.
+        ^nVoy a la 307. ^iEs la primera vez en doce años que voy a entrar por la puerta con las sábanas.
         - ¿Quieres que te abra?
-        ^aPara algo te dejé la llave. ^nAnda, ven a ayudarme, que llevo media hora aquí abajo.
+        ^gPara algo te dejé la llave. ^nAnda, ven a ayudarme, que llevo media hora aquí abajo.
         ? Vamos, dame eso | si
         ? Ahora no puedo subir | no`,
       pasos: [
@@ -90,7 +90,7 @@ export const VIDAS2 = {
           - ¿Está mal?
           ^nEstá muy bien. A ver, deshaz esa esquina.
           ~ Volví a levantar el pico de la sábana. Clara se sentó en el suelo para ver cómo lo metía debajo del colchón.
-          ^sHasta lo de sujetarla con la barbilla. ^lEso lo hacía Ada.
+          ^sHasta lo de sujetarla con la barbilla. ^kEso lo hacía Ada.
           - Me mandó un dibujo. Le salían tres manos y me tuvo que mandar otro.
           ^aA mí me lo enseñó en esta cama. ^pDebía de tener diez años.
           ~ Seguí remetiendo la sábana hasta que me di cuenta de que llevaba un buen rato en el mismo sitio.
@@ -101,12 +101,12 @@ export const VIDAS2 = {
           ? Cuéntame lo de la cama | a
           ? A ti no te enseñó muy bien | b
           =a
-          ^lPues al principio yo me quedaba dentro y ella hacía la cama conmigo dentro. ^aLuego llamaba a Nell para que viniera a ver qué bulto más raro.
+          ^gPues al principio yo me quedaba dentro y ella hacía la cama conmigo dentro. ^aLuego llamaba a Nell para que viniera a ver qué bulto más raro.
           * rel clara 3
           =b
           ^s¿El qué…? ^r¡Ah! Es que tú has tirado mucho de tu lado.
           - Ya.
-          ^aQue sí, hombre. Anda, levanta, que vas a ver.
+          ^gQue sí, hombre. Anda, levanta, que vas a ver.
           * rel clara 3
           ==
           ~ Al bajar, Clara me dijo que ya se podía alquilar la 307. Le pregunté si quería que me cambiara yo y me dijo que de momento no.`); hoy(g, 'clara', 4); }); } },
@@ -118,7 +118,7 @@ export const VIDAS2 = {
         ^p¿Se oye bien desde el sofá?
         - Se oye un zumbido.
         ^nEs que me falta el disco. ^tMi padre me preguntaba todas las noches cuándo iba a tocar la orquesta. Y yo, que mañana.
-        ^pHay una grabación del sesenta y uno en su biblioteca. Orquesta Lasalle. ^v¿Entras tú a buscarla? Yo he llegado hasta la puerta.
+        ^pHay una grabación del sesenta y uno en su biblioteca. Orquesta Lasalle. ^i¿Entras tú a buscarla? Yo he llegado hasta la puerta.
         ? Sí, voy yo | si
         ? Podemos dejarlo para otro día | no`,
       pasos: [
@@ -130,22 +130,25 @@ export const VIDAS2 = {
           ~ Le ofrecí la mano. Llevaba el vestido verde de la señora del retrato y se había cogido el bajo con alfileres.
           ^nCuidado al dar la vuelta, que te pinchas.
           - No sé dar la vuelta.
+          * lamina baile
           ^aPues vamos hasta el ascensor y allí cambiamos.
+          ~ Olía a naftalina y a jabón. Iba contando los pasos en voz baja y se perdía siempre en el mismo.
+          * lamina
           ~ A medio camino me apretó el brazo.
           ^lLeo, en el sofá. Está papá.
           * susto
           ~ Di un paso atrás y le pisé un pie.
-          - ^sPerdona.
+          - ^xPerdona.
           ~ En el sofá había un hombre con las manos apoyadas en un bastón. Cerré los ojos. Al abrirlos seguía allí.
           - Clara, dime cómo va vestido.
           ^pCon la chaqueta gris. La tiene mal abrochada.
           ~ Le conté los botones desde arriba. Le sobraba uno abajo.
-          - ^vYo también lo veo.
+          - ^mYo también lo veo.
           ~ Clara me cogió por la cintura. Hasta entonces llevaba yo el paso.
           - ¿Paramos?
           ^nNo. ^lNos está marcando el paso con el bastón. Mira.
           ~ Vi la punta de goma en la alfombra. La levantaba muy poco. Cuando acabó la pieza se oyeron aplausos en el disco y Clara se volvió a saludarlo.
-          ^tYa se ha ido.
+          ^iYa se ha ido.
           ~ Seguía con la mano en alto. Se la cogí.
           ~ Fui hasta el sofá. En la alfombra quedaban cuatro redondeles del bastón.
           - ¿Tú lo habías visto antes?
@@ -155,7 +158,7 @@ export const VIDAS2 = {
           - Porque me daba miedo que me preguntaras por dónde.
           ~ Aparté la mesita para que se viera bien el sofá desde la pista.
           - ¿Le doy la vuelta al disco?
-          ^lEspera. ^v¿Te importa que bailemos ésta otra vez?`); hoy(g, 'clara', 4); }); } },
+          ^gEspera. ^y¿Te importa que bailemos ésta otra vez?`); hoy(g, 'clara', 4); }); } },
       ],
     },
     {
@@ -163,7 +166,7 @@ export const VIDAS2 = {
         ^p¿A ti te apetecería que nos viéramos un rato fuera de aquí?
         - Sí. ¿Cuándo?
         ~ Tenía el lápiz preparado para apuntarlo.
-        ^vEsta noche. Salgo a las once. ^nPodías ir tú delante a la cabaña, con tu llave. ^vSi veo luz desde el camino ya sé que estás.
+        ^vEsta noche. Salgo a las once. ^nPodías ir tú delante a la cabaña, con tu llave. ^cSi veo luz desde el camino ya sé que estás.
         ? Te dejo encendida la de la cocina | si
         ? Mejor otra noche, Clara | no`,
       pasos: [
@@ -178,14 +181,14 @@ export const VIDAS2 = {
           - Quería preguntarte una cosa.
           ^nDime.
           - La noche del baile, si te hubiera besado, ¿te habría molestado?
-          ^v¿Al acabar la pieza?
+          ^y¿Al acabar la pieza?
           - Sí.
-          ^lEstaba tan segura de que ibas a hacerlo que cerré los ojos.
+          ^kEstaba tan segura de que ibas a hacerlo que cerré los ojos.
           - No me di cuenta.
-          ^aYa. Cuando los abrí estabas de espaldas, leyendo la funda del disco.
+          ^hYa. Cuando los abrí estabas de espaldas, leyendo la funda del disco.
           ~ Esta vez se quedó mirándome.
           ? Besarla | si
-          ? ¿Nos sentamos un rato junto al fuego? | no`), 'clara'); if (v !== 'si') { await g.conversa(() => g.di('clara', '^lSí, vamos. ^nTrae la manta del sofá, que por abajo entra mucho frío.\n~ Hablamos hasta que sólo quedaron las brasas. Clara se durmió con los pies en mi regazo. Tenía un agujero en la media, justo en el talón.'), 'clara'); hoy(g, 'clara', 4); return; } await g.cine.noche('clara', ['Le di un beso. Al separarnos se me quedó un botón del abrigo de Clara enganchado en el jersey.', '«Espera, que te voy a hacer un siete.» Me sujetó la lana con dos dedos hasta que pudo sacarlo. Luego me besó ella.', 'En la puerta del dormitorio me preguntó si estaba seguro. Le dije que sí. «Yo también», dijo, antes de que me diera tiempo a preguntárselo.', 'Volví a la cocina a apagar la luz. Clara había puesto las dos tazas juntas, al otro extremo de la mesa.'], ['De madrugada sonó un teléfono. Un timbrazo nada más. En la cabaña no hay teléfono.', '—Es Ada —murmuró Clara—. Me hacía llamar así cuando llegaba a algún sitio. Una vez y cuelgas. Ya sé que estás bien.', 'Por la mañana me despertó el ruido del lápiz al caerse. Clara estaba consultando la libreta, apoyada en mi hombro. «Hoy abre Nell», me dijo. Y volvió a taparnos.'], { sala: 'cabana', sitio: 'centro' }); hoy(g, 'clara', 5); } },
+          ? ¿Nos sentamos un rato junto al fuego? | no`), 'clara'); if (v !== 'si') { await g.conversa(() => g.di('clara', '^gSí, vamos. ^nTrae la manta del sofá, que por abajo entra mucho frío.\n~ Hablamos hasta que sólo quedaron las brasas. Clara se durmió con los pies en mi regazo. Tenía un agujero en la media, justo en el talón.'), 'clara'); hoy(g, 'clara', 4); return; } await g.cine.noche('clara', ['Le di un beso. Al separarnos se me quedó un botón del abrigo de Clara enganchado en el jersey.', '«Espera, que te voy a hacer un siete.» Me sujetó la lana con dos dedos hasta que pudo sacarlo. Luego me besó ella.', 'En la puerta del dormitorio me preguntó si estaba seguro. Le dije que sí. «Yo también», dijo, antes de que me diera tiempo a preguntárselo.', 'Volví a la cocina a apagar la luz. Clara había puesto las dos tazas juntas, al otro extremo de la mesa.'], ['De madrugada sonó un teléfono. Un timbrazo nada más. En la cabaña no hay teléfono.', '—Es Ada —murmuró Clara—. Me hacía llamar así cuando llegaba a algún sitio. Una vez y cuelgas. Ya sé que estás bien.', 'Por la mañana me despertó el ruido del lápiz al caerse. Clara estaba consultando la libreta, apoyada en mi hombro. «Hoy abre Nell», me dijo. Y volvió a taparnos.'], { sala: 'cabana', sitio: 'centro' }); hoy(g, 'clara', 5); } },
       ],
     },
   ],
@@ -196,7 +199,7 @@ export const VIDAS2 = {
         ~ La doctora me vio mirando el tapón de corcho que acababa de mover.
         ^nEs la dama negra. ^pLa de verdad se me cayó al mar desde el paseo.
         - En cuanto baje la marea se verá.
-        ^vNo creo. ^nEstaba bastante enfadada cuando la tiré.
+        ^iNo creo. ^nEstaba bastante enfadada cuando la tiré.
         ? Voy a ver si la encuentro | si
         ? Yo dejaría el tapón | no`,
       pasos: [
@@ -208,7 +211,7 @@ export const VIDAS2 = {
           - Me ha ayudado un señor.
           ^s¿Le ha dicho de quién era?
           - No.
-          ^lGracias.
+          ^gGracias.
           ~ Quitó el tapón y puso la reina en su sitio. Ya iba a girar el tablero cuando se paró.
           ^sUn momento. Si doy jaque aquí… ^pSí. Mate en cuatro. ^nLlevo tres meses con esta partida.
           ? Enhorabuena | a
@@ -246,10 +249,10 @@ export const VIDAS2 = {
           ? ¿Cómo sabía que era siempre la misma? | a
           ? Puedo ayudarla a enterrarla | b
           =a
-          ^nPor la anilla. ^vUn invierno faltó once días. Llegué a llamar a la lonja para preguntar si la habían visto.
+          ^nPor la anilla. ^iUn invierno faltó once días. Llegué a llamar a la lonja para preguntar si la habían visto.
           * rel iris 3
           =b
-          ^lGracias. Odile va a venir a buscarla. ^pSi no tiene prisa, quédese hasta que llegue.
+          ^kGracias. Odile va a venir a buscarla. ^pSi no tiene prisa, quédese hasta que llegue.
           * rel iris 2
           ==
           ~ Abrió un cuaderno por una página llena de fechas. Junto a la de aquel día escribió a lápiz «Causa desconocida».`); hoy(g, 'iris'); } },
@@ -260,7 +263,7 @@ export const VIDAS2 = {
         ~ Había un sobre con sello entre las dos filas de peones. Iba dirigido al Colegio de Médicos.
         ^nAquí explico lo que hice con la hora de la muerte de Lena. ^pEn cuanto reciban esto tendré que dejar la consulta.
         - ¿Se lo han dicho ellos?
-        ^tNo. ^nHe ido dos veces a Correos. Las dos he vuelto con la carta. ^v¿Podría echarla usted?
+        ^tNo. ^nHe ido dos veces a Correos. Las dos he vuelto con la carta. ^i¿Podría echarla usted?
         ? Sí, démela | si
         ? Creo que debería ir usted | no`,
       pasos: [
@@ -303,7 +306,7 @@ export const VIDAS2 = {
                 - Sí. Lo siento.
                 ^eLe pedí que la echara.
                 - Se la he traído por lo de las dos horas.
-                ^nLas tres menos veinte y las tres menos cinco. ^tMurió entre esas dos horas. Yo lo supe a las seis y cuarto.
+                ^nLas tres menos veinte y las tres menos cinco. ^kMurió entre esas dos horas. Yo lo supe a las seis y cuarto.
                 - Eso último no lo pone.
                 ~ Volvió a leerla.
                 ^sEs verdad. ^pSiéntese, por favor. Voy a escribirla otra vez.
@@ -314,7 +317,7 @@ export const VIDAS2 = {
       id: 'i4', n: 'El estanque sin fondo', c: 5, p: 26, pts: 7, ini: `
         ^p¿Ha ido alguna vez al estanque?
         - Hasta el cartel de «Sin fondo».
-        ^nAyer llevé un plomo y cien metros de hilo. ^vHabía gente pescando y me dio un poco de apuro.
+        ^nAyer llevé un plomo y cien metros de hilo. ^iHabía gente pescando y me dio un poco de apuro.
         - Ya.
         ^p¿Le importaría venir conmigo y anotar las medidas?
         ? Esta tarde estoy libre | si
@@ -331,12 +334,12 @@ export const VIDAS2 = {
           ~ Me soltó. Hizo subir el plomo un poco y volvió a dejarlo caer.
           ^tEn mi pueblo había uno igual. Me pasaba horas asomada, pensando a qué país se saldría por el otro lado.
           - Podemos medir en otro sitio.
-          ^aNo, gracias. ^pA ver qué ha puesto.
+          ^hNo, gracias. ^pA ver qué ha puesto.
           ? Escribir «Sin fondo» | a
           ? Anotar «19,40 m» | b
           =a
           ~ Se lo enseñé. Le dio la risa y tuvo que agarrar el carrete con las dos manos.
-          ^aNo se lo enseñe a los de la lonja, que a mí me conocen.
+          ^hNo se lo enseñe a los de la lonja, que a mí me conocen.
           * flag fondo sin
           * rel iris 3
           =b
@@ -345,10 +348,11 @@ export const VIDAS2 = {
           * flag fondo diecinueve
           * rel iris 3
           ==
+          * lamina iris
           ~ Le costaba doblar los dedos. Le cogí las manos entre las mías para calentárselas.
-          ^vCiento diez.
+          ^cCiento diez.
           - ¿Yo?
-          ^aSí. ^vPerdone. A veces lo hago sin darme cuenta.`); hoy(g, 'iris', 4); }) },
+          ^gSí. ^vPerdone. A veces lo hago sin darme cuenta.`); hoy(g, 'iris', 4); }) },
       ],
     },
     {
@@ -357,13 +361,13 @@ export const VIDAS2 = {
         ~ Sacó del bolsillo de la bata un resguardo de Correos.
         ^nAl Colegio de Médicos. Certificada. He escrito otra, de mi puño y letra.
         - ¿Ha ido usted sola?
-        ^vHasta la puerta. Luego he tenido que pedirle a la chica que saliera.
+        ^iHasta la puerta. Luego he tenido que pedirle a la chica que saliera.
         - ¿Para qué?
         ^tPara que me cogiera el sobre. Si llego a entrar con él en la mano me vuelvo a casa.
         ~ En el resguardo había un sello violeta. Iris lo alisó sobre mi rodilla.
         ^nMe ha preguntado si quería acuse de recibo.
         - ¿Y qué le ha dicho?
-        ^lQue sí. Quiero saber cuándo la lean.
+        ^fQue sí. Quiero saber cuándo la lean.
         - Le advierto que juego bastante mal.
         ^aEntonces acabaremos pronto. ^v¿Se quedaría un rato después?
         ? A las nueve estoy aquí | si
@@ -375,14 +379,14 @@ export const VIDAS2 = {
           - Mueva usted la reina y acabamos.
           ^nYa sé que puedo acabar.
           ~ Retiró la mano.
-          ^vEn cuanto le he comido la torre ha cogido usted el abrigo.
+          ^iEn cuanto le he comido la torre ha cogido usted el abrigo.
           - Se estaba cayendo del respaldo.
           ~ Vino a recogerlo. Al abrir la puerta para colgarlo en el pasillo, vi que había puesto la mesa para dos en el cuarto de al lado.
           - Iris, pensaba quedarme.
-          ^lAh, bien. ^vEs que había comprado pescado y se me ha ocurrido ahora que a lo mejor no le gusta.
+          ^gAh, bien. ^yEs que había comprado pescado y se me ha ocurrido ahora que a lo mejor no le gusta.
           ~ Seguía a mi lado, con el abrigo en los brazos.
           ? Besarla | si
-          ? Darle la mano y aceptar las tablas | no`), 'iris'); if (v !== 'si') { await g.conversa(() => g.di('iris', '^aTablas.\n~ Colgó el abrigo y me estrechó la mano. Al pasar al comedor me preguntó si los jueves tenía algún compromiso fijo.\n^vEs el día que cierro antes.'), 'iris'); hoy(g, 'iris', 3); return; } await g.cine.noche('iris', ['Dejó el abrigo en el respaldo y se inclinó a besarme. Al levantarme yo, le di al tablero. Oí caer una pieza y los dos nos agachamos a buscarla.', '«Deja, que ya la encontraré mañana.» Me quedé mirándola. Todavía tenía una mano debajo del armario.', '«¿Qué pasa?» Le dije que era la primera vez que me hablaba de tú. Se sentó en la alfombra, junto a mí. «¿Y tú cuándo vas a empezar?»', 'Le pregunté qué había hecho de cena. Me salió «qué has hecho» a la primera. Cenamos tarde.'], ['Por la noche me desperté con dos dedos suyos en la muñeca. A la luz que entraba del pasillo le vi mover los labios. Estaba contando.', 'Por la mañana se recogió el pelo delante del espejo del dormitorio. Se puso la bata y salió sin los guantes. En la puerta se volvió.', '—Señor Marsh… —Empezó a reírse—. Perdona. Leo. ¿Sabes que en ruso te llamarías Lev? —Probó a decirlo un par de veces antes de salir a la consulta.'], { sala: 'clinica', sitio: 'visita' }); hoy(g, 'iris', 5); } },
+          ? Darle la mano y aceptar las tablas | no`), 'iris'); if (v !== 'si') { await g.conversa(() => g.di('iris', '^aTablas.\n~ Colgó el abrigo y me estrechó la mano. Al pasar al comedor me preguntó si los jueves tenía algún compromiso fijo.\n^cEs el día que cierro antes.'), 'iris'); hoy(g, 'iris', 3); return; } await g.cine.noche('iris', ['Dejó el abrigo en el respaldo y se inclinó a besarme. Al levantarme yo, le di al tablero. Oí caer una pieza y los dos nos agachamos a buscarla.', '«Deja, que ya la encontraré mañana.» Me quedé mirándola. Todavía tenía una mano debajo del armario.', '«¿Qué pasa?» Le dije que era la primera vez que me hablaba de tú. Se sentó en la alfombra, junto a mí. «¿Y tú cuándo vas a empezar?»', 'Le pregunté qué había hecho de cena. Me salió «qué has hecho» a la primera. Cenamos tarde.'], ['Por la noche me desperté con dos dedos suyos en la muñeca. A la luz que entraba del pasillo le vi mover los labios. Estaba contando.', 'Por la mañana se recogió el pelo delante del espejo del dormitorio. Se puso la bata y salió sin los guantes. En la puerta se volvió.', '—Señor Marsh… —Empezó a reírse—. Perdona. Leo. ¿Sabes que en ruso te llamarías Lev? —Probó a decirlo un par de veces antes de salir a la consulta.'], { sala: 'clinica', sitio: 'visita' }); hoy(g, 'iris', 5); } },
       ],
     },
   ],
@@ -406,7 +410,7 @@ export const VIDAS2 = {
           - Al dueño le va a quedar baja.
           ^s¿Pero todavía no sabes para quién es?
           - Sunny, yo no puedo pagártela.
-          ^v¡Pero si es un regalo! Es que te veo subir la cuesta y cada día paras a descansar un poco antes.
+          ^c¡Pero si es un regalo! Es que te veo subir la cuesta y cada día paras a descansar un poco antes.
           * tool bici
           ? Hacía años que no me hacían un regalo así | a
           ? ¿Y cómo se llama? | b
@@ -425,15 +429,15 @@ export const VIDAS2 = {
       id: 's2', n: 'Baptiste e hijas', c: 5, p: 8, pts: 6, ini: `
         ^pOye, tú te acuerdas de la voz de tu madre, ¿verdad?
         - Si leo una carta suya, sí.
-        ^tEs que mi hermana me ha escrito. Dice que ya no se acuerda de la de papá. ^n¡Y yo tengo un disco que grabamos los tres en el taller! Del verano del setenta y cuatro.
+        ^kEs que mi hermana me ha escrito. Dice que ya no se acuerda de la de papá. ^n¡Y yo tengo un disco que grabamos los tres en el taller! Del verano del setenta y cuatro.
         - Pues mándaselo.
-        ^vYa le he dicho que se lo mando. ^pLo malo es que cuando murió papá lo escondí y ahora sólo me acuerdo del olor a paja. ¡Ah, y de la astilla que me clavé aquí!
+        ^iYa le he dicho que se lo mando. ^pLo malo es que cuando murió papá lo escondí y ahora sólo me acuerdo del olor a paja. ¡Ah, y de la astilla que me clavé aquí!
         ? Voy a mirar en el granero | si
         ? Déjame que lo piense | no`,
       pasos: [
         { t: 'Buscar el disco donde huele a paja', d: 'Hay un granero en los campos de los Harrow', en: { it: 'granero' }, run: async (g) => { await g.di('~', '~ Por un hueco entre dos vigas asomaba la punta de una toalla azul. Tiré de ella y se me vino encima una lata de aceite de motor.\n~ Dentro, envuelto en la toalla, había un disco. A lápiz, en el centro, ponía «Nueve millas. Joseph Okafor y sus hijas».\n~ Al ir a tapar la lata vi que me había hecho sangre en el pulgar.\n* give cuentakm\n~ Debajo de la toalla había un cuentakilómetros de latón. Marcaba nueve.'); await g.juegos.disco('d5'); } },
         { t: 'Llevárselo a Sunny', d: 'En el taller, a última hora de la tarde', en: { npc: 'sunny' }, run: async (g) => { await g.di('sunny', `
-          ^s¡La toalla del baño! ^v¡Y yo echándole la culpa a mi hermana!
+          ^s¡La toalla del baño! ^i¡Y yo echándole la culpa a mi hermana!
           ~ Destapó el tocadiscos y me hizo sitio a su lado en el banco.
           ^pEspera, que empieza muy al borde.
           ~ Un hombre marcó el compás en un bidón y se puso a cantar. Desafinaba bastante. Una de las dos niñas que le hacían los coros se echó a reír.
@@ -441,12 +445,12 @@ export const VIDAS2 = {
           ^s¿Cómo sabes que soy yo?
           - Te acabas de reír igual.
           ~ Al final el hombre dijo «¿Os frío un huevo a cada una?». Sunny levantó la aguja y la puso un poquito más atrás.
-          ^lEsto. ^tEsto es lo que quería que oyera mi hermana.
+          ^kEsto. ^kEsto es lo que quería que oyera mi hermana.
           ~ Le enseñé lo otro que había en la lata.
           * take cuentakm
           ^s¡Anda! ^nEs de la *Perdón*. Iba descontando las millas que nos faltaban para llegar a casa.
           - Nueve.
-          ^aSí. Ahí se nos paró el motor. ¡Lo que tardamos en volver a remo! Le dio tiempo a inventarse la canción entera. ^tY ese día me iba a dejar llevarla a mí.
+          ^aSí. Ahí se nos paró el motor. ¡Lo que tardamos en volver a remo! Le dio tiempo a inventarse la canción entera. ^kY ese día me iba a dejar llevarla a mí.
           ? Guárdalo con el disco | a
           ? Puedo acompañarte a hacer esas nueve millas | b
           =a
@@ -463,7 +467,7 @@ export const VIDAS2 = {
       id: 's3', n: 'La vuelta entera', c: 6, p: 17, pts: 7, si: (g) => g.S.tools.includes('inglesa'), falta: 'Hace falta una llave que abra hasta los cuarenta y seis milímetros.', ini: `
         ^s¡A ver esa llave! ^pÁbrela del todo. Un poco más. ^r¡Llega al cuarenta y seis!
         - Si la necesitas, llévatela.
-        ^vEs que me hacen falta tus dos manos también. ^n¿Te acuerdas de la noria de la feria? Ya sé lo que le pasa.
+        ^cEs que me hacen falta tus dos manos también. ^n¿Te acuerdas de la noria de la feria? Ya sé lo que le pasa.
         ^aDe pequeña me acostaba al revés para verla por la ventana. Contaba las vueltas. ^tLa noche que se paró iba por la ciento seis. Me dieron las tantas esperando la siguiente.
         ? Vamos a dar esa vuelta | si
         ? Hoy no puedo, Sunny | no`,
@@ -472,21 +476,21 @@ export const VIDAS2 = {
         { t: 'Volver a la noria con Sunny, de noche', d: 'En la feria, cuando ya estén las luces encendidas', en: { zona: [-117, 68, 9] }, libre: 1, h: [19, 24.5], esp: 'De noche, a partir de las siete, cuando se enciendan las luces.', sitio: { sunny: [-116.6, 69, -1] }, run: async (g) => { await g.conversa(() => g.di('sunny', `
           ^s¡Está dando la vuelta entera! ^r¡Mira, Leo, ya viene la nuestra!
           ~ Tuve que parar la noria. Sunny seguía fuera, agarrada a la portezuela.
-          ^vOye, una vez arriba, si me quiero bajar, ¿qué hacemos?
+          ^dOye, una vez arriba, si me quiero bajar, ¿qué hacemos?
           ? A mí también me da un poco de miedo | a
           ? Damos una y nos bajamos. Yo llevo la cuenta | b
           =a
           ^s¿A ti también? ^aPues entra tú primero, que yo te sujeto.
           =b
           ^aVale. ^pPero la de ahora es la ciento siete, ¿eh?
-          ==`), 'sunny'); await g.cosas.gira(['Al arrancar dimos un bandazo y Sunny me agarró del cuello de la chaqueta. Me quedé quieto para que no me soltara.', 'Arriba se paró sola. Se veían las barcas amarradas de dos en dos hasta el fondo del puerto. Sunny se inclinó por encima de mí.', '—Ésa es mi ventana, la de la colcha amarilla. ¿Ves dónde tengo la almohada?', 'Tuve que pegar la cara a la suya para ver por dónde señalaba. Al enderezarnos me dio un beso en la mejilla. Bajamos hasta el suelo sin decir nada.', '—Ciento siete —dije, y le abrí la puerta.']); await g.conversa(() => g.di('sunny', '^vOye, eso negro del cuello te lo he hecho yo. ^pVen, que te lo quito. ^vBueno, te vas a tener que lavar.\n~ Me dio la llave inglesa. Ya se iba cuando volvió a darme un beso, esta vez en la otra mejilla.'), 'sunny'); hoy(g, 'sunny', 5); } },
+          ==`), 'sunny'); await g.cosas.gira(['Al arrancar dimos un bandazo y Sunny me agarró del cuello de la chaqueta. Me quedé quieto para que no me soltara.', { lam: 'sunny' }, 'Arriba se paró sola. Se veían las barcas amarradas de dos en dos hasta el fondo del puerto. Sunny se inclinó por encima de mí.', '—Ésa es mi ventana, la de la colcha amarilla. ¿Ves dónde tengo la almohada?', 'Tuve que pegar la cara a la suya para ver por dónde señalaba. Al enderezarnos me dio un beso en la mejilla. Bajamos hasta el suelo sin decir nada.', { lam: '' }, '—Ciento siete —dije, y le abrí la puerta.']); await g.conversa(() => g.di('sunny', '^vOye, eso negro del cuello te lo he hecho yo. ^pVen, que te lo quito. ^vBueno, te vas a tener que lavar.\n~ Me dio la llave inglesa. Ya se iba cuando volvió a darme un beso, esta vez en la otra mejilla.'), 'sunny'); hoy(g, 'sunny', 5); } },
       ],
     },
     {
       id: 's4', n: 'Las nueve que faltaban', c: 7, p: 26, pts: 7, si: (g) => g.S.done.includes('c6'), falta: 'Con este mar no se sale.', ini: `
-        ^nVamos allá, bonita. Esta vez sí. ^s¡Ah, Leo! ^vEs que voy a salir.
+        ^nVamos allá, bonita. Esta vez sí. ^s¡Ah, Leo! ^iEs que voy a salir.
         - Me aparto.
-        ^tNo, quédate. Llevo toda la tarde soltando amarras y volviéndolas a atar. ^p¿Tú has salido alguna vez solo al mar?
+        ^kNo, quédate. Llevo toda la tarde soltando amarras y volviéndolas a atar. ^p¿Tú has salido alguna vez solo al mar?
         - Solo no.
         ^lYo tampoco. Antes venía papá.
         ? Voy a por los chalecos | si
@@ -496,7 +500,7 @@ export const VIDAS2 = {
           ^nPara parar, tiras de aquí. ^aTe dejo las llaves, así puedes ir a la playa cuando quieras. Al faro también.
           * tool lancha
           - Me tendrás que enseñar a atracar.
-          ^vSí, bueno, yo contaba con que me ibas a llevar.`), 'sunny'); hoy(g, 'sunny', 5); } },
+          ^cSí, bueno, yo contaba con que me ibas a llevar.`), 'sunny'); hoy(g, 'sunny', 5); } },
       ],
     },
     {
@@ -513,7 +517,7 @@ export const VIDAS2 = {
           ~ Había arrimado los motores a la pared. Del techo colgaban las bombillas de repuesto de la noria, encendidas todas. Sunny llevaba un vestido amarillo y las botas de trabajo.
           ~ Se apagaron todas a la vez.
           - Sunny.
-          ^vEstoy aquí. ^nTú quédate ahí, que hay un motor a tu derecha.
+          ^cEstoy aquí. ^nTú quédate ahí, que hay un motor a tu derecha.
           ~ Oí abrirse un cajón. Luego otro.
           - Tengo la linterna.
           ^vEspera un poquito.
@@ -521,14 +525,14 @@ export const VIDAS2 = {
           ~ Sunny seguía junto al interruptor, con una mano agarrada al marco de la puerta.
           ^a¡Ocho segundos!
           - Nueve.
-          ^r¡Pues nueve! ^lEn el hotel no pude ni soltarle la manga a Nell.
+          ^r¡Pues nueve! ^hEn el hotel no pude ni soltarle la manga a Nell.
           ^vSe me sale el talón de los zapatos de mi hermana. ^p¿Te importa que baile con éstas?
           - Con que me dejes quitarme el abrigo…
           ^s¡Ay, sí! ¡Dame!
           ~ Colgó el abrigo y dejó la cena encima del banco. Sonaba un disco lento. Cuando le tendí la mano se quedó mirándome la boca.
-          ^vOye, antes de que empecemos… ^p¿Tú has venido a bailar o…?
+          ^yOye, antes de que empecemos… ^p¿Tú has venido a bailar o…?
           ? Me gustaría darte un beso | si
-          ? A bailar. ¿Todavía te apetece? | no`), 'sunny'); if (v !== 'si') { await g.conversa(() => g.di('sunny', '^s¡Claro! ^vAnda, coge la otra mano, que con ésta te voy a llenar de grasa.\n~ Bailamos hasta que saltó un fusible. Mientras yo le alumbraba con la linterna me enseñó a cambiarlo.'), 'sunny'); hoy(g, 'sunny', 3); return; } await g.cine.noche('sunny', ['—A mí también —dijo. Se quitó las botas para darme el beso y tuvo que ponerse de puntillas.', 'Bailamos un buen rato después de que se acabara el disco. Al pasar junto a la puerta echó el pestillo.', 'Desde la cama se veía una tira de bombillas encendidas. Sunny me aseguró que las había desenchufado todas. Al rato se apagaron solas.'], ['A las seis me despertó Sunny cantando entre dientes. Tenía el despertador desmontado encima de la manta y se había puesto mi camisa.', '—¿Te tienes que ir en seguida? —me preguntó.', 'Le dije que no. Me dio un muelle para que se lo sujetara y volvió a meterse los pies fríos entre los míos.'], { sala: 'h306', sitio: 'cama' }); hoy(g, 'sunny', 5); } },
+          ? A bailar. ¿Todavía te apetece? | no`), 'sunny'); if (v !== 'si') { await g.conversa(() => g.di('sunny', '^s¡Claro! ^cAnda, coge la otra mano, que con ésta te voy a llenar de grasa.\n~ Bailamos hasta que saltó un fusible. Mientras yo le alumbraba con la linterna me enseñó a cambiarlo.'), 'sunny'); hoy(g, 'sunny', 3); return; } await g.cine.noche('sunny', ['—A mí también —dijo. Se quitó las botas para darme el beso y tuvo que ponerse de puntillas.', 'Bailamos un buen rato después de que se acabara el disco. Al pasar junto a la puerta echó el pestillo.', 'Desde la cama se veía una tira de bombillas encendidas. Sunny me aseguró que las había desenchufado todas. Al rato se apagaron solas.'], ['A las seis me despertó Sunny cantando entre dientes. Tenía el despertador desmontado encima de la manta y se había puesto mi camisa.', '—¿Te tienes que ir en seguida? —me preguntó.', 'Le dije que no. Me dio un muelle para que se lo sujetara y volvió a meterse los pies fríos entre los míos.'], { sala: 'h306', sitio: 'cama' }); hoy(g, 'sunny', 5); } },
       ],
     },
   ],
@@ -546,7 +550,7 @@ export const VIDAS2 = {
         { t: 'Decírselo al capitán', en: { npc: 'bell' }, run: async (g) => { await g.di('bell', `
           ^p¿Quitó las del jueves pasado? Se me olvidó decírselo.
           - No había otras. Estaba todo muy limpio.
-          ^lHabrá subido mi cuñada. ^aEstamos un poco reñidos, pero los jueves nos vemos allí. La voy a llamar, que estará preocupada.
+          ^gHabrá subido mi cuñada. ^aEstamos un poco reñidos, pero los jueves nos vemos allí. La voy a llamar, que estará preocupada.
           ~ Sacó del bolsillo dos ciruelas. Les pasó la manga por encima y me dio la más grande.
           * st 12
           ^p¿Conocía usted ya el cementerio?
@@ -574,7 +578,7 @@ export const VIDAS2 = {
           - Bastante. He estado a punto de dejarlo.
           ^aDanny a los cinco minutos ya estaba silbando. ^nLe decía que espantaba a los peces.
           - ¿Y paraba?
-          ^tSilbaba más flojo.
+          ^kSilbaba más flojo.
           ~ Dejó el pescado en un cubo y entró en la choza. Por la puerta abierta vi que se agachaba a sacar algo de debajo de la cama.
           ^nPruébate éstas.
           ~ Eran unas botas de goma. Llevaban escrito por dentro, con tinta blanca, el nombre de su hijo.
@@ -585,7 +589,7 @@ export const VIDAS2 = {
           ^e¿Y con qué vas a andar mañana? ^nAnda, mete el pie.
           * rel gus 1
           =b
-          ^nCon que les pases un agua al volver… ^tÉl me las dejaba siempre llenas de barro.
+          ^nCon que les pases un agua al volver… ^kÉl me las dejaba siempre llenas de barro.
           * rel gus 2
           ==
           * tool botas
@@ -624,13 +628,13 @@ export const VIDAS2 = {
         { t: 'Llevarle cuatro setas a Nell', d: 'En los caminos del Pico y del abedular', en: { npc: 'nell' }, cond: (g) => g.tiene({ setas: 4 }), casi: (g) => `^nA ver, llevas ${g.S.inv.setas || 0}. Hacen falta cuatro, hijo. ^p¿Has mirado debajo de los abedules?`, run: async (g) => { g.take('setas', 4); await g.di('nell', `
           ^aÉstas son las que me traía Tom. ^nLos miércoles libraba y se iba al Pico con una cesta grande, de las de la ropa.
           - Yo sólo he traído cuatro.
-          ^r¡Si él volvía con dos! ^lY a veces ni eso. Pero los miércoles cenábamos juntos.
+          ^r¡Si él volvía con dos! ^gY a veces ni eso. Pero los miércoles cenábamos juntos.
           ~ Me ató un delantal y puso la sartén al fuego. Cuando eché los huevos me cogió por la muñeca para que los moviera más despacio.
           ^nFuera ya. Al plato, deprisa.
           - Está un poco crudo.
           ^s¿Crudo? ^pA ver, dame a probar.
           ~ Probó del tenedor que yo le tendía. Se quedó un momento con la mano debajo por si goteaba.
-          ^tEs verdad. Al que le gustaba así era a Tom. ^nPonlo otro poquito, anda. A mí también me gusta más hecho.
+          ^iEs verdad. Al que le gustaba así era a Tom. ^nPonlo otro poquito, anda. A mí también me gusta más hecho.
           * give revuelto`); hoy(g, 'nell'); } },
       ],
     },
@@ -638,7 +642,7 @@ export const VIDAS2 = {
       id: 'n2', n: 'El hacha de Tom', c: 4, p: 10, pts: 6, ini: `
         ^p¿Te ha dicho algo Gus del hombro?
         - A mí no.
-        ^nLleva días sin venir a cortarme la leña. Dice que le duele. ^tEl otro día sacó el hacha de Tom y la volvió a guardar.
+        ^nLleva días sin venir a cortarme la leña. Dice que le duele. ^kEl otro día sacó el hacha de Tom y la volvió a guardar.
         ^nDe momento me apaño con cinco ramas gordas. ¿Me las traes?
         ? Sí, yo me encargo | si
         ? Tendrá que ser otro día | no`,
@@ -652,10 +656,10 @@ export const VIDAS2 = {
           ? En cuanto la necesites te la devuelvo | a
           ? Los miércoles puedo venir yo a cortarte la leña | b
           =a
-          ^nNo, hijo, quédatela. ^lY de vez en cuando me traes unos troncos.
+          ^nNo, hijo, quédatela. ^gY de vez en cuando me traes unos troncos.
           * rel nell 1
           =b
-          ^s¿Los miércoles? ^lBueno. ^nPues ya sabes lo que hay de cena.
+          ^s¿Los miércoles? ^gBueno. ^nPues ya sabes lo que hay de cena.
           * rel nell 2
           ==`); hoy(g, 'nell', 4); } },
       ],
@@ -666,7 +670,7 @@ export const VIDAS2 = {
       id: 'y1', n: 'Luces en el Pico', c: 2, p: 2, pts: 5, ini: `
         ^pAcércate. ¿Has subido al Pico de noche?
         - De noche no.
-        ^pLos sábados veo tres luces verdes desde aquí. Mi mujer decía que era el reflejo del rótulo en las gafas. ^v¿Subirías tú a comprobarlo? Me da vértigo hasta la escalera de la tienda.
+        ^pLos sábados veo tres luces verdes desde aquí. Mi mujer decía que era el reflejo del rótulo en las gafas. ^i¿Subirías tú a comprobarlo? Me da vértigo hasta la escalera de la tienda.
         ? Echaré un vistazo | si
         ? Serán barcos | no`,
       pasos: [
@@ -684,30 +688,30 @@ export const VIDAS2 = {
           ^aEl sábado voy a apagar el rótulo.
           * rel benny 2
           =b
-          ^nYo tampoco. ^vTengo una teoría. Un día que no haya nadie en la calle te la cuento.
+          ^nYo tampoco. ^iTengo una teoría. Un día que no haya nadie en la calle te la cuento.
           * rel benny 2
           ==
           ~ Sacó la cámara con que me había hecho la foto al bajar del barco.
           ^nLlévatela. Las fotos salen por aquí. ^p¿Me prometes un favor?
           - Según lo que sea.
-          ^vDeja que lo piense un poco, que igual no te lo pido.
+          ^iDeja que lo piense un poco, que igual no te lo pido.
           * tool camara
           ^nVe probando con las postales del expositor. Ponte donde se puso el fotógrafo y repite la foto. ^pFíjate en lo que falta.`); hoy(g, 'benny'); } },
       ],
     },
     {
       id: 'y2', n: 'La promesa', c: 5, p: 12, pts: 6, ini: `
-        ^pLo del favor. ^v¿Tienes un minuto?
+        ^pLo del favor. ^i¿Tienes un minuto?
         - Sí.
-        ^lMi niña cumple doce años. Cuando se fue con su madre se llevó cuatro postales de aquí. Quería mandarle las mismas vistas, de ahora.
-        ^p¿Me las haces tú? ^vEn una se ve la tienda y a lo mejor puedo salir yo.
+        ^gMi niña cumple doce años. Cuando se fue con su madre se llevó cuatro postales de aquí. Quería mandarle las mismas vistas, de ahora.
+        ^p¿Me las haces tú? ^cEn una se ve la tienda y a lo mejor puedo salir yo.
         ? Te hago las cuatro | si
         ? No se me da muy bien | no`,
       pasos: [
         { t: 'Repetir cuatro postales de la isla', d: 'Buscar el sitio exacto desde donde se hizo cada postal vieja', en: { ya: 1 }, cond: (g) => g.S.post.length >= 4, libre: 1, run: () => {} },
         { t: 'Darle las fotos a Benny', en: { npc: 'benny' }, run: async (g) => { await g.di('benny', `
           ~ Fue poniendo cada foto encima de su postal, dejando al aire la franja de abajo, donde venía el nombre del sitio.
-          ^nAquí han quitado un banco. ^pY aquí, en la puerta de la tienda… ^v¿Se me reconoce?
+          ^nAquí han quitado un banco. ^pY aquí, en la puerta de la tienda… ^c¿Se me reconoce?
           - Hombre, Benny. Si estás saludando.
           ^l¿Te parece que se me ve bien la mano?
           - Sí. Hasta el anillo.
@@ -723,9 +727,9 @@ export const VIDAS2 = {
         ^pDisculpe, ¿cómo se llama esto?
         ~ Levantó un poco el bastón.
         - Bastón.
-        ^nSí, claro. ^vLlevo toda la mañana diciéndole a la gente que me acerque el paraguas. ^p¿Ve ahí la marca?
+        ^nSí, claro. ^iLlevo toda la mañana diciéndole a la gente que me acerque el paraguas. ^p¿Ve ahí la marca?
         ~ Debajo de la empuñadura quedaba un rectángulo de papel húmedo.
-        ^tMi hija me pone los nombres, pero se caen. Me da apuro volver a pedírselo.
+        ^oMi hija me pone los nombres, pero se caen. Me da apuro volver a pedírselo.
         ? Hablaré yo con ella. Probaremos con cola | si
         ? A lo mejor con dejarlo secar basta | no`,
       pasos: [
@@ -733,12 +737,12 @@ export const VIDAS2 = {
           - Tu padre dice que se le caen las etiquetas.
           ^s¿Te ha dicho cuáles? ^nDa igual, tengo copias.
           ~ Abrió un cajón lleno de tiras de papel escritas a máquina. Apartó una y puso el dedo encima.
-          ^pÉsta la hice el día que me preguntó si yo era la chica que le subía el desayuno. ^tNo sé si ponérmela.
+          ^pÉsta la hice el día que me preguntó si yo era la chica que le subía el desayuno. ^kNo sé si ponérmela.
           ~ Levantó el dedo. «Clara. Es tu hija.»
           ? Prueba a ponértela un día | a
           ? Hoy no le hace falta | b
           =a
-          ^pAquí, en la solapa. ^vA ver qué cara pone cuando me vea bajar así.
+          ^pAquí, en la solapa. ^cA ver qué cara pone cuando me vea bajar así.
           * rel clara 1
           =b
           ^p¿Cómo lo sabes?
@@ -784,13 +788,13 @@ export const VIDAS2 = {
           - ¿Y ahora?
           ^tSigo en el piso. ^nMe cambié al cuarto de atrás.
           =b
-          ^nEl informe del *Perpetua*. Al final hay cinco recibos en blanco. ^tLos que tenían que firmar las familias al cobrar.
+          ^nEl informe del *Perpetua*. Al final hay cinco recibos en blanco. ^iLos que tenían que firmar las familias al cobrar.
           - ¿Y quién cobró?
           ^tOtro. ^pY ahora me toca a mí ir a verlas.
           =c
           ^p¿Le preocupa alguna en particular?
           - Le toca contestar a usted.
-          ^aMe gusta que me hagan caso. ^nAyer una me pidió que tocara más bajo. Creía haberle oído entrar a usted.
+          ^hMe gusta que me hagan caso. ^nAyer una me pidió que tocara más bajo. Creía haberle oído entrar a usted.
           ==
           ~ Sacó del bolsillo una piedra plana y se agachó un poco.
           ^p¿A esta altura la suelta usted?

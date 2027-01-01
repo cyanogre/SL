@@ -5,8 +5,8 @@ export const gratis = (g) => !!g.S.flags.libre || g.cap() >= 6 || (!!g.S.obra.ca
 export const cuenta = (g) => { const f = g.S.flags; if (!g.S.inv.llave306 || gratis(g)) return ''; return f.debe ? `debo ${f.debe} ${f.debe > 1 ? 'noches' : 'noche'}` : f.noches ? `${f.noches} ${f.noches > 1 ? 'noches pagadas' : 'noche pagada'}` : 'hoy por pagar'; };
 export function salda(g, n) { const f = g.S.flags; for (; n > 0; n--) if (f.debe > 0) f.debe--; else f.noches = (f.noches || 0) + 1; g.ui.tk = ''; } // primero lo que se debe
 const DEBE = [null,
-  ['hotel', '~ Encontré un papel doblado por debajo de la puerta. «Señor Marsh: anoche no pudo ser. Se lo apunto. C. Lasalle.»\n~ ^vMe miré los bolsillos. Me los miré otra vez, como si fueran de otro.\n~ Clara aceptaba arreglos a cambio de noches. En el vestíbulo siempre había algo roto.'],
-  ['hotel', '~ Otro papel. «Son dos. Mi padre mira el libro los viernes y no sé qué decirle. Si pudiera usted arreglar algo…» Había empezado una frase más y la había tachado.\n~ ^tUna noche más sin pagar y tendría que darle la llave.']];
+  ['hotel', '~ Encontré un papel doblado por debajo de la puerta. «Señor Marsh: anoche no pudo ser. Se lo apunto. C. Lasalle.»\n~ ^iMe miré los bolsillos. Me los miré otra vez, como si fueran de otro.\n~ Clara aceptaba arreglos a cambio de noches. En el vestíbulo siempre había algo roto.'],
+  ['hotel', '~ Otro papel. «Son dos. Mi padre mira el libro los viernes y no sé qué decirle. Si pudiera usted arreglar algo…» Había empezado una frase más y la había tachado.\n~ ^iUna noche más sin pagar y tendría que darle la llave.']];
 export function amanece(g) {
   const S = g.S, f = S.flags; if (!S.inv.llave306 || (g.auto && !g.cobra)) return; f.cobrado ??= S.day - 1; f.noches ??= 0; let pag = 0, gas = 0, deb = 0;
   for (; f.cobrado < S.day - 1; f.cobrado++) { if (gratis(g)) continue; if (f.noches > 0) { f.noches--; gas++; } else if (S.money >= NOCHE) { S.money = Math.round((S.money - NOCHE) * 100) / 100; pag++; } else { f.debe = (f.debe || 0) + 1; deb++; } }

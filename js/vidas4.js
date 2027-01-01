@@ -14,7 +14,7 @@ export const VIDAS4 = {
         ~ Me enseñó el dorso de un horario del ferry.
         ^p«Los pasajeros que viajen solos deberán comunicarlo al capitán.»
         - ¿Para qué?
-        ^vAhí es donde me he atascado yo también.
+        ^iAhí es donde me he atascado yo también.
         ? Déjeme ver cómo embarcan | si
         ? Hoy tengo que acabar una cosa | no`, pasos: [
       { t: 'Ver embarcar a los pasajeros', d: 'En el pantalán del ferry, por la mañana', en: { npc: 'bell' }, h: [7.8, 10.3], esp: 'Por la mañana, de ocho a diez, en el pantalán.', sitio: { bell: [20.8, 183.4, 0.2] }, run: async (g) => { await g.di('bell', `
@@ -32,9 +32,9 @@ export const VIDAS4 = {
         ~ Me puse la gorra.
         ~ Al cabo de un rato quedaba un señor en el banco, con una bolsa de papel entre las rodillas.
         - Falta ése.
-        ^tÉse ha venido a despedir a la señora de la maleta verde.
+        ^kÉse ha venido a despedir a la señora de la maleta verde.
         ~ Bell bajó otra vez por la pasarela.
-        ^lVamos, Arthur. Desde arriba la ve usted hasta que demos la vuelta.
+        ^gVamos, Arthur. Desde arriba la ve usted hasta que demos la vuelta.
         ~ Le dejó la gorra para que se despidiera con ella.`); g.avanza(1.5); hoy(g, 'bell', 2); } },
       { t: 'Probar el letrero con el capitán', d: 'En el pantalán, por la tarde', en: { npc: 'bell' }, h: [15.8, 18.5], esp: 'Por la tarde, a partir de las cuatro, en el pantalán.', sitio: { bell: [20.8, 183.4, 0.2] }, run: async (g) => { await g.di('bell', `
         - «Si necesita ayuda para embarcar, pregunte por August.»
@@ -47,7 +47,7 @@ export const VIDAS4 = {
         * susto
         ~ Bell me cogió la mano. Se quedó quieto hasta que tuve los dos pies dentro.
         ^lDéjeme a mí la maleta, hijo. Aquí resbala.
-        - ^vMe he hecho un poco de daño en el orgullo.
+        - ^hMe he hecho un poco de daño en el orgullo.
         ^aPara eso llevo yo cuarenta años bajando de espaldas.
         ~ Volví a subir. Al otro lado del cristal había aparecido una señora con un canario en una jaula.
         ^s¿Ve usted? Ya tenemos uno.
@@ -63,24 +63,24 @@ export const VIDAS4 = {
         - ¿Y si le digo que no puedo?
         ^nMañana tengo lenguado.
         ~ Se sacó del bolsillo una lista de la compra escrita en un sobre.
-        ^vLo único que le pediría es que pasara por la tienda. A Benny se le ha olvidado una cosa.
+        ^iLo único que le pediría es que pasara por la tienda. A Benny se le ha olvidado una cosa.
         ? ¿Qué le falta? | si
         ? Tendré que dejarlo para otra noche | no`, pasos: [
       { t: 'Recoger el encargo del capitán', d: 'En la tienda de Benny', en: { npc: 'benny' }, h: [7.8, 18.6], esp: 'La tienda abre a las ocho.', run: async (g) => { await g.di('benny', `
         - Me manda el capitán.
         ^p¿A por el postre?
         - No me ha dicho qué era.
-        ^aEntonces sí.
+        ^gEntonces sí.
         ~ Benny abrió el congelador. Había media docena de tartas envueltas en papel de plata.
         ^nElige tú. La de arriba es de limón. Las de abajo son todas de limón también.
         - Pues la de arriba.
         ~ Al sacar la caja vi que llevaba mi apellido escrito en un costado.
         - ¿Y las otras?
-        ^vTambién.
+        ^iTambién.
         - Benny.
         ^nHace unos días me preguntó qué tarta compraba tu madre cuando venías a verla.
         ~ Le di la vuelta a la caja. Era de las que llevaban seis rosetones de nata y una guinda en medio.
-        - ^lMe dejaba comerme la guinda antes de meterla en la nevera.
+        - ^gMe dejaba comerme la guinda antes de meterla en la nevera.
         ^p¿Seguro que era ésta?
         - Sí.
         ^aMenos mal. El viernes me llegan otras seis de chocolate.`); hoy(g, 'benny', 1); } },
@@ -95,19 +95,20 @@ export const VIDAS4 = {
         ^p¿Le corto un trozo?
         - Espere.
         ~ Saqué la guinda con los dedos. Bell me acercó el plato para que no manchara el mantel.
-        - ^vA mi madre le dije que en la editorial me habían dado un despacho.
+        - ^iA mi madre le dije que en la editorial me habían dado un despacho.
         ^p¿Y dónde trabaja usted?
         - En una mesa que hay detrás de la fotocopiadora. Cuando hacen muchas copias tengo que abrir la ventana.
         ~ Bell recogió las espinas de mi plato con el tenedor.
-        ^l¿Tiene usted un cajón que cierre con llave?
+        ^g¿Tiene usted un cajón que cierre con llave?
         - Sí.
         ^aPues yo en el puente tardé once años en tener uno.
         ~ Me hizo café. Se sentó enfrente y esperó a que me lo terminara.
         - ¿Usted no toma?
         ^nA estas horas me quita el sueño.
+        * lamina
         ~ Al levantarme encontré los tres dólares debajo de la taza.
-        ^lEl jueves ponen los muebles otra vez, Leo.
-        * rel bell 3`.split('\n'), i = t.findIndex((l) => /Había puesto la mesa/.test(l)); await g.di('bell', t.slice(0, i).join('\n')); g.ui.cierra(); await g.ui.fade(true, '', 0.5); g.sfx('puerta'); A.bell.no = 1; g.player.oculto = 1; g.cine.corta((u) => [54.5 + u * 0.05, 4.6, 128.5 - u * 0.05, 65, 4.3, 122]); await g.ui.fade(false, '', 0.8); await g.di('bell', t.slice(i).join('\n')); }); g.player.oculto = 0; g.avanza(1.5); g.player.st = g.maxSt(); hoy(g, 'bell', 3); } },
+        ^gEl jueves ponen los muebles otra vez, Leo.
+        * rel bell 3`.split('\n'), i = t.findIndex((l) => /Había puesto la mesa/.test(l)); await g.di('bell', t.slice(0, i).join('\n')); g.ui.cierra(); await g.ui.fade(true, '', 0.5); g.sfx('puerta'); A.bell.no = 1; g.player.oculto = 1; g.cine.corta((u) => [54.5 + u * 0.05, 4.6, 128.5 - u * 0.05, 65, 4.3, 122]); await g.ui.lamina('bell'); await g.ui.fade(false, '', 0.8); await g.di('bell', t.slice(i).join('\n')); }); g.player.oculto = 0; g.avanza(1.5); g.player.st = g.maxSt(); hoy(g, 'bell', 3); } },
     ] },
   ],
   gus: [
@@ -119,7 +120,7 @@ export const VIDAS4 = {
         ^pLo ha puesto Hugo. El de la bandeja.
         - ¿El camarero del Medianoche?
         ^nEl hijo del de la lonja. Lleva tres mañanas plantado delante de mi puerta.
-        ^vMira a ver si se ha ido ya.
+        ^iMira a ver si se ha ido ya.
         ? Voy a echar un vistazo | si
         ? Luego me acerco, Gus | no`, pasos: [
       { t: 'Ver si Hugo sigue esperando a Gus', d: 'Delante de la choza de Gus, por la mañana temprano', en: { zona: [...PLAYA, 8] }, h: [5, 11.2], esp: 'Por la mañana temprano, en la playa.', libre: 1, run: async (g) => { await g.vec.traePublico(); await g.cine.cita({ leo: { x: PLAYA[0] - 0.9, z: PLAYA[1] + 0.5, yaw: PI / 2 }, con: { hugo: { x: PLAYA[0] + 0.5, z: PLAYA[1] + 0.5, yaw: -PI / 2, look: [0, 0.25] }, gus: { x: 0, z: 0, no: 1 } }, cam: [[PLAYA[0] - 2.6, 1.75, PLAYA[1] + 3.6], [PLAYA[0], 1.25, PLAYA[1] + 0.4], 0.02], mus: 'day', fin: { x: PLAYA[0] - 1.5, z: PLAYA[1] + 2 } }, async (A) => { A.hugo.look = [0, 0.02]; await g.di('~', `
@@ -146,13 +147,13 @@ export const VIDAS4 = {
         ^nPara que suene menos.
         - Le da miedo despertar a su padre.
         ~ Gus le dio cuerda. Se quedó con la llave entre el índice y el pulgar.
-        ^tEl de Danny lo metía yo debajo de la almohada.
+        ^kEl de Danny lo metía yo debajo de la almohada.
         - ¿El tuyo?
         ^nEl suyo. Así me levantaba antes y le hacía algo caliente.
         ~ Dio una vuelta más a la llave.
-        ^vAnoche estuve delante de la casa de Bell.
+        ^iAnoche estuve delante de la casa de Bell.
         - Me lo ha dicho Vera.
-        ^tPensé que si salía le iba a preguntar qué tenía que haberle dicho yo a Danny para que se quedara en casa.
+        ^kPensé que si salía le iba a preguntar qué tenía que haberle dicho yo a Danny para que se quedara en casa.
         - ^t¿Y se lo preguntaste?
         ^nMe preguntó él a mí si tenía frío.
         ~ El despertador empezó a sonar. Gus lo paró contra la barriga.
@@ -170,7 +171,7 @@ export const VIDAS4 = {
         ^e¡El remo!
         ~ Lo cogí por la punta antes de que se lo llevara el agua.
         ~ Gus se había puesto de pie. Tenía las manos abiertas.
-        ^vPerdona.
+        ^iPerdona.
         ~ Se sentó al lado de Hugo y metió los pies debajo del banco.
         ^nA ver. El de la derecha, un poco menos.
         ~ Pasamos la boya. Hugo empezó a silbar una canción de la radio.
@@ -181,7 +182,7 @@ export const VIDAS4 = {
         ^nMañana te llamo yo.
         ~ Le dio el bocadillo que le había preparado. Hugo se lo guardó en el bolsillo de atrás.
         ^eAhí no, hombre. Que luego te sientas.
-        * rel gus 3`.split('\n'), i = t.findIndex((l) => /Gus le dejó los remos/.test(l)), j = t.findIndex((l) => /^\s*~ Al volver/.test(l)); await g.di('gus', t.slice(0, i).join('\n')); g.ui.cierra(); await g.ui.fade(true, '', 0.7); g.sfx('splash', 0.5); await g.di('gus', t.slice(i, j).join('\n')); g.ui.cierra(); g.avanza(1.5); await g.ui.fade(false, '', 0.8); await g.di('gus', t.slice(j).join('\n')); }); hoy(g, 'gus', 4); } },
+        * rel gus 3`.split('\n'), i = t.findIndex((l) => /Gus le dejó los remos/.test(l)), j = t.findIndex((l) => /^\s*~ Al volver/.test(l)); await g.di('gus', t.slice(0, i).join('\n')); g.ui.cierra(); await g.ui.fade(true, '', 0.7); g.sfx('splash', 0.5); await g.ui.lamina('gus'); await g.ui.fade(false, '', 0.8); await g.di('gus', t.slice(i, j).join('\n')); g.ui.cierra(); await g.ui.fade(true, '', 0.7); void g.ui.lamina(); g.avanza(1.5); await g.ui.fade(false, '', 0.8); await g.di('gus', t.slice(j).join('\n')); }); hoy(g, 'gus', 4); } },
     ] },
   ],
   nell: [
@@ -190,7 +191,7 @@ export const VIDAS4 = {
         - Nadie. Estás pelando patatas sentada en un cubo.
         ^nPues ahora viene la de los huevos y me hace falta el cubo.
         ~ Intentó levantarse. Le sujeté la fuente.
-        ^vHijo, ¿tú has servido alguna vez un comedor?
+        ^iHijo, ¿tú has servido alguna vez un comedor?
         - En una boda. Se casaba un primo mío.
         ^p¿Y siguen juntos?
         ? Déjame servir a mí una noche | si
@@ -208,7 +209,7 @@ export const VIDAS4 = {
         ^nCuando sobra algo lo apunta ahí. Luego lo descuenta de lo que hay que comprar mañana.
         ~ Pasé unas cuantas páginas. La última palabra escrita debajo de la raya era «guisantes».
         - ¿Qué le gusta a Nell?
-        ^vA ver.
+        ^iA ver.
         ~ Clara empezó por la libreta que tenía abierta. Acabó sacando una de las de abajo del todo.
         ^aAquí. Los miércoles, cuando venía Tom, pedían lo mismo.
         - Revuelto de setas.
@@ -237,7 +238,7 @@ export const VIDAS4 = {
         * rel nell 2
         ==
         ~ Al volver me encontré la copa vacía y a Nell quitándose un zapato por debajo de la mesa.
-        ^lEl miércoles que viene, si puedes, hazme un poco más de cena.
+        ^gEl miércoles que viene, si puedes, hazme un poco más de cena.
         - ¿Te has quedado con hambre?
         ^nPara que cenes tú también, hijo.`); g.avanza(1); g.gasta(3, 'manos'); g.sube('manos', 4, 'cocina'); hoy(g, 'nell', 3); } },
     ] },
@@ -245,9 +246,9 @@ export const VIDAS4 = {
         ^p¿Tú crees que esto sale?
         ~ Nell inclinó la cazuela. En el fondo había un círculo de leche quemada del tamaño de un disco pequeño.
         - ¿Cuánto lleva en remojo?
-        ^vDesde que oí a Tom por la radio.
+        ^iDesde que oí a Tom por la radio.
         ~ Se corrigió mientras vaciaba el agua.
-        ^tDesde que oí el nombre.
+        ^kDesde que oí el nombre.
         ^nBenny tiene unos estropajos de esos que vienen con el jabón dentro. ¿Me traes uno?
         ? Ahora vuelvo | si
         ? Voy a dejarla un poco más en remojo | no`, pasos: [
@@ -263,24 +264,24 @@ export const VIDAS4 = {
         - Sí.
         ^nDesde el pasillo se ve la puerta. No entró nadie.
         ~ Encontré la moneda debajo de su zapato. Tuve que pedirle que levantara el pie.
-        - ^v¿Y lo último que se oyó? ¿Lo de Clara?
+        - ^d¿Y lo último que se oyó? ¿Lo de Clara?
         ^nEso sí. Hasta se oyó cómo arrimabas el micrófono.
         - La cinta se había acabado.
         ~ Benny dejó de apretar las teclas de la caja.
-        ^vLeo, yo desenchufé el otro magnetófono. Me lo pidió Sunny.
+        ^iLeo, yo desenchufé el otro magnetófono. Me lo pidió Sunny.
         ~ Me dio el estropajo. Me fui sin esperar el cambio.`); g.dinero(-Math.min(0.5, g.S.money)); hoy(g, 'benny', 1); } },
       { t: 'Volver a mirar la silla del estudio', d: 'En Radio Merrow, con luz de día', en: { it: 'micro' }, h: [6.8, 18.8], esp: 'De día. De noche no subo.', run: async (g) => { await g.di('~', `
         ~ Abrí la puerta del estudio y la sujeté con la papelera.
         ~ La silla seguía donde la había dejado Lena.
         ~ Me quedé en el pasillo. Desde allí se veía mal el asiento.
-        - ^vHa venido alguien a recoger.
+        - ^mHa venido alguien a recoger.
         ~ Entré. En el respaldo había una hebra de lana.
         ~ Me acerqué al magnetófono. Seguí el cable con la mano hasta el enchufe.
         ~ Lo encontré en el suelo.
         ~ Giré la bobina vacía. Al soltarla dio media vuelta hacia atrás.
         * susto
         ~ Le di con la cadera a la mesa. El cenicero cayó al suelo y se partió en dos.
-        - ^e¡Joder!
+        - ^x¡Joder!
         ~ Recogí los trozos con un papel. Los tuve que recoger otra vez porque se me abrió la mano.
         ~ Me senté en la silla de Lena. Desde allí quedaba el reloj un poco a la izquierda.
         ~ Recordé que había mirado hacia ese lado antes de preguntarme si Clara estaría despierta.
@@ -289,22 +290,24 @@ export const VIDAS4 = {
       { t: 'Fregar la cazuela con Nell', d: 'En la cocina del hotel, por la tarde', en: { npc: 'nell' }, h: [16.8, 20.8], esp: 'Por la tarde, a partir de las cinco, en la cocina.', sitio: { nell: 'hotel:ventanilla' }, run: async (g) => { await g.di('nell', `
         ~ Nell me metió las manos en el agua antes de que le enseñara la caja.
         ^s¡Pero si las traes heladas!
-        - ^vHe estado en la radio.
+        - ^dHe estado en la radio.
         ^nYa me ha dicho Benny que ibas para arriba.
         - Nell, cuando se acabó la cinta vino Lena. Se sentó al lado mío.
         ~ Nell cerró el grifo con el codo.
         - He vuelto a mirar los aparatos. He hablado con Benny. Llevo desde anoche buscando dónde me he equivocado.
         ^p¿Te dijo algo a ti?
         - Me preguntó si Clara estaría despierta.
-        ^lEstaba despierta. Le contestó y todo.
+        ^kEstaba despierta. Le contestó y todo.
         ~ Le enseñé la hebra. Nell la cogió con los dedos mojados.
         ^pA ésta se le enganchaban siempre las mangas en la pulsera.
-        - ^tMe dio miedo, Nell. Y le acerqué el micrófono igual.
+        - ^iMe dio miedo, Nell. Y le acerqué el micrófono igual.
         ^nClaro, hijo. Te lo habría pedido.
+        * lamina nell
         ~ Me arrimó un taburete. Frotamos un rato, cada uno por un lado.
-        ^tA mí me habría gustado que dijera que Tom había vuelto al muelle. Aunque sólo fuera a buscar el tabaco.
+        ^kA mí me habría gustado que dijera que Tom había vuelto al muelle. Aunque sólo fuera a buscar el tabaco.
         - ¿Se lo dejaba en casa?
-        ^lTodos los días que intentaba dejar de fumar.
+        ^gTodos los días que intentaba dejar de fumar.
+        * lamina
         ~ Se soltó la costra entera. Debajo había una fecha arañada en el aluminio.
         ^aNuestro primer miércoles aquí. Le dio por marcar todas las cazuelas porque en el hotel desaparecían.
         ~ Nell puso la cazuela al fuego con leche limpia.
@@ -319,7 +322,7 @@ export const VIDAS4 = {
     { id: 'y3', n: 'El hombre de la escalera', c: 5, p: 16, pts: 7, ini: `
         ^pTú sabes hacer fotos sin que salga el dedo, ¿verdad?
         - Casi siempre.
-        ^vMi niña ha recibido las cuatro. Me ha hecho una pregunta.
+        ^gMi niña ha recibido las cuatro. Me ha hecho una pregunta.
         ~ Me enseñó el final de una carta escrita en papel cuadriculado.
         - «Papá, ¿sigues subiendo la escalera de culo?»
         ^eUna vez, Leo. Una vez que me vio bajar de una escalera.
@@ -332,7 +335,7 @@ export const VIDAS4 = {
         ~ Encontré a Benny a cuatro patas junto a los prismáticos. Había dejado las gafas encima de una piedra.
         ^nEstoy buscando una moneda.
         - ¿De cuánto?
-        ^vTodavía no lo sé.
+        ^iTodavía no lo sé.
         ~ Le ayudé a levantarse. Se puso de espaldas al pueblo con los ojos cerrados.
         ^nCuando quieras.
         ~ Enfoqué. Por encima de su oreja izquierda aparecieron las tres luces verdes.
@@ -340,15 +343,15 @@ export const VIDAS4 = {
         ^p¿Ya?
         ~ Las luces bajaron hasta quedar a la altura de su hombro. Una se metió por detrás del cuello del abrigo.
         * susto
-        - ^s¡Quítate eso!
+        - ^x¡Quítate eso!
         ~ Le tiré del abrigo. Benny salió de una manga y me dejó puesto a mí el resto.
         ^e¡Que llevo las llaves en el bolsillo!
         ~ Sacudí el abrigo en el suelo. Abrí los dos bolsillos. Le di la vuelta al forro.
-        - ^vSería la luz del faro. O el piloto de la cámara.
+        - ^dSería la luz del faro. O el piloto de la cámara.
         ~ Apagué la cámara. La luz se veía a través del puño de mi jersey.
         ~ Me tapé el brazo con la otra mano. Tenía los dedos verdes por dentro.
         - ^sBenny, mírame la mano. Dime que tú también lo ves.
-        ^vEstoy mirando desde hace un rato.
+        ^mEstoy mirando desde hace un rato.
         ~ Las tres luces salieron juntas hacia el faro.
         ~ Benny se sentó en la piedra. Debajo crujieron las gafas.`.split('\n'), i = t.findIndex((l) => /ayudé a levantarse/.test(l)); await g.di('benny', t.slice(0, i).join('\n')); A.benny.pose = null; await g.di('benny', t.slice(i).join('\n')); hoy(g, 'benny', 3); }) },
       { t: 'Mirar la última foto con Benny', d: 'En la tienda, mañana', en: { npc: 'benny' }, dia: 1, h: [7.8, 18.6], esp: 'De día, en la tienda.', espd: 'Mañana, en la tienda. Esta noche ninguno de los dos va a dormir.', run: async (g) => { await g.di('benny', `
@@ -357,7 +360,7 @@ export const VIDAS4 = {
         - Antes dime una cosa. ¿Cuántas viste?
         ^nTres. Una te salió por aquí.
         ~ Me tocó la costura del puño. Retiré el brazo.
-        - ^vAnoche dormí con la luz encendida.
+        - ^dAnoche dormí con la luz encendida.
         ^nYo con las gafas de sol. Son las únicas que me quedan.
         ~ En la foto se veía el pueblo entero, bastante torcido. En primer término, Benny y yo peleándonos por un abrigo.
         ~ Encima de mi mano había tres puntos verdes.
@@ -372,7 +375,7 @@ export const VIDAS4 = {
         * rel benny 2
         =lupa
         ~ Debajo de la lupa se distinguían las uñas de mi mano a través de los tres puntos.
-        - ^vYa lo he visto bastante.
+        - ^dYa lo he visto bastante.
         ^nYo también.
         ~ Benny dejó la lupa boca abajo.
         * rel benny 1
@@ -383,12 +386,12 @@ export const VIDAS4 = {
         ~ Le presté el lápiz. Dibujó un dólar enorme entre las dos rodillas.`); hoy(g, 'benny', 3); } },
     ] },
     { id: 'y4', n: 'Una llamada a cobro revertido', c: 7, p: 20, pts: 9, si: emitido, falta: luego, ini: `
-        ^vLeo, ¿me puedes hacer de niña de doce años?
+        ^iLeo, ¿me puedes hacer de niña de doce años?
         - Depende de lo que pagues.
         ~ Benny sacó una hoja de papel con dos columnas. En una ponía «Papá». En la otra, «Posiblemente ella».
         ^pTengo que llamarla. Me ha llegado una carta suya con seis signos de interrogación.
         - ¿Qué te pregunta?
-        ^tQue si sigo viviendo en la tienda.
+        ^iQue si sigo viviendo en la tienda.
         ? Venga. Empieza por llamar | si
         ? Ahora mismo no me sale la voz | no`, pasos: [
       { t: 'Ensayar la llamada desde el hotel', d: 'Con el teléfono de recepción, por la tarde', en: { npc: 'clara' }, h: [14.6, 17.3], esp: 'Por la tarde, a partir de las tres, en recepción.', sitio: { clara: 'hotel:recepcion', benny: 'benny:caja' }, run: async (g) => { await g.di('clara', `
@@ -423,15 +426,17 @@ export const VIDAS4 = {
         ~ Hice la foto. Mientras salía, Benny acercó el teléfono al borde del mostrador.
         ^nMe he aprendido el número.
         ~ Marcó. Al tercer intento dejó el papel de las dos columnas debajo de la caja.
-        ^vHola, cariño. Soy papá.
+        ^kHola, cariño. Soy papá.
         ~ Aparté la vista. En el dibujo, Benny llevaba un delantal con un bolsillo para cada cosa.
         ^s¿La foto del monte? Sí, soy yo.
         ^e¡El señor guapo es el que me está quitando el abrigo!
         ~ Tuve que salir un momento a la calle.
+        * lamina benny
         ~ Cuando volví estaba sentado en el suelo, con el cable pasado por encima de la cabeza.
         ^pOye, una cosa. Cuando vuelvas a venir, ¿quieres que te espere dentro del barco?
         ~ Escuchó un rato.
-        ^lBueno. Pues voy al baño contigo y tiro yo.
+        ^gBueno. Pues voy al baño contigo y tiro yo.
+        * lamina
         ~ Me hizo señas para que me acercara el auricular.
         ^aDice que te cuente lo que ha dicho de las luces.
         - ¿Qué ha dicho?
@@ -467,7 +472,7 @@ export const VIDAS4 = {
         ^rEn mi casa. Como todo el mundo.
         ~ Volvió a dejar el paragüero en la entrada. Me enseñó las anotaciones diminutas que había debajo de cada gancho del casillero.
         - ¿Quién escribió esto?
-        ^lÉl. El año que vino una señora que se despertaba con el ruido de su propio reloj.
+        ^gÉl. El año que vino una señora que se despertaba con el ruido de su propio reloj.
         ~ Copié las notas. En el gancho de la 306 ponía «Preguntar si escribe de noche».
         - ¿Esto es de ahora?
         ^nLo puso el día que llegaste.`); g.avanza(0.75); hoy(g, 'clara', 1); } },
@@ -479,12 +484,12 @@ export const VIDAS4 = {
         ~ Taché el primer renglón.
         ^p¿Y si ha hecho mal viaje?
         - Acaba de decirme que no se lo pregunte.
-        ^vSí. Me refería a qué hago yo en ese caso.
+        ^iSí. Me refería a qué hago yo en ese caso.
         ~ Le miré las manos. Llevaba un dedo puesto sobre las palabras «entregar la llave».
         - Le ofrece usted una silla.
         ^nUna silla.
         ~ Lo anoté al margen. Victor acercó la hoja hasta tocarla con la nariz.
-        ^v¿Me lo podría poner un poco más grande?
+        ^i¿Me lo podría poner un poco más grande?
         - Se va a ir a dos páginas.
         ^nPonga las que hagan falta.
         ~ Al levantarse tiró del cajón de la mesa. Había seis copias de las instrucciones de una plancha eléctrica.
@@ -493,7 +498,7 @@ export const VIDAS4 = {
         - ¿Tiene usted esa plancha?
         ^tNo. Quería ver si era capaz de entenderle.
         ~ Me devolvió la pluma. Esta vez le había quitado el capuchón.
-        ^lLa silla antes que la llave, señor Marsh. Apúntemelo así.
+        ^fLa silla antes que la llave, señor Marsh. Apúntemelo así.
         * rel lasalle 2`); g.dinero(3); hoy(g, 'lasalle', 3); } },
     ] },
     { id: 'z3', n: 'Una tarde de asuntos propios', c: 4, p: 9, pts: 8, si: (g) => g.cap() < 6, ini: `
@@ -501,9 +506,9 @@ export const VIDAS4 = {
         - Tendrá usted que preguntárselo a ella.
         ^nLo he hecho. Me ha dicho que va al banco, a la lavandería y a pagar una factura.
         ~ Sacó las dos hojas del manual. Las había cosido por el margen con hilo negro.
-        ^vQuiero hacer yo la recepción un rato. Que salga a comprarse algo.
+        ^cQuiero hacer yo la recepción un rato. Que salga a comprarse algo.
         - ¿Se lo ha propuesto?
-        ^tSe ha reído. Luego me ha pedido perdón.
+        ^kSe ha reído. Luego me ha pedido perdón.
         ? Voy a buscarle un cliente para practicar | si
         ? Vamos a dejarlo para otro día | no`, pasos: [
       { t: 'Hacer la maleta del señor Marsh', d: 'En la 306, en el armario', en: { it: 'armario' }, run: (g) => g.di('~', `
@@ -535,7 +540,7 @@ export const VIDAS4 = {
         @clara ^pPapá, ¿qué haces?
         ^nTrabajar. Si tienes que salir, sal ahora.
         ~ Clara me miró por encima de su hombro. Le enseñé la maleta.
-        @clara ^vVoy a la plaza. Si pasa algo, estoy en la plaza.
+        @clara ^cVoy a la plaza. Si pasa algo, estoy en la plaza.
         ~ En cuanto se cerró la puerta, Victor me agarró por la manga.
         ^s¿Dónde están las llaves?
         - Detrás de usted.
@@ -553,7 +558,7 @@ export const VIDAS4 = {
         ^nApúntela. Las de arriba tienen un bulto en el centro.`.split('\n'), i = t.findIndex((l) => /se cerró la puerta/.test(l)); await g.di('lasalle', t.slice(0, i).join('\n')); g.sfx('puerta'); A.clara.no = 1; g.avanza(0.5); await g.di('lasalle', t.slice(i).join('\n')); hoy(g, 'lasalle', 2); }); } },
       { t: 'Esperar a que vuelva Clara', d: 'En el vestíbulo, a las ocho', en: { npc: 'lasalle' }, h: [19.6, 22], esp: 'A las ocho, en el vestíbulo.', libre: 1, sitio: { lasalle: 'hotel:recepcion', clara: [null] }, run: (g) => { const a = R(g, 'hotel', 'recepcion'), x = a.x, z = a.z + 2.35; return g.cine.cita({ sala: 'hotel', leo: { x: x - 0.9, z: z - 0.1, yaw: PI - 0.3 }, con: { lasalle: { ...a }, clara: { x: x + 0.35, z, yaw: PI, no: 1 } }, cam: [[x + 2.8, 1.75, z + 1.9], [x, 1.2, z - 1.1], 0.015], fin: { sala: 'hotel', x: -1.6, z: 1 } }, async (A) => { const t = `
         ~ A las ocho Victor llevaba un rato consultando la última página del manual, que estaba en blanco.
-        ^vDisculpe. La señorita que estaba aquí antes, ¿ha dicho si iba a volver?
+        ^iDisculpe. La señorita que estaba aquí antes, ¿ha dicho si iba a volver?
         - Sí. Mire en el bolsillo del chaleco.
         ~ Sacó dos monedas, un botón de nácar y la etiqueta doblada por la mitad.
         ^p«Clara. Es tu hija.»
@@ -562,19 +567,21 @@ export const VIDAS4 = {
         @clara ^aHe ido hasta el paseo. ¿Sabéis lo que han puesto al lado de la farmacia?
         ^s¿Dónde se ha metido usted?
         ~ Clara se paró en seco.
-        ^vPerdone. Un momento, por favor.
+        ^iPerdone. Un momento, por favor.
         ~ Volvió a leer el papelito.
-        ^lEnséñame lo que te has comprado, hija.
+        ^gEnséñame lo que te has comprado, hija.
         ~ Clara sacó un par de pendientes. Se había puesto uno por el camino y no conseguía cerrar el otro.
+        * lamina victor
         ~ Victor le apartó el pelo de la oreja. Acertó con el cierre a la primera.
-        @clara ^v¿Y vosotros qué tal?
+        @clara ^c¿Y vosotros qué tal?
         ^aHa llamado un perro. Se queda hasta el lunes.
         ~ Clara se echó a reír con la frente apoyada en el hombro de su padre.
+        * lamina
         ~ Al recoger el manual vi lo que había escrito en la última página.
         ~ «Si la señorita tarda, tiene derecho. Le he dado yo la tarde.»
         ~ Debajo había dejado un hueco para su firma. Le señalé dónde.
         ^p¿Me hace usted una copia para el cajón?
-        - ^tSí, señor Lasalle.
+        - ^oSí, señor Lasalle.
         * rel lasalle 3
         * rel clara 1`.split('\n'), i = t.findIndex((l) => /Clara volvió con/.test(l)); await g.di('lasalle', t.slice(0, i).join('\n')); g.sfx('puerta'); A.clara.no = 0; await g.di('lasalle', t.slice(i).join('\n')); hoy(g, 'lasalle', 4); hoy(g, 'clara', 2); }); } },
     ] },
@@ -587,7 +594,7 @@ export const VIDAS4 = {
         ~ Me ofreció una carpeta de cartón con una goma roja.
         ^pMe falta una firma. A usted se la dará sin leer el papel.
         - ^e¿Y eso le parece bien?
-        ^aMe parece bastante probable.
+        ^hMe parece bastante probable.
         ? Déjeme leerlo a mí primero | si
         ? Búsquese a otro | no`, pasos: [
       { t: 'Leer el papel del señor Wells', d: 'En la 306, en la mesa de la máquina', en: { it: 'maquina' }, run: async (g) => { await g.di('~', `
@@ -621,7 +628,7 @@ export const VIDAS4 = {
         - Si te acuerdas.
         ^nDe puerros. Las dos veces.
         ~ Firmó debajo de lo que había escrito y tachó el resto de la página.
-        ^tCuando murió Tom venía un señor de esa compañía todos los martes. Se sentaba en esa silla.
+        ^ñCuando murió Tom venía un señor de esa compañía todos los martes. Se sentaba en esa silla.
         - ¿Y qué te decía?
         ^pQue el martes siguiente traía el cheque.
         ~ Nell me devolvió la carpeta.
@@ -638,21 +645,21 @@ export const VIDAS4 = {
         ^n¿Ha leído usted también el carbón?
         - Lo de Lasalle y la segunda llave. Sí.
         ~ Cerró la tapa del piano. Tuve que retirar la mano.
-        ^vEn adelante tenga la amabilidad de dejar mis papeles como los encuentra.
+        ^qEn adelante tenga la amabilidad de dejar mis papeles como los encuentra.
         - En adelante lleve usted mismo sus papeles.
         ~ Me levanté. Wells se agachó a recoger algo debajo del taburete.
         ^nSe ha dejado esto.
         ~ Era la esquina de papel carbón. Me la guardé en el bolsillo.
         ^p¿Le ha dicho la señora Abbott cómo se llamaba el hombre que iba a verla los martes?
         - ¿Para qué lo quiere saber?
-        ^tPara ver si sigue trabajando con nosotros.
+        ^ñPara ver si sigue trabajando con nosotros.
         ~ Volvió a abrir el piano. Tocó las primeras notas de la pieza que acababa de terminar.
         ~ Se equivocó en el mismo sitio tres veces.`); g.S.rel.dorian.hoy = g.S.day; } },
     ] },
     { id: 'd3', n: 'La copia para el interesado', c: 7, p: 8, pts: 9, si: emitido, falta: luego, ini: `
         ^nSeñor Marsh, vengo a pedirle otro favor.
         - Si lleva usted una carpeta, ya sabe dónde tengo la habitación.
-        ^vLa he dejado arriba. Quería que me prestara la máquina de escribir.
+        ^iLa he dejado arriba. Quería que me prestara la máquina de escribir.
         - ¿Qué le pasa a la suya?
         ^pQue en la oficina conocen la letra.
         ~ Se sacó del bolsillo una hoja doblada. Reconocí las dos preguntas que le había escrito.
@@ -663,7 +670,7 @@ export const VIDAS4 = {
         - Necesito papel carbón. Cinco hojas buenas.
         ^p¿Las quieres para escribir o para averiguar qué ha escrito otro?
         - Para escribir.
-        ^aEntonces me quedan.
+        ^hEntonces me quedan.
         ~ Benny sacó un paquete del estante más alto. Dentro había hojas azules y negras.
         ^nLas negras manchan menos. Las azules se leen mejor.
         - Son para hacer cinco copias de una carta de Wells.
@@ -689,33 +696,35 @@ export const VIDAS4 = {
         ^nYo.
         - Pues ponga «tuve».
         ~ Sacó las seis hojas. Volvió a empezar.
-        ^vEn el setenta y cuatro yo abría el correo. Recibí una carta de la señora Abbott con una factura del entierro.
+        ^iEn el setenta y cuatro yo abría el correo. Recibí una carta de la señora Abbott con una factura del entierro.
         - ¿Qué hizo con ella?
-        ^tLa devolví. Faltaba el número de póliza.
+        ^iLa devolví. Faltaba el número de póliza.
         ~ Buscó la tecla de la u con el índice.
         ^pMe acuerdo porque me contestó con el número de la tumba.
         ~ Esperé a que acabara de escribir.
         - ¿Y lo de la segunda llave?
         ^nLa de la caja donde guardan en la compañía las reclamaciones antiguas. Pedí autorización para sacar las de Lasalle.
         - ¿Se la dieron?
-        ^tNo.
+        ^iNo.
         ~ Añadió una línea a la carta. «Las saqué el lunes siguiente.»
         ~ Al sacar el papel de la máquina comprobó primero que se leyera la última copia.`); g.avanza(1); hoy(g, 'dorian', 3); }); } },
       { t: 'Acompañar al señor Wells a ver a Nell', d: 'En el comedor del hotel, a la hora de la cena de Nell', en: { npc: 'nell' }, h: [20.6, 22.2], esp: 'A las nueve, en el comedor del hotel.', libre: 1, sitio: { nell: 'hotel:mesa2', dorian: 'hotel:centro' }, run: (g) => { const a = R(g, 'hotel', 'mesa2'); return g.cine.cita({ sala: 'hotel', leo: { x: a.x - 0.95, z: a.z + 0.35, yaw: 1.9 }, con: { nell: { ...a, sit: 1, look: [0.3, -0.1] }, dorian: { x: a.x + 1.0, z: a.z - 0.85, yaw: -0.75, look: [0, 0.15] } }, cam: [[a.x + 0.9, 1.65, a.z + 2.75], [a.x + 0.25, 1.05, a.z - 0.1], 0.008], fin: { sala: 'hotel', x: 2.6, z: 1.4 } }, async () => { await g.di('dorian', `
         ~ Nell se había sentado a cenar. Dorian esperó a que dejara el tenedor en el plato.
-        ^vSeñora Abbott, le he traído esto. Hay otro sobre para cada una de las demás familias.
+        ^iSeñora Abbott, le he traído esto. Hay otro sobre para cada una de las demás familias.
         @nell ^p¿Dónde tengo que firmar?
         ^nEn ninguna parte.
         ~ Nell leyó la primera página. Al llegar a la segunda se quitó las gafas y las limpió con la servilleta.
-        @nell ^tLo del entierro se lo había contado yo a muy poca gente.
+        @nell ^bLo del entierro se lo había contado yo a muy poca gente.
         ^nConservo su carta.
         ~ Sacó del bolsillo un sobre pequeño. En la esquina llevaba un número escrito a lápiz azul.
         @nell ^p¿Era usted?
-        ^vSí, señora.
+        ^iSí, señora.
+        * lamina dorian
         ~ Nell le dio la vuelta al sobre. Le temblaba un poco la mano.
         @nell ^eTuve que pedirle a mi hermana el dinero del autobús para ir a recoger sus cosas.
-        ^tLo siento.
+        ^iLo siento.
         @nell ^nYa.
+        * lamina
         ~ Dorian apartó la silla para irse.
         @nell ^p¿Y ahora qué va a pasar?
         ^nEl lunes van a tener mi informe. El martes, si no le han escrito, llámeme a este número. Es el de mi casa.
@@ -724,7 +733,7 @@ export const VIDAS4 = {
         ~ Cuando llegamos a la puerta, Nell me llamó.
         @nell ^pLeo, dile a ése que se ha dejado la cartera.
         ~ Dorian volvió a por ella. Nell había metido dentro el recibo de los sobres de Benny.
-        ^aVeo que ha tenido usted la precaución de pedírselos buenos, señor Marsh.
+        ^hVeo que ha tenido usted la precaución de pedírselos buenos, señor Marsh.
         - Los mejores.
         ~ Se quedó junto a la mesa hasta que Nell terminó de apuntar el número en su libreta.
         * rel dorian 3`); hoy(g, 'dorian', 4); hoy(g, 'nell', 3); }); } },

@@ -51,7 +51,7 @@ export async function nana(g) {
       - Había más. Una para la barca, dos para la campana…
       ^s«Tres para la voz que hay al teléfono.»
       ~ Lo dijo sin pensar. Luego miró la centralita.
-      ^v«Si al despertar se ha parado el reloj, la hora que falta la tengo yo.» ^tNunca le había hecho caso a la letra.
+      ^i«Si al despertar se ha parado el reloj, la hora que falta la tengo yo.» ^tNunca le había hecho caso a la letra.
       * rel clara 2`);
     else await c.habla('clara', `
       ^s¡Señor Marsh! ^v¿Lleva ahí mucho rato?
@@ -66,7 +66,7 @@ export async function nana(g) {
       ^p¿Cómo sabe usted eso?
       - Me la cantaba mi madre.
       ~ Pensé que iba a decirme algo. Cogió las toallas y se las apretó contra el pecho.
-      ^tBuenas noches, señor Marsh. ^nLe he dejado otra manta.
+      ^gBuenas noches, señor Marsh. ^nLe he dejado otra manta.
       * rel clara 1`);
     if (!tu) await c.voz(['Eran nueve escalones. Hasta el último no me acordé de cómo terminaba.', '«Si al despertar se ha parado el reloj, la hora que falta la tengo yo.»', 'Mi madre me cantaba eso para que me durmiera, y yo me dormía.']);
     await g.ui.fade(true, '', 0.7);

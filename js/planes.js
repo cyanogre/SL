@@ -30,7 +30,7 @@ export const PLANES = {
   ],
   odile: [
     { en: 'cava', t: 'Cavar con ella', h: 1, st: 7, f: (g) => { g.dinero(2.5); g.sube('manos', 4, 'cava'); }, l: ['Cavábamos a la vez, cada uno desde una punta. Nos encontramos en el medio. «Hola», me dijo.'] },
-    { en: 'capilla', t: 'Pasarle las páginas', h: 0.8, f: (g) => { mas(g, 6); g.trato('odile', 1); }, l: ['Le pasé la página demasiado pronto y siguió tocando de memoria, mirándome a mí.', 'Había alguien más pasando las páginas. Aparté la mano y dejé que lo hiciera quien fuese. ^vNo sé cómo acabé de oír la pieza.'] },
+    { en: 'capilla', t: 'Pasarle las páginas', h: 0.8, f: (g) => { mas(g, 6); g.trato('odile', 1); }, l: ['Le pasé la página demasiado pronto y siguió tocando de memoria, mirándome a mí.', 'Había alguien más pasando las páginas. Aparté la mano y dejé que lo hiciera quien fuese. ^dNo sé cómo acabé de oír la pieza.'] },
     { en: 'calle', t: 'Saludar a los de la fila de abajo', h: 0.6, f: (g) => { g.sube('ojo', 2, 'mira'); mas(g, 4); }, l: ['Odile me presentó a once. De cada uno sabía qué le gustaba desayunar. Al final me preguntó a mí y lo apuntó.'] },
     { en: 'bar', t: 'Brindar con ella', h: 0.6, f: (g) => { g.trato('odile', 1); mas(g, 5); }, l: ['Brindó por el señor Ames, que era larguísimo. Yo brindé por el mango de la pala.'] },
   ],
@@ -76,5 +76,5 @@ export const PLANES = {
 export function plan(g, id) { const S = g.S, n = g.vec.list[id], t = g.vec.toca(id), w = t[1], ps = t[2], L = PLANES[id]; if (!L || g.hora.on || S.hour < 5 || S.hour > 23.2 || g.cosas.hecho('pl_' + id) || !S.rel[id]?.met || g.vec.list[id].legs.length) return null; if (typeof w === 'string' ? n.esp !== w.split(':')[0] : n.esp) return null; return (typeof w !== 'string' && L.find((p) => p.en === ps)) || L.find((p) => (typeof w === 'string' ? w.startsWith(p.en) : p.en === 'calle')) || null; }
 export async function hazPlan(g, id, p) {
   const S = g.S, k = 'plv_' + id, v = await g.di(id, `? ${p.t} (${p.h >= 1 ? (p.h === 1 ? '1 hora' : p.h === 1.5 ? 'hora y media' : 'algo más de una hora') : p.h >= 0.7 ? 'casi una hora' : 'media hora'}${p.st ? `, cansa ${p.st}` : ''}) | si\n? Seguir con lo mío | no`); if (v !== 'si') return; if (p.st && g.player.st < p.st) { await g.di('~', '~ No me tenía en pie. Le dije que mejor otro día.'); return; }
-  g.ui.cierra(); g.cosas.marca('pl_' + id); await g.ui.fade(true, '', 0.5); if (p.st) g.gasta(p.st); g.avanza(p.h); g.trato(id, 1); const n = (S.flags[k] = (S.flags[k] ?? -1) + 1); await g.ui.lee([p.l[n % p.l.length].replace(/\^[a-z]/g, '')]); await g.ui.fade(false, '', 0.5); p.f?.(g); g.sync();
+  g.ui.cierra(); g.cosas.marca('pl_' + id); await g.ui.fade(true, '', 0.5); if (p.st) g.gasta(p.st); g.avanza(p.h); g.trato(id, 1); const n = (S.flags[k] = (S.flags[k] ?? -1) + 1); await g.ui.lee([p.l[n % p.l.length].replace(/\^[a-zñ]/g, '')]); await g.ui.fade(false, '', 0.5); p.f?.(g); g.sync();
 }
