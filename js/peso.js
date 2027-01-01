@@ -300,7 +300,7 @@ export const pesa = (g) => lista(g.S)[lista(g.S).length - 1] || null;
 // al cumplirse un paso de la historia, si es de los que duelen, se para todo un momento
 export function golpea(g, paso) { const k = TRAS[paso], S = g.S; if (!k || S.flags['g_' + k]) return; S.flags['g_' + k] = S.day; lista(S).push(k); (g.avisos ||= []).push(() => cae(g, k)); }
 async function cae(g, k) {
-  const P = PESO[k], S = g.S; g.ocupado = 1; try { await g.conversa(async () => { g.musica = 'nada'; g.susto(1); await g.ui.fade(true, '', 1.1); await g.ui.lee(P.ya); if (S.hour > 5 && S.hour < 22.5) g.avanza(0.5); g.vec.reset(); await g.ui.fade(false, '', 1); }); } finally { g.musica = null; g.ocupado = 0; } g.sfx('apunte');
+  const P = PESO[k], S = g.S; g.ocupado = 1; try { await g.conversa(async () => { g.musica = k === 'tel' ? 'nada' : 'tristeza'; g.susto(1); await g.ui.fade(true, '', 1.1); await g.ui.lee(P.ya); if (S.hour > 5 && S.hour < 22.5) g.avanza(0.5); g.vec.reset(); await g.ui.fade(false, '', 1); }); } finally { g.musica = null; g.ocupado = 0; } g.sfx('apunte');
   g.ui.toast(Object.keys(S.cartas || {}).length ? 'Otra cosa que pesa. Puedo contársela a alguien o escribírsela a ella' : 'Esto pesa. Puedo contárselo a alguien, o escribírselo a ella en la máquina de la 306'); g.save();
 }
 function alivia(g, k) { const L = lista(g.S), i = L.indexOf(k); if (i >= 0) L.splice(i, 1); }

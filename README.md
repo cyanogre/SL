@@ -73,6 +73,9 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | «Medianoche» | `musica/medianoche.mp3` y `js/medianoche.js` («Your Usual, Midnight»): la acompaña Leo al piano en la misión de Rox, suena en la gramola y es lo que más canta ella de fondo en el bar |
+| Careos y escenas tristes | `musica/careo.mp3` suena mientras dura un careo y `musica/triste.mp3` cuando la escena pide `g.musica = 'tristeza'`. `giraPista` en `js/audio.js` |
+| La hora que falta | `musica/hora.mp3`: entre las 3:00 y las 4:00, con el final atenuado y unos segundos de niebla entre vuelta y vuelta |
+| «Nine Miles» | `musica/millas.mp3` y `js/millas.js`: el disco que el padre de Sunny grabó con sus hijas. Se oye entero, con la letra, en la historia «Baptiste e hijas», y luego en la gramola |
 | La lluvia | `musica/lluvia.mp3`: suena cuando llueve, y entre vuelta y vuelta toca el trío. `giraPista` en `js/audio.js` |
 | Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
 | Voces | `sonidos/voces.mp3`: saludos, risas, suspiros, toses y frases enteras del guion, una voz de ElevenLabs por persona. En `js/voces.js`: `VOCES` son los ruidos y `FRASES`, las frases (el texto tiene que ser igual, letra por letra, al del guion; cada una suena una vez por partida abierta); `DIARIO` son los saludos y muletillas, que se repiten con un descanso. Los maullidos van en `gente.gato`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
@@ -97,6 +100,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | Prueba | Qué comprueba |
 |---|---|
 | `node tests/misiones.mjs` | Juega la historia entera y todas las historias personales hasta el final |
+| `node tests/mesas.mjs` | Juega con los controles de verdad los minijuegos de manos: barra, cerradura, piedra, piano y órgano |
 | `node tests/caminos.mjs` | Va corriendo desde la plaza hasta cada lugar sin atascarse |
 | `node tests/cosas.mjs` | Usa todo lo que se puede usar, diciendo que sí y que no |
 | `node tests/rutinas.mjs` | Que nadie ocupe el sitio de otro, una semana entera |
@@ -118,4 +122,4 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js` y `js/relojpie.js` (cómo se mueven sus piezas, en `js/maniobras.js` y `js/tirar.js`), menos los cuatro de `js/piezas_gpt.js` y el decorado de `js/decorado/`, que modeló ChatGPT. Los efectos y las voces de `sonidos/` se generaron con ElevenLabs. Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js` y `js/relojpie.js` (cómo se mueven sus piezas, en `js/maniobras.js` y `js/tirar.js`), menos los cuatro de `js/piezas_gpt.js` y el decorado de `js/decorado/`, que modeló ChatGPT. Los efectos y las voces de `sonidos/` se generaron con ElevenLabs, menos la lluvia, que son tres grabaciones CC0 de OpenGameArt: `lluvia.mp3` (AMB Rain Loop 1), `canalon.mp3` (Rain in the Gutter Loop) y `cristal.mp3` (Rain on Window Loop). Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.

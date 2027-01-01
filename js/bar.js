@@ -21,7 +21,7 @@ export function camarero(vec, n, dt) {
 // ---------- Rox de fondo ----------
 let K = null, pide = 0, sig = 0, turno = 0; // casi siempre «Medianoche»; la otra, de tarde en tarde
 export function fondo(g, dt) { // suena mientras se está en el bar y ella está al micrófono; se corta al salir o si empieza una escena
-  const r = g.vec.list.rox, si = g.sala === 'bar' && !g.hora.on && !g.actores && !g.musica && g.started && g.mode !== 'title' && g.mode !== 'juego' && r.p.root.visible && !r.legs.length && /micro/.test(r.k || '') && !g.auto;
+  const r = g.vec.list.rox, si = g.sala === 'bar' && !g.hora.on && (!g.actores || g.juegos.act?.k === 'barra') && !g.musica && g.started && g.mode !== 'title' && (g.mode !== 'juego' || g.juegos.act?.k === 'barra') && r.p.root.visible && !r.legs.length && /micro/.test(r.k || '') && !g.auto;
   if (!si) { if (K) { K.para(); K = null; audio.calla(false); sig = g.time + 4; } return; } if (K) { K.vol?.(g.mode === 'dialog' ? 0.3 : 0.62); if (K.acabo || K.t() > DUR - 0.5) { K.para(); K = null; audio.calla(false); audio.sfx('aplauso'); sig = g.time + 70; } return; }
   if (pide || g.time < sig) return; pide = 1; const otra = turno % 3 === 2; import(otra ? './cena.js' : './medianoche.js').then(async (c) => { DUR = c.DURA; url = c.CANCION; labios = c.labios; const k = await audio.cancionLarga(url, DUR, 0.62); pide = 0; if (g.sala !== 'bar') return k.para(); if (!k.suena) { k.para(); sig = g.time + 20; return; } K = k; turno++; audio.calla(true); }).catch(() => { pide = 0; sig = g.time + 60; });
 }

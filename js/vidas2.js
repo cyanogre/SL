@@ -1,4 +1,5 @@
 // Clara, Iris, Sunny y los que no buscan nada de eso.
+import { millas } from './millas.js';
 import { hoy } from './vidas1.js';
 const PI = Math.PI;
 export const VIDAS2 = {
@@ -429,7 +430,7 @@ export const VIDAS2 = {
       id: 's2', n: 'Baptiste e hijas', c: 5, p: 8, pts: 6, ini: `
         ^pOye, tú te acuerdas de la voz de tu madre, ¿verdad?
         - Si leo una carta suya, sí.
-        ^kEs que mi hermana me ha escrito. Dice que ya no se acuerda de la de papá. ^n¡Y yo tengo un disco que grabamos los tres en el taller! Del verano del setenta y cuatro.
+        ^kEs que mi hermana June me ha escrito. Dice que ya no se acuerda de la de papá. ^n¡Y yo tengo un disco que grabamos los tres en el taller! Del verano del setenta y cuatro.
         - Pues mándaselo.
         ^iYa le he dicho que se lo mando. ^pLo malo es que cuando murió papá lo escondí y ahora sólo me acuerdo del olor a paja. ¡Ah, y de la astilla que me clavé aquí!
         ? Voy a mirar en el granero | si
@@ -440,11 +441,12 @@ export const VIDAS2 = {
           ^s¡La toalla del baño! ^i¡Y yo echándole la culpa a mi hermana!
           ~ Destapó el tocadiscos y me hizo sitio a su lado en el banco.
           ^pEspera, que empieza muy al borde.
-          ~ Un hombre marcó el compás en un bidón y se puso a cantar. Desafinaba bastante. Una de las dos niñas que le hacían los coros se echó a reír.
-          - Ésa eres tú.
-          ^s¿Cómo sabes que soy yo?
-          - Te acabas de reír igual.
-          ~ Al final el hombre dijo «¿Os frío un huevo a cada una?». Sunny levantó la aguja y la puso un poquito más atrás.
+          ~ Se oyó el roce de la aguja. Luego un hombre que tomaba aire.`); await millas(g); await g.di('sunny', `
+          - ¿Y quién se dejó los bocadillos?
+          ^s¡June! ^pBueno. ^aLa bolsa la llevaba yo.
+          ~ Levantó la aguja y la puso un poquito más atrás. El hombre volvió a preguntar si querían un huevo frito.
+          - ¿Y os lo hizo?
+          ^rDos a cada una. A las cuatro de la mañana.
           ^kEsto. ^kEsto es lo que quería que oyera mi hermana.
           ~ Le enseñé lo otro que había en la lata.
           * take cuentakm
