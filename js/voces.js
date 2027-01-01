@@ -21,6 +21,29 @@ export const VOCES = {
 };
 // Frases enteras de la historia, tal como salen escritas: [texto, segundo, duración]. Para añadir una basta con grabarla y apuntarla aquí
 export const FRASES = {
+  ada: [
+    ["¿Leo? Soy yo, hijo. ¿Me oyes bien?", 237.627, 3.1],
+    ["Me has colgado.", 240.847, 1.0],
+    ["Nos dan tres minutos, Leo. Ya hemos gastado uno.", 241.967, 3.11],
+    ["¿Te sigues comiendo la guinda antes de llegar a casa?", 245.197, 2.45],
+    ["Ay, qué voz tienes. Anda, di algo más.", 247.767, 3.07],
+    ["No cuelgues, ¿eh? ¿Has cenado?", 250.957, 2.17],
+    ["¿Y cómo estaba de sal?", 253.247, 1.38],
+    ["Pues ahora ya no le digas nada, que se va a llevar un disgusto.", 254.747, 2.99],
+    ["¿Te acuerdas de la cama que te puse aquel verano?", 257.857, 2.29],
+    ["Pues la dejé abierta hasta septiembre, Leo. Para entrar en el cuarto tenía que pasar de lado.", 260.267, 4.84],
+    ["Aquí estoy, hijo. Te iba a decir que no me dieron vacaciones. Tuve quince días en septiembre.", 265.227, 5.46],
+    ["Si sigue la niña detrás del mostrador, llévale algo de cenar.", 270.807, 3.2],
+    ["Ya lo sé, hombre.", 274.127, 1.16],
+    ["Y tú abróchate el cuello, anda.", 275.407, 1.71],
+    ["¿Te ha llegado bien la carta?", 277.237, 1.29],
+    ["¿Qué querías cambiar?", 278.647, 1.04],
+    ["Ciento ocho. Ya puedes dejar de buscarme.", 279.807, 2.67],
+    ["Ciento nueve. Come caliente por lo menos una vez al día.", 282.597, 3.46],
+    ["Ciento diez… Ah, sí. Abre las ventanas por la mañana, aunque haga frío.", 286.177, 4.32],
+    ["Ciento once. Si algún día te apetece volver a escribirme…", 290.617, 3.78],
+    ["Aunque estés enfadado conmigo, Leo. Me escribes igual.", 294.517, 3.2],
+  ],
   leo: [
     ["Me llamo Leo Marsh. Tengo treinta y tres años y escribo manuales de electrodomésticos.", 13.768, 5.366],
     ["Llevo once días intentando acordarme de qué le pregunté.", 19.254, 3.501],

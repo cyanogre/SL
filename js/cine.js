@@ -19,7 +19,7 @@ import { SOPAS, TRAGOS, PLATOS } from './charla.js';
 const sfx = audio.sfx, PI = Math.PI;
 export class Cine {
   constructor(g) {
-    this.g = g; this.esp = []; this.A = {}; this.barco = null; const m = new Mesher(); m.jitter = 0; m.box(0.25, 0.33, 0.004, '#f6ecd2', 0, 0, 0, { j: 0 }); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) m.box(i % 4 === 3 ? 0.11 : 0.19, 0.006, 0.002, '#4d5568', i % 4 === 3 ? 0.04 * s : 0, 0.275 - i * 0.027, s * 0.003, { j: 0 }); m.box(0.25, 0.003, 0.006, '#cdbf9c', 0, 0.165, 0, { j: 0 }); this.papel = m.build(g.G.mats); this.papel.visible = false; g.player.p.root.add(this.papel); this.atrezo();
+    this.g = g; this.esp = []; this.A = {}; this.barco = null; const m = new Mesher(); m.jitter = 0; m.box(0.25, 0.33, 0.004, '#f6ecd2', 0, 0, 0, { j: 0 }); for (let i = 0; i < 9; i++) m.box(i % 4 === 3 ? 0.11 : 0.19, 0.006, 0.002, '#4d5568', i % 4 === 3 ? 0.04 : 0, 0.275 - i * 0.027, -0.003, { j: 0 }); m.box(0.25, 0.003, 0.006, '#cdbf9c', 0, 0.165, 0, { j: 0 }); this.papel = m.build(g.G.mats); this.papel.visible = false; g.player.p.root.add(this.papel); this.atrezo();
   }
   // cosas de mesa y de mano: el plato con su cuchara, el vaso con su trapo y el haz de la linterna
   atrezo() {
@@ -36,8 +36,9 @@ export class Cine {
   asas(yaw, b = this.bol) { const o = b.position, m = (l) => { const x = l * Math.cos(yaw), z = -l * Math.sin(yaw); return { T: new THREE.Vector3(o.x + x * 0.15, o.y + 0.004, o.z + z * 0.15), up: new THREE.Vector3(x * 0.75, -0.66, z * 0.75), dir: new THREE.Vector3(Math.sin(yaw) - x * 0.35, 0.1, Math.cos(yaw) - z * 0.35), suelo: null }; }; return { pL: m(1), pR: m(-1) }; }
   // la carta abierta delante del pecho, cogida por los dos lados; tiembla un poco con el aire
   leyendo() {
-    const L = this.papel, p = this.g.player.p, t = performance.now() / 1000, s = p.s || 1; L.position.set(0, 1.05 * s + Math.sin(t * 1.3) * 0.004, 0.33 * s); L.rotation.set(-0.62 + Math.sin(t * 7) * 0.012, 0, Math.sin(t * 0.9) * 0.02);
-    return { look: [0, 0.42], mano: () => { L.updateWorldMatrix(true, false); const q = new THREE.Quaternion(); L.getWorldQuaternion(q); const m = (l) => ({ T: L.localToWorld(new THREE.Vector3(l * 0.13, 0.1, -0.012)), up: new THREE.Vector3(l * 0.85, -0.2, -0.45).applyQuaternion(q), dir: new THREE.Vector3(-l * 0.25, 0.75, 0.5).applyQuaternion(q), suelo: null }); return { pL: m(1), pR: m(-1) }; } };
+    // la hoja mira a los ojos: el pie cerca del pecho y la cabecera más lejos. Cada mano entra por su lado: los dedos por detrás, el pulgar por delante, sobre el margen
+    const L = this.papel, p = this.g.player.p, t = performance.now() / 1000, s = p.s || 1; L.position.set(0, 1.07 * s + Math.sin(t * 1.3) * 0.004, 0.27 * s); L.rotation.set(0.62 + Math.sin(t * 7) * 0.012, 0, Math.sin(t * 0.9) * 0.02);
+    return { look: [0, 0.42], mano: () => { L.updateWorldMatrix(true, false); const q = new THREE.Quaternion(); L.getWorldQuaternion(q); const m = (l) => ({ T: L.localToWorld(new THREE.Vector3(l * 0.11, 0.09, 0.004)), up: new THREE.Vector3(0, 0, 1).applyQuaternion(q), dir: new THREE.Vector3(-l, 0.35, 0).applyQuaternion(q), suelo: null, c: 0.06, pul: 0.55 }); return { pL: m(1), pR: m(-1) }; } };
   }
   lleva(id) { const a = this.A[id], n = this.g.vec.list[id].p, f = () => { this.bol.visible = true; this.bol.rotation.y = a.yaw; this.bol.position.set(a.x + Math.sin(a.yaw) * 0.37, (a.y ?? 80) + 0.93 * (n.s || 1), a.z + Math.cos(a.yaw) * 0.37); }; a.pose = { mano: () => this.asas(n.yaw), look: [0, 0.12] }; f(); this.cada = f; }
   async deja(id, x, y, z, bow = 1.05) { const a = this.A[id], n = this.g.vec.list[id].p, o = this.bol.position.clone(), T = new THREE.Vector3(x, y, z); a.pose = { bow, mano: () => this.asas(n.yaw), look: [0, -0.3] }; if (!this.g.auto) { let t = 0; await new Promise((r) => (this.cada = (dt) => { t = Math.min(1, t + dt / 1.05); const k = t * t * (3 - 2 * t); this.bol.position.lerpVectors(o, T, k); this.bol.position.y += Math.sin(Math.PI * k) * 0.03; if (t >= 1) r(); })); } this.cada = null; this.bol.position.copy(T); sfx('plato'); await this.pausa(0.3); a.pose = { bow: bow * 0.5 }; }
@@ -119,7 +120,7 @@ export class Cine {
       const b = this.barco; this.corta((t) => { const u = t * 0.02; return [b.x - 34 + u * 6, 5.5, b.z - 24, b.x + 4, 3.4, b.z - 2]; }); await this.pausa(0.1); sfx('horn'); g.musica = 'dusk'; await g.ui.fade(false, '', 2.2); await this.pausa(1.6); g.ui.lugar('Las tres y siete', 'Lunes, 6 de octubre de 1986'); await this.pausa(2.6);
       await this.voz(['Me llamo Leo Marsh. Tengo treinta y tres años y escribo manuales de electrodomésticos. Mi madre también daba instrucciones por escrito. Todavía cuezo los huevos por la carta catorce.', 'En una esquina del sobre hay un cerco de óxido. El matasellos se lee bien. Isla Merrow, 22 de septiembre de 1986.']);
       // en la proa, leyendo
-      this.corta((t) => { const p = this.bor(1.85 - t * 0.015, 3, 13.9 - t * 0.01), q = this.bor(0.3, 2.82, 12.75); return [...p, ...q]; }); await this.pausa(1.2);
+      this.corta((t) => { const p = this.bor(-1.0 + t * 0.012, 3.2, 12.0 - t * 0.006), q = this.bor(0.34, 2.86, 12.78); return [...p, ...q]; }); await this.pausa(1.2);
       await g.ui.carta(CARTA107.t, CARTA107.c);
       await this.voz(['Lo último está a lápiz, deprisa, y se le sale del renglón. Después del tres no hay nada.', 'Llevo once días intentando acordarme de qué le pregunté.']);
       // el capitán

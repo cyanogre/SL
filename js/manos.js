@@ -40,13 +40,13 @@ export function dedos(g, J) {
 // ---------- la mano a lo largo del tiempo ----------
 const q_ = Q4(), q2_ = Q4();
 // c: cuánto se cierra (0 abierta, 1.5 puño); ab: dedos separados; vida: cuánto se mueven solos
-export function cierra(p, k, c, ab, vida) {
+export function cierra(p, k, c, ab, vida, pul) { // pul: el pulgar por su cuenta (pinzar una hoja)
   const M = p.D.M[k], t = p.t, F = p.B, punos = clamp((c - 0.9) / 0.5), set = (n, q) => F[n + k].quaternion.copy(p.inv[n + k]).multiply(q).multiply(p.rest[n + k]), fase = k === 'L' ? 1.7 : 0;
   for (let i = 0; i < 4; i++) {
     const casc = lerp([0.72, 0.95, 1.12, 1.22][i], 1, punos), s = Math.sin(t * (0.62 + i * 0.09) + i * 0.8 + fase) * 0.09 * vida + (vida > 0 ? Math.max(0, Math.sin(t * 0.43 + fase * 2)) ** 14 * Math.max(0, Math.sin(t * 7 - i * 0.7)) * 0.3 * vida : 0), v = Math.max(-0.05, c * casc + s);
     q_.setFromAxisAngle(M.pn, (i - 1.4) * (k === 'L' ? 1 : -1) * -ab); q2_.setFromAxisAngle(M.eje, Math.min(1.45, v * 0.66)); set('a' + i, q2_.multiply(q_)); set('b' + i, q2_.setFromAxisAngle(M.eje, Math.min(1.65, v * 0.98))); set('c' + i, q2_.setFromAxisAngle(M.eje, Math.min(1.1, v * 0.6)));
   }
-  const g = clamp(c / 1.5), m = Math.sin(t * 0.55 + 2 + fase) * 0.05 * vida; set('p', q2_.setFromAxisAngle(M.et, M.ta * lerp(0.1, 0.72, g) + m)); set('q', q2_.setFromAxisAngle(M.et, lerp(0.12, 0.85, g) + m));
+  const g = pul ?? clamp(c / 1.5), m = Math.sin(t * 0.55 + 2 + fase) * 0.05 * vida; set('p', q2_.setFromAxisAngle(M.et, M.ta * lerp(0.1, 0.72, g) + m)); set('q', q2_.setFromAxisAngle(M.et, lerp(0.12, 0.85, g) + m));
 }
 
 const base = (x, y) => { const z = x.clone().cross(y).normalize(), w = z.clone().cross(x); return Q4().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, w, z)); };
