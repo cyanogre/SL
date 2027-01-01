@@ -1,7 +1,7 @@
 // Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y grabaciones: el tema principal, la lluvia, la nana, las dos de Rox, los careos, lo triste y el disco del padre de Sunny.
 import { clamp, damp, lerp, rng } from './util.js';
 import { VOCES } from './voces.js';
-let C, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
+let velo, eco, C, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
 export const vol = { music: 0.7, sfx: 0.8, amb: 0.7, voz: 0.8 };
 const SR = () => C.sampleRate;
 export function start() {
@@ -9,7 +9,7 @@ export function start() {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
   try { C = new AC(); } catch { C = null; return; }
   master = C.createGain(); const cp = C.createDynamicsCompressor(); cp.threshold.value = -14; master.connect(cp).connect(C.destination);
-  busM = C.createGain(); busS = C.createGain(); busA = C.createGain(); busV = C.createGain(); for (const b of [busM, busS, busA, busV]) b.connect(master); setVol();
+  busM = C.createGain(); busS = C.createGain(); busA = C.createGain(); busV = C.createGain(); for (const b of [busS, busA, busV]) b.connect(master); velo = C.createBiquadFilter(); velo.type = 'lowpass'; velo.frequency.value = 20000; busM.connect(velo).connect(master); eco = C.createGain(); eco.gain.value = 0; const er = C.createDelay(1), ef = C.createGain(), el = C.createBiquadFilter(); er.delayTime.value = 0.37; ef.gain.value = 0.55; el.type = 'lowpass'; el.frequency.value = 1700; busS.connect(eco).connect(er).connect(el).connect(ef).connect(er); el.connect(master); setVol();
   noiseB = C.createBuffer(1, SR() * 3, SR()); brownB = C.createBuffer(1, SR() * 5, SR()); const n = noiseB.getChannelData(0), b = brownB.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1; let v = 0; for (let i = 0; i < b.length; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; b[i] = v * 3.4; } for (let i = 0; i < 4000; i++) { const k = i / 4000; b[i] = b[i] * k + b[b.length - 4000 + i] * (1 - k); }
   koto = [110, 220, 440].map(pluck); rev = C.createConvolver(); const ir = C.createBuffer(2, SR() * 2.4, SR()); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); } rev.buffer = ir; const rg = C.createGain(); rg.gain.value = 0.35; rev.connect(rg).connect(busM);
   const loop = (buf, type, f, q = 0.7) => { const s = C.createBufferSource(); s.buffer = buf; s.loop = true; const fl = C.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = C.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(busA); s.start(0, Math.random() * 2); return { g, f: fl }; };
@@ -17,6 +17,14 @@ export function start() {
   void grabados(); setInterval(music, 120); document.addEventListener('visibilitychange', () => (document.hidden ? (PR?.a.pause(), C.suspend()) : C.resume()));
   const a = new Audio(), g = C.createGain(); g.gain.value = 0; carga().then((u) => { a.src = u; PR.no = 0; if (quiere.q > 1) suena(); }); C.createMediaElementSource(a).connect(g).connect(busM); PR = { a, g, no: 1, tras: 0, viva: 0 }; a.onended = () => { PR.viva = 0; PR.tras = C.currentTime + 7; }; a.onerror = () => { PR.no = 1; };
 }
+// una canción entera por encima de todo lo demás (el opening): devuelve cómo ponerla, por dónde va y cómo quitarla
+export async function pistaSola(k) {
+  start(); if (!C) return null; const a = new Audio(), g = C.createGain(); C.createMediaElementSource(a).connect(g).connect(master); g.gain.value = vol.music * 0.95; const baja = (on) => { for (const b of [busM, busA]) { b.gain.cancelScheduledValues(C.currentTime); b.gain.setTargetAtTime(on ? 0 : b === busM ? vol.music * 0.55 : vol.amb * 0.8, C.currentTime, on ? 0.25 : 0.9); } };
+  const ok = await fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); return 1; }).catch(() => 0); if (!ok) return null; baja(1); let va = 0; const para = () => { if (document.hidden) a.pause(); else if (va) a.play().catch(() => {}); }; document.addEventListener('visibilitychange', para);
+  return { play: () => { va = 1; a.play().catch(() => {}); }, t: () => (a.paused || !a.currentTime ? null : a.currentTime), fin: () => { va = 0; document.removeEventListener('visibilitychange', para); g.gain.setTargetAtTime(0, C.currentTime, 0.18); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); }, 900); baja(0); } };
+}
+// en las apariciones la música se oye como desde otro cuarto, y cada ruido tiene eco
+export function lejana(on) { if (!C) return; velo.frequency.setTargetAtTime(on ? 620 : 20000, C.currentTime, on ? 0.35 : 0.8); eco.gain.setTargetAtTime(on ? 0.7 : 0, C.currentTime, 0.3); }
 export function setVol() { if (!C) return; busM.gain.value = vol.music * 0.55; busS.gain.value = vol.sfx * 0.9; busA.gain.value = vol.amb * 0.8; busV.gain.value = vol.voz; }
 function pluck(f) { // Karplus-Strong
   const N = SR() * 2.6 | 0, b = C.createBuffer(1, N, SR()), d = b.getChannelData(0), P = Math.round(SR() / f), r = rng(f | 0); let pv = 0; for (let i = 0; i < P; i++) { const w = r() * 2 - 1; d[i] = pv = pv * 0.35 + w * 0.65; }

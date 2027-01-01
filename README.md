@@ -32,7 +32,8 @@ La partida se guarda sola en el navegador.
 - **Cuarenta y cuatro historias personales.** La confianza se gana con ratos y favores, no con un menú de regalos. Siete mujeres con las que puede haber algo más, y consecuencias si hay más de una.
 - **Progresión lenta.** Al principio Leo se cansa enseguida. Piernas, manos, ojo y labia crecen con el uso, y trece herramientas van abriendo la isla: la pala, el hacha, la cizalla, la bicicleta, la barca.
 - **Una casa que levantar.** La cabaña de Ada lleva doce años cerrada. Seis obras, una vitrina que se va llenando y catorce recuerdos que deja la gente.
-- **La hora de las tres.** De noche, con la radio, se buscan los cuarenta minutos que faltan mientras hace su ronda un sereno.
+- **Opening.** Noventa segundos de dibujos animados al compás de la canción antes de empezar; se salta y se puede volver a ver desde el menú.
+- **La hora de las tres.** De noche, con la radio, se buscan los cuarenta minutos que faltan mientras hace su ronda un sereno. Cada minuto encontrado se aparece: su gente y sus cosas, a la luz de la niebla.
 - **Coches y costa norte.** Los vecinos circulan por la carretera. El coche de Ada se arregla con Sunny, se conduce y gasta gasolina. Al otro lado de la isla está La Curva: fonda, surtidores y conservera, con comidas, turnos y repartos.
 - **Cosas que hacer sin prisa.** Dieciséis peces, siete discos, nueve postales, seis gatos, ajedrez, piedras que rebotan, contrarreloj en bicicleta, cocina y una barca.
 
@@ -67,13 +68,15 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Planes con cada vecino según dónde esté | `js/planes.js` |
 | Frases al mejorar, según lo que se acaba de hacer | `js/frases.js` |
 | Para qué sirve cada local | `js/locales.js` |
-| Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js` |
+| Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js`, `js/visiones.js` (las apariciones) |
+| Opening | `js/opening.js` (planos, letra y montaje), `opening/` (dibujos clave, encargados y recortados con `tools/encargo/opening.py`) |
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
 | Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
 | «Medianoche» | `musica/medianoche.mp3` y `js/medianoche.js` («Your Usual, Midnight»): la acompaña Leo al piano en la misión de Rox, suena en la gramola y es lo que más canta ella de fondo en el bar |
 | Careos y escenas tristes | `musica/careo.mp3` suena mientras dura un careo y `musica/triste.mp3` cuando la escena pide `g.musica = 'tristeza'`. `giraPista` en `js/audio.js` |
+| Opening | `musica/opening.mp3`: «Missing Hour», hasta el silencio del minuto y medio |
 | La hora que falta | `musica/hora.mp3`: entre las 3:00 y las 4:00, con el final atenuado y unos segundos de niebla entre vuelta y vuelta |
 | «Nine Miles» | `musica/millas.mp3` y `js/millas.js`: el disco que el padre de Sunny grabó con sus hijas. Se oye entero, con la letra, en la historia «Baptiste e hijas», y luego en la gramola |
 | La lluvia | `musica/lluvia.mp3`: suena cuando llueve, y entre vuelta y vuelta toca el trío. `giraPista` en `js/audio.js` |
@@ -118,8 +121,10 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/retratos.mjs` | Que cada gesto y cada ilustración existan y que nadie se ruborice con un susto |
 | `node tests/apoyos.mjs` | Que nada flote ni se hunda: cada objeto del exterior apoya en el suelo, en el agua o en otra cosa |
 | `node tests/coches.mjs` | El tráfico, arreglar y conducir el coche de Ada, los surtidores, la fonda, la conservera y los repartos |
+| `node tests/visiones.mjs` | Las cuarenta apariciones de la hora perdida: se forman, se cuentan y no dejan rastro |
+| `node tests/opening.mjs` | Cada plano del opening, que vaya al compás de la canción, que se salte y que lleve a la partida |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros
 
-three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js` y `js/relojpie.js` (cómo se mueven sus piezas, en `js/maniobras.js` y `js/tirar.js`), menos los cuatro de `js/piezas_gpt.js` y el decorado de `js/decorado/`, que modeló ChatGPT. Los efectos y las voces de `sonidos/` se generaron con ElevenLabs, menos la lluvia, que son tres grabaciones CC0 de OpenGameArt: `lluvia.mp3` (AMB Rain Loop 1), `canalon.mp3` (Rain in the Gutter Loop) y `cristal.mp3` (Rain on Window Loop). Las láminas de diseño, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.
+three.js (MIT, `vendor/LICENSE`). Manos, brazos y piernas parten de la malla base de MakeHuman (CC0). El mechero, el reloj de pared y los marcos de `objetos/` son de Poly Haven (CC0), reducidos con `tools/objetos.mjs`; el resto de objetos que se miran de cerca están hechos a mano en `js/piezas.js` y `js/relojpie.js` (cómo se mueven sus piezas, en `js/maniobras.js` y `js/tirar.js`), menos los cuatro de `js/piezas_gpt.js` y el decorado de `js/decorado/`, que modeló ChatGPT. Los efectos y las voces de `sonidos/` se generaron con ElevenLabs, menos la lluvia, que son tres grabaciones CC0 de OpenGameArt: `lluvia.mp3` (AMB Rain Loop 1), `canalon.mp3` (Rain in the Gutter Loop) y `cristal.mp3` (Rain on Window Loop). Los cuatro caracteres japoneses del rótulo del opening son trazos de Noto Serif JP (SIL OFL 1.1). Las láminas de diseño, los dibujos del opening, los retratos, los cuadros y las texturas de papel, madera y alfombra se generaron con ChatGPT para este juego. Tipografías de Google Fonts: Special Elite y Permanent Marker (Apache 2.0); Courier Prime, Caveat, Playfair Display y Yellowtail (SIL Open Font License 1.1). `python3 tools/fonts.py` regenera las del texto si hacen falta caracteres nuevos.
