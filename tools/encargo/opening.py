@@ -99,7 +99,6 @@ def monta(O, solo):
     import numpy as np
     S = f'{R}/opening'; os.makedirs(S, exist_ok=True)
     for n in solo or L:
-        if n == 'rox': continue  # cantar.py
         if n == 'ada': continue  # la monta anda.py, pieza a pieza
         if n == 'ellas2' or n[-2:] in ('_i', '_f'): continue  # pasos intermedios: se monta la última corrección
         f = next(f for f in (f'{O}/{n}{x}/img.png' for x in ('_f', '_i', '')) if os.path.exists(f) or f.endswith(f'/{n}/img.png'))

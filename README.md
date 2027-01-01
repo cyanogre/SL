@@ -69,7 +69,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Frases al mejorar, según lo que se acaba de hacer | `js/frases.js` |
 | Para qué sirve cada local | `js/locales.js` |
 | Pesca, minijuegos y la noche | `js/fishing.js`, `js/juegos.js`, `js/ajedrez.js`, `js/faenas.js`, `js/hora.js`, `js/minutos.js`, `js/visiones.js` (las apariciones) |
-| Opening | `js/opening.js` (planos, letra, lluvia y montaje), `js/opening_gl.js` (gotas sobre el cristal, cortinas, agua y hierba), `opening/` (dibujos clave, encargados y recortados con `tools/encargo/opening.py`; el andar de Ada se monta por piezas con `tools/encargo/anda.py`, y los letreros con `tools/encargo/letras.py`, y Rox canta con `tools/encargo/cantar.py`) |
+| Opening | `js/opening.js` (planos, letra, lluvia y montaje), `js/opening_gl.js` (gotas sobre el cristal, cortinas, agua y hierba), `opening/` (dibujos clave, encargados y recortados con `tools/encargo/opening.py`; el andar de Ada se monta por piezas con `tools/encargo/anda.py`, y los letreros con `tools/encargo/letras.py`) |
 | Objetos que se miran de cerca | `js/lupa.js` (visor), `js/piezas.js` (qué hay y qué esconde), `js/piezas_gpt.js` (maqueta, transistor, metrónomo y reina), `js/taller.js` (materiales) |
 | Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
