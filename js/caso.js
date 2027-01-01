@@ -21,6 +21,9 @@ export const PISTAS = {
   petaca: { n: 'La petaca del capitán', d: 'Me la dio en el barco, el primer día. Aguardiente de ciruela. «El aguardiente lo hago yo. No hay otro en toda la isla.»' },
   amarre: { n: 'El libro de amarres', d: '«Del 18 al 20 de octubre de 1974: ferry amarrado en Merrow por avería.» Firmado: A. Bell. Tres renglones más abajo: «Lunes 21: A. Marsh, ida. Pagado. No se presentó».' },
 };
+// qué demuestra cada pista: p quién, l dónde, o qué, h cuándo (los colores de claves.js)
+const PRUEBA = { carta: 'l', expediente: 'h', centralita: 'l', escuchas: 'l', silencio: 'h', tarjeta: 'l', registro: 'h', poliza: 'p', tumba41: 'o', bobinaA: 'o', temperatura: 'h', partida: 'p', reloj: 'h', cajaB: 'o', faro: 'lh', partida2: 'p', copas: 'o', manifiesto: 'p', petaca: 'o', amarre: 'l' };
+for (const k in PISTAS) PISTAS[k].c = PRUEBA[k];
 export const DICHOS = {
   bell1: { t: 'Me pilló en el continente, durmiendo como un bendito.', q: 'bell', c: 'en el ferry' },
   bell2: { t: 'Cuarenta minutos, ni uno más. Para cuando se levantó, faltaban las dos.', q: 'bell', c: 'en el ferry' },

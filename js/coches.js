@@ -37,18 +37,21 @@ export function rueda(m, x, y, z) { const g = { r: [0, 0, PI / 2], n: 16 }; m.tu
 // ---------- el recorrido ----------
 const pts = (id, r) => { const p = TRAILS.find((t) => t.id === id).pts; return r ? [...p].reverse() : [...p]; };
 export const FONDA = { z: -98.1, x0: 5, x1: -21 }; // la explanada de La Curva: quien va hacia los Baños pasa junto a los surtidores
-function carril(P, des = 1.25) { return P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - ((b[1] - a[1]) / L) * des, p[1] + ((b[0] - a[0]) / L) * des]; }); }
+function carril(P, des = 1.35) { return P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - ((b[1] - a[1]) / L) * des, p[1] + ((b[0] - a[0]) / L) * des]; }); }
 // para dar la vuelta hace falta un sitio llano y despejado cerca del final
 function vuelta(col, x, z) { let M = null; for (let i = 0; i < 500; i++) { const a = i * 2.4, d = Math.sqrt(i) * 0.45, X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; let lo = 1e9, hi = -1e9, mal = 0; for (let k = 0; k < 16; k++) { const u = k * 0.3927, px = X + Math.cos(u) * 3.5, pz = Z + Math.sin(u) * 3.5, h = heightAt(px, pz); lo = Math.min(lo, h); hi = Math.max(hi, h); if (col.blocked(px, pz, 1.15)) mal++; } const n = mal * 3 + (hi - lo) * 2 + d * 0.12; if (!M || n < M[0]) M = [n, X, Z]; if (!mal && hi - lo < 0.5) break; } return [M[1], M[2]]; }
 function anillo(col, tramos, fonda) {
   const P = []; for (const [id, r] of tramos) for (const q of pts(id, r)) if ((id !== 'playa' || q[1] > 100) && (!P.length || Math.hypot(q[0] - P.at(-1)[0], q[1] - P.at(-1)[1]) > 0.8)) P.push(q);
   const gira = (A, B, c) => { const a = Math.atan2(A[1] - c[1], A[0] - c[0]), L = []; let b = Math.atan2(B[1] - c[1], B[0] - c[0]); while (b < a + 2.2) b += 2 * PI; const n = Math.ceil((b - a) * 2.5); for (let i = 1; i < n; i++) { const u = a + ((b - a) * i) / n; L.push([c[0] + Math.cos(u) * 3.5, c[1] + Math.sin(u) * 3.5]); } return L; };
-  let ida = carril(P), vta = carril([...P].reverse(), 0.95); const c1 = vuelta(col, ...P.at(-1)), c0 = vuelta(col, ...P[0]), corta = (L, c, fin) => L.filter((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) > 4.6);
+  let ida = carril(P), vta = carril([...P].reverse(), 1.15); const c1 = vuelta(col, ...P.at(-1)), c0 = vuelta(col, ...P[0]), corta = (L, c, fin) => L.filter((p) => Math.hypot(p[0] - c[0], p[1] - c[1]) > 4.6);
   if (fonda) ida = ida.map((p) => { if (p[1] > -85) return p; const k = clamp(Math.min(FONDA.x0 + 4 - p[0], p[0] - FONDA.x1 + 4) / 6), e = k * k * (3 - 2 * k); return [p[0], lerp(p[1], FONDA.z, e)]; });
   ida = corta(corta(ida, c1), c0); vta = corta(corta(vta, c0), c1); let L = [...ida, ...gira(ida.at(-1), vta[0], c1), ...vta, ...gira(vta.at(-1), ida[0], c0)];
   const re = (L) => { const R = []; let s = 0; for (let i = 0; i < L.length; i++) { const a = L[i], b = L[(i + 1) % L.length], d = Math.hypot(b[0] - a[0], b[1] - a[1]); while (s < d) { R.push([lerp(a[0], b[0], s / d), lerp(a[1], b[1], s / d)]); s += 1; } s -= d; } return R; };
   L = re(L); for (let k = 0; k < 8; k++) L = L.map((p, i) => { const a = L[(i + L.length - 1) % L.length], b = L[(i + 1) % L.length]; return [(a[0] + p[0] * 2 + b[0]) / 4, (a[1] + p[1] * 2 + b[1]) / 4]; });
-  L = re(L); return { p: L, L: L.length, c0, c1 };
+  L = re(L);
+  // las rotondas de los extremos: dentro sólo cabe un coche, y quien llega espera antes de entrar
+  const zona = (c) => { const d = (i) => { const p = L[((i % L.length) + L.length) % L.length]; return Math.hypot(p[0] - c[0], p[1] - c[1]); }; let m = 0; L.forEach((p, i) => { if (d(i) < d(m)) m = i; }); let a = m, b = m; while (d(a - 1) < 7.5 && m - a < 40) a--; while (d(b + 1) < 7.5 && b - m < 40) b++; return [(a + L.length) % L.length, b - a]; };
+  return { p: L, L: L.length, c0, c1, zonas: [zona(c0), zona(c1)] };
 }
 const cerca = (R, x, z) => { let b = 1e9, k = 0; R.p.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - z); if (d < b) { b = d; k = i; } }); return k; };
 
@@ -84,13 +87,25 @@ export class Coches {
   pon() { const g = this.g; g.coche = false; this.pinta(); this.reparte(); }
   pinta() { const q = this.sitio(), [rx] = asienta(this.mio.G, q.x, q.z, q.ry); this.mio.rx = rx; this.mio.v = 0; const c = this.caja, y = heightAt(q.x, q.z); this.col.mueve(c, q.x, q.z, q.ry, y - 0.5, y + 1.35); Object.assign(this.e, { x: q.x, z: q.z, y }); this.e.label = this.S.tools?.includes('coche') ? 'Subir al coche' : 'El coche de mi madre'; for (const e of this.en) e.off = !(this.S.rep && this.S.rep.id === e.id); }
   abierta() { return !!this.S.flags?.b_barro; }
-  reparte() {  const R = (this.ruta = this.abierta() ? this.larga : this.corta), n = this.L.length, act = this.activo(); this.par = [...(this.abierta() ? [[-2.5, FONDA.z]] : []), R.c1, [34, 113], R.c0].map(([x, z]) => cerca(R, x, z)); this.L.forEach((c, i) => { c.s = act ? ((i + 0.37) * R.L) / n + ((this.S.day || 0) * 37) % R.L : this.par[i % this.par.length] - (i >= this.par.length ? 7 : 0); c.s = ((c.s % R.L) + R.L) % R.L; c.v = act ? 6 : 0; c.es = act ? 0 : 1e9; c.ult = act ? -1 : i % this.par.length; c.lat = 0; this.coloca(c, 0); }); }
+  reparte() {  const R = (this.ruta = this.abierta() ? this.larga : this.corta), n = this.L.length, act = this.activo(); this.par = [...(this.abierta() ? [[-2.5, FONDA.z]] : []), R.c1, [34, 113], R.c0].map(([x, z]) => cerca(R, x, z)); this.L.forEach((c, i) => { c.s = act ? ((i + 0.37) * R.L) / n + ((this.S.day || 0) * 37) % R.L : this.par[i % this.par.length] - (i >= this.par.length ? 13 : 0); c.s = ((c.s % R.L) + R.L) % R.L; c.v = act ? 6 : 0; c.es = act ? 0 : 1e9; c.ult = act ? -1 : i % this.par.length; c.lat = 0; this.coloca(c, 0); }); }
   activo() { const h = this.S.hour ?? 12; return h >= 6.4 && h < 22.2; }
   en_(R, s) { const i = Math.floor(s), f = s - i, a = R.p[((i % R.L) + R.L) % R.L], b = R.p[(((i + 1) % R.L) + R.L) % R.L]; return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; }
   coloca(c, dt) {
     const R = this.ruta, a = this.en_(R, c.s - 1.42), b = this.en_(R, c.s + 1.42), ry = Math.atan2(b[0] - a[0], b[1] - a[1]), d = this.en_(R, c.s + 4), gi = clamp(angDiff(ry, Math.atan2(d[0] - b[0], d[1] - b[1])) * 1.1, -0.6, 0.6), w = c.lat || 0; c.x = (a[0] + b[0]) / 2 + Math.cos(ry) * w; c.z = (a[1] + b[1]) / 2 - Math.sin(ry) * w; c.ry = ry + (c.latv || 0) * 0.14; asienta(c.G, c.x, c.z, c.ry); this.gira(c, gi, dt);
   }
   gira(c, gi, dt) { c.gi = damp(c.gi, gi, 8, dt || 1); c.ph = (c.ph || 0) + (c.v * dt) / 0.35; c.ru.forEach((r, i) => { r.r.rotation.x = c.ph; if (i < 2) r.e.rotation.y = c.gi; }); const n = this.g.G.sky?.night ?? 0, h = this.S.hour ?? 12, on = (h < 7 || h > 18.3) && (c.v > 0.2 || c === this.mio && this.on); c.luz.s = on ? 1.5 : 0; if (on) { c.luz.x = c.G.position.x + Math.sin(c.ry) * 6; c.luz.z = c.G.position.z + Math.cos(c.ry) * 6; c.luz.y = heightAt(c.luz.x, c.luz.z) + 1.1; } void n; }
+  // ¿se pisan dos coches? Las dos plantas giradas, con un palmo de holgura
+  pisa(a, b, h = 0.03) { const A = this.planta(a), B = this.planta(b), dx = B.x - A.x, dz = B.z - A.z; if (dx * dx + dz * dz > 27) return false; for (const [u, v] of [[A.k, -A.s], [A.s, A.k], [B.k, -B.s], [B.s, B.k]]) { const r = (Q) => Math.abs(Q.k * u - Q.s * v) * 0.92 + Math.abs(Q.s * u + Q.k * v) * 2.34; if (Math.abs(dx * u + dz * v) > r(A) + r(B) + h) return false; } return true; }
+  planta(c) { const ry = c.ry ?? this.sitio().ry; return { x: c.G.position.x, z: c.G.position.z, s: Math.sin(ry), k: Math.cos(ry) }; }
+  // tal y como ha quedado, ¿toca a otro coche, a alguien de pie o a Leo? Sólo cuenta si con el paso se ha arrimado más
+  choca(c, x0, z0) {
+    for (const o of [...this.L, this.mio]) if (o !== c && this.pisa(c, o)) { const q = o.G.position; if (Math.hypot(c.x - q.x, c.z - q.z) < Math.hypot(x0 - q.x, z0 - q.z) - 1e-5) return o; }
+    const g = this.g, s = Math.sin(c.ry), k = Math.cos(c.ry), t = (x, z) => { const dx = x - c.x, dz = z - c.z; return Math.abs(dx * k - dz * s) < 1.13 && Math.abs(dx * s + dz * k) < 2.58 && Math.hypot(dx, dz) < Math.hypot(x - x0, z - z0) - 1e-5; }; for (const n of g.vec?.todos || []) if (!n.esp && !n.home && n.p.root.visible && t(n.pos.x, n.pos.z)) return n; return !g.sala && !this.on && g.mode !== 'title' && t(g.player.pos.x, g.player.pos.z) ? 'leo' : null;
+  }
+  // rotonda ocupada, o con alguien esperando desde antes
+  espera(c, R) { for (const [a, n] of R.zonas) { const f = (a - c.s - 2.7 + R.L * 2) % R.L, den = (o) => (o.s - a + R.L * 2) % R.L < n + 2.6 || (a - o.s + R.L * 2) % R.L < 2.6; if (f > 12 || den(c)) continue; if (this.L.some((o) => o !== c && den(o))) return f; } return 99; }
+  // ¿viene alguien de cara en el tramo que haría falta para adelantar?
+  deCara(c) { const s = Math.sin(c.ry), k = Math.cos(c.ry); return this.L.some((o) => { if (o === c) return false; const dx = o.x - c.x, dz = o.z - c.z, f = dx * s + dz * k; return f > -4 && Math.hypot(dx, dz) < 58 && Math.cos(angDiff(c.ry, o.ry)) < 0.2; }) || this.espera(c, this.ruta) < 12 || this.ruta.zonas.some(([a]) => (a - c.s + this.ruta.L * 2) % this.ruta.L < 22); }
   // lo que hay delante: gente, otros coches y el mío
   delante(c, w = 0) {
     const g = this.g, sn = Math.sin(c.ry), cs = Math.cos(c.ry); let D = 99, q = null; const ve = (x, z, r, k) => { const dx = x - c.x, dz = z - c.z, f = dx * sn + dz * cs, l = dx * cs - dz * sn - w; if (f > 0.5 && f < 20 && Math.abs(l) < 1.02 + r && f - r - 2.35 < D) { D = f - r - 2.35; q = k; } };
@@ -105,9 +120,10 @@ export class Coches {
       if (c.es > 0) { if (act || c.es < 1e8) c.es -= dt; if (c.es > 1e8 && act) c.es = 2 + c.i * 7; v = 0; if (c.es < 0.1 && !act) c.es = 1e9; }
       else { if (D < 14) v = Math.min(v, Math.max(0, (D - 1.3) * 0.8)); if (D < 2 && c.v < 0.5) { c.esp = (c.esp || 0) + dt; if (c.esp > 2.5 && !c.pito) { c.pito = 1; if (q === 'leo' && !g.auto) { sfx('bocina', 0.7); if (!this.pitado && g.mode === 'play') { this.pitado = 1; g.ui.toast(PARADO[this.S.day % 2]); } } } if (c.esp > 3.5) pide = 1; } else { c.esp = Math.max(0, (c.esp || 0) - dt * 0.5); if (!c.esp) c.pito = 0; } }
       // rodear lo que no se aparta, si por el otro carril no viene nadie
-      if (pide && !c.rod && this.delante(c, 2.5)[0] > 16) c.rod = 3.2; if (c.rod > 0) { c.rod -= dt; if (this.delante(c, 2.5 - (c.lat || 0))[0] > 3) v = Math.max(v, 2.4); if (this.delante(c, -c.lat)[0] < 6) c.rod = Math.max(c.rod, 0.8); } const l0 = c.lat || 0; c.lat = damp(l0, c.rod > 0 ? 2.5 : 0, 1.5, dt); c.latv = dt ? (c.lat - l0) / dt : 0;
+      if (pide && !(c.rod > 0) && this.delante(c, 2.5)[0] > 16 && !this.deCara(c)) c.rod = 3.2; if (c.rod > 0) { c.rod -= dt; if (this.delante(c, 2.5 - (c.lat || 0))[0] > 3) v = Math.max(v, 2.4); if (this.delante(c, -c.lat)[0] < 6) c.rod = Math.max(c.rod, 0.8); } const l0 = c.lat || 0; c.lat = damp(l0, c.rod > 0 ? 2.5 : 0, 1.5, dt); c.latv = dt ? (c.lat - l0) / dt : 0;
+      const ro = this.espera(c, R); if (ro < 99) v = Math.min(v, Math.max(0, (ro - 0.3) * 0.8));
       for (let i = 0; i < this.par.length; i++) { const f = (this.par[i] - c.s + R.L) % R.L; if (f < 14 && c.ult !== i && !(c.es > 0)) { v = Math.min(v, f * 0.75 + 0.25); if (f < 0.5) { c.ult = i; c.es = act ? 9 + ((c.i * 13 + this.S.day * 7 + i * 5) % 17) : 1e9; if (Math.hypot(c.x - P.x, c.z - P.z) < 14 && !g.sala && !g.auto && g.mode === 'play') sfx('portazo', 0.35); } } }
-      if (!act && !(c.es > 0) && c.ult < 0) c.ult = -1; c.v = damp(c.v, v, v > c.v ? 1.1 : 4.5, dt); if (c.v < 0.03) c.v = 0; c.s = (c.s + c.v * dt) % R.L; const d = Math.hypot(c.x - P.x, c.z - P.z); this.coloca(c, dt); c.G.visible = d < 190 || g.mode === 'title'; if (d < cer && !(c.es > 0)) { cer = d; qv = c.v; } if (!g.sala && !this.on && d < 4) this.empuja(c, P);
+      if (!act && !(c.es > 0) && c.ult < 0) c.ult = -1; c.v = damp(c.v, v, v > c.v ? 1.1 : 4.5, dt); if (c.v < 0.03) c.v = 0; const s0 = c.s, x0 = c.x, z0 = c.z; c.s = (c.s + c.v * dt) % R.L; if (c.v < 0.3) { c.lat = l0; c.latv = 0; } const d = Math.hypot(c.x - P.x, c.z - P.z); this.coloca(c, dt); if (c.v > 0 && this.choca(c, x0, z0)) { c.s = s0; c.lat = l0; c.v = 0; this.coloca(c, 0); } c.G.visible = d < 190 || g.mode === 'title'; if (d < cer && !(c.es > 0)) { cer = d; qv = c.v; } if (!g.sala && !this.on && d < 4) this.empuja(c, P);
     }
     if (!this.on) { asienta(this.mio.G, this.sitio().x, this.sitio().z, this.sitio().ry); } this.ruido(dt, this.on ? 0 : g.sala ? 1e9 : cer, this.on ? Math.abs(this.mio.v) : qv);
   }

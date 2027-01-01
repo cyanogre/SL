@@ -34,7 +34,7 @@ export const VIDAS3 = {
           * flag vmaleta no
           ==`) },
         { t: 'Devolverle la maleta a Vivian', en: { npc: 'vivian' }, run: async (g) => { await g.di('vivian', (g.S.flags.vmaleta === 'mirar' ? `
-          ~ Abrió la maleta en la cama. Al sacar los papeles cayó la foto de Victor al suelo.
+          ~ Subimos a la 305. Abrió la maleta en la cama. Al sacar los papeles cayó la foto de Victor al suelo.
           ^p¿Hasta dónde ha leído, señor Marsh?
           - La primera página.
           ~ Recogí la foto. Me la dejó en la mano.
@@ -53,7 +53,7 @@ export const VIDAS3 = {
           * rel vivian 1
           ==` : `
                 ^r¡Ay, señor Marsh! ^nPase, por Dios, que le van a ver desde la escalera.
-                ~ Dejó la maleta en la cama y se agachó a desabrochar el cinturón. Yo seguía con un dedo metido en la trabilla del pantalón.
+                ~ Subimos a la 305. Dejó la maleta en la cama y se agachó a desabrochar el cinturón. Yo seguía con un dedo metido en la trabilla del pantalón.
                 ^p¿Se le abrió?
                 - Un poco.
                 ^n¿Y qué ha visto?

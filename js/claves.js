@@ -10,6 +10,10 @@ const HORAS = ['las tres y siete', 'tres y siete', '3:07', '2:50', '(?:18|19|20)
 const N = 'una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce', FR = `(?: y media| y cuarto| menos cuarto| y siete)?(?: de la (?:mañana|tarde|noche|madrugada))?`;
 const CUANDO = [`(?:a partir de|después de|antes de|desde|hasta|entre|a) las? (?:${N})(?: y las? (?:${N}))?${FR}`, `de (?:${N}) a (?:${N})(?: de la (?:mañana|tarde|noche))?`, 'a última hora de la tarde', '(?:al|cuando|a que) (?:caer|caiga) la (?:tarde|noche)', 'antes de que anochezca', 'cuando anochezca', '(?:por|esta) (?:la )?(?:mañana|tarde|noche)', 'mañana por la (?:mañana|tarde|noche)', 'de (?:noche|día)(?! de)', '(?:los|el) (?:lunes|martes|miércoles|jueves|viernes|sábados?|domingos?)', 'ferry de las (?:ocho y media|8:30)', '8:30'];
 
+// lo que quiere decir cada color, en los diálogos, en el cuaderno y en los careos: siempre lo mismo
+export const COLOR = { p: ['Quién', 'Personas, y lo que hicieron con otros', 'quién'], l: ['Dónde', 'Sitios, y dónde estaba cada uno', 'dónde'], o: ['Qué', 'Objetos, papeles y lo que pasó de verdad', 'qué'], h: ['Cuándo', 'Horas y días', 'cuándo'] };
+export const chapas = (c) => [...(c || '')].map((k) => `<span class="chp ${k}">${COLOR[k][0]}</span>`).join('');
+export const leyenda = (largo) => (largo ? `<ul class="col">${Object.entries(COLOR).map(([k, [n, d]]) => `<li><span class="chp ${k}">${n}</span><span>${d}</span></li>`).join('')}</ul>` : Object.entries(COLOR).map(([k, [n]]) => `<span class="k ${k}">${n}</span>`).join(''));
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), ord = (L) => [...new Set(L)].sort((a, b) => b.length - a.length);
 const monta = (cuando) => { const T = new Map(), pon = (L, k) => { for (const x of L) T.has(x.toLowerCase()) || T.set(x.toLowerCase(), [k, x]); }; pon(COSAS, 'o'); pon(SITIOS, 'l'); pon(GENTE, 'p'); const H = cuando ? [...CUANDO, ...HORAS] : HORAS; return { T, re: new RegExp(`(?<=^|[^\\p{L}\\p{N}^]|\\^[a-zñ])(?:${ord([...COSAS, ...SITIOS, ...GENTE]).map(esc).join('|')}|(?<h>${H.join('|')}))(?![\\p{L}\\p{N}])`, 'giu') }; };
 let A = null, B = null;

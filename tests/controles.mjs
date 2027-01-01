@@ -4,7 +4,7 @@ const save = fs.readFileSync(new URL('./partidas/cap8.json', import.meta.url), '
 await play(async (p, ok) => {
   await p.evaluate(bot);
   const R = await p.evaluate(async (save) => {
-    const g = game, T = window.T, out = {}; g.S = JSON.parse(save); g.arranca(); g.S.tools.push('bici'); g.S.q = {}; g.S.flags.v_hotel = 1; g.sala = null; g.int.mete(null); g.mode = 'play'; g.S.hour = 12; g.player.st = g.maxSt(); await T.quieto();
+    const g = game, T = window.T, out = {}; g.S = JSON.parse(save); g.arranca(); g.S.tools.push('bici'); g.S.q = {}; g.S.flags.v_hotel = 1; g.sala = null; g.int.mete(null); g.mode = 'play'; g.S.hour = 12; g.player.st = g.maxSt(); await T.quieto(); g.vec.tick = () => {}; for (const n of g.vec.todos) n.pos.set(0, 0, 400); // que nadie pase por delante
     const M = () => { g.G.camera.updateMatrixWorld(); return g.G.camera.matrixWorldInverse.clone(); };
     const mide = (tecla, bici, x, z, yaw) => { // desplazamiento en pantalla tras un segundo con la tecla pulsada
       T.tp(x, z, null, yaw + Math.PI); g.player.st = g.maxSt(); g.cam.yaw = yaw; g.cam.pitch = 0.3; g.camara.corta(); T.paso(4, 1 / 60); if (bici) g.juegos.montar(); T.paso(2, 1 / 60); const m = M(), a = g.player.pos.clone().applyMatrix4(m);
