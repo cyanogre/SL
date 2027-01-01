@@ -96,6 +96,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/textos.mjs` | Que ningún texto salga en blanco: todas las puertas a todas las horas y todo lo que se mira |
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
 | `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
+| `node tests/puertas.mjs` | Que pegado a una puerta se siga pudiendo entrar o salir |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
 
 ## Licencias de terceros

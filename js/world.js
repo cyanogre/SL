@@ -30,7 +30,7 @@ export function buildWorld(scene, mats, col) {
   const lamp = (x, y, z, c = '#ffc27a', s = 1) => lamps.push({ x, y, z, c: new THREE.Color(c), s });
   const solid = (x, z, hx, hz, ry, y0, y1, m) => { const h = heightAt(x, z); col.box(x, z, hx, hz, ry, y0, y1, m ?? (h > 0.4 && Math.abs(y0 - h) < 0.35)); }; // lo que se apoya en el suelo es un mueble; las plataformas nacen por debajo
   // entrada a un interior: la puerta y el punto de la calle donde se sale
-  const entra = (id, x, z, label, ry = 0, o = {}) => { out.puertas[id] = { x, z, ry, y: o.y ?? heightAt(x, z) }; return add('puerta', id, x, z, label, { r: 1.7, ...o }); };
+  const entra = (id, x, z, label, ry = 0, o = {}) => { out.puertas[id] = { x, z, ry, y: o.y ?? heightAt(x, z) }; return add('puerta', id, x, z, label, { r: 1.7, ry, ...o }); };
   const K = kit({ m, col, add, lamp, blockers, solid }), { edificio, casa, farola, banco, boca, papelera, cubos, buzon, coche, valla, reja, hojas } = K;
 
   // ================= CALLE MAYOR =================
