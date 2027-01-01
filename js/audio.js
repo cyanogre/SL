@@ -76,9 +76,9 @@ const FUERZA = { step_wood: 0.24, step_stone: 0.2, step_dirt: 0.17, step_grass: 
 export function chorro(n = 0) { if (C?.state === 'running') burst(C.currentTime, 0.11, 700 + n * 900, 0.11, 'bandpass', 2.6, { to: 900 + n * 1100 }); } // el líquido sube de tono según se llena el vaso
 let BUF = null; const ult = {};
 async function grabados() {
-  const lee = (f) => fetch(new URL('../sonidos/' + f, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => C.decodeAudioData(b));
+  const lee = (f, en = C) => fetch(new URL('../sonidos/' + f, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => en.decodeAudioData(b));
   try { BUF = await lee('efectos.mp3'); } catch { BUF = null; }
-  try { VBUF = await lee('voces.mp3'); } catch { VBUF = null; }
+  try { VBUF = await lee('voces.mp3', new OfflineAudioContext(1, 1, 32000)); } catch { VBUF = null; } // a 32 kHz: la cinta es larga y en un móvil ocupa menos memoria
   for (const f of ['mar', 'bar', 'lluvia', 'canalon', 'cristal']) try { const b = await lee(f + '.mp3'), k = b.sampleRate, i0 = (k * 0.05) | 0, n = b.length - 2 * i0, x = k | 0, o = C.createBuffer(b.numberOfChannels, n - x, k); // la cola se funde con el principio: el bucle no se nota
     for (let c = 0; c < b.numberOfChannels; c++) { const a = b.getChannelData(c).subarray(i0, i0 + n), d = o.getChannelData(c); d.set(a.subarray(0, n - x)); for (let i = 0; i < x; i++) { const u = i / x; d[i] = a[i] * Math.sqrt(u) + a[n - x + i] * Math.sqrt(1 - u); } }
     const s = C.createBufferSource(), g = C.createGain(); s.buffer = o; s.loop = true; g.gain.value = 0; s.connect(g).connect(busA); s.start(); L[f] = { g }; } catch { /* se queda el mar sintetizado, y el bar callado */ }

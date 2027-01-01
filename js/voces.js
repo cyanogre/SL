@@ -2,6 +2,7 @@
 // Todas van en sonidos/voces.mp3, una detrás de otra: [segundo, duración]. Quien no está aquí sólo tiene el sonidito al hablar.
 // Van tal como se grabaron, sólo recortadas y niveladas: cambiarles el tono las deforma. Es el sonidito (voz, en data.js) el que se ajusta a ellas.
 export const VOCES = {
+  toby: {hola:[[431.135,0.59]],adios:[[431.845,0.82]],mmm:[[432.785,0.93]],ya:[[433.835,0.49]],eh:[[434.445,0.41]],no:[[434.975,0.55]],risa:[[435.645,0.7]],suspiro:[[436.465,0.52]]},
   maud: {hola:[[381.315,0.45]],adios:[[381.885,0.68]],mmm:[[382.685,1.05]],ya:[[383.855,0.47]],eh:[[384.445,0.39]],no:[[384.955,0.47]],risa:[[385.545,0.93]],suspiro:[[386.595,0.51]]},
   eddie: {hola:[[307.094,1.0]],adios:[[341.024,1.07]],mmm:[[342.214,0.78]],ya:[[343.114,0.48]],eh:[[343.714,0.39]],no:[[344.224,1.33]],risa:[[345.674,0.78]],suspiro:[[346.574,0.71]]},
   gus: {hola:[[0,0.663]],adios:[[0.783,0.553]],mmm:[[1.456,0.727]],ya:[[2.303,0.381]],risa:[[2.804,0.359]],suspiro:[[3.283,0.68]],eh:[[4.084,0.31]],no:[[4.513,0.358]],tos:[[4.991,0.311]]},
@@ -23,6 +24,27 @@ export const VOCES = {
 };
 // Frases enteras de la historia, tal como salen escritas: [texto, segundo, duración]. Para añadir una basta con grabarla y apuntarla aquí
 export const FRASES = {
+  toby: [
+    ["¡Atención, atención! ¡Aquí Radio Embudo! ¡Ha aparecido un señor!", 387.465, 4.9],
+    ["¡El señor dice hola!", 392.485, 1.49],
+    ["Señor, ¿es usted peligroso?", 394.095, 2.24],
+    ["¡Cree que no!", 396.455, 0.98],
+    ["Pues hable más fuerte.", 397.555, 1.25],
+    ["Soy Toby.", 398.925, 0.99],
+    ["Yo soy el importante.", 400.035, 1.67],
+    ["¡Y ahora, el tiempo! Hace frío. ¡Y ahora, música!", 401.825, 4.91],
+    ["¡Noticia! ¡Ha vuelto el señor!", 406.855, 2.23],
+    ["¡Silencio, que estoy en directo!", 409.205, 2.02],
+    ["¿Me ha oído? ¡He dicho su nombre!", 411.345, 2.38],
+    ["Hoy tengo siete. Ha venido otro gato.", 413.845, 2.79],
+    ["¡Cambio! Ahora le toca decir «corto».", 416.755, 2.64],
+    ["¡Es la del premio!", 419.515, 1.27],
+    ["¿Le digo un secreto?", 420.905, 1.26],
+    ["Si vas hablando, parece que sois dos.", 422.285, 2.39],
+    ["El mar está. ¡Cambio!", 424.795, 1.79],
+    ["¡Cambio y corto!", 426.705, 1.08],
+    ["¡Que no! ¡Que con eso no!", 427.905, 1.91],
+  ],
   maud: [
     ["El siguiente.", 347.655, 0.9],
     ["¿Nombre?", 348.675, 0.63],
@@ -159,6 +181,7 @@ export const DIARIO = {
   benny: { 'Buenas': 'hola', 'Yo no he dicho nada': 'adios', 'Ya, ya': 'ya', '¿Qué': 'eh', 'Que no': 'no' },
   eddie: { 'Hasta luego, jefe': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No, no': 'no', 'Buenas noches': [300.914, 0.99] },
   maud: { 'Hola': 'hola', 'Adiós': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No': 'no', 'Buenas noches': [380.205, 0.99] },
+  toby: { 'Hola': 'hola', 'Adiós': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No': 'no', 'Buenas noches': [429.935, 1.08] },
   sereno: { 'Caballero': 'hola', 'Buenas noches': 'adios', 'Ya': 'ya' },
 };
 const BUSCA = Object.entries(DIARIO).reduce((o, [id, D]) => { o[id] = Object.entries(D).map(([x, c]) => { const [s, d] = Array.isArray(c) ? c : VOCES[id][c][0]; return { x, s, d, k: id + x, r: new RegExp(`(?<=^|[.!?…:;,«"“(—¡]\\s*¡?)${x}(?=[.!?…,;:»"”]|$)`, 'i') }; }); return o; }, {});
