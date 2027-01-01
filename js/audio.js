@@ -1,30 +1,44 @@
 // Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y grabaciones: el tema principal, la lluvia, la nana, las dos de Rox, los careos, lo triste y el disco del padre de Sunny.
 import { clamp, damp, lerp, rng } from './util.js';
 import { VOCES } from './voces.js';
-let velo, eco, C, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
+let velo, eco, C, sal, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
 export const vol = { music: 0.7, sfx: 0.8, amb: 0.7, voz: 0.8 };
 const SR = () => C.sampleRate;
+// Las canciones largas no pasan por el mezclador: las toca el navegador por su cuenta, con su propio margen, y así no se cortan aunque el juego vaya justo.
+// El volumen se lleva a mano, con las mismas órdenes que un mando del mezclador. Donde el navegador no deja tocar el volumen (iPhone), se mezcla como lo demás
+let deja = null, fondo = 1; const VIVOS = new Set(), puedeVol = () => { if (deja == null) { const a = new Audio(); a.volume = 0.5; deja = Math.abs(a.volume - 0.5) < 0.01; } return deja; };
+class Mando {
+  constructor(a, bus) { this.a = a; this.bus = bus; this.x = 0; this.o = null; a.volume = 0; VIVOS.add(this); }
+  get value() { const o = this.o; if (!o) return this.x; const t = performance.now() / 1000 - o.t; return o.tau ? o.v + (o.x - o.v) * Math.exp(-t / o.tau) : t >= o.T ? o.v : o.x + ((o.v - o.x) * t) / o.T; }
+  set value(v) { this.o = null; this.x = v; this.pinta(); }
+  cancelScheduledValues() { this.value = this.value; } setValueAtTime(v) { this.value = v; }
+  linearRampToValueAtTime(v, t) { this.o = { x: this.value, v, t: performance.now() / 1000, T: Math.max(0.02, t - C.currentTime) }; } setTargetAtTime(v, t, tau) { this.o = { x: this.value, v, t: performance.now() / 1000, tau }; }
+  pinta() { const v = clamp(this.value * this.bus() * 1.11, 0, 1); if (Math.abs(v - this.a.volume) > 0.0015 || (!v && this.a.volume)) this.a.volume = v; }
+}
+function enchufa(a, g0, bus, k = () => vol.music * 0.55 * fondo) { // mando de volumen de una grabación larga; eco: cuánto va a la sala cuando pasa por el mezclador
+  if (puedeVol()) { const m = new Mando(a, k); m.value = g0; return { gain: m, fuera: () => VIVOS.delete(m) }; } const g = C.createGain(); g.gain.value = g0; C.createMediaElementSource(a).connect(g).connect(bus); g.fuera = () => {}; return g;
+}
 export function start() {
   if (C) { if (C.state === 'suspended') C.resume(); if (PR?.no && PR.a.src) { PR.no = 0; if (PR.viva || quiere.q > 1) suena(); } return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  try { C = new AC({ latencyHint: 0.05 }); } catch { C = null; return; }
-  master = C.createGain(); const cp = C.createDynamicsCompressor(); cp.threshold.value = -14; master.connect(cp).connect(C.destination);
+  try { C = new AC({ latencyHint: 0.09 }); } catch { C = null; return; }
+  master = C.createGain(); const cp = C.createDynamicsCompressor(); cp.threshold.value = -14; sal = cp; master.connect(cp).connect(C.destination);
   busM = C.createGain(); busS = C.createGain(); busA = C.createGain(); busV = C.createGain(); for (const b of [busS, busA, busV]) b.connect(master); velo = C.createBiquadFilter(); velo.type = 'lowpass'; velo.frequency.value = 20000; busM.connect(velo).connect(master); eco = C.createGain(); eco.gain.value = 0; const er = C.createDelay(1), ef = C.createGain(), el = C.createBiquadFilter(); er.delayTime.value = 0.37; ef.gain.value = 0.55; el.type = 'lowpass'; el.frequency.value = 1700; busS.connect(eco).connect(er).connect(el).connect(ef).connect(er); el.connect(master); setVol();
   noiseB = C.createBuffer(1, SR() * 3, SR()); brownB = C.createBuffer(1, SR() * 5, SR()); const n = noiseB.getChannelData(0), b = brownB.getChannelData(0); for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1; let v = 0; for (let i = 0; i < b.length; i++) { v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02; b[i] = v * 3.4; } for (let i = 0; i < 4000; i++) { const k = i / 4000; b[i] = b[i] * k + b[b.length - 4000 + i] * (1 - k); }
   koto = [110, 220, 440].map(pluck); rev = C.createConvolver(); const ir = C.createBuffer(2, SR() * 2.4, SR()); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); } rev.buffer = ir; const rg = C.createGain(); rg.gain.value = 0.35; rev.connect(rg).connect(busM);
   const loop = (buf, type, f, q = 0.7) => { const s = C.createBufferSource(); s.buffer = buf; s.loop = true; const fl = C.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = C.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(busA); s.start(0, Math.random() * 2); return { g, f: fl }; };
-  L.sea = loop(brownB, 'lowpass', 620); L.hiss = loop(noiseB, 'highpass', 3000); L.wind = loop(brownB, 'bandpass', 420, 0.5); L.rain = loop(noiseB, 'bandpass', 5200, 0.4); L.fall = loop(noiseB, 'lowpass', 1500); L.onda = loop(noiseB, 'bandpass', 1900, 0.8); L.cic = loop(noiseB, 'bandpass', 5400, 14); L.cic2 = loop(noiseB, 'bandpass', 4300, 18);
-  void grabados(); setInterval(music, 120); document.addEventListener('visibilitychange', () => (document.hidden ? (PR?.a.pause(), C.suspend()) : C.resume()));
-  const a = new Audio(), g = C.createGain(); g.gain.value = 0; carga().then((u) => { a.src = u; PR.no = 0; if (quiere.q > 1) suena(); }); C.createMediaElementSource(a).connect(g).connect(busM); PR = { a, g, no: 1, tras: 0, viva: 0, v: 0 }; a.onended = () => { PR.viva = 0; PR.desde0 = 1; rampa(PR, 0, 0.05); PR.tras = C.currentTime + 7; }; a.onerror = () => { PR.no = 1; };
+  L.sea = loop(brownB, 'lowpass', 620); L.hiss = loop(noiseB, 'highpass', 3000); L.wind = loop(brownB, 'bandpass', 420, 0.5); L.rain = loop(noiseB, 'bandpass', 5200, 0.4); L.fall = loop(noiseB, 'lowpass', 1500); L.onda = loop(noiseB, 'bandpass', 1900, 0.8);
+  void grabados(); setInterval(music, 120); setInterval(() => { for (const m of VIVOS) m.pinta(); }, 25); document.addEventListener('visibilitychange', () => (document.hidden ? (PR?.a.pause(), C.suspend()) : C.resume()));
+  const a = new Audio(), g = enchufa(a, 0, busM); carga().then((u) => { a.src = u; PR.no = 0; if (quiere.q > 1) suena(); }); PR = { a, g, no: 1, tras: 0, viva: 0, v: 0 }; a.onended = () => { PR.viva = 0; PR.desde0 = 1; rampa(PR, 0, 0.05); PR.tras = C.currentTime + 7; }; a.onerror = () => { PR.no = 1; };
 }
 // una canción entera por encima de todo lo demás (el opening): devuelve cómo ponerla, por dónde va y cómo quitarla
 export async function pistaSola(k) {
-  start(); if (!C) return null; const a = new Audio(), g = C.createGain(); C.createMediaElementSource(a).connect(g).connect(master); g.gain.value = vol.music * 0.95; const baja = (on) => { for (const b of [busM, busA]) { b.gain.cancelScheduledValues(C.currentTime); b.gain.setTargetAtTime(on ? 0 : b === busM ? vol.music * 0.55 : vol.amb * 0.8, C.currentTime, on ? 0.25 : 0.9); } };
+  start(); if (!C) return null; const a = new Audio(), g = enchufa(a, 0.95 * (puedeVol() ? 1 : vol.music), master, () => vol.music); const baja = (on) => { for (const b of [busM, busA]) { b.gain.cancelScheduledValues(C.currentTime); b.gain.setTargetAtTime(on ? 0 : b === busM ? vol.music * 0.55 : vol.amb * 0.8, C.currentTime, on ? 0.25 : 0.9); } };
   const ok = await fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); return 1; }).catch(() => 0); if (!ok) return null; baja(1); SOLA = C.currentTime + 1.2; let va = 0; const para = () => { if (document.hidden) a.pause(); else if (va) a.play().catch(() => {}); }; document.addEventListener('visibilitychange', para);
-  return { play: () => { va = 1; a.play().catch(() => {}); }, t: () => (a.paused || !a.currentTime ? null : a.currentTime), fin: () => { va = 0; document.removeEventListener('visibilitychange', para); g.gain.setTargetAtTime(0, C.currentTime, 0.18); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); }, 900); SOLA = 0; if (quiere.q > 1) deCero(); baja(0); } };
+  return { play: () => { va = 1; a.play().catch(() => {}); }, t: () => (a.paused || !a.currentTime ? null : a.currentTime), fin: () => { va = 0; document.removeEventListener('visibilitychange', para); g.gain.setTargetAtTime(0, C.currentTime, 0.18); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); g.fuera(); }, 900); SOLA = 0; if (quiere.q > 1) deCero(); baja(0); } };
 }
 // en las apariciones la música se oye como desde otro cuarto, y cada ruido tiene eco
-export function lejana(on) { if (!C) return; velo.frequency.setTargetAtTime(on ? 620 : 20000, C.currentTime, on ? 0.35 : 0.8); eco.gain.setTargetAtTime(on ? 0.7 : 0, C.currentTime, 0.3); }
+export function lejana(on) { fondo = on ? 0.45 : 1; if (!C) return; velo.frequency.setTargetAtTime(on ? 620 : 20000, C.currentTime, on ? 0.35 : 0.8); eco.gain.setTargetAtTime(on ? 0.7 : 0, C.currentTime, 0.3); }
 export function setVol() { if (!C) return; busM.gain.value = vol.music * 0.55; busS.gain.value = vol.sfx * 0.9; busA.gain.value = vol.amb * 0.8; busV.gain.value = vol.voz; }
 function pluck(f) { // Karplus-Strong
   const N = SR() * 2.6 | 0, b = C.createBuffer(1, N, SR()), d = b.getChannelData(0), P = Math.round(SR() / f), r = rng(f | 0); let pv = 0; for (let i = 0; i < P; i++) { const w = r() * 2 - 1; d[i] = pv = pv * 0.35 + w * 0.65; }
@@ -93,13 +107,15 @@ export function maulla(v = 1, tono = 1) { // tono: cada gato, el suyo
 export function sfx(n, a) { if (!C || C.state !== 'running') return; try { const k = n === 'step' ? 'step_' + a : n; if (BUF && CINTA[k]) grabado(k); else SFX[n]?.(C.currentTime + 0.005, a); } catch {} }
 
 const E = { gente: 0, sea: 0, trees: 0, high: 0, night: 0, rain: 0, llueve: 0, techo: 0, dentro: 0, fall: 0, mode: 'day', chime: 0 }; const next = { cr: 0, bi: 0, gu: 0, ch: 0, fr: 0 };
-export function ambience(e, dt) { Object.assign(E, e); if (!C || C.state !== 'running') return; if (E.mode === 'hora') { for (const k in L) if (k !== 'onda') L[k].g.gain.value = damp(L[k].g.gain.value, k === 'wind' ? 0.035 : 0, 5, dt); return; } const t = C.currentTime, s = (n, v) => (L[n].g.gain.value = damp(L[n].g.gain.value, v, 2, dt));
+const pon_ = (n, v, k, dt) => { const l = L[n], u = (l.v = damp(l.v || 0, v, k, dt)); if (Math.abs(u - (l.u ?? -1)) > 1e-4) l.g.gain.setTargetAtTime((l.u = u), C.currentTime, 0.1); }; // el mar y la lluvia suben y bajan sin escalones
+export function ambience(e, dt) { Object.assign(E, e); if (!C || C.state !== 'running') return; if (E.mode === 'hora') { for (const k in L) if (k !== 'onda') pon_(k, k === 'wind' ? 0.035 : 0, 5, dt); return; } const t = C.currentTime, s = (n, v) => pon_(n, v, 2, dt);
   const w = 0.6 + 0.4 * Math.sin(t * 0.62) * Math.sin(t * 0.23 + 1); s('sea', E.sea * w * (L.mar ? 0.3 : 0.85)); if (L.mar) s('mar', E.sea * 0.5); if (L.bar) s('bar', E.gente * 0.55); s('hiss', E.sea * 0.02 * Math.max(0, Math.sin(t * 0.62))); s('wind', 0.1 + E.high * 0.5 * (0.7 + 0.3 * Math.sin(t * 0.4))); const ca = E.techo || 0; if (L.lluvia && L.canalon && L.cristal) { const r = E.llueve; s('rain', 0); s('lluvia', E.dentro ? 0 : r * (0.62 - 0.4 * ca)); s('canalon', E.dentro ? 0 : r * 0.55 * ca); s('cristal', E.dentro ? r * 0.3 : 0); } else s('rain', E.rain * 0.2); s('fall', E.fall * 0.22);
-  const day = (1 - E.night) * (1 - E.rain); s('cic', 0); L.cic2.g.gain.value = 0;
+  const day = (1 - E.night) * (1 - E.rain);
   if (t > next.cr) { next.cr = t + 0.5 + Math.random() * 0.5; if (E.night > 0.5 && E.rain < 0.4 && E.trees > 0.15 && Math.random() < 0.4) sfx('cricket'); } if (t > next.fr) { next.fr = t + 1.5 + Math.random() * 4; if (E.night > 0.5 && E.pondy > 0.2) sfx('frog'); } if (t > next.bi) { next.bi = t + 5 + Math.random() * 9; if (day > 0.5 && E.trees > 0.3) sfx('bird'); } if (t > next.gu) { next.gu = t + 9 + Math.random() * 14; if (day > 0.4 && E.sea > 0.35) sfx('gull'); } if (t > next.ch) { next.ch = t + 1.2 + Math.random() * 4.5; if (E.chime > 0.05) sfx('chime'); }
 }
 // ---- radio ---- (ruido que se aclara y un pitido que se acelera al acercarse)
 let bip = 0; export function radio(v, s) { if (!C || C.state !== 'running') return; L.onda.g.gain.value = v ? 0.012 + 0.05 * v * (1 - s * 0.7) * (0.7 + 0.3 * Math.sin(C.currentTime * 9)) : 0; L.onda.f.frequency.value = 1500 + s * 1800; const t = C.currentTime; if (v && s > 0.12 && t > bip) { bip = t + lerp(1.5, 0.16, s); tone(620 + s * 520, t, 0.05, 0.025 + 0.03 * s, 'sine'); } }
+export const cables = () => ({ C, salida: C && sal, musica: busM, efectos: busS, ambiente: busA, voces: busV, pista: PR }); // para grabarlo en las pruebas
 export const now = () => (C ? C.currentTime : performance.now() / 1000);
 // ---- discos ---- (cada uno: tempo, tono, rueda de acordes, instrumento y una melodía que sale de su número)
 const AC = { m: [0, 3, 7, 10], M: [0, 4, 7, 11], 7: [0, 4, 7, 10], d: [0, 3, 6, 10] };
@@ -157,7 +173,7 @@ function giraPrincipal() { // true mientras el trío tenga que callarse
 // las otras grabaciones que suenan solas: la de la lluvia, las de la gramola, la de los careos, la de las escenas tristes y la de la hora que falta. Se cargan la primera vez que hacen falta; entre una vuelta y otra hay un rato de trío
 const PISTAS = { lluvia: [0.95, 50], medianoche: [0.9, 9], careo: [0.8, 0.2], triste: [0.85, 1], millas: [0.9, 9], hora: [0.7, 7], noche: [0.72, 25] }, PI_ = {}, AQUI_MISMO = ['careo', 'triste', 'hora'];
 function giraPista(k) { // true mientras el trío tenga que callarse
-  if (k && !PI_[k]) { const a = new Audio(), g = C.createGain(), p = (PI_[k] = { a, g, tras: 0, t0: C.currentTime, viva: 0, v: 0 }); g.gain.value = 0; C.createMediaElementSource(a).connect(g).connect(busM); a.onended = () => { p.viva = 0; p.desde0 = 1; rampa(p, 0, 0.05); p.tras = C.currentTime + PISTAS[k][1]; }; a.onerror = () => { p.no = 1; }; fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); p.ok = 1; }).catch(() => { p.no = 1; }); }
+  if (k && !PI_[k]) { const a = new Audio(), g = enchufa(a, 0, busM), p = (PI_[k] = { a, g, tras: 0, t0: C.currentTime, viva: 0, v: 0 }); a.onended = () => { p.viva = 0; p.desde0 = 1; rampa(p, 0, 0.05); p.tras = C.currentTime + PISTAS[k][1]; }; a.onerror = () => { p.no = 1; }; fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); p.ok = 1; }).catch(() => { p.no = 1; }); }
   let si = false; for (const q in PI_) { const p = PI_[q], on = q === k && !p.no && (p.viva || C.currentTime >= p.tras); if (!on) { sale(p); continue; } if (!p.ok) { si ||= C.currentTime - p.t0 < 5; continue; } si = true; if (p.a.paused && AQUI_MISMO.includes(q) && p.fin0 && C.currentTime - p.fin0 > 15) p.desde0 = 1; entra(p, PISTAS[q][0] * quiere.g, 0.6); }
   return si;
 }
@@ -170,8 +186,8 @@ export async function cancion(url, dura, g = 1) {
 }
 // una canción larga no se descodifica entera (serían cien megas): suena desde el fichero, y su reloj manda
 export async function cancionLarga(url, dura, g = 1) {
-  await calma(); let libre = () => { libre = () => {}; AJENA--; }, a = null, k = null; if (C) try { const u = await fetch(url).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' }))); a = new Audio(u); k = C.createGain(); k.gain.value = 0; a.onended = () => libre(); C.createMediaElementSource(a).connect(k); k.connect(busM); const w = C.createGain(); w.gain.value = 0.16; k.connect(w).connect(rev); await a.play(); k.gain.setValueAtTime(0, C.currentTime); k.gain.linearRampToValueAtTime(g, C.currentTime + 0.15); } catch { a = null; } if (!a) libre();
-  const con = a && C.state === 'running', t0 = performance.now() / 1000, vis = () => { if (R.acabo) return; document.hidden ? a.pause() : a.play().catch(() => {}); }, R = { vol(v) { if (k && C && !R.acabo) k.gain.setTargetAtTime(v, C.currentTime, 0.4); }, acabo: false, suena: !!con, t: () => (R.acabo ? dura : con ? a.currentTime : performance.now() / 1000 - t0), para() { if (R.acabo) return; R.acabo = true; setTimeout(() => libre(), 1100); if (!a) return; document.removeEventListener('visibilitychange', vis); k.gain.setTargetAtTime(0, C.currentTime, 0.2); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); }, 1200); } };
+  await calma(); let libre = () => { libre = () => {}; AJENA--; }, a = null, k = null; if (C) try { const u = await fetch(url).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' }))); a = new Audio(u); k = enchufa(a, 0, busM); a.onended = () => libre(); await a.play(); k.gain.setValueAtTime(0, C.currentTime); k.gain.linearRampToValueAtTime(g, C.currentTime + 0.15); } catch { a = null; } if (!a) libre();
+  const con = a && C.state === 'running', t0 = performance.now() / 1000, vis = () => { if (R.acabo) return; document.hidden ? a.pause() : a.play().catch(() => {}); }, R = { vol(v) { if (k && C && !R.acabo) k.gain.setTargetAtTime(v, C.currentTime, 0.4); }, acabo: false, suena: !!con, t: () => (R.acabo ? dura : con ? a.currentTime : performance.now() / 1000 - t0), para() { if (R.acabo) return; R.acabo = true; setTimeout(() => libre(), 1100); if (!a) return; document.removeEventListener('visibilitychange', vis); k.gain.setTargetAtTime(0, C.currentTime, 0.2); setTimeout(() => { a.pause(); URL.revokeObjectURL(a.src); k.fuera(); }, 1200); } };
   if (con) document.addEventListener('visibilitychange', vis); return R;
 }
 // la misma melodía en una caja de música: [nota, segundo, duración]

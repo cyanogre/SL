@@ -26,8 +26,10 @@ export const T1 = [
             - Pues hay alguien dentro. Tendríamos que llamar a la policía.
             ~ Clara puso el tintero derecho. Tardó más de lo que hacía falta.
             ^oYa vinieron. Dos veces. La segunda me preguntaron si dormía bien.
-            - ^s¿Usted también lo ha oído?
-            ~ Cerró la libreta. Me pareció que iba a decirme que sí.
+            - ^s¿Y usted qué oyó?
+            * calla 1.8
+            ^iLo suficiente para no dormir en esta planta.
+            ~ Cerró la libreta.
             ^nAquí debajo hay una silla, si quiere sentarse. ^dEstá usted blanco.
             ^tSeñor Marsh, ¿qué le han contado de su madre?
             - Que se ahogó.
@@ -323,7 +325,7 @@ export const T1 = [
         t: 'Registrar la emisora', n: 3, en: { it: ['relojradio', 'cintas', 'micro'] }, run: async (g, k) => {
           if (k === 'relojradio') { await g.di('~', '~ Descolgué el reloj de la pared. Pesaba menos de lo que parecía.'); g.ui.cierra(); if (!(await g.lupa.mira(k, ['cristal', 'horquilla', 'hora']))) return false; }
           if (k === 'cintas') await g.di('~', '~ Habría unas trescientas cintas, en cajas ordenadas por letras. Entre la A y la C faltaba una caja.\n~ Pasé el dedo por el hueco. Apenas se manchó. A un centímetro de allí, en el canto de la balda, se me hundió la uña en el polvo.\n* pista cajaB\n~ Me agaché para mirar más de cerca. Hasta se veían las marcas de los dedos de quien había sacado la B. Tenía que haber sido este mes. Yo ya había pedido el billete.');
-          if (k === 'micro') await g.di('~', '~ Me senté en la silla de Lena. No tuve que mover el micrófono. Me quedaba justo a la altura de la boca.\n~ Dije «hola» y se movió la aguja. Comprobé el interruptor. Estaba apagado.\n~ Dije «hola» otra vez, más bajo. La aguja subió un poco menos.');
+          if (k === 'micro') await g.di('~', '~ Me senté en la silla de Lena. No tuve que mover el micrófono. Me quedaba justo a la altura de la boca.\n* gesto 0 Decir «hola»\n~ Se movió la aguja. Comprobé el interruptor. Estaba apagado.\n* gesto 0 Decirlo otra vez, más bajo\n* calla 1.6\n~ La aguja subió un poco menos.');
         },
       },
       {

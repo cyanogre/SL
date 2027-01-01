@@ -124,6 +124,9 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/visiones.mjs` | Las cuarenta apariciones de la hora perdida: se forman, se cuentan y no dejan rastro |
 | `node tests/opening.mjs` | Cada plano del opening, que vaya al compás de la canción, que se salte y que lleve a la partida |
 | `node tests/controles.mjs` | Izquierda y derecha, cámara, asientos y obstáculos |
+| `node tests/roces.mjs` | Que cada mujer empiece fría, tenga su roce y haya que arreglarlo antes de quererse |
+| `node tests/gestos.mjs` | Las escenas grandes con el teclado: los gestos que hace el jugador, los silencios y la hoja de la noche |
+| `node tests/grabacion.mjs [carpeta]` | Graba lo que suena hablando junto al mar, canal por canal, y busca chasquidos, saturación y tirones del tema |
 
 ## Licencias de terceros
 

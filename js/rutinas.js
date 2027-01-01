@@ -20,6 +20,7 @@ export const RUTINA = {
   dorian: (d, ll) => E([[8.6, 'hotel:mesa2'], [10.4, d % 2 ? [24.6, 136.4, -0.6] : [12, 118, 0.5]], [12.8, 'benny:tab4'], [14.4, d === 1 || d === 4 ? [58, -72.6, PI] : 'hotel:sofa'], [17.4, [30, 142.2, 0]], [19.4, 'bar:piano', 'toca'], [23, 'hotel:mesa2'], [24, null]]),
   // el taxi está siempre en la plaza; él, casi siempre al lado
   eddie: () => E([[7, 'hotel:centro'], [9.8, [32.6, 118.7, 0.15]], [13, 'benny:res2'], [14, [32.6, 118.7, 0.15]], [19.6, 'bar:tab4'], [22.8, null]]),
+  // (el día de la llegada no abre: lo mira vecinos.js)
   maud: (d) => E([[9, [27.6, 130.88, 0]], [19, null]]),
   toby: (d, ll) => E([[8.4, ll ? 'hotel:ventana' : [16.2, 131.4, 0.6]], [11.8, null], [14.5, ll ? 'benny:radio' : [36.4, 133.6, -0.8]], [18.6, 'hotel:espera2'], [19.6, null]]),
 };

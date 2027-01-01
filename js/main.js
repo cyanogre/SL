@@ -27,6 +27,7 @@ import { Trama } from './guion.js';
 import { Cosas } from './cosas.js';
 import { repone } from './encargos.js';
 import { Cine } from './cine.js';
+import { hoja } from './pulso.js';
 import { Hora } from './hora.js';
 import { Juegos } from './juegos.js';
 import * as audio from './audio.js';
@@ -149,7 +150,7 @@ class Juego {
   fuera0(id, o = {}) { const q = o.a ? { x: o.a[0], z: o.a[1], ry: o.a[2] || 0 } : this.vec.puertaDe(id), P = this.player; this.sala = null; this.int.mete(null); const x = q.x + (o.a ? 0 : Math.sin(q.ry || 0) * 0.7), z = q.z + (o.a ? 0 : Math.cos(q.ry || 0) * 0.7); P.pos.set(x, Math.max(heightAt(x, z), 0) + 1.2, z); P.pos.y = this.G.col.ground(x, z, P.pos.y, 1.6); P.yaw = P.md = q.ry || 0; P.speed = 0; P.vy = 0; P.ground = true; P.off.set(0, 0, 0); this.cam.yaw = P.yaw + Math.PI; this.cam.pitch = 0.2; this.camara.corta(); this.vec.update(0.016); }
   // o: {h: hora de despertar, st: 0..1, txt, casa}
   async duerme(o = {}) {
-    const S = this.S, m = this.mode; this.mode = 'cut'; const tras = S.hour; await this.ui.fade(true, '', 1); if (await this.trama.toca('noche', '')) { this.mode = 'play'; return; } const dia = tras >= 5 ? 1 : 0; S.day += dia; S.hour = o.h ?? 7.5; const tarde = tras < 5 ? clamp((tras - 0.5) / 4, 0, 0.4) : 0; this.player.st = this.maxSt() * clamp((o.st ?? (this.sala === 'cabana' ? 1.12 : 1)) - tarde - (this.pena ? 0.1 : 0), 0.45, 1.12); S.st = this.player.st = Math.min(this.maxSt() * 1.12, this.player.st); this.rain = this.llueve ? 1 : 0; this.nuevoDia(); if (o.despierta) await o.despierta(); this.vec.reset(); const F = fecha(S.day); this.ui.negroTxt(''); $('#fade').innerHTML = `<p><i style="color:#c98a55">${F.s[0].toUpperCase() + F.s.slice(1)}, ${F.n} de ${F.m}</i></p>`; await wait(this.auto ? 10 : 1300); $('#fade').innerHTML = ''; this.camara.corta(); this.save(); await this.ui.fade(false, '', 1); this.mode = m === 'cut' ? 'play' : m === 'sit' ? 'play' : m; await this.trama.toca('manana', ''); this.save();
+    const S = this.S, m = this.mode; this.mode = 'cut'; const tras = S.hour; await this.ui.fade(true, '', 1); await hoja(this); if (await this.trama.toca('noche', '')) { this.mode = 'play'; return; } const dia = tras >= 5 ? 1 : 0; S.day += dia; S.hour = o.h ?? 7.5; const tarde = tras < 5 ? clamp((tras - 0.5) / 4, 0, 0.4) : 0; this.player.st = this.maxSt() * clamp((o.st ?? (this.sala === 'cabana' ? 1.12 : 1)) - tarde - (this.pena ? 0.1 : 0), 0.45, 1.12); S.st = this.player.st = Math.min(this.maxSt() * 1.12, this.player.st); this.rain = this.llueve ? 1 : 0; this.nuevoDia(); if (o.despierta) await o.despierta(); this.vec.reset(); const F = fecha(S.day); this.ui.negroTxt(''); $('#fade').innerHTML = `<p><i style="color:#c98a55">${F.s[0].toUpperCase() + F.s.slice(1)}, ${F.n} de ${F.m}</i></p>`; await wait(this.auto ? 10 : 1300); $('#fade').innerHTML = ''; this.camara.corta(); this.save(); await this.ui.fade(false, '', 1); this.mode = m === 'cut' ? 'play' : m === 'sit' ? 'play' : m; await this.trama.toca('manana', ''); this.save();
   }
   nuevoDia() { this.cosas.dia(); pension.amanece(this); repone(this); this.vec.hoyK = null; this.sync(); }
   // no puedo más: alguien me encuentra y me lleva a la cama

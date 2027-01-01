@@ -30,6 +30,7 @@ export const ETAPA_PTS = [0, 0, 8, 20, 34]; // además hace falta haber vivido l
 export const ITEMS = {
   // comer
   cafe: { n: 'Café para llevar', v: 1, st: 8, ic: 'cafe', d: 'Aguado, pero caliente. En vaso de cartón.' },
+  pan: { n: 'Barra de pan', st: 12, ic: 'pan', d: 'De la panadería de arriba. Cruje. Se acaba antes de las nueve.' },
   bocadillo: { n: 'Bocadillo de atún', v: 2, st: 18, ic: 'bocadillo', d: 'Pan de ayer, atún de siempre.' },
   hamburguesa: { n: 'Hamburguesa de Benny', v: 4, st: 32, barra: 1, ic: 'hamburguesa', d: 'Benny jura que lleva carne.' },
   tarta: { n: 'Tarta de calabaza', v: 3, st: 26, barra: 1, ic: 'tarta', d: 'Nell la corta más grande si le caes bien.' },

@@ -13,7 +13,6 @@ export const MIRAR = {
   casabenny: '~ Conté dos antenas y cuatro cerrojos en casa de Benny. En el felpudo ponía «Hola».\n~ Lo levanté por curiosidad. Debajo había otro cartelito. «Sabía que ibas a mirar.»',
   casanell: '~ En la ventana de la cocina de Nell se secaban dos tazas boca abajo. Una tenía una T azul en el fondo.',
   vacia1: '~ Del buzón de aquella casa cerrada asomaba la batidora del catálogo de primavera. Tiré un poco para ver si habían corregido lo de las velocidades.\n~ Seguía poniendo cinco. Tenía tres. El manual era mío.',
-  vacia2: '~ Por el cristal de la puerta se veía un interruptor de los de palanca, en la posición de encendido.\n~ Hice visera con la mano. Al fondo del pasillo aún había un poco de luz.',
   vacia3: '~ En la jamba habían ido apuntando a lápiz lo que crecía alguien. La última fecha era de hacía doce años.\n~ Me puse de espaldas a la puerta. La raya me quedaba justo en la costura del hombro.',
   casaodile: '~ De cerca se veía que acababan de pintar la casa de negro. Habían tenido el cuidado de quitar hasta el timbre.\n~ Del cable colgaba un papel. «De momento, llamad con los nudillos. Fuerte.»',
   tablon: '~ «Se suspende la misa hasta que venga el nuevo párroco. Órgano todas las noches.»\n~ A lápiz, en el margen, alguien había preguntado si se podía entrar a escuchar. «Sí, por favor.»',

@@ -1,4 +1,5 @@
 // Trama principal, capítulos cinco a ocho.
+import { gesto } from './pulso.js';
 export const T2 = [
   // ================= CINCO =================
   {
@@ -95,7 +96,7 @@ export const T2 = [
       {
         t: 'Vestíbulo. Vera ha reunido a todo el mundo', lluvia: 1, en: { sala: 'hotel' }, libre: 1, run: (g) => g.cine.apagon() },
       {
-        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); await g.di('~', '~ Bajé a oscuras, con una mano en la pared. El segundo escalón estaba suelto.\n~ Al llegar abajo toqué algo con el pie. Me agaché. Era una bota de agua. Metí la mano.\n~ ^sEstaba mojada. Y todavía templada.'); g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla parpadeó un poco y se quedó encendida.\n~ Había una mesa, dos sillas y las botas. Alguien las había puesto a secar muy derechas, con las puntas hacia la pared.\n~ Arriba se oyó a todo el mundo decir «ah» a la vez.'); } },
+        t: 'Volver a dar la luz desde el sótano', lluvia: 1, d: 'Una trampilla detrás de la escalera del vestíbulo', en: { it: 'cuadroluz' }, cond: (g) => g.S.tools.includes('inglesa'), sitio: { lasalle: [null] }, run: async (g) => { g.ui.cierra(); const m0 = g.mode; g.mode = 'cut'; await g.ui.fade(true, '', 0.5); const pie = async (t) => { await gesto(g, t); g.sfx('step', 'wood'); await g.cine.pausa(0.6); }; await pie('Bajar un escalón'); await pie('Buscar el segundo'); g.sfx('golpes', 0.35); g.susto(0.4); await g.ui.lee(['Estaba suelto. Me lo habían avisado.']); await pie('Bajar otro'); await pie('Bajar el último'); await g.ui.lee(['Toqué algo con el pie. Me agaché. Era una bota de agua.']); await gesto(g, 'Meter la mano', { s: 1.5 }); await g.cine.pausa(1); await g.ui.lee(['Estaba mojada. Y todavía templada.']); await g.ui.fade(false, '', 0.4); g.mode = m0; g.hace('trabaja', 2.4); g.gasta(9, 'manos'); g.sube('manos', 10); await g.cine.pausa(2.4); g.sfx('palanca'); g.S.flags.apagon = 0; g.apagon = 0; await g.di('~', '~ La bombilla parpadeó un poco y se quedó encendida.\n~ Había una mesa, dos sillas y las botas. Alguien las había puesto a secar muy derechas, con las puntas hacia la pared.\n~ Arriba se oyó a todo el mundo decir «ah» a la vez.'); } },
       {
         t: 'Registrar la bodega', lluvia: 1, n: 2, en: { it: ['manifiesto', 'tunel'] }, sitio: { lasalle: [null] }, run: async (g, k) => {
           if (k === 'manifiesto' && !(await g.lupa.mira(k, ['perpetua', 'firmas']))) return false;
@@ -198,10 +199,12 @@ export const T2 = [
             ^dHabía tierra encima de la hierba. Yo nunca dejo tierra encima de la hierba.
             ~ Me dio la pala.
             ^kCava tú. Yo le voy a explicar a ella lo que estamos haciendo.
+            * gesto 2.2 Cavar
             ~ A un palmo encontré una caja de zapatos. Odile seguía hablando con la señora Bell cuando levanté la tapa. Dentro había una bobina con una B a lápiz.
             ^sEstá entera.
             - Sí.
             ^p¿Y por qué no la rompió?
+            * calla 1.6
             - No lo sé.
             ~ Al terminar me agaché con Odile a recoger, pellizco a pellizco, la tierra que había quedado encima de la hierba.`,
         }, run: async (g, k) => { await g.di(k, g.trama.map.c7.pasos[2].con[k]); g.trato(k, 4); g.S.rel[k].hoy = g.S.day; if (k === 'odile') g.gasta(8, 'manos'); },

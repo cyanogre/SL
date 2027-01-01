@@ -256,15 +256,21 @@ export const CAREOS = {
       - Cuando llegó a la emisora, ¿estaba sola?
       ^nSí. Le pedí que me dejara explicarle lo del parte. ^tMe arrimó una silla y me puso delante el micrófono. Quería que lo explicara por la radio.
       - ¿Y usted?
-      ^qLa maté, Leo. ^kY a tu madre le di la mano para subir a la barca, que resbalaba. Y luego le corté el cabo.
+      * calla 2.2
+      ^qLa maté, Leo.
+      * calla 2.6
+      ^kY a tu madre le di la mano para subir a la barca, que resbalaba. Y luego le corté el cabo.
       ~ Me quedé mirando el agua por el cristal. Bell me puso una mano en la espalda.
       ^qAnda, hijo. Respira por la nariz, que por la boca te vas a ahogar.
+      * gesto 2.4 Respirar por la nariz
+      * calla 1.4
       ~ Lo había dicho con las mismas pausas. Hasta el «anda».
       - Yo le pregunté si le quedaba suelto.
       ^s¿Cómo?
       - Para el teléfono. Me daba apuro que se le acabaran las monedas por mi culpa.
       ^kTe dije que llamaba desde casa.
       - Fue usted el que me llamó.
-      ^qSí, hijo. Fui yo.`,
+      ^qSí, hijo. Fui yo.
+      * calla 2.4`,
   },
 };
