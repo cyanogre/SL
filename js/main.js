@@ -34,6 +34,7 @@ import { frase } from './frases.js';
 import * as pension from './pension.js';
 import { fondo } from './bar.js';
 import { clamp, lerp, damp, angDiff, dampAng, rng, noise } from './util.js';
+const GRAMOLA = { ...DISCOS[0], graba: 'medianoche' }; // el disco de Rox, cuando se elige, es la grabación
 
 export const KEY = 'merrow-v1', HOUR = 44; // segundos reales por hora de juego
 const $ = (s) => document.querySelector(s), touch = matchMedia('(pointer: coarse)').matches || /[?&]touch/.test(location.search), sfx = audio.sfx, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -190,7 +191,7 @@ class Juego {
     const S = this.S; if (this.mode === 'play') { this.focus = this.near(); this.canFish = !this.sala && !this.hora.on && S.tools.includes('cana') && !this.bici && !this.coche && this.fishing.spot(); const L = []; if (this.focus) L.push({ k: 'E', t: this.focus.label, f: () => this.act() }); if (this.canFish) L.push({ k: 'F', t: S.inv.cebo ? `Pescar (cebo ${S.inv.cebo})` : 'Pescar (sin cebo)', f: () => this.fishKey() }); if (S.tools.includes('bici') && !touch && !S.flags.bk && !this.sala && !this.coche) L.push({ k: 'B', t: 'Bicicleta', f: () => this.juegos.montar() }); if (this.bici) S.flags.bk = 1; this.ui.prompt(L); this.tb.f.hidden = !this.canFish; this.tb.b.hidden = !S.tools.includes('bici') || !!this.sala || !!this.coche; this.tb.b.classList.toggle('on', !!this.bici); } else if (this.mode === 'sit') this.ui.prompt([{ k: 'E', t: this.sit.bath ? 'Salir del agua' : 'Levantarme', f: () => this.standUp() }]); this.ui.tick();
   }
   soundscape(dt, p, n) {
-    if ((this.sT = (this.sT || 0) - dt) > 0) return; const e = (this.sT = 0.2), S = this.S, ti = this.mode === 'title', s = this.sala, bar = Math.hypot(p.x - 0.6, p.z - 105), ab = S.hour >= 17 || S.hour < 2.5, d = ti || this.hora.on || this.musica || this.juegos.act?.k === 'sesion' ? null : S.suena && (s === 'cabana' || s === 'bar') ? S.suena : (s === 'bar' || (!s && bar < 18 && ab)) ? 'd0' : s === 'hotel' && S.discos.includes('d1') ? 'd1' : null; audio.pon(d ? DISCOS.find((x) => x.id === d) : null);
+    if ((this.sT = (this.sT || 0) - dt) > 0) return; const e = (this.sT = 0.2), S = this.S; void this.cosas.vigila(); const ti = this.mode === 'title', s = this.sala, bar = Math.hypot(p.x - 0.6, p.z - 105), ab = S.hour >= 17 || S.hour < 2.5, d = ti || this.hora.on || this.musica || this.juegos.act?.k === 'sesion' ? null : S.suena && (s === 'cabana' || s === 'bar') ? S.suena : (s === 'bar' || (!s && bar < 18 && ab)) ? 'd0' : s === 'hotel' && S.discos.includes('d1') ? 'd1' : null; audio.pon(d === 'd0' && S.suena === 'd0' && s ? GRAMOLA : d ? DISCOS.find((x) => x.id === d) : null);
     // el tema principal: en el título, en el ferry, en los créditos y dos veces al día, al salir por la mañana y cuando cae la tarde. Entre medias, el trío
     const turno = S.day + (S.hour < 12 ? 'm' : S.hour >= 17 ? 't' : ''), sale = !ti && !s && this.mode === 'play' && /[mt]$/.test(turno) && S.hour >= 6 && S.hour < 21 && this.turno !== turno, va = ti || this.cred || (this.started && !S.flags.llegada) ? 2 : d || this.musica || this.hora.on || this.juegos.act ? 0 : sale ? 2 : 1;
     const viva = audio.principal(va, ti || this.cred ? 1 : this.mode === 'play' ? 0.8 : 0.5); if (viva && !ti && /[mt]$/.test(turno) && (sale || !S.flags.llegada)) this.turno = turno;

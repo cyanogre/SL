@@ -35,7 +35,7 @@ def pide(O, n):
     if os.path.exists(d + '/hoja.png'): return 'ya ' + n
     h = H[n]; t = TEX + h if isinstance(h, str) else HOJA + '\n'.join(f'{i + 1}. {x[1]}' for i, x in enumerate(h))
     with open(d + '/log.txt', 'w') as lg:
-        try: subprocess.run(['codex', 'exec', '--skip-git-repo-check', '-s', 'workspace-write', '-'], cwd=d, input=t, text=True, stdout=lg, stderr=lg, timeout=900)
+        try: subprocess.run(['codex', 'exec', '-m', os.environ.get('CODEX_M', 'gpt-6-luna'), '-c', 'model_reasoning_effort="low"', '--skip-git-repo-check', '-s', 'workspace-write', '-'], cwd=d, input=t, text=True, stdout=lg, stderr=lg, timeout=900)
         except subprocess.TimeoutExpired: pass
     return ('bien ' if os.path.exists(d + '/hoja.png') else 'MAL ') + n
 

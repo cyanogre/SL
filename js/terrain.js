@@ -22,7 +22,8 @@ const arr = (x, z) => { const c = Math.cos(ARROYO.a), n = Math.sin(ARROYO.a), dx
 export const arrXZ = (s, w) => [POND.x + Math.cos(ARROYO.a) * s - Math.sin(ARROYO.a) * w, POND.z + Math.sin(ARROYO.a) * s + Math.cos(ARROYO.a) * w];
 const TERRACES = [[70, 72, 15, 7, 5.6], [68, 55, 15, 7, 7.6], [70, 38, 14, 7, 9.8]]; // x z semiancho semifondo altura
 // casas en cuesta: el terreno se allana bajo la planta y delante de la puerta, a la altura de la calle [x, z, giro, ancho, fondo]
-const SOLARES = [[86, 96.6, -0.35, 9, 7], [-52, 96, 0, 7, 6], [-55.5, 84, 0.4, 6, 5.4], [-36, 84, -0.2, 6, 5.4], [-47.6, 62.5, 1.3, 6, 5.4], [-32, 57.6, 0.55, 6.4, 5.6], [136, 7, 0, 6.5, 5], [60, -83.5, 0, 11, 6]];
+const SOLARES = [[86, 96.6, -0.35, 9, 7], [-52, 96, 0, 7, 6], [-55.5, 84, 0.4, 6, 5.4], [-36, 84, -0.2, 6, 5.4], [-47.6, 62.5, 1.3, 6, 5.4], [-32, 57.6, 0.55, 6.4, 5.6], [136, 7, 0, 6.5, 5], [60, -83.5, 0, 11, 6],
+  [-17, 100.3, -0.19, 6, 5.4], [94.6, 85.5, 1.19, 5.6, 5.4], [34.8, 67.7, 1.51, 6.4, 5.4], [51.2, 120.7, -3.12, 6, 5.2]]; // Vera, Iris, Rox y Benny
 export const PADDIES = TERRACES;
 
 export const PLACES = {
@@ -49,7 +50,7 @@ const TRAIL_DEF = [
   { id: 'area', w: 3.4, asf: 1, p: [[-30, -91.4], [-22, -96.6], [-10, -97.2], [2, -96.6], [9, -93]] },
   { id: 'norte', w: 2.3, asf: 1, p: [[-58, -82], [-38, -90], [-8, -92], [14, -94], [28, -98.5], [40, -92], [45.4, -85], [47.2, -77.5], [51.2, -72.9], [57.5, -71.8], [64.5, -69.8], [78, -56], [96, -36], [99, -14], [95, 4], [89, 20]] },
   { id: 'huerta', w: 1.6, p: [[44.5, 111], [44.5, 101], [44, 90], [43, 76], [44, 62], [52, 46], [53, 28], [53, 6]] },
-  { id: 'cementerio', w: 1.5, p: [[10, 64], [0, 65], [-9, 62], [-16, 61]] },
+  { id: 'cementerio', w: 1.5, p: [[10, 64], [0, 65.4], [-9, 67.6], [-15, 67.2], [-16, 64.5], [-16, 60]] },
   { id: 'viento', w: 1.5, p: [[-73, -64], [-86, -48], [-94, -24], [-83, -12], [-91, 0], [-84, 16], [-78, 35]] },
   { id: 'barrio', w: 1.8, p: [[-44, 107], [-43.5, 96], [-46, 85], [-42, 76], [-31, 68], [-16, 61]] },
   { id: 'atajo', w: 1.4, p: [[-42, 76], [-55, 63], [-57, 44], [-62, 21]] },
@@ -275,11 +276,14 @@ export function buildTextures() {
   const ts = new THREE.DataTexture(SPLAT, SN, SN, THREE.RGBAFormat); ts.magFilter = ts.minFilter = THREE.LinearFilter; ts.needsUpdate = true; shared.tSplat.value = ts;
   shared.tNoise.value = noiseTexture();
 }
+// fosa abierta en el cementerio: el suelo y su sombra se recortan con el borde mordido. Centro y semilados
+export const FOSA = { x: -10.2, z: 61.4, w: 0.56, d: 1.1 };
+const CORTE = `vec2 fp=vWP.xz-vec2(${FOSA.x.toFixed(2)},${FOSA.z.toFixed(2)}); if(abs(fp.x)<.9&&abs(fp.y)<1.4){ float fm=sin(fp.x*17.+fp.y*9.)*.018+sin(fp.y*23.-fp.x*5.)*.016+sin(fp.y*51.+fp.x*43.)*.008; if(abs(fp.x)<${FOSA.w.toFixed(2)}+fm&&abs(fp.y)<${FOSA.d.toFixed(2)}+fm) discard; }`;
 export function patchGround(m) {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position; vWN=normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;\n' + GROUND_GLSL).replace('#include <color_fragment>', 'diffuseColor.rgb = groundColor(vWP, normalize(vWN));');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;\n' + GROUND_GLSL).replace('#include <color_fragment>', CORTE + '\ndiffuseColor.rgb = groundColor(vWP, normalize(vWN));');
   };
   return m;
 }
@@ -295,7 +299,7 @@ export function terrainMesh() {
     if (top < -11) continue;
     for (let j = 0; j < C; j++) for (let i = 0; i < C; i++) { const a = j * (C + 1) + i, b = a + 1, c = a + C + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
-    const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = true; g.add(m);
+    const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; m.castShadow = true; g.add(m); geo.computeBoundingBox(); if (geo.boundingBox.containsPoint(new THREE.Vector3(FOSA.x, heightAt(FOSA.x, FOSA.z), FOSA.z))) { const s = (m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); s.onBeforeCompile = (q) => { q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=position;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <map_fragment>', CORTE + '\n#include <map_fragment>'); }; }
   }
   return g;
 }

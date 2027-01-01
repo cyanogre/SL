@@ -1,4 +1,4 @@
-// Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y tres canciones: el tema principal, la nana y la de Rox.
+// Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y grabaciones: el tema principal, la lluvia, la nana y las dos de Rox.
 import { clamp, damp, lerp, rng } from './util.js';
 import { VOCES } from './voces.js';
 let C, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
@@ -136,6 +136,14 @@ function giraPrincipal() { // true mientras el trío tenga que callarse
   if (si) { PR.fuera = 0; if (!PR.viva && C.currentTime < PR.tras) return q > 1; if (PR.a.paused) suena(); return true; }
   if (!PR.a.paused && C.currentTime > (PR.fuera ||= C.currentTime + 1.6)) PR.a.pause(); return false;
 }
+// las otras grabaciones que suenan solas: la de la lluvia y la de la gramola. Se cargan la primera vez que hacen falta; entre una vuelta y otra hay un rato de trío
+const PISTAS = { lluvia: [0.95, 50], medianoche: [0.9, 9] }, PI_ = {};
+function giraPista(k) { // true mientras el trío tenga que callarse
+  if (k && !PI_[k]) { const a = new Audio(), g = C.createGain(), p = (PI_[k] = { a, g, tras: 0, t0: C.currentTime, viva: 0 }); g.gain.value = 0; C.createMediaElementSource(a).connect(g).connect(busM); a.onended = () => { p.viva = 0; p.tras = C.currentTime + PISTAS[k][1]; }; a.onerror = () => { p.no = 1; }; fetch(new URL(`../musica/${k}.mp3`, import.meta.url)).then((r) => { if (!r.ok) throw r.status; return r.blob(); }).then((b) => { a.src = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); p.ok = 1; }).catch(() => { p.no = 1; }); }
+  let si = false; for (const q in PI_) { const p = PI_[q], on = q === k && !p.no && (p.viva || C.currentTime >= p.tras); p.g.gain.setTargetAtTime(on && p.ok ? PISTAS[q][0] * quiere.g : 0, C.currentTime, on ? 0.8 : 0.4); if (on) { p.fuera = 0; if (!p.ok) { si ||= C.currentTime - p.t0 < 5; continue; } si = true; if (p.a.paused) { p.viva = 1; p.a.play().catch((e) => { if (e.name !== 'AbortError') p.no = 1; }); } } else if (!p.a.paused && C.currentTime > (p.fuera ||= C.currentTime + 1.8)) p.a.pause(); }
+  return si;
+}
+export const sonando = () => Object.keys(PI_).filter((k) => !PI_[k].a.paused);
 // una grabación de verdad. Devuelve su reloj; si no se puede oír, el reloj corre igual y la escena no se pierde
 const GRAB = {};
 export async function cancion(url, dura, g = 1) {
@@ -160,7 +168,7 @@ function giraTema() {
     if (k === 0) { voz('piano', A[0], e * 5, g * 0.62, t, busM); if (!TM.solo) for (const m of A.slice(1)) tone(hz(m), t, e * 9, 0.02, 'sine', { at: e * 2.4, bus: busM, wet: 1 }); } else if (k === 2 || k === 4 || k === 6) note(hz(A[k / 2]), t, g * 0.5, { bus: busM, pan: -0.2 }); ti++; }
 }
 function music() {
-  if (!C || C.state !== 'running' || vol.music <= 0) return void PR?.a.pause(); if (giraPrincipal()) return; if (TM) return giraTema(); if (mudo) return; if (DISC) return gira(); if (E.mode === 'hora') { if (C.currentTime > nt) { nt = C.currentTime + 3.5 + Math.random() * 4; const f = hz([50, 53, 57, 60, 62][(Math.random() * 5) | 0]); tone(f, C.currentTime, 6, 0.05, 'sine', { bus: busM, wet: 1, at: 1.8 }); tone(f * 1.498, C.currentTime + 0.7, 5, 0.02, 'sine', { bus: busM, wet: 1, at: 2 }); if (Math.random() < 0.4) note(f * 2, C.currentTime + 1.5, 0.12, {}); } return; } if (E.mode === 'nada') return; if (!busQ) { busQ = C.createGain(); busQ.gain.value = 0.62; busQ.connect(busM); } if (E.mode === 'careo') return careo(); const M = MODES[E.mode] || MODES.day, e = 60 / M.bpm / 2; if (nt < C.currentTime) nt = C.currentTime + 0.1;
+  if (!C || C.state !== 'running' || vol.music <= 0) { for (const k in PI_) PI_[k].a.pause(); return void PR?.a.pause(); } const pr = giraPrincipal(), pi = giraPista(pr || TM || mudo ? null : DISC ? DISC.graba : E.mode === 'rain' ? 'lluvia' : null); if (pr || pi) return; if (TM) return giraTema(); if (mudo) return; if (DISC) return gira(); if (E.mode === 'hora') { if (C.currentTime > nt) { nt = C.currentTime + 3.5 + Math.random() * 4; const f = hz([50, 53, 57, 60, 62][(Math.random() * 5) | 0]); tone(f, C.currentTime, 6, 0.05, 'sine', { bus: busM, wet: 1, at: 1.8 }); tone(f * 1.498, C.currentTime + 0.7, 5, 0.02, 'sine', { bus: busM, wet: 1, at: 2 }); if (Math.random() < 0.4) note(f * 2, C.currentTime + 1.5, 0.12, {}); } return; } if (E.mode === 'nada') return; if (!busQ) { busQ = C.createGain(); busQ.gain.value = 0.62; busQ.connect(busM); } if (E.mode === 'careo') return careo(); const M = MODES[E.mode] || MODES.day, e = 60 / M.bpm / 2; if (nt < C.currentTime) nt = C.currentTime + 0.1;
   while (nt < C.currentTime + 0.5) { // el trío: contrabajo y escobillas siempre; la voz entra, dice algo y se calla
     const k = beat % 8, bar = (beat / 8) | 0, W = RUEDAS[M.prog], c = W[bar % W.length], sec = (bar / 4) | 0; if (!(sec % 5 === 4)) paso(M, beat, nt, e, busQ); if (k === 0) { if (bar % 2 === 0 || !motif.length) { motif = []; let i = 3 + ((R() * 5) | 0); for (let q = 0; q < 8; q++) if (R() < M.p * (q % 2 ? 0.7 : 1.15)) { i = clamp(i + [-2, -1, -1, 1, 1, 2][(R() * 6) | 0], 0, M.sc.length * 2 - 1); motif.push([q, i]); } } rest = sec % 3 === 2 || (bar % 4 === 3 && R() < 0.7); }
     if (!rest) for (let j = 0; j < motif.length; j++) if (motif[j][0] === k) { const i = motif[j][1], L = M.sc.length, len = Math.min(3, (motif[j + 1]?.[0] ?? 8) - k); let m = M.k + 12 + M.sc[i % L] + 12 * ((i / L) | 0); if (k === 0) { const t = AC[c[1]].map((v) => M.k + 12 + c[0] + v); m = t.reduce((a, v) => (Math.abs(((v - m + 6) % 12) - 6) < Math.abs(((a - m + 6) % 12) - 6) ? v : a)); } voz(M.voz, m, len * e, M.voz === 'sax' ? 0.075 : 0.1, nt + (k % 2 ? 0.32 * e : 0) + R() * 0.015, busQ); }

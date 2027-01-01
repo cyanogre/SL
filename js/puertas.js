@@ -6,11 +6,11 @@ import { EDIFICIOS } from './arquitectura.js';
 import { CASA, CASA_PUB } from './rutinas.js';
 import { clamp, damp } from './util.js';
 import * as audio from './audio.js';
-const HOJA = { bar: '#5b2730', hotel: '#3b4a42', poli: '#4a3427', benny: '#2d5558', clinica: '#3f6f5f', faro: '#a93d2e', cabana: '#a5542f', capilla: '#4a3427', radio: '#4a5a5f', odile: '#7a4f9a', sunny: '#a93d2e', bell: '#2f5670', gus: '#2f5670', nell: '#6d2c34' };
+const HOJA = { bar: '#5b2730', hotel: '#3b4a42', poli: '#4a3427', benny: '#2d5558', casa_benny: '#c08a34', clinica: '#3f6f5f', faro: '#a93d2e', cabana: '#a5542f', capilla: '#4a3427', radio: '#4a5a5f', odile: '#7a4f9a', sunny: '#a93d2e', bell: '#2f5670', gus: '#2f5670', nell: '#6d2c34', vera: '#34506b', rox: '#7a2f2c', iris: '#8f2f45' };
 export class Puertas {
   constructor(g) {
     this.g = g; this.d = {}; this.o = g.G.world.puertas;
-    for (const C of [CASA, CASA_PUB]) for (const id in C) { const c = C[id]; if (typeof c === 'string') continue; let b = null, bd = 1e9; for (const e of EDIFICIOS) { const d = Math.hypot(e[0] - c[0], e[1] - c[1]); if (d < bd) { bd = d; b = e; } } const [ex, ez, ry, , d, , px] = b, s = Math.sin(ry), q = Math.cos(ry), l = d / 2 + 1.3, x = ex + px * q + l * s, z = ez - px * s + l * q; this.o[id] = { x, z, ry, y: heightAt(x, z), casa: 1 }; }
+    for (const C of [CASA, CASA_PUB]) for (const id in C) { const c = C[id]; if (typeof c === 'string') continue; let b = null, bd = 1e9; for (const e of EDIFICIOS) { const d = Math.hypot(e[0] - c[0], e[1] - c[1]); if (d < bd) { bd = d; b = e; } } const [ex, ez, ry, , d, , px] = b, s = Math.sin(ry), q = Math.cos(ry), l = d / 2 + 1.3, x = ex + px * q + l * s, z = ez - px * s + l * q; this.o[this.o[id] ? 'casa_' + id : id] = { x, z, ry, y: heightAt(x, z), casa: 1 }; }
   }
   // el plano de la fachada se mide una vez, la primera vez que alguien va a cruzarla
   de(id) {

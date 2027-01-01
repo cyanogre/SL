@@ -34,7 +34,7 @@ export class Vecinos {
     this.pub = {}; const v = this.list.gus; v.cana = makeRod(); v.cana.visible = false; v.p.hand.add(v.cana);
     this.cats = GATOS.map(([name, a, b, c, h], i) => { const cat = new Cat(a, b, c); g.G.scene.add(cat.root); const tono = [1.02, 0.84, 1.2, 0.92, 1.1, 0.98][i]; return { name, cat, voz: 3 + Math.random() * 20, vio: 0, maulla(v = 1) { this.voz = 25 + Math.random() * 45; cat.boca = 0.7; audio.maulla(v, tono); }, h, x: h[0], z: h[1], tx: h[0], tz: h[1], w: 2, happy: 0, run: 1.2, y: heightAt(h[0], h[1]) + 1 }; });
   }
-  casa(n, id, c) { const P = this.puertas; n.casa = typeof c === 'string' ? c : null; n.pd = n.casa || (P.o[id] ? id : 'nell'); n.puerta = [P.o[n.pd].x, P.o[n.pd].z]; }
+  casa(n, id, c) { const P = this.puertas; n.casa = typeof c === 'string' ? c : null; n.pd = n.casa || (P.o['casa_' + id] ? 'casa_' + id : P.o[id] ? id : 'nell'); n.puerta = [P.o[n.pd].x, P.o[n.pd].z]; }
   ficha(id) { return this.list[id] || this.pub[id]; }
   get todos() { return [...Object.values(this.list), ...Object.values(this.pub)]; }
   // ---------- el público y el vestido ----------

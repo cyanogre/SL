@@ -1,0 +1,35 @@
+// La fosa a medio cavar del cementerio. El suelo de la isla se recorta de verdad (terrain.js) y debajo van las paredes de tierra, el fondo y el montón que se ha sacado.
+import * as THREE from '../vendor/three.module.min.js';
+import { heightAt, FOSA } from './terrain.js';
+import { Mesher } from './mesher.js';
+import { rng, lerp } from './util.js';
+
+const R = rng(907), ONDA = Array.from({ length: 64 }, () => R() - 0.5), onda = (t) => { const i = Math.floor(t), f = t - i, a = ONDA[((i % 64) + 64) % 64], b = ONDA[(((i + 1) % 64) + 64) % 64]; return a + (b - a) * f * f * (3 - 2 * f); };
+const col = (h) => new THREE.Color(h), CAPAS = [[0, '#5a4630'], [0.07, '#47362a'], [0.24, '#5c4431'], [0.5, '#7d5c3e'], [0.95, '#6d4c36'], [1.7, '#4d372b']].map(([d, c]) => [d, col(c)]);
+function tierra(d, r) { let i = 0; while (i < CAPAS.length - 2 && CAPAS[i + 1][0] < d) i++; const [a, A] = CAPAS[i], [b, B] = CAPAS[i + 1]; return A.clone().lerp(B, Math.min(1, Math.max(0, (d - a) / (b - a)))).multiplyScalar(0.9 + r * 0.22); }
+function malla(P, Q, I, mat) { let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Q, 3)); g.setIndex(I); g = g.toNonIndexed(); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m; }
+
+export function fosa(m, mats, scene) {
+  const { x, z, w, d } = FOSA, mat = mats.base.clone(), HONDO = 1.62, D = [0.012, 0.06, 0.14, 0.27, 0.45, 0.68, 0.95, 1.25, HONDO + 0.12], g = new THREE.Group(); mat.side = THREE.DoubleSide;
+  // paredes: una tira cerrada alrededor, con los tajos de la pala
+  const B = [], n = 9, k = 15; for (let i = 0; i < n; i++) B.push([-w + (2 * w * i) / n, -d, 0, -1]); for (let i = 0; i < k; i++) B.push([w, -d + (2 * d * i) / k, 1, 0]); for (let i = 0; i < n; i++) B.push([w - (2 * w * i) / n, d, 0, 1]); for (let i = 0; i < k; i++) B.push([-w, d - (2 * d * i) / k, -1, 0]);
+  const P = [], Q = [], I = [], L = B.length; for (let j = 0; j < D.length; j++) for (let i = 0; i < L; i++) { const [a, b, nx, nz] = B[i], e = j === 0 ? 0.1 : 0.02 - D[j] * 0.06 + onda(i * 0.9 + j * 0.35) * 0.09 + onda(i * 2.3 + j * 5.1) * 0.05, px = x + a + (nx || Math.sign(a) * (Math.abs(a) > w - 0.01 ? 1 : 0)) * e, pz = z + b + (nz || (Math.abs(b) > d - 0.01 ? Math.sign(b) : 0)) * e; P.push(px, heightAt(px, pz) - D[j], pz); const c = tierra(Math.max(0, D[j]) + onda(i * 0.7) * 0.08, R()).multiplyScalar(lerp(1, 0.42, Math.min(1, D[j] / 1.5))); Q.push(c.r, c.g, c.b); }
+  for (let j = 0; j < D.length - 1; j++) for (let i = 0; i < L; i++) { const a = j * L + i, b = j * L + ((i + 1) % L), c = a + L, e = b + L; I.push(a, b, c, b, e, c); } g.add(malla(P, Q, I, mat));
+  // el fondo sube o baja según lo cavado
+  const F = [], G = [], J = [], a = 8, b = 14; for (let j = 0; j <= b; j++) for (let i = 0; i <= a; i++) { const u = i / a * 2 - 1, v = j / b * 2 - 1, o = Math.max(Math.abs(u), Math.abs(v)); F.push(u * (w + 0.1), onda(i * 1.7 + j * 3.3) * 0.11 + Math.max(0, o - 0.72) * 0.35, v * (d + 0.1)); const c = tierra(1.15, R()).multiplyScalar(0.62); G.push(c.r, c.g, c.b); }
+  for (let j = 0; j < b; j++) for (let i = 0; i < a; i++) { const q = j * (a + 1) + i; J.push(q, q + a + 1, q + 1, q + 1, q + a + 1, q + a + 2); } const sombra = mat.clone(); sombra.color.set('#9a8a80'); const fondo = malla(F, G, J, mat), y0 = heightAt(x, z); fondo.position.set(x, y0 - HONDO, z); g.add(fondo);
+  // raíces cortadas que asoman de la pared
+  for (let i = 0; i < 11; i++) { const s = i % 2 ? 1 : -1, v = (R() - 0.5) * 1.8 * d, pz = z + v, px = x + s * (w + 0.03), t = 0.1 + R() * 0.3; m.tube(0.014, 0.004, 0.16 + R() * 0.2, '#a08a66', px, heightAt(px, pz) - t, pz, { n: 4, r: [(R() - 0.5) * 1.2, 0, s * (1.9 + R() * 0.6)] }); }
+  // terrones y mata en el borde
+  for (let i = 0; i < 46; i++) { const q = B[(R() * L) | 0], o = 0.06 + R() * R() * 0.4, px = x + q[0] + q[2] * o + (R() - 0.5) * 0.12, pz = z + q[1] + q[3] * o + (R() - 0.5) * 0.12, r = 0.025 + R() * 0.055; m.rock(r, ['#6b5842', '#574632', '#7a5c40', '#4b3b2b'][i % 4], px, heightAt(px, pz) - r * 0.1, pz, { s: [1.2, 0.75, 1] }); }
+  // el montón: una sola loma irregular con terrones encima
+  const X = x + 1.62, N = 34, A = 12, mp = [], mq = [], mi = [], alto = (r, t) => Math.max(0, 1 - r) ** 0.85 * 0.74 * (0.82 + onda(t * 1.3 + 20) * 0.5) + onda(t * 2.1 + r * 9) * 0.1 * (1 - r); for (let j = 0; j <= A; j++) for (let i = 0; i < N; i++) { const t = (i / N) * Math.PI * 2, r = j / A, k2 = 1 + onda(i * 0.8 + 7) * 0.3, px = X + Math.cos(t) * r * 0.8 * k2, pz = z + Math.sin(t) * r * 1.3 * k2; mp.push(px, heightAt(px, pz) + (j === A ? -0.06 : alto(r, j ? (i / N) * 16 + 30 : 30) + (j && j < A ? (R() - 0.5) * 0.045 : 0)), pz); const c = tierra(0.3 + R() * 0.7, R() * 0.8); mq.push(c.r, c.g, c.b); }
+  for (let j = 0; j < A; j++) for (let i = 0; i < N; i++) { const p = j * N + i, q = j * N + ((i + 1) % N); mi.push(p, q, p + N, q, q + N, p + N); } const mont = malla(mp, mq, mi, mat); g.add(mont);
+  mont.updateMatrixWorld(); const rayo = new THREE.Raycaster(), suelo = (px, pz) => { rayo.set(new THREE.Vector3(px, y0 + 4, pz), new THREE.Vector3(0, -1, 0)); return Math.max(heightAt(px, pz), rayo.intersectObject(mont)[0]?.point.y ?? -99); };
+  const b2 = new Mesher(); for (let i = 0; i < 40; i++) { const t = R() * 6.28, r = Math.sqrt(R()) * 1.12, px = X + Math.cos(t) * r * 0.82, pz = z + Math.sin(t) * r * 1.3, q = 0.03 + R() * 0.07; if (px < x + w + 0.12) continue; b2.rock(q, ['#6b5842', '#574632', '#7a5c40', '#5a4030'][i % 4], px, suelo(px, pz) - q * 0.15, pz, { s: [1.2, 0.8, 1] }); }
+  // la pala clavada: hoja, mango y asidero
+  b2.at(X - 0.1, heightAt(X, z - 0.35) + 0.42, z - 0.35, 0.5, (m) => { m.box(0.21, 0.3, 0.02, '#6d7178', 0, -0.16, 0, { j: 0 }); m.tube(0.03, 0.022, 0.16, '#565a61', 0, 0.12, 0, { n: 7, j: 0 }); m.tube(0.019, 0.017, 0.86, '#8a6444', 0, 0.2, 0, { n: 7, j: 0 }); m.tube(0.016, 0.016, 0.2, '#7a5538', 0, 1.13, 0.0, { n: 6, j: 0, r: [0, 0, Math.PI / 2] }); for (const s of [-1, 1]) m.tube(0.012, 0.012, 0.13, '#565a61', s * 0.02, 1.03, 0, { n: 5, j: 0, r: [0, 0, -s * 0.62] }); }, 0.16, -0.12); g.add(b2.build(mats));
+  // las estacas y el cordel con que Odile la marca
+  const E = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => { const px = x + s * (w + 0.2), pz = z + t * (d + 0.2), y = heightAt(px, pz); m.tube(0.022, 0.016, 0.34, '#a98a5e', px, y - 0.08, pz, { n: 5 }); return new THREE.Vector3(px, y + 0.2, pz); }); for (const [a, b] of [[0, 1], [2, 3], [3, 0]]) { const p = E[a], q = E[b], v = q.clone().sub(p), l = v.length(), o = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, l, 4), new THREE.MeshToonMaterial({ color: '#d8cba6', gradientMap: mats.grad })); o.position.copy(p).lerp(q, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); g.add(o); }
+  scene.add(g); return { x, z, y: y0, pon(hecho) { const h = hecho ? HONDO : 0.72; fondo.position.y = y0 - h; fondo.material = h > 1 ? sombra : mat; this.hondo = h; } };
+}

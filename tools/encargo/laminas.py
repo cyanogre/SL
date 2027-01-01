@@ -40,7 +40,7 @@ def pide(O, n):
     a = []
     for k in ids: Image.open(f'{R}/arte/referencias/lapiz/{k}.webp').convert('RGB').resize((900, 900)).save(f'{d}/{k}.png'); a += ['-i', f'{d}/{k}.png']
     with open(d + '/log.txt', 'w') as lg:
-        try: subprocess.run(['codex', 'exec', '--skip-git-repo-check', '-s', 'workspace-write', *a, '-'], cwd=d, input=COMUN.format(quien=quien) + t, text=True, stdout=lg, stderr=lg, timeout=900)
+        try: subprocess.run(['codex', 'exec', '-m', os.environ.get('CODEX_M', 'gpt-6-luna'), '-c', 'model_reasoning_effort="low"', '--skip-git-repo-check', '-s', 'workspace-write', *a, '-'], cwd=d, input=COMUN.format(quien=quien) + t, text=True, stdout=lg, stderr=lg, timeout=900)
         except subprocess.TimeoutExpired: pass
     return ('bien ' if os.path.exists(d + '/lamina.png') else 'MAL ') + n
 

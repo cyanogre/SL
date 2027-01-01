@@ -72,6 +72,8 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Tema principal | `musica/tema.mp3`: título, ferry, créditos y dos veces al día al aire libre (por la mañana y al caer la tarde). El resto del tiempo improvisa el trío. Cuándo suena se decide en `js/main.js`; cómo, en `principal` de `js/audio.js` |
 | La nana | `musica/nana.mp3` y su escena en `js/nana.js`: letra, boca y planos van con el reloj de la grabación. Salta sola al entrar de noche en el hotel después de registrar la 307 |
 | La canción de Rox | `musica/cena.mp3` y `js/cena.js`: así se la conoce, cantando «Have You Eaten?» con el bar lleno. Letra, boca y planos van con el reloj de la grabación. El público vive en `js/vecinos.js` y vuelve los viernes |
+| «Medianoche» | `musica/medianoche.mp3` y `js/medianoche.js` («Your Usual, Midnight»): la acompaña Leo al piano en la misión de Rox, suena en la gramola y es lo que más canta ella de fondo en el bar |
+| La lluvia | `musica/lluvia.mp3`: suena cuando llueve, y entre vuelta y vuelta toca el trío. `giraPista` en `js/audio.js` |
 | Efectos de sonido | `sonidos/`, grabados con ElevenLabs a través de ChatGPT; qué trozo es cada uno, en `CINTA` de `js/audio.js`. Los que no están ahí se sintetizan |
 | Voces | `sonidos/voces.mp3`: saludos, risas, suspiros, toses y frases enteras del guion, una voz de ElevenLabs por persona. En `js/voces.js`: `VOCES` son los ruidos y `FRASES`, las frases (el texto tiene que ser igual, letra por letra, al del guion; cada una suena una vez por partida abierta); `DIARIO` son los saludos y muletillas, que se repiten con un descanso. Los maullidos van en `gente.gato`. El sonidito al hablar es `silaba` de `js/audio.js`; `sonidos/bar.mp3` es el murmullo del bar lleno |
 | Decorado de salas y fachadas | `js/decorado/`, hecho por ChatGPT; `js/decorado.js` lo reparte. La cuarta pared y el techo sólo se dibujan cuando la cámara está dentro |
@@ -103,6 +105,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/cimientos.mjs` | Que ningún edificio flote ni asome por debajo |
 | `node tests/objetos.mjs` | Abre cada objeto de cerca, pulsa todos sus sitios y arrastra sus piezas (puertas, tapas, manivelas), con ratón y con el dedo |
 | `node tests/textos.mjs` | Que ningún texto salga en blanco: todas las puertas a todas las horas y todo lo que se mira |
+| `node tests/clinica.mjs` | La clínica se cierra cuando sale la doctora, y nadie duerme en el trabajo |
 | `node tests/encargos.mjs` | Que el pescado, el dinero, los bancos y cada local sirvan para algo, y que las dos canciones no suenen seguidas |
 | `node tests/vida.mjs` | El tiempo que cuesta cada cosa, la cuenta del hotel hasta perder, la ronda, las frases y lo que pesa |
 | `node tests/puertas.mjs` | Que pegado a una puerta se siga pudiendo entrar o salir |

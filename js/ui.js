@@ -98,7 +98,7 @@ export class Ui {
   }
   // la letra de lo que se canta, a su ritmo: en pequeño, como suena; debajo, lo que dice
   canto(V, t, salta) {
-    const d = el('div', 'canto', '<p></p><button>Saltar</button>'), p = $('p', d), key = (k) => (k === 'esc' && salta(), true); let i = -1; this.layer.append(d); this.push(key); $('button', d).onclick = salta;
+    const d = el('div', 'canto', salta ? '<p></p><button>Saltar</button>' : '<p></p>'), p = $('p', d), key = (k) => (k === 'esc' && salta?.(), true); let i = -1; this.layer.append(d); this.push(key); if (salta) $('button', d).onclick = salta;
     const tic = setInterval(() => { const u = t(), n = V.findIndex(([a, b]) => u >= a && u < b); if (n === i) return; i = n; if (n < 0) return d.classList.remove('on'); p.innerHTML = `<i lang="en">${esc(V[n][2])}</i>${esc(V[n][3])}`; d.classList.add('on'); document.body.style.setProperty('--bv', p.offsetHeight + 26 + 'px'); document.body.classList.add('voz'); }, 50);
     return { quita: () => { clearInterval(tic); this.pop(key); document.body.classList.remove('voz'); d.remove(); } };
   }

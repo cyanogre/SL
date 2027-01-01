@@ -47,7 +47,7 @@ export class Hora {
     this.lista = [...cerca, ...quedan.filter((m) => !cerca.includes(m)).sort((a, b) => a.o - b.o)].slice(0, MAX); this.lista.forEach((m, k) => { m.y = this.g.G.col.ground(m.x, m.z, Math.max(0, heightAt(m.x, m.z)) + 2.6, 0); m.r = this.pool[k]; m.r.position.set(m.x, m.y + 0.95, m.z); m.r.visible = true; });
   }
   quitar(m) { m.r.visible = false; this.lista.splice(this.lista.indexOf(m), 1); }
-  async coger(m) { const g = this.g; this.quitar(m); this.bolsa.push(m.i); sfx('minuto'); g.buzz(30); g.amb.sparkle(m.x, m.y + 1, m.z, '#ffdf8f', 16); const T = this.texto(m.i); await g.conversa(() => g.ui.lee([`~ <b class="hm">${T.h}</b> ${T.t}`], { cine: 1 })); }
+  async coger(m) { const g = this.g; this.quitar(m); this.bolsa.push(m.i); sfx('minuto'); g.buzz(30); g.amb.sparkle(m.x, m.y + 1, m.z, '#ffdf8f', 16); const T = this.texto(m.i); await g.conversa(() => g.ui.lee([`[${T.h}] ${T.t}`], { cine: 1 })); }
   guardar(quieto) { const g = this.g, S = g.S, n = this.bolsa.length; if (!n) return 0; for (const i of this.bolsa) if (!S.min.includes(i)) S.min.push(i); this.bolsa = []; if (!quieto) sfx('guardar'); g.ui.toast(`${n} ${n === 1 ? 'minuto' : 'minutos'} a salvo. Llevo ${S.min.length} de 40`, 'transistor'); this.sube(); g.sube('ojo', n * 2, 'minuto'); g.trama.toca('minuto', ''); g.save(); return n; }
 
   // ---------- el sereno ----------
