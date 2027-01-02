@@ -186,6 +186,8 @@ export const DIARIO = {
   toby: { 'Hola': 'hola', 'Adiós': 'adios', 'Ya': 'ya', '¿Eh': 'eh', 'No': 'no', 'Buenas noches': [429.935, 1.08] },
   sereno: { 'Caballero': 'hola', 'Buenas noches': 'adios', 'Ya': 'ya' },
 };
+// Maud tiene once años y estas tomas las grabó una voz de mujer: no se usan hasta tener las de una niña
+for (const o of [VOCES, FRASES, DIARIO]) delete o.maud;
 const BUSCA = Object.entries(DIARIO).reduce((o, [id, D]) => { o[id] = Object.entries(D).map(([x, c]) => { const [s, d] = Array.isArray(c) ? c : VOCES[id][c][0]; return { x, s, d, k: id + x, r: new RegExp(`(?<=^|[.!?…:;,«"“(—¡]\\s*¡?)${x}(?=[.!?…,;:»"”]|$)`, 'i') }; }); return o; }, {});
 const dichas = new Set(), hace = {}, RATO = 25e3; // una frase de la historia se oye una vez por partida abierta: repetida suena a disco. Lo de diario, cada rato
 export function frasesDe(id, t, ya = performance.now()) {
