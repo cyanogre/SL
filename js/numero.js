@@ -205,7 +205,7 @@ export async function numero(g) {
   if (g.auto) return; const c = g.cine, n = await prepara(g); let K = null, L = null, T = 0; await g.ui.fade(true, '', 0.6);
   await c.rueda(async () => {
     g.musica = 'nada'; n.empieza(); n.pon(0, 0); g.camara.corta(); const e = n.E; e.visible = true; try { await g.G.renderer.compileAsync?.(g.scene, g.G.camera); } catch { /* se compilará sobre la marcha */ } n.pon(0, 0);
-    audio.calla(true); K = await audio.cancionLarga(URL_, DURA, 1.15); L = g.ui.canto(VERSOS, () => T, () => K.para()); void g.ui.fade(false, '', 1.4);
+    audio.calla(true); K = await audio.cancionLarga(URL_, DURA, 1.15, 1); L = g.ui.canto(VERSOS, () => T, () => K.para()); void g.ui.fade(false, '', 1.4);
     try { await new Promise((fin) => { c.cada = (dt) => { const k = g.__T ?? K.t(), d = k - T; T = Math.abs(d) > 0.25 || g.__T != null ? k : T + dt + (d - dt) * 0.12; if (K.acabo || T >= DURA - 0.35) { c.cada = null; return fin(); } n.Tc = T; n.pon(T, dt); }; }); } finally { c.cada = null; L.quita(); if (!g.ui.negro) await g.ui.fade(true, '', 0.25); K.para(); audio.calla(false); n.acaba(); }
   });
 }

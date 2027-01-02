@@ -1,0 +1,10 @@
+// Las canciones largas suenan aunque el móvil no deje empezar un audio sin un toque reciente, y si el sonido está dormido entran al primer toque. node tests/sonido.mjs
+import { play } from './harness.mjs';
+await play(async (p, ok) => { const R = await p.evaluate(async () => {
+  const con = AudioNode.prototype.connect; let an = null, C = null; AudioNode.prototype.connect = function (d, ...a) { if (d === this.context.destination && !an) { C = this.context; an = C.createAnalyser(); con.call(this, an); } return con.call(this, d, ...a); };
+  const au = await import('/js/audio.js'), w = (t) => new Promise((r) => setTimeout(r, t)), pico = async () => { const B = new Float32Array(2048); let m = 0; for (let i = 0; i < 20; i++) { an.getFloatTimeDomainData(B); for (const v of B) m = Math.max(m, Math.abs(v)); await w(40); } return m; };
+  au.start(); await w(500); au.calla(true); const out = {}, prueba = async (n, mezcla, antes, luego) => { await antes?.(); const K = await au.cancionLarga('/musica/eddie.mp3', 109, 1.15, mezcla); await w(1800); const r = (out[n] = { s: K.suena, t: K.t(), p: await pico() }); await luego?.(K, r); K.para(); await w(1300); r.fin = K.acabo; };
+  await prueba('mezcla', 1); HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('no', 'NotAllowedError')); await prueba('rechazo', 0);
+  const re = C.resume; await prueba('dormido', 1, async () => { await C.suspend(); C.resume = () => new Promise(() => {}); }, async (K, r) => { C.resume = re; const q = K.t(), h = performance.now(); dispatchEvent(new Event('pointerdown')); await w(2200); r.luego = K.suena; r.d = Math.abs(K.t() - q - (performance.now() - h) / 1000); }); return out; });
+  for (const k of ['mezcla', 'rechazo']) ok(R[k].s && R[k].p > 0.1 && R[k].t > 0.5, `${k}: suena (${R[k].p.toFixed(2)})`); ok(!R.dormido.s && R.dormido.t > 0.5, 'dormido: la escena sigue sin sonido'); ok(R.dormido.luego && R.dormido.d < 1, `y al tocar entra por donde va (${R.dormido.d.toFixed(2)} s)`);
+}, { fast: 1, q: '?q=1' });
