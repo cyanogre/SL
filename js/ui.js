@@ -37,7 +37,7 @@ export class Ui {
   constructor(g) {
     this.g = g; this.keys = []; this.layer = $('#layer'); this.hud = $('#hud'); this.vel = 1;
     this.hud.innerHTML = '<button class="mis" aria-label="Abrir el cuaderno"><span class="m1"><i>Misión principal</i><b></b><u></u></span><span class="m2" hidden><i>Además</i><b></b><u></u></span></button><div class="hor"><b></b><span></span><em></em></div><button class="cua" aria-label="Cuaderno">' + UI.cuaderno + '</button><div class="ene" aria-label="Energía"><div class="lapiz"><i></i><u></u></div><span></span></div><div class="prm"></div><div class="lug"></div>';
-    this.m1 = $('.m1', this.hud); this.m2 = $('.m2', this.hud); this.ho = $('.hor', this.hud); this.en = $('.ene', this.hud); this.pr = $('.prm', this.hud); this.plc = $('.lug', this.hud); this.toasts = el('div', 'toasts'); this.layer.append(this.toasts); this.cro = el('div', 'crono'); this.cro.hidden = true; this.layer.append(this.cro);
+    this.m1 = $('.m1', this.hud); this.m2 = $('.m2', this.hud); this.ho = $('.hor', this.hud); new ResizeObserver(() => this.ho.offsetWidth && document.body.style.setProperty('--hw', this.ho.offsetWidth + 'px')).observe(this.ho); this.en = $('.ene', this.hud); this.pr = $('.prm', this.hud); this.plc = $('.lug', this.hud); this.toasts = el('div', 'toasts'); this.layer.append(this.toasts); this.cro = el('div', 'crono'); this.cro.hidden = true; this.layer.append(this.cro);
     $('.mis', this.hud).onclick = () => g.mode === 'play' && this.menu('caso'); $('.cua', this.hud).onclick = () => g.mode === 'play' && this.menu();
   }
   // ---------- fundidos y rótulos ----------

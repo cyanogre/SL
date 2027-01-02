@@ -22,7 +22,7 @@ function separa(cajas) {
 }
 const CAJA = { x: [], y: [], z: [] }; { const g = new THREE.BoxGeometry(1, 1, 1).attributes.position; for (let i = 0; i < 24; i++) { CAJA.x.push(Math.sign(g.getX(i))); CAJA.y.push(Math.sign(g.getY(i))); CAJA.z.push(Math.sign(g.getZ(i))); } }
 
-const LISO = { glow: 1, luz: 1, vista: 1, sign: 1, neon: 1, cristal: 1 };
+const LISO = { glow: 1, luz: 1, vista: 1, sign: 1, tallado: 1, neon: 1, cristal: 1 };
 // caja unidad con las aristas matadas: los mismos 24 vértices y los huecos entre caras cosidos
 function romo(a, b, c) {
   const g = new THREE.BoxGeometry(1, 1, 1); if (!(a + b + c)) return g.translate(0, 0.5, 0); const p = g.attributes.position, n = g.attributes.normal, I = [...g.index.array], E = [a, b, c], V = new Map(), q = new THREE.Vector3(), u = new THREE.Vector3(), v = new THREE.Vector3(), w = new THREE.Vector3();
@@ -124,7 +124,7 @@ export class Mesher {
     for (const [key, p] of this.parts) {
       const b = new THREE.BufferGeometry(), k = key.split('|')[0];
       b.setAttribute('position', new THREE.Float32BufferAttribute(p.pos, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(p.nor, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(p.col, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(p.uv, 2)); b.setIndex(p.idx);
-      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'lamina' && k !== 'lamina2' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.castShadow = cast && k !== 'glow' && k !== 'luz' && k !== 'sign' && k !== 'tallado' && k !== 'lamina' && k !== 'lamina2' && k !== 'neon' && k !== 'cristal'; m.receiveShadow = receive; m.userData.mat = k; g.add(m);
     }
     return g;
   }

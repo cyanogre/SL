@@ -136,6 +136,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/citas.mjs` | Todas las citas, el plantón, el bañador, los topes por capítulo y lo roto |
 | `node tests/retratos.mjs` | Que cada gesto y cada ilustración existan y que nadie se ruborice con un susto |
 | `node tests/apoyos.mjs` | Que nada flote ni se hunda: cada objeto del exterior apoya en el suelo, en el agua o en otra cosa |
+| `node tests/atasco.mjs` | Que el tráfico salga solo de un atasco, con Leo en medio y su coche mal aparcado |
 | `node tests/coches.mjs` | El tráfico, arreglar y conducir el coche de Ada, los surtidores, la fonda, la conservera y los repartos |
 | `node tests/visiones.mjs` | Las cuarenta apariciones de la hora perdida: se forman, se cuentan y no dejan rastro |
 | `node tests/opening.mjs` | Cada plano del opening, que vaya al compás de la canción, que se salte y que lleve a la partida |
