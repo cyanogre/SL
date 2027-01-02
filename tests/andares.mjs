@@ -1,0 +1,12 @@
+// Nadie anda a través de nada: los caminos de calle de todos los vecinos, los siete días y con los dos climas, contra coches, bancos, farolas y agua. node tests/andares.mjs
+import { play } from './harness.mjs'; import fs from 'node:fs'; const save = fs.readFileSync(new URL('./partidas/cap8.json', import.meta.url), 'utf8');
+await play(async (p, ok) => { const r = await p.evaluate(async (save) => {
+  const { pisa } = await import('/js/rodeo.js'), { heightAt } = await import('/js/terrain.js'), g = game, V = g.vec, col = g.G.col, vis = new Map(), T = []; g.noGuarda = 1; g.S = { ...g.S, ...JSON.parse(save) }; g.arranca?.(); const S = g.S; S.q = {}; Object.assign(S.flags, { dorian: 1, vivian: 1 });
+  for (let d = 1; d <= 7; d++) for (const w of [0, 1]) { const ant = {}; for (let h = 5; h < 27; h += 0.5) { S.day = d; S.hour = h % 24; g.llueve = !!w; V.reset();
+    for (const v of Object.values(V.list)) { if (!V.esta(v.id)) continue; const D = v.home ? null : v.D, a = ant[v.id]; ant[v.id] = { D, home: v.home, x: v.pos.x, z: v.pos.z, esp: v.esp }; if (!a || (a.home && !D) || (D && a.D && D.x === a.D.x && D.z === a.D.z && D.esp === a.D.esp)) continue;
+      const key = [v.id, a.home ? 'casa' : a.esp || [a.x | 0, a.z | 0], D ? D.esp || [D.x | 0, D.z | 0] : 'casa'].join(' > '); if (vis.has(key)) continue; const t = performance.now(), L = V.camino({ id: v.id, pos: { x: a.x, z: a.z }, esp: a.home ? null : a.esp, pd: v.pd }, D, a.home ? v.pd : null); T.push(performance.now() - t); let peor = 0, y = null;
+      for (const l of L) { if (l.esp) continue; const P = l.p; let q = l.a ? P[0] : [a.x, a.z]; const fin = l.fuera || l.fin ? P.length - 1 : P.length; for (let i = l.a ? 1 : 0; i < fin; i++) { const s = P[i], n = Math.ceil(Math.hypot(s[0] - q[0], s[1] - q[1]) / 0.15) || 1; let c = 0; for (let j = 1; j < n; j++) { const x = q[0] + (s[0] - q[0]) * j / n, z = q[1] + (s[1] - q[1]) * j / n; y ??= col.ground(x, z, Math.max(heightAt(x, z), 0) + 2.6, 1); const k = pisa(V, x, z, y, 0.2); if (k !== null) y = k; else { y = Math.max(heightAt(x, z), y - 0.3); c++; } } peor = Math.max(peor, c * 0.15); q = s; } }
+      vis.set(key, peor); } } }
+  T.sort((a, b) => a - b); return { n: vis.size, mal: [...vis].filter((x) => x[1] > 0.5), med: T[T.length >> 1], p90: T[(T.length * 0.9) | 0] }; }, save);
+  ok(r.n > 120 && !r.mal.length, `${r.n} caminos, ninguno atraviesa nada ${JSON.stringify(r.mal)}`); ok(r.med < 12, `planear uno cuesta ${r.med.toFixed(1)} ms (el 90 %, menos de ${r.p90.toFixed(1)})`);
+}, { fast: 1, q: '?q=1' });

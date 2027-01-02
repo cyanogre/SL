@@ -9,6 +9,7 @@ import { RUTINA, CASA, RUTINA_PUB, CASA_PUB, DONDE, SALA_EN } from './rutinas.js
 import { Puertas } from './puertas.js';
 import { route, heightAt, splatAt, PLACES } from './terrain.js';
 import { waterLevel } from './fishing.js';
+import { rodea } from './rodeo.js';
 import { Mesher } from './mesher.js';
 import { angDiff, clamp, damp, dampAng } from './util.js';
 import { reposo, suelta, conMateriales } from './reposo.js';
@@ -117,7 +118,8 @@ export class Vecinos {
   }
   // ---------- no atravesar a nadie ni nada ----------
   // por la calzada no se anda: el camino se pega al borde, del lado que pille mejor
-  vereda(L, a) {
+  vereda(L, a) { return rodea(this, a, this.bordes(L, a)); }
+  bordes(L, a) {
     if (L.length < 3) return L; const col = this.g.G.col, asf = (x, z) => splatAt(x, z, 1) > 0.5, mal = (x, z) => col.blocked(x, z, 0.34) || heightAt(x, z) < waterLevel(x, z) + 0.1, P = [a, ...L], lado = { 1: 0, '-1': 0 }, S = { 1: [], '-1': [] };
     for (const l of [1, -1]) for (let i = 1; i < P.length; i++) { const p = P[i]; if (i === P.length - 1 || !asf(p[0], p[1])) { S[l].push(p); continue; } const q = P[i - 1], r = P[i + 1], dx = r[0] - q[0], dz = r[1] - q[1], D = Math.hypot(dx, dz) || 1; let b = null; for (const w of [2.9, 2.6, 3.3, 3.8]) { const x = p[0] + (dz / D) * w * l, z = p[1] - (dx / D) * w * l; if (!mal(x, z) && Math.abs(heightAt(x, z) - heightAt(p[0], p[1])) < 0.9) { b = [x, z]; break; } } if (b) S[l].push(b); else lado[l]++; }
     const largo = (Q) => Q.reduce((s, p, i) => s + (i ? Math.hypot(p[0] - Q[i - 1][0], p[1] - Q[i - 1][1]) : Math.hypot(p[0] - a[0], p[1] - a[1])), 0), l = largo(S[1]) + lado[1] * 5 <= largo(S[-1]) + lado[-1] * 5 ? 1 : -1;

@@ -1,4 +1,5 @@
 // Las tres y siete — bucle principal, estado, interacción y guardado.
+import { rebaja, pendientes } from './tablon.js';
 import * as pienso from './pensar.js';
 import { frio, arreglada } from './roces.js';
 import * as THREE from '../vendor/three.module.min.js';
@@ -78,10 +79,10 @@ class Juego {
   take(id, n = 1) { const S = this.S; S.inv[id] = Math.max(0, (S.inv[id] || 0) - n); if (!S.inv[id]) delete S.inv[id]; }
   tiene(o) { return Object.entries(o).every(([k, n]) => (k === '*pez' ? Object.keys(this.S.inv).reduce((a, i) => a + (FISHMAP[i] ? this.S.inv[i] : 0), 0) : this.S.inv[k] || 0) >= n); }
   dinero(n) { this.S.money = Math.max(0, Math.round((this.S.money + n) * 100) / 100); sfx('coin'); this.ui.toast(n > 0 ? `+$${n}` : `−$${-n}`); }
-  precio(k) { return FISHMAP[k] ? Math.round(FISHMAP[k].p * (1 + this.mover.niv('manos') * 0.02) * 20) / 20 : ITEMS[k].p || 0; } coste(k) { return ITEMS[k].v; }
+  precio(k) { return FISHMAP[k] ? Math.round(FISHMAP[k].p * (1 + this.mover.niv('manos') * 0.02) * 20) / 20 : ITEMS[k].p || 0; } coste(k) { return Math.round(ITEMS[k].v * (1 - rebaja(this.S)) * 20) / 20; }
   sube(k, n, por, id) { const S = this.S, a = NIV(S.attr[k]); S.attr[k] += n; const b = NIV(S.attr[k]); if (b > a) { const t = frase(this, k, por, id); (this.avisos ||= []).push(() => this.ui.sube(k, b, t)); } } // por: qué se acaba de hacer; la frase sale de ahí
   async herramienta(id) { if (this.S.tools.includes(id)) return; this.S.tools.push(id); await this.ui.herramienta(id); this.sync(); }
-  async pista(id) { if (this.S.pistas.includes(id)) return; this.S.pistas.push(id); this.sube('ojo', 5, 'pista'); await this.ui.pista(id); }
+  async pista(id) { if (this.S.pistas.includes(id)) return; this.S.pistas.push(id); this.sube('ojo', 5, 'pista'); const n = pendientes(this.S); await this.ui.pista(id); if (n && this.S.obs.includes('verdad') && !this.S.tabav) { this.S.tabav = 1; this.ui.toast('Esto podría ir en el tablón de Benny'); } }
   // la relación sube de etapa con los puntos y con lo vivido, nunca sólo hablando
   trato(id, n) { const r = this.S.rel[id]; if (!r?.met) return; const t = tope(this, id); if (n > 0 && r.p + n > t) { r.p = Math.max(r.p, t); if (AMORES.includes(id)) freno(this, id); } else r.p += n; this.etapa(id); }
   etapa(id) { const r = this.S.rel[id], H = this.trama.vidas[id] || [], v = H.filter((h) => this.S.done.includes(h.id)).length, mx = Math.min(AMORES.includes(id) ? 4 : 3, etapaMax(this, id)); let e = 1; for (let i = 2; i <= mx; i++) if (r.p >= ETAPA_PTS[i] && v >= (i === 4 ? (this.S.flags['amor_' + id] ? 0 : 99) : i - 1) && !frio(this, id) && (i < 3 || arreglada(this, id))) e = i; if (e > r.e) { r.e = e; (this.avisos ||= []).push(() => this.ui.relacion(id, e)); } }

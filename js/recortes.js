@@ -1,0 +1,2 @@
+// Dónde está cada recorte en cuadros/recortes.webp: x, y, ancho, alto. Lo escribe tools/encargo/tablon.py
+export const RECORTE = {ada: [4, 4, 278, 560], muelle: [288, 4, 278, 560], fiesta: [572, 4, 278, 560], copas: [856, 4, 378, 378], reloj: [4, 570, 354, 354], perpetua: [364, 570, 354, 354], pulpo: [724, 570, 354, 354], cinta: [1084, 570, 354, 354], hotel: [4, 930, 320, 353], faro: [330, 930, 354, 353], leo: [690, 930, 354, 353], mapa: [1050, 930, 353, 352], luces: [4, 1289, 329, 348], estudio: [339, 1289, 354, 347], ferry: [699, 1289, 354, 345]};

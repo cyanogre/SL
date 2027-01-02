@@ -1,4 +1,5 @@
 // Sonido: efectos grabados (pasos, puertas, teclas, gaviotas, mar…), lo demás sintetizado, un trío de jazz que improvisa según la hora y grabaciones: el tema principal, la lluvia, la nana, las dos de Rox, los careos, lo triste y el disco del padre de Sunny.
+import { toca } from './cajita.js';
 import { clamp, damp, lerp, rng } from './util.js';
 import { VOCES } from './voces.js';
 let velo, eco, C, sal, master, busM, busS, busA, busV, noiseB, brownB, koto, rev; const L = {}; let last = 0;
@@ -201,9 +202,7 @@ export async function cancionLarga(url, dura, g = 1, mezcla = 0) {
   } catch { /* sin fichero: corre el reloj */ }
   t1 = performance.now() / 1000; if (!k && !buf) libre(); return R;
 }
-// la misma melodía en una caja de música: [nota, segundo, duración]
-const CAJA = [[59, 0, 2], [61, 2, 0.4], [62, 2.3, 1], [67, 3.4, 0.5], [66, 3.9, 0.6], [64, 4.6, 0.6], [62, 5.2, 0.5], [59, 5.8, 1.6], [59, 7.6, 0.8], [62, 8.6, 0.6], [66, 9.3, 0.8], [69, 10.3, 0.5], [71, 10.9, 0.6], [69, 11.5, 0.6], [66, 12.1, 0.9], [67, 13.8, 0.9], [66, 14.8, 0.5], [62, 15.4, 0.8], [61, 16.3, 0.6], [61, 17, 0.6], [59, 17.7, 2.4]];
-export function cajita(g = 0.1, hasta = 99) { if (!C || C.state !== 'running') return; const t = C.currentTime + 0.2; for (const [m, q, d] of CAJA) if (q < hasta) { const f = hz(m + 12), u = t + q + Math.random() * 0.02; tone(f, u, 1.1 + d, g, 'sine', { bus: busM, wet: 1 }); tone(f * 3.01, u, 0.35, g * 0.22, 'sine', { bus: busM }); burst(u, 0.012, 4200, g * 0.25, 'bandpass', 3, { bus: busM }); } }
+export function cajita(g = 0.1, hasta = 99) { if (C && C.state === 'running') toca(C, [busM, rev], g, hasta, noiseB); } // la nana en caja de música
 export function calla(v) { mudo = v; if (C) busA.gain.setTargetAtTime(vol.amb * 0.8 * (v ? 0.3 : 1), C.currentTime, 0.5); }
 function silbido(f, t, d, g) { const s = C.createOscillator(), a = C.createGain(), v = C.createOscillator(), vg = C.createGain(); s.type = 'sine'; s.frequency.setValueAtTime(f * 0.93, t); s.frequency.linearRampToValueAtTime(f * 0.992, t + 0.16); v.frequency.value = 4.6; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * 0.008, t + 0.6); v.connect(vg).connect(s.frequency); a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(g, t + 0.14); a.gain.setValueAtTime(g * 0.9, t + d * 0.7); a.gain.linearRampToValueAtTime(0.0001, t + d); s.connect(a); a.connect(busM); a.connect(rev); burst(t, d * 0.9, f * 1.6, g * 0.16, 'bandpass', 1.4, { bus: busM, at: 0.1 }); s.start(t); v.start(t); s.stop(t + d + 0.05); v.stop(t + d + 0.05); }
 function giraTema() {
