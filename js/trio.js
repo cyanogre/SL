@@ -325,21 +325,21 @@ export const VIDAS5 = {
         ~ Puso la sentencia la primera. Arrancó el motor para hacer ruido y lo volvió a parar.
         ^aBueno. ^nPues ya soy del ayuntamiento, jefe. ^p¿Usted cree que me darán una gorra?
         * rel eddie 2`); g.avanza(0.3); } },
-    ] },
-    { id: 'e5', n: 'Adonde quiera ir', c: 2, p: 3, pts: 8, si: (g) => g.S.done.includes('e1'), falta: 'Eddie todavía tiene que arreglar lo de las multas.', ini: `
-        ~ Eddie limpiaba el retrovisor con el aliento y la manga.
-        ^nJefe. ^pMedio año lleva usted subiéndose a este coche con la misma cara.
+    ], fin: (g) => { g.trama.tras = 'e5'; } },
+    { id: 'e5', n: 'Adonde quiera ir', c: 1, p: 0, pts: 8, prisa: 1, suelta: 1, si: (g) => g.S.done.includes('e1'), falta: 'Eddie todavía tiene que arreglar lo de las multas.', ini: `
+        ~ Eddie limpió el retrovisor con el aliento y la manga. Me miró por él.
+        ^nJefe. ^pLleva usted medio año con esa cara.
         - Llevo días.
-        ^nPues la cara es de medio año. ^cVéngase esta noche. ^aInvita la casa.
+        ^nPues la cara es de medio año. ^cSuba. ^aInvita la casa.
         - ¿Adónde?
-        ^hEso me lo tiene que decir usted. ^nA partir de las ocho, que de día se ven los cables.
-        ? Esta noche, entonces | si
+        ^hEso me lo tiene que decir usted.
+        ? Subir al taxi | si
         ? Otro día, Eddie | no`, pasos: [
-      { t: 'Subir de noche al taxi de Eddie', d: 'En la parada del taxi, delante del hotel', en: { npc: 'eddie' }, h: [20, 23], sitio: (g) => (g.S.hour >= 19 && g.S.hour < 23.2 ? { eddie: [32.6, 118.7, 0.15] } : null), esp: 'De noche, a partir de las ocho, en la parada del taxi.', run: async (g) => { await g.di('eddie', `
+      { t: 'Subir al taxi de Eddie', d: 'En la parada del taxi, delante del hotel', en: { npc: 'eddie' }, libre: 1, sitio: { eddie: [32.6, 118.7, 0.15] }, run: async (g) => { await g.trio.parada(); await g.conversa(() => g.di('eddie', `
         ~ Me abrió la puerta con una reverencia. El asiento olía a pino y a tabaco de otra persona.
         ^nCinturón, jefe.
         - Está roto.
-        ^hPor eso se lo digo. ^pPara que lo agarre con la mano.`); await g.trio.numero(); await g.di('eddie', `
+        ^hPor eso se lo digo. ^pPara que lo agarre con la mano.`), 'eddie'); await g.trio.numero(); await g.conversa(() => g.di('eddie', `
         ~ La plaza estaba donde siempre. El motor no había llegado a arrancar. El taxímetro marcaba tres dólares con siete.
         - Eddie. No nos hemos movido.
         ^c¿No? ^pPues se ha despeinado usted mucho para estar quieto.
@@ -357,7 +357,7 @@ export const VIDAS5 = {
         ^nTres con siete. ^pNo, guárdeselo. ^tPor ese precio, aquí, a la gente se le quitan las ganas de cantar.
         ==
         ~ Me guardé el papelito en el bolsillo del abrigo. Abroché el botón que quedaba.
-        * rel eddie 3`); g.S.flags.numero = 1; g.avanza(0.5); g.save(); } },
+        * rel eddie 3`), 'eddie'); g.S.flags.numero = 1; g.avanza(0.5); g.save(); } },
     ] },
     { id: 'e2', n: 'Robar al revés', c: 3, p: 6, pts: 7, si: (g) => ['nell', 'benny', 'gus'].every((k) => g.S.rel[k]?.met), falta: 'Eddie tiene algo en el maletero. Todavía no conozco a la gente que hace falta.', ini: `
         ~ Eddie abrió el maletero y lo cerró otra vez. Miró a los dos lados y lo volvió a abrir.
@@ -635,8 +635,11 @@ export class Trio {
   }
   async cartel(b) { const T = await import('../vendor/three.module.min.js'), c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#c9a878'; x.fillRect(0, 0, 256, 96); x.fillStyle = '#2b2622'; x.textAlign = 'center'; x.font = '700 46px "Courier Prime", "Special Elite", monospace'; x.save(); x.translate(128, 46); x.rotate(-0.02); x.fillText('OFICINA', 0, 0); x.font = '400 20px "Courier Prime", "Special Elite", monospace'; x.fillText('HAY QUE HACER COLA', 3, 32); x.restore(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const q = new T.Mesh(new T.PlaneGeometry(0.84, 0.31), new T.MeshLambertMaterial({ map: t })); q.position.set(0, 0.42, 0.285); q.userData.sinCaras = 1; b.add(q); }
   // «Whatever You Need, Boss»: el número entero, y de vuelta a la misma plaza de la que no salió nadie
+  async parada() { // los dos junto al taxi, y de noche: si es pronto, se espera
+    const g = this.g, S = g.S, P = g.player, pronto = S.hour >= 5 && S.hour < 20; await g.ui.fade(true, pronto ? 'Me contó tres veces lo de la boca de riego. Cuando acabó ya era de noche.' : '', pronto ? 1.6 : 0.5); if (pronto) { S.hour = 20.5; } g.sala = null; S.sala = null; g.int.mete(null); P.pos.set(33.7, 3, 119.9); P.pos.y = g.G.col.ground(P.pos.x, P.pos.z, 4, 1); P.yaw = P.md = P.p.yaw = -2.4; P.speed = 0; g.vec.reset(); g.sync(); g.cam.yaw = 0.6; g.camara.corta(); await g.ui.fade(false, '', 0.7);
+  }
   async numero() {
-    const g = this.g, P = g.player, p = P.pos.clone(), y = P.yaw, h = g.S.hour; if (g.auto) return; sfx('portazo', 0.5); await (await import('./numero.js')).numero(g); g.S.hour = h; P.pos.copy(p); P.yaw = P.md = P.p.yaw = y; P.speed = 0; g.camara.corta(); g.sync(); await g.ui.fade(false, '', 1.2);
+    const g = this.g, P = g.player, p = P.pos.clone(), y = P.yaw, h = g.S.hour; if (g.auto) return; sfx('portazo', 0.5); await g.ui.fade(true, '', 0.5); if (h >= 5 && h < 20) g.S.hour = 21; await (await import('./numero.js')).numero(g); g.S.hour = h; P.pos.copy(p); P.yaw = P.md = P.p.yaw = y; P.speed = 0; g.camara.corta(); g.sync(); await g.ui.fade(false, '', 1.2);
   }
   // los dos sentados dentro, el motor que arranca y el taxi que sale de la plaza
   async subida() {
@@ -651,7 +654,7 @@ export class Trio {
   async taxi() {
     const g = this.g, S = g.S, e = g.vec.list.eddie; if (!S.rel.eddie?.met) return g.piensa('~ Un taxi amarillo con una oveja de peluche en el salpicadero. El cartel decía LIBRE. Debajo habían escrito, con otra letra: «casi siempre».');
     if (S.hour >= 23.5 || S.hour < 7 || (S.q.e3 && S.q.e3.p === 0)) return g.piensa('~ El taxi estaba cerrado. En el parabrisas había una nota: «Estoy durmiendo. Si es urgente, también».');
-    const gratis = !S.flags.carrera || S.done.includes('e4'), aqui = e.p.root.visible && !e.home, L = VIAJES.filter((v) => !v[3] || S.flags[v[3]]), i = await g.ui.lista(aqui ? '«¿Adónde, jefe?»' : 'Eddie no está. Dejó dicho que silbara.', L.map((v, k) => ({ t: v[0], s: gratis ? (S.done.includes('e4') ? 'Los socios no pagan' : 'La primera es gratis') : '', e: gratis ? '' : `$${v[2]}`, no: !gratis && S.money < v[2] ? 'No me llega el dinero' : 0, v: k + 1 })).concat(S.flags.numero && (S.hour >= 20 || S.hour < 4) ? [{ t: 'Adonde quiera ir', s: '«Whatever You Need, Boss»', v: -1 }] : [])); if (!i) return; if (i < 0) return this.numero(); const v = L[i - 1], [x, z, ry] = v[1];
+    const H = g.trama.map.e5, inv = S.q.e5 || g.trama.libre(H); const gratis = !S.flags.carrera || S.done.includes('e4'), aqui = e.p.root.visible && !e.home; if (inv && aqui) return void (g.trama.tras = 'e5'); /* si Eddie tiene algo que enseñar, no hay menú que valga */ const L = VIAJES.filter((v) => !v[3] || S.flags[v[3]]), i = await g.ui.lista(aqui ? '«¿Adónde, jefe?»' : 'Eddie no está. Dejó dicho que silbara.', (S.flags.numero || inv ? [{ t: 'Adonde quiera ir', s: inv ? 'Invita la casa' : '«Whatever You Need, Boss»', v: -1 }] : []).concat(L.map((v, k) => ({ t: v[0], s: gratis ? (S.done.includes('e4') ? 'Los socios no pagan' : 'La primera es gratis') : '', e: gratis ? '' : `$${v[2]}`, no: !gratis && S.money < v[2] ? 'No me llega el dinero' : 0, v: k + 1 })))); if (!i) return; if (i < 0) return inv ? void (g.trama.tras = 'e5') : this.numero(); const v = L[i - 1], [x, z, ry] = v[1];
     if (!gratis) g.dinero(-v[2]); S.flags.carrera = (S.flags.carrera || 0) + 1; await this.subida(); g.avanza(0.2); const D = DICHOS[(S.flags.carrera - 1) % DICHOS.length]; await g.ui.lee([D]); const P = g.player; let px = x, pz = z; for (let d = 0, ok = 0; d < 6 && !ok; d += 0.5) for (let a = 0; a < 6.2 && !ok; a += 0.78) { const X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d; if (!g.G.col.blocked(X, Z, 0.5)) { px = X; pz = Z; ok = 1; } } P.pos.set(px, g.G.col.ground(px, pz, 60, 60), pz); P.yaw = P.md = ry; P.speed = 0; g.cam.yaw = ry + PI; g.camara.corta(); g.vec.reset?.(); g.sync(); sfx('portazo', 0.5); await g.ui.fade(false, '', 0.6); g.trato('eddie', 0.3); g.save();
   }
 }

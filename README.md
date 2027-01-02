@@ -93,6 +93,7 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 | Cuadros, fotos y texturas pintadas | `cuadros/`, montados con `tools/encargo/lamina.py` a partir de los encargos de `tools/encargo/`; carteles, escaparates y estanterías, con `hoja_decorado.py` |
 | Comer y beber | `js/mesa.js` |
 | Interfaz y palabras en color | `js/ui.js`, `js/claves.js`, `css/style.css` |
+| Que los bocadillos no tapen nada | `js/aparta.js`, `tests/pantalla.mjs` |
 
 En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` cambia el gesto, `? Texto | valor` ofrece una opción y `* orden` mueve la escena.
 

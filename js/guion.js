@@ -53,7 +53,7 @@ export class Trama {
   // ---------- careos ----------
   // def: {q, n, intro, dec: [{t, pr, p: pista que lo desmiente, ok, des}], mal, fin, cae}
   async careo(D) {
-    const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + (S.flags.consejo > 0 ? 1 : 0) + Math.floor(g.mover.niv('labia') / 2) + (S.day - (S.flags.ronda ?? -9) <= 1 ? 1 : 0) + (S.day - (S.flags.repaso ?? -9) <= 1 ? 1 : 0) }; est.vida = est.max; if (S.flags.consejo > 0) S.flags.consejo--; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = (est.vis = new Set()); est.mal = {}; if (D.intro) await this.di(D.q, D.intro); if (!g.auto && !S.flags.colcareo) { S.flags.colcareo = S.flags.colores = 1; await g.ui.colores(true); } g.musica = 'careo';
+    const g = this.g, S = this.S, est = { ok: [], i: 0, max: 3 + (S.flags.consejo > 0 ? 1 : 0) + Math.floor(g.mover.niv('labia') / 2) + (S.day - (S.flags.ronda ?? -9) <= 1 ? 1 : 0) + (S.day - (S.flags.repaso ?? -9) <= 1 ? 1 : 0) }; est.vida = est.max; if (S.flags.consejo > 0) S.flags.consejo--; const hacen = D.dec.map((x, i) => (x.p ? i : -1)).filter((i) => i >= 0), vis = (est.vis = new Set()); est.mal = {}; if (D.intro) await this.di(D.q, D.intro); g.musica = 'careo';
     try { while (true) { const r = await g.ui.careo(D, est), x = D.dec[r.i]; est.i = r.i; if (r.a === 'presiona') { await this.di(D.q, est.ok.includes(r.i) ? '~ Eso ya me lo había contado. Por insistir no iba a sacar nada más.' : x.pr); if (!vis.has(r.i)) { vis.add(r.i); g.sube('labia', 1, 'careo', D.q); } continue; }
       if (x.p && !est.ok.includes(r.i) && [].concat(x.p).includes(r.p)) { sfx('golpe'); est.ok.push(r.i); g.sube('labia', 4, 'careo', D.q); await this.di(D.q, x.ok); est.pillado = 1; est.i = hacen.find((i) => !est.ok.includes(i)) ?? r.i; if (est.ok.length === hacen.length) { g.musica = null; if (D.fin) await this.di(D.q, D.fin); S.flags['careo_' + D.id] = 1; g.sube('labia', 8, 'careo', D.q); return true; } continue; }
       if (est.ok.includes(r.i)) { await this.di(D.q, '~ En eso ya le había pillado. Tenía que buscar en otra frase.'); continue; }
@@ -104,7 +104,7 @@ export class Trama {
   alEntrar(k) { const g = this.g; if (g.ocupado) return null; for (const q of this.orden_()) { const p = this.paso(q); if (p?.en?.sala === k && !p.en.hora && !this.espera(q) && (!p.cond || p.cond(g)) && this.S.q[q.id].n + 1 >= (p.n || 1)) return () => this.toca('sala', k); } for (const id in AQUI) if (this.aqui(id)) return () => this.conoce(id); return null; }
   it(k) { const q = this.pide(k); if (!q) return null; return this.corre(q, k); }
   tick() { // cada cuarto de segundo, si no pasa nada más
-    const g = this.g; caminos.anda(g); if (g.ocupado) return; if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
+    const g = this.g; caminos.anda(g); if (g.ocupado) return; if (this.tras && g.mode === 'play') { const h = this.map[this.tras]; this.tras = 0; if (h && !g.auto) { if (this.S.q[h.id]) return void this.corre(h); if (this.libre(h)) return void this.ofrece(h); } } if (this.luego?.length) { const [e, k] = this.luego.shift(); this.toca(e, k); return; } const F = g.fuera();
     for (const q of this.orden_()) { const p = this.paso(q), e = p?.en; if (!e || this.espera(q) || (p.cond && !p.cond(g))) continue; if (e.zona && !g.sala && Math.hypot(F[0] - e.zona[0], F[1] - e.zona[1]) < e.zona[2]) return void this.corre(q); if (e.ya || (e.hora && this.enHora(e.hora) && (!e.sala || g.sala === e.sala))) return void this.corre(q); if (e.sala && !e.hora && g.sala === e.sala) return void this.corre(q); if (e.tiene && g.tiene(e.tiene)) return void this.corre(q); }
     g.pena = !!pesa(g); if (eco(g)) return;
     if (g.sala) for (const id in AQUI) if (this.aqui(id) && !g.vec.list[id].legs.length) return void this.conoce(id); this.oye();
@@ -118,7 +118,7 @@ export class Trama {
   // ---------- hablar con alguien ----------
   async solo(f) { const g = this.g; if (g.ocupado) return; g.ocupado = 1; try { return await f(); } finally { g.ocupado = 0; } }
   enSitio(h) { const g = this.g; return g.auto && !g.sitios || aqui(g, INI[h.id]); }
-  libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && !roces.frio(this.g, h.q) && (h.i !== 2 || (roces.arreglada(this.g, h.q) && citas.buena(this.g, h.q))) && (h.i === 0 || h.suelta || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
+  libre(h) { const S = this.S, r = S.rel[h.q]; return !S.q[h.id] && !S.done.includes(h.id) && r?.met && !roces.frio(this.g, h.q) && (h.i !== 2 || (roces.arreglada(this.g, h.q) && citas.buena(this.g, h.q))) && (h.i === 0 || h.suelta || S.done.includes(HISTORIAS[h.q][h.i - 1].id)) && r.p >= (h.p || 0) && this.g.cap() >= (h.c || 1) && (h.prisa ? S.flags['no_' + h.id] !== S.day : r.ult == null || S.day > r.ult) && (!h.si || h.si(this.g)); }
   falta(h) { const r = this.S.rel[h.q], fr = roces.falta(this.g, h.q); if (fr) return fr; if (h.i > 0 && !h.suelta && !this.S.done.includes(HISTORIAS[h.q][h.i - 1].id)) return 'Todavía no.'; if (r.p < (h.p || 0)) return 'Conocernos un poco más.'; if (this.g.cap() < (h.c || 1)) return 'Antes tiene que avanzar lo de la isla.'; if (h.i === 2 && !citas.buena(this.g, h.q)) return 'Antes, una cita que salga bien. Se le propone después de charlar un rato.'; if (h.si && !h.si(this.g)) return h.falta || 'Todavía no es el momento.'; if (r.ult != null && this.S.day <= r.ult) return 'Pasar a hablar otro día.'; return INI[h.id] ? `Pasar a hablar ${sitioTxt(INI[h.id])}.` : 'Pasar a hablar un rato.'; }
   habla(id) {
     const g = this.g, S = this.S, n = g.vec.list[id]; if (g.ocupado) return; g.hace('saluda', 0.7);
@@ -130,10 +130,15 @@ export class Trama {
     const en = pendiente(g, id); if (en && (g.auto && !g.sitios || aqui(g, ENCARGO[en.id]))) return this.bloque(() => enMano(g, en), id);
     const ro = roces.responde(g, id); if (typeof ro === 'function') return ro(); if (ro) { const G = ro === 'seco' ? roces.SECO[id] : roces.HERIDA[id], t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.3; if (citas.tienta(g, id)) return this.bloque(async () => { if (await this.di(t[0] === '~' ? '~' : id, `${t}\n? Invitarla a salir | cita\n? Dejarlo así | no`) === 'cita') await citas.niega(g, id); }, id); if (t[0] === '~') return this.bloque(() => this.di('~', t)); g.ui.globo(n, t); return this.toca('saluda', id); }
     const d = desahogo(g, id); if (d && !g.hora.on) return this.bloque(() => cuenta(g, id, d), id);
-    const h = (HISTORIAS[id] || []).find((h) => this.libre(h) && this.enSitio(h)); if (h) return this.bloque(async () => { this.voz(id, 'hola'); const v = await this.di(id, h.ini); if (r.hoy !== S.day) { r.hoy = S.day; g.trato(id, 1); } if (v === 'no') { r.ult = S.day; return; } await caminos.explica(g, id, h, 0); g.ui.cierra(true); await this.empieza(h.id); }, id);
+    const h = (HISTORIAS[id] || []).find((h) => this.libre(h) && this.enSitio(h)); if (h) return this.ofrece(h);
     if (r.hoy !== S.day) return this.bloque(async () => { r.hoy = S.day; g.trato(id, 2); g.sube('labia', 3, 'habla', id); this.voz(id, 'hola'); await this.charla(id); if (r.e < 2 && !g.auto && citas.tienta(g, id) && await this.di(id, '? Invitarla a salir | cita\n? Despedirme | no') === 'cita') return citas.niega(g, id); this.voz(id, 'adios'); }, id);
     const pl = plan(g, id); if (pl) return this.bloque(() => hazPlan(g, id, pl), id);
     const G = valen(g, SALUDO[id] || ['…']), t = G[(S.day * 7 + (r.g = (r.g || 0) + 1)) % G.length]; n.saluda = 0.8; g.ui.globo(n, t); this.toca('saluda', id);
+  }
+  // alguien cuenta lo suyo y pide algo; con prisa, si se le dice que sí se va en el acto
+  async ofrece(h) {
+    const g = this.g, S = this.S, id = h.q, r = S.rel[id]; await this.bloque(async () => { this.voz(id, 'hola'); const v = await this.di(id, h.ini); if (r.hoy !== S.day) { r.hoy = S.day; g.trato(id, 1); } if (v === 'no') { if (h.prisa) S.flags['no_' + h.id] = S.day; else r.ult = S.day; return; } if (!h.prisa) await caminos.explica(g, id, h, 0); g.ui.cierra(true); await this.empieza(h.id, h.prisa); }, id);
+    if (h.prisa && S.q[h.id] && !g.auto) return this.corre(h);
   }
   voz(id, q) { if (this.g.auto || this.g.rapido) return; dijo(id, q); audio.frase(id, q, 0.9); }
   // nadie se presenta porque sí: o hay una escena esperando, o se le ve pasar

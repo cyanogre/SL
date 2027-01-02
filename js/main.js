@@ -102,7 +102,7 @@ class Juego {
 
   // ---------- conversación ----------
   async conversa(f, id) { // envuelve cualquier escena hablada
-    const m = this.mode; this.mode = 'dialog'; if (id) { this.talking = id; this.ultimoHabla = id; this.talkCam = id; this.hueco(id); } try { return await f(); } finally { this.ui.cierra(); void this.ui.lamina(); this.talking = this.talkCam = null; this.habla = null; if (this.mode === 'dialog') this.mode = m === 'dialog' || m === 'cut' ? m : m === 'sit' && this.sit ? 'sit' : 'play'; if (this.ui.color && !this.auto && !this.rapido && this.mode === 'play' && !this.S.flags.colores) { this.S.flags.colores = 1; setTimeout(() => this.mode === 'play' && !this.ocupado ? this.ui.colores() : (this.S.flags.colores = 0), 500); } }
+    const m = this.mode; this.mode = 'dialog'; if (id) { this.talking = id; this.ultimoHabla = id; this.talkCam = id; this.hueco(id); } try { return await f(); } finally { this.ui.cierra(); void this.ui.lamina(); this.talking = this.talkCam = null; this.habla = null; if (this.mode === 'dialog') this.mode = m === 'dialog' || m === 'cut' ? m : m === 'sit' && this.sit ? 'sit' : 'play'; }
   }
   di(id, txt) { return this.trama.di(id, txt); } sfx(k, a) { sfx(k, a); }
   piensa(txt) { return this.conversa(() => this.di('~', txt)); }

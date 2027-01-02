@@ -1,4 +1,5 @@
 // Lo que Leo piensa por el camino: adónde debería ir y por qué. Sale en una nube sobre su cabeza, sin parar el juego.
+import { aparta } from './aparta.js';
 import { claves } from './claves.js'; import { plano } from './caminos.js';
 // capítulo.paso: la primera al empezar el paso; las demás, si pasa un buen rato sin avanzar. «a»: lo de antes de la espera. «w»: mientras toca esperar
 const P = {
@@ -87,10 +88,10 @@ let b = null;
 export const calla = () => { b?.remove(); b = null; };
 export function piensa(g, t, seg = 5.5) { calla(); b = document.createElement('div'); b.className = 'globo pensado'; b.innerHTML = `<span>${claves(t, 1)}</span>`; b.t = Math.max(seg, t.length * 0.065); g.ui.layer.append(b); }
 export function pinta(g, dt, V, cam) { // la nube va con él; si empieza otra cosa, se va
-  if (!b) return; b.t -= dt; if (b.t <= 0 || g.mode !== 'play' || g.ocupado || g.ui.keys.length || g.hora.on) return calla(); const p = g.player.pos; V.set(p.x, p.y + 2.02, p.z).project(cam); const w = b.offsetWidth / 2 + 8, x = Math.min(innerWidth - w, Math.max(w, (V.x * 0.5 + 0.5) * innerWidth)), y = Math.max(b.offsetHeight + 84, (-V.y * 0.5 + 0.5) * innerHeight); b.style.transform = `translate(-50%,-100%) translate(${x}px,${y}px)`; b.style.opacity = b.t > 0.35 ? 1 : 0;
+  if (!b) return; b.t -= dt; if (b.t <= 0 || g.mode !== 'play' || g.ocupado || g.ui.keys.length || g.ui.globos?.length || g.hora.on) return calla(); const p = g.player.pos; V.set(p.x, p.y + 2.02, p.z).project(cam); aparta(b, (V.x * 0.5 + 0.5) * innerWidth, (-V.y * 0.5 + 0.5) * innerHeight, dt); b.style.opacity = b.t > 0.35 ? 1 : 0;
 }
 export function tick(g, dt) { // sólo corre cuando se está jugando y no pasa nada más
-  if (g.auto || g.hora.on || b) return; const S = g.S, M = (S.pen ||= {}); g.penT = (g.penT || 0) + dt; if (g.penT < 1.1) return; const T = g.trama;
+  if (g.auto || g.hora.on || b || g.ui.globos?.length) return; const S = g.S, M = (S.pen ||= {}); g.penT = (g.penT || 0) + dt; if (g.penT < 1.1) return; const T = g.trama;
   for (const q of [T.principal(), T.seguida()]) { if (!q || !T.paso(q) || (!q.main && g.trama.principal() && M.k == null)) continue; const c = q.main ? 'k' : 'o', k = clave(g, q); if (M[c] === k) continue; const t = texto(g, q, k); M[c] = k; if (q.main) { M.i = 0; M.d = S.day; } if (!t) continue; g.penT = -4; M.t = 0; return piensa(g, t + plano(g, q)); }
   M.t = (M.t || 0) + dt; const q = T.principal() || T.seguida(); if (!q || !T.paso(q)) return; if (M.d !== S.day) { M.d = S.day; M.t = Math.max(M.t, CADA - 6); } if (M.t < CADA) return; M.t = 0; M.i = (M.i || 0) + 1; const t = texto(g, q, clave(g, q), M.i); if (t) piensa(g, t + plano(g, q));
 }
