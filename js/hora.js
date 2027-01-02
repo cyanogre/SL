@@ -7,6 +7,7 @@ import { heightAt, route } from './terrain.js';
 import { waterLevel } from './fishing.js';
 import { MINUTOS, MEJORAS, SERENO, LLAMADAS, LLAMADA_NADA, CUARENTA, HM } from './minutos.js';
 import { Visiones } from './visiones.js';
+import { Gata } from './gata.js';
 import * as audio from './audio.js';
 import { clamp, damp, dampAng, angDiff, rng } from './util.js';
 
@@ -21,13 +22,13 @@ export class Hora {
     this.s = { pos: new THREE.Vector3(0, -50, 0), st: 'fuera', path: null, t: 0, v: 0, ve: 0 }; this.foco = new THREE.PointLight('#ffc56b', 0, 20, 1.3); scene.add(this.foco);
     const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#ffd98a'); gr.addColorStop(0.35, '#a8722c'); gr.addColorStop(1, '#000'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32); this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); this.halo.scale.setScalar(3.4); this.halo.visible = false; scene.add(this.halo);
     // cada minuto, en el hueco libre más cercano a donde lo perdió su dueño
-    this.sitio = MINUTOS.map(([mx, mz]) => { for (let d = 0; d < 12; d += 0.4) for (let i = 0; i < (d ? 12 : 1); i++) { const a = i * 0.524 + d, x = mx + Math.cos(a) * d, z = mz + Math.sin(a) * d; if (!G.col.blocked(x, z, 0.5) && heightAt(x, z) > waterLevel(x, z) - 0.1 && (heightAt(x, z) > 0.4 || G.col.ground(x, z, 3, 1) > 1)) return [x, z]; } return [mx, mz]; });
+    this.sitio = MINUTOS.map(([mx, mz]) => { for (let d = 0; d < 12; d += 0.4) for (let i = 0; i < (d ? 12 : 1); i++) { const a = i * 0.524 + d, x = mx + Math.cos(a) * d, z = mz + Math.sin(a) * d; if (!G.col.blocked(x, z, 0.5) && heightAt(x, z) > waterLevel(x, z) - 0.1 && (heightAt(x, z) > 0.4 || G.col.ground(x, z, 3, 1) > 1)) return [x, z]; } return [mx, mz]; }); this.gata = new Gata(g, this);
   }
   get min() { return this.g.S.min; }
   mejora(n) { return this.min.length >= n; }
   dura() { return 150 + (this.mejora(20) ? 60 : 0) + (this.g.S.flags.cafe === this.g.S.day ? 25 : 0) + (this.g.S.day - (this.g.S.flags.pescado ?? -9) <= 1 ? 30 : 0) + extra(this.g.S); }
   texto(i) { return { h: HM(i), t: MINUTOS[i][2] }; }
-  meta() { if (this.T < 35 || this.bolsa.length >= 6 || !this.lista.length) return PARADA; const P = this.g.player.pos; return this.lista.map((m) => [m.x, m.z]).sort((a, b) => Math.hypot(a[0] - P.x, a[1] - P.z) - Math.hypot(b[0] - P.x, b[1] - P.z))[0]; } // hacia dónde tira la gata
+  meta() { const q = this.gata.meta(); if (q) return q; if (this.T < 35 || this.bolsa.length >= 6 || !this.lista.length) return PARADA; const P = this.g.player.pos; return this.lista.map((m) => [m.x, m.z]).sort((a, b) => Math.hypot(a[0] - P.x, a[1] - P.z) - Math.hypot(b[0] - P.x, b[1] - P.z))[0]; } // hacia dónde tira la gata
   dar(n) { const L = MINUTOS.map((_, i) => i).filter((i) => !this.min.includes(i)); for (let k = 0; k < n && L.length; k++) this.min.push(L.splice((Math.random() * L.length) | 0, 1)[0]); sfx('minuto'); this.g.ui.toast('Un minuto que no era mío'); this.sube(); }
   sube() { const n = this.min.length, a = this.g.S.flags.minN || 0; this.g.S.flags.minN = n; for (const [k, t, d] of MEJORAS) if (a < k && n >= k) (this.g.avisos ||= []).push(() => this.g.ui.mejora(k, t, d)); }
 
@@ -66,7 +67,7 @@ export class Hora {
     s.v = damp(s.v, v, 8, dt); s.pos.y = damp(s.pos.y, Math.max(col.ground(s.pos.x, s.pos.z, s.pos.y + 0.8, 0.9), heightAt(s.pos.x, s.pos.z)), 12, dt); this.pinta(dt, { speed: s.v, sweep: s.st === 'barre', look: [0, 0] });
   }
   camina(dt, v) { const s = this.s; let L = v * dt; while (L > 0 && s.path.length) { const [x, z] = s.path[0], dx = x - s.pos.x, dz = z - s.pos.z, D = Math.hypot(dx, dz); if (D < 0.15) { s.path.shift(); continue; } const k = Math.min(D, L); s.pos.x += (dx / D) * k; s.pos.z += (dz / D) * k; L -= k; this.ser.yaw = dampAng(this.ser.yaw, Math.atan2(dx, dz), 5, dt); } }
-  pinta(dt, a) { const p = this.ser, s = this.s, y = s.pos.y + 0.95, h = [s.pos.x + Math.cos(p.yaw) * 0.32 + Math.sin(p.yaw) * 0.2, s.pos.z - Math.sin(p.yaw) * 0.32 + Math.cos(p.yaw) * 0.2]; p.root.position.copy(s.pos); p.root.rotation.y = p.yaw; p.root.visible = true; p.update(dt, a); if (s.pose) p.plomo(this.far); else this.far.rotation.set(0, 0, 0); this.foco.position.set(h[0], y, h[1]); this.foco.intensity = damp(this.foco.intensity, s.st === 'banco' ? 2.5 : 11, 4, dt); this.halo.visible = true; this.halo.position.set(h[0], y - 0.1, h[1]); this.halo.scale.setScalar(s.st === 'persigue' ? 3.4 : s.st === 'banco' ? 1.1 : 2.1); }
+  pinta(dt, a) { const p = this.ser, s = this.s, y = s.pos.y + 0.95, h = [s.pos.x + Math.cos(p.yaw) * 0.32 + Math.sin(p.yaw) * 0.2, s.pos.z - Math.sin(p.yaw) * 0.32 + Math.cos(p.yaw) * 0.2]; p.root.position.copy(s.pos); p.root.rotation.y = p.yaw; p.root.visible = true; p.update(dt, a); if (s.pose) p.plomo(this.far); else this.far.rotation.set(0, 0, 0); this.foco.position.set(h[0], y, h[1]); this.foco.intensity = damp(this.foco.intensity, s.luz ?? (s.st === 'banco' ? 2.5 : 11), 4, dt); this.halo.visible = true; this.halo.position.set(h[0], y - 0.1, h[1]); this.halo.scale.setScalar(s.luz ? 0.55 : s.st === 'persigue' ? 3.4 : s.st === 'banco' ? 1.1 : 2.1); }
   async pillado() { const g = this.g, n = this.bolsa.length, f = (g.S.flags.pil = (g.S.flags.pil || 0) + 1); this.bolsa = []; sfx('snap'); g.buzz(200); this.s.st = 'habla'; const P = g.player.pos, s = this.s; g.player.yaw = Math.atan2(s.pos.x - P.x, s.pos.z - P.z); await this.vis.registra(n, () => g.piensa(SERENO.pillado[(f - 1) % 3])); await this.salir('pillado', [n ? `~ Me desperté con los bolsillos del revés. ${n === 1 ? 'El minuto ya no estaba.' : `Los ${n} minutos ya no estaban.`} Habría que volver a buscarlos otra noche.` : '~ Me desperté encima de la colcha, con los zapatos puestos.']); }
 
   // ---------- la parada y la cabina ----------
@@ -79,7 +80,7 @@ export class Hora {
   }
   // ---------- cada fotograma ----------
   update(dt) {
-    this.vis.update(dt); const g = this.g, S = g.S, P = g.player; this.k = damp(this.k, this.on ? 1 : 0, this.on ? 3 : 1.6, dt); if (!this.on) { if (this.sig) { this.sig = 0; audio.radio(0, 0); } return; } const juega = g.mode === 'play', alto = this.mejora(30) ? 30 : 4.5; this.hilo.opacity = this.mejora(30) ? 0.55 : 0.34;
+    this.vis.update(dt); this.gata.update(dt); const g = this.g, S = g.S, P = g.player; this.k = damp(this.k, this.on ? 1 : 0, this.on ? 3 : 1.6, dt); if (!this.on) { if (this.sig) { this.sig = 0; audio.radio(0, 0); } return; } const juega = g.mode === 'play', alto = this.mejora(30) ? 30 : 4.5; this.hilo.opacity = this.mejora(30) ? 0.55 : 0.34;
     for (const m of this.lista) { const u = m.r.userData; u.b.rotation.y = g.time * 1.6 + m.i; u.b.scale.setScalar(1); m.r.position.y = m.y + 0.95 + Math.sin(g.time * 2 + m.i) * 0.07; u.h.scale.set(1, alto, 1); }
     S.hour = 3; if (juega || g.mode === 'sit') { this.T -= dt; if (this.telo !== 2 && this.T0 - this.T > 25 && (S.flags.llam || 0) < LLAMADAS.length && (this.telT = (this.telT ?? 0) - dt) < 0) { this.telT = 3.1; this.telo = 1; sfx('tel', clamp(1.05 - Math.hypot(P.pos.x + 0.4, P.pos.z - 116.2) / 70, 0, 0.9)); } }
     if (juega) { if (this.T < 20 && !this.avis) { this.avis = 1; g.ui.toast('La niebla empieza a irse'); sfx('tic'); } if (this.T <= 0) return void this.salir(); for (const m of this.lista) if (Math.hypot(m.x - P.pos.x, m.z - P.pos.z) < 1.35 && Math.abs(m.y - P.pos.y) < 2.4) { this.coger(m); break; } this.sereno(dt); } else if (this.s.st !== 'fuera') this.pinta(dt, this.s.pose || {}); this.sintoniza(dt, juega);

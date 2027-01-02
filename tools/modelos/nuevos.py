@@ -85,6 +85,36 @@ def toby(tb, th, zona, ropa, cab, hy):
     Q = ropa['P'][ropa['I'].reshape(-1, 3)]; z = zona(dict(U=ropa['U'], I=ropa['I'].reshape(-1, 3)[(Q[:, :, 1].mean(1) > 1.24) & (np.abs(Q[:, :, 0]).max(1) < .09) & (Q[:, :, 1].mean(1) > 1.24 + np.abs(Q[:, :, 0].mean(1)) * 1.4)].ravel())); l = tb.mean(2, keepdims=True) / 130; tb[z] = (np.array([96, 64, 44.]) * np.clip(l, .5, 1.3))[z]; tb[z & (X % 4 == 0)] *= .8
     n = tb.mean(2) > 0; bajo = np.zeros((1024, 1024), bool)
     z = zona(dict(U=ropa['U'], I=ropa['I'].reshape(-1, 3)[(Q[:, :, 1].max(1) < .2)].ravel())); w = z & mat(tb, 20, 60, .2); tb[w] = np.array([92, 58, 38.]) * np.clip(tb[w].mean(-1, keepdims=True) / 130, .3, 1.3)
+# --- los recuerdos de la nana
+def peina_leo3(P, hy, an=.86, ba=1.42):  # pelo de niño: recogido a los lados y hasta la nuca
+    from moldea import paso
+    P = P.copy(); y = P[:, 1] - hy; y0 = .13; k = 1 - paso(-.02, .07, P[:, 2]); d = np.minimum(y - y0, 0); P[:, 1] += d * (ba - 1) * k; P[:, 0] *= an + (1 - an) * paso(.1, .2, y) * .5; P[:, 2] = np.where(P[:, 2] < 0, P[:, 2] * .93, P[:, 2]); return P
+peina_leo7 = peina_leo7ab = lambda P, hy: peina_leo3(P, hy, .89, 1.3)
+def sitios(C):  # dónde está, en el cuerpo, cada punto de la textura: (x, y, z) y cuánto mira al frente
+    U = C['U'] / 65535 * 1024; P = C['P']; I = C['I'].reshape(-1, 3); M = np.full((1024, 1024, 4), np.nan)
+    for t in I:
+        a = np.floor(U[t].min(0)).astype(int) - 1; b = np.ceil(U[t].max(0)).astype(int) + 2; a = a.clip(0, 1023); b = b.clip(1, 1024); gx, gy = np.meshgrid(np.arange(a[0], b[0]) + .5, np.arange(a[1], b[1]) + .5); A = np.column_stack([U[t][1] - U[t][0], U[t][2] - U[t][0]])
+        if abs(np.linalg.det(A)) < 1e-6: continue
+        q = np.linalg.inv(A) @ np.stack([gx.ravel() - U[t][0, 0], gy.ravel() - U[t][0, 1]]); l = np.stack([1 - q[0] - q[1], q[0], q[1]]); ok = (l > -.35).all(0)
+        if not ok.any(): continue
+        n = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]]); n = n[2] / (np.linalg.norm(n) + 1e-12); yy, xx = (gy.ravel()[ok] - .5).astype(int), (gx.ravel()[ok] - .5).astype(int); M[yy, xx, :3] = l.T[ok] @ P[t]; M[yy, xx, 3] = n
+    return M
+def tine(tb, w, col, med, lo=.35, hi=1.15): tb[w] = (np.array(col, float) * np.clip(tb.mean(2, keepdims=True) / med, lo, hi))[w]
+def ada(tb, th, zona, ropa, cab, hy):  # jersey verde, falda de rayas mostaza y el delantal del hotel, como en la presentación
+    claro(th, zona, cab); M = sitios(ropa); x, y, z, n = np.moveaxis(M, 2, 0); tela = mat(tb, 160, 200, .25); cin = y[mat(tb, 8, 30, .3) & (y > .8) & (y < 1.3)]; Yc = np.nanmedian(cin); print('cintura', Yc)
+    fal = tela & (caja(555, 0, 960, 406) | caja(0, 400, 256, 812)); med = np.median(tb.mean(2)[tela]); an = np.arctan2(x, z); ray = np.cos(an * 26) > .35
+    tor = tela & ~fal; tine(tb, tor, (48, 84, 70), med); tine(tb, fal & ray, (196, 146, 62), med); tine(tb, fal & ~ray, (150, 102, 42), med)
+    an_ = .145 + np.clip(Yc - y, 0, 1) * .16; bajo = Yc - .56; d = (y < Yc + .03) & (y > bajo) & (np.abs(x) < an_) & (n > .12) & (z > 0); de = d & (fal | tela | mat(tb, 8, 50, .3)); l = tb.mean(2, keepdims=True); tb[de] = (np.array([236, 226, 204.]) * np.clip(.86 + (l / 118 - .8) * .5, .66, 1.03))[de]
+    bor = de & ((np.abs(np.abs(x) - an_ + .012) < .0035) | (np.abs(y - bajo - .02) < .0035)); tb[bor] *= .78
+    cint = mat(tb, 8, 30, .3) & (np.abs(y - Yc) < .05); tb[cint] = (np.array([232, 222, 200.]) * np.clip(tb.mean(2, keepdims=True) / 84, .5, 1.05))[cint]
+    for a in (-.04, -.031, -.022, -.012, .013, .021, .032, .04): pinta3(th, cab, hy, (a, .046 + .007 * np.sin(a * 900)), 1.1, (196, 128, 92))
+def brazos(tb, ropa, piel):  # los brazos al aire de quien prestó el peto
+    w = caja(0, -1, 1024, 16) & mat(tb, 14, 27, .5, .8, 70, 130); tb[w] = piel
+def leo3(tb, th, zona, ropa, cab, hy): claro(th, zona, cab); brazos(tb, ropa, (244, 198, 168)); w = mat(tb, 30, 58, .35); tine(tb, w, (176, 74, 54), np.median(tb.mean(2)[w]))
+def leo7(tb, th, zona, ropa, cab, hy):
+    claro(th, zona, cab); brazos(tb, ropa, (238, 186, 150)); w = mat(tb, 30, 58, .35); tine(tb, w, (70, 98, 138), np.median(tb.mean(2)[w])); M = sitios(ropa); y = M[..., 1]; c = zona(ropa) & mat(tb, -1, 361, -1, .16, 120); tb[c & (np.sin(y * 210) > .2)] *= np.array([.36, .44, .62])
+def leo7ab(tb, th, zona, ropa, cab, hy): claro(th, zona, cab)
+def leo19(tb, th, zona, ropa, cab, hy): claro(th, zona, cab); w = mat(tb, 8, 36, .28) & (caja(0, 375, 1024, 875) & ~caja(100, 780, 580, 890) & ~caja(380, 660, 560, 735) | (sitios(ropa)[..., 1] > 1.0)); tine(tb, w, (64, 78, 104), np.median(tb.mean(2)[w])); w = mat(tb, 338, 361, .3) | mat(tb, -1, 9, .45) & caja(350, 640, 800, 780); tine(tb, w, (206, 168, 96), np.median(tb.mean(2)[w]))
 def pinta3(th, cab, hy, c, r, col):  # una mancha en la piel, dada en medidas de la cabeza
     from PIL import ImageDraw
     T = cab['I'].reshape(-1, 3); P = cab['P'] - [0, hy, 0]; U = cab['U'] / 65535 * 1024; w = np.where((P[:, 2] > .05))[0]; i = w[np.argsort(np.hypot(P[w, 0] - c[0], P[w, 1] - c[1]))[:5]]; d = np.hypot(P[i, 0] - c[0], P[i, 1] - c[1]) + 1e-4; u = (U[i] / d[:, None]).sum(0) / (1 / d).sum(); m = np.hypot(X - u[0], (Y - u[1])) < r; th[m] = th[m] * .45 + np.array(col) * .55
@@ -92,10 +122,18 @@ def pinta3(th, cab, hy, c, r, col):  # una mancha en la piel, dada en medidas de
 def rasgos(id, de, pelo, piel):
     from mezcla import matiz, tono
     A = np.asarray(Image.open(G + de + '-cara.png').convert('RGBA')).astype(float).copy(); c = A[..., :3]; h, s = matiz(c); l = c.mean(2); n = A.shape[0]; y = np.arange(n)[:, None] % (n // 4) / (n / 4); fila = np.arange(n)[:, None] * 4 // n; al = A[..., 3] > 20
+    if id[:4] in ('ada', 'leo3', 'leo7'): w = al & (fila > 1) & ((h < 9) | (h > 345)) & (s < .46) & (l > 120); c[w] = tono(c[w], piel, np.median(l[w])) if w.any() else c[w]
     if piel is not None: w = al & (h > 8) & (h < 42) & (s > .2) & (s < .72) & (l > 105); c[w] = tono(c[w], piel, np.median(l[w]))
     w = al & (fila < 2) & (y < .42) & (l < 150)
     if w.any(): c[w] = tono(c[w], pelo, np.median(l[w]))
     if id == 'sereno': A[:n // 2, :, 3] = 0; c[n // 2:] *= .9
+    if id[:4] in ('leo3', 'leo7'):  # cejas de niño, más finas
+        b = (fila < 2)[:, 0] & (y[:, 0] < .44); a = A[..., 3].copy(); k = 3 if id == 'leo3' else 2; m = a.copy()
+        for d in range(1, k + 1): m = np.minimum(m, np.minimum(np.roll(a, d, 0), np.roll(a, -d, 0)))
+        os_ = (fila < 2)[:, 0] & (y[:, 0] < .44); A[os_, :, 3] = m[os_]
+    if id == 'leo19':
+        q = n // 4
+        for k in range(8): f, k = divmod(k, 4); A[f * q:f * q + q, k * q:k * q + round(q * .17), 3] = 0; A[f * q:f * q + q, k * q + round(q * .83):k * q + q, 3] = 0
     if id == 'eddie':  # las comisuras, arriba: una más que la otra
         q = n // 4; B = A.copy()
         for f in (2, 3):
@@ -130,6 +168,10 @@ def cosas(id, J, tb):
         for sx in (-1, 1): c = np.array([sx * .094, y0 - .012, cz + .07]); d = np.array([sx * .55, .1, .83]); d /= np.linalg.norm(d); pon(tubo([c - d * .014, c - d * .012, c + d * .008, c + d * .012], [.03, .036, .036, .026], 14), (92, 88, 86)); pon(tubo([c + d * .012, c + d * .016], [.022, .019], 12), (168, 160, 148))
         x = J[3][1]; z = .125; pon(tubo([(0, y0 - .12, z + .004), (0, y0 - .125, z + .004), (0, y0 - .165, z + .006), (0, y0 - .215, z + .008)], [.034, .035, .011, .008], 14), (150, 150, 148))
         for sx in (-1, 1): pon(tubo([(sx * .07, y0 + .0, cz + .085), (sx * .045, y0 - .06, .118), (sx * .03, y0 - .12, z + .004)], .0028, 5), (120, 92, 58))
+    if id == 'ada':  # el moño: un cordón de pelo enrollado a la altura de la nuca, con su única horquilla
+        y1, z1 = y0 + .125, cz - .082
+        for k, (r, e, col) in enumerate(((.034, .025, (62, 37, 27)), (.014, .024, (72, 44, 31)))): a = np.linspace(0, 2 * np.pi, 19)[:-1]; pon(tubo([(np.cos(t) * r, y1 + np.sin(t) * r * .92, z1 - .01 * k - .004 * np.sin(t * 2 + k)) for t in a], [e * (1 + .12 * np.sin(t * 3 + k)) for t in a], 9, 1), col, 5)
+        pon(tubo([(-.062, y1 + .03, z1 - .018), (0, y1 + .004, z1 - .04), (.064, y1 - .026, z1 - .016)], [.0026, .003, .0022], 6), (176, 58, 44), 5); pon(tubo([(-.066, y1 + .032, z1 - .01), (-.06, y1 + .029, z1 - .013)], [.006, .006], 8), (206, 150, 74), 5)
     if id == 'maud':
         z = .128
         for sx in (-1, 1): pon(tubo([(sx * .062, y0 + .01, cz + .07), (sx * .05, y0 - .05, .112), (0, y0 - .135, z)], .003, 5), (150, 104, 62))

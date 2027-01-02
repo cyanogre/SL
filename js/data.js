@@ -20,7 +20,7 @@ export const NPCS = {
   maud: { n: 'Maud Ames', c: 'Maud', edad: 11, of: 'Directora de la oficina', desc: 'La niña del tampón', color: '#3f5a78', voz: 225, casa: 'casaames', d: 'Busca cosas perdidas a cinco centavos. Si no aparecen, devuelve el dinero.' },
   toby: { n: 'Toby', c: 'Toby', edad: 9, of: 'Radio Embudo', desc: 'El niño del embudo', color: '#b0562a', voz: 306, casa: 'hotel', d: 'Hermano pequeño de Hugo, el del bar. Emite a todas horas por un embudo de cocina. Lo oyen seis.' },
 };
-export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 111 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 114 } };
+export const MUERTOS = { lena: { n: 'Lena Marlowe', edad: 37, color: '#1f7a78', voz: 208 }, sereno: { n: 'El sereno', color: '#6b6f7a', voz: 111 }, carbonilla: { n: 'Carbonilla', color: '#c98a35', voz: 262 }, leo: { n: 'Leo', edad: 33, color: '#7a2f2a', voz: 114 } };
 export const TODOS = { ...NPCS, ...MUERTOS };
 export const AMORES = ['vera', 'odile', 'rox', 'clara', 'iris', 'sunny', 'vivian'];
 export const ETAPAS = ['Desconocidos', 'Conocidos', 'Confianza', 'Amistad', 'Algo más'];

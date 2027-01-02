@@ -97,6 +97,10 @@ Módulos de JavaScript sin compilación, con three.js en `vendor/`.
 
 En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` cambia el gesto, `? Texto | valor` ofrece una opción y `* orden` mueve la escena.
 
+### La gata y la nana
+
+En la hora perdida, Carbonilla habla y explica dónde está Leo (`js/gata.js`). Junto a la cabaña de Ada hay una luz sin agujas; al cogerla empieza la nana (`js/arrullo.js`): `VERSOS` lleva la letra con su segundo, `CANTO` la boca sílaba a sílaba, `SITIOS` los muebles y la luz de cada recuerdo y `PLANOS` desde dónde se mira en cada momento. La letra entera está en `musica/letra_nana.txt`.
+
 ### Rehacer los personajes
 
 Leo piensa por el camino adónde ir (`js/pensar.js`): una nube sobre su cabeza al empezar cada paso, otra si pasa un rato sin avanzar. Un paso con `antes` no empieza a esperar hasta que se llega al sitio y alguien, o un cartel, dice por qué hay que volver otro día. `js/caminos.js` guarda qué sitios conoce Leo (`S.sab`): quien le manda a uno nuevo le explica cómo se va, y hasta entonces no salen ni la flecha ni el alfiler del mapa.
@@ -112,6 +116,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | `node tests/misiones.mjs` | Juega la historia entera y todas las historias personales hasta el final |
 | `node tests/andares.mjs` | Ningún vecino anda a través de coches, bancos, farolas ni agua, en toda la semana y con los dos climas |
 | `node tests/tablon.mjs` | El tablón de Benny: los hilos se atan sólo con lo que ya se sabe, y sirven de algo |
+| `node tests/arrullo.mjs` | La nana de Ada segundo a segundo: nadie se cruza con los muebles equivocados, se puede saltar y todo vuelve a su sitio; la gata habla y la luz se queda para volver a oírla |
 | `node tests/numero.mjs` | La carrera del número de Eddie no atraviesa nada, la cámara no se mete en el suelo y al saltarlo todo vuelve a su sitio; Leo despierta en la clínica y allí no se queda nada |
 | `node tests/mesas.mjs` | Juega con los controles de verdad los minijuegos de manos: barra, cerradura, piedra, piano y órgano |
 | `node tests/caminos.mjs` | Va corriendo desde la plaza hasta cada lugar sin atascarse |

@@ -22,6 +22,13 @@ QUIEN |= {
     'maud': dict(de='clara', pelo='odile', tinte=(58, 44, 38), ropa='gus', tela=[(30, 60, (48, 62, 96), .3, 1, 1)], piel=(238, 190, 160), cara=(1.02, -.06, .93, -.35, 0), vol=(1.02, .97, 1), gordo=-.02, brazo=.02, mini=(.93, 1.24), pinta='maud', rasgos=('clara', (58, 44, 38), (238, 190, 160))),
     'toby': dict(de='clara', pelo='benny', tinte=(196, 84, 30), ropa='leo', tela=[(0, 46, (222, 176, 52), .2, 1, 1)], piel=(240, 190, 152), cara=(1.05, .06, .91, -.1, .003), vol=(1.07, 1.02, 1.05), gordo=-.04, brazo=-.02, oreja=1.3, mini=(.92, 1.28), pinta='toby', rasgos=('clara', (150, 70, 30), (240, 190, 152))),
 }
+QUIEN |= {  # los recuerdos de la nana: Ada, y Leo a los tres, a los siete (en verano y con el abrigo de irse) y a los diecinueve
+    'ada': dict(de='clara', pelo='vera', tinte=(70, 42, 30), ropa='lena', piel=(240, 194, 164), cara=(.98, -.1, 1.02, -.14, 0), vol=(1.03, 1, 1.02), gordo=-.05, brazo=-.03, pinta='ada', rasgos=('clara', (62, 38, 28), (240, 194, 164))),
+    'leo3': dict(de='clara', pelo='leo', tinte=(66, 42, 32), ropa='sunny', piel=(244, 198, 168), cara=(1.1, .1, .84, -.5, .006), vol=(.97, .96, .97), ojazos=1.2, gordo=.06, brazo=.1, talle=(-.09, -.012), mini=(.74, 1.62), pinta='leo3', rasgos=('clara', (62, 38, 28), (244, 198, 168))),
+    'leo7': dict(de='clara', pelo='leo', tinte=(66, 42, 32), ropa='sunny', piel=(238, 186, 150), cara=(1.05, .06, .9, -.3, .003), vol=(.97, .97, .97), ojazos=1.12, gordo=-.06, brazo=-.03, talle=(-.07, -.008), mini=(.88, 1.34), pinta='leo7', rasgos=('clara', (62, 38, 28), (238, 186, 150))),
+    'leo7ab': dict(de='clara', pelo='leo', tinte=(66, 42, 32), ropa='gus', tela=[(30, 60, (132, 92, 58), .3, 1, 1)], piel=(238, 186, 150), cara=(1.05, .06, .9, -.3, .003), vol=(.97, .97, .97), ojazos=1.12, gordo=-.04, brazo=0, mini=(.88, 1.34), pinta='leo7ab', rasgos=('clara', (62, 38, 28), (238, 186, 150))),
+    'leo19': dict(de='leo', pelo='leo', tinte=(66, 42, 32), ropa='leo', piel=(238, 190, 156), cara=(.97, -.04, 1, -.1, 0), vol=(1.02, 1.02, 1.02), gordo=-.07, brazo=-.04, pinta='leo19', rasgos=('leo', (62, 38, 28), (238, 190, 156))),
+}
 PROPIA = {'noemi', 'celia', 'aldo', 'tom'}  # la ropa sale de su propia textura
 def piezas(C, suelda=True):
     if suelda: _, w = np.unique(np.round(C['P'] * 4000).astype(int), axis=0, return_inverse=True); w = w.ravel()
@@ -138,7 +145,10 @@ def haz(id, T):
     Image.fromarray(A.clip(0, 255).astype('u1')).quantize(256, dither=0).save(G + id + '.png', optimize=True)
     n = 0; todo = []; I = []
     for C in partes: todo.append(C); I.append(C['I'] + n); n += len(C['P'])
-    M = {k: np.concatenate([C[k] for C in todo]) for k in ('P', 'N', 'U', 'si', 'sw')}; M['U'] = np.round(M['U']); M['I'] = np.concatenate(I); o, b = H['ojos'], H['boca']; o['P'], b['P'] = cara(o['P']) - [0, ma_, 0], cara(b['P']) - [0, ma_, 0]; q.get('rasgos') and nuevos.rasgos(id, *q['rasgos'])
+    M = {k: np.concatenate([C[k] for C in todo]) for k in ('P', 'N', 'U', 'si', 'sw')}; M['U'] = np.round(M['U']); M['I'] = np.concatenate(I); o, b = H['ojos'], H['boca']; o['P'], b['P'] = cara(o['P']) - [0, ma_, 0], cara(b['P']) - [0, ma_, 0]; 
+    if q.get('ojazos'):
+        for sx in (-1, 1): w = np.sign(o['P'][:, 0]) == sx; c = o['P'][w].mean(0); o['P'][w, :2] = (o['P'][w, :2] - c[:2]) * q['ojazos'] + c[:2]
+    q.get('rasgos') and nuevos.rasgos(id, *q['rasgos'])
     guarda(dict(n=[n, len(M['I']), len(M['I']), len(o['P']), len(o['I']), len(b['P']), len(b['I'])], J=J, cuerpo=M, ojos=o, boca=b), G + id + '.js'); print(id, n, len(M['I']) // 3, alto, {k: int(v.sum()) for k, v in rh.items()}, {k: int(v.sum()) for k, v in rk.items()}, {k: int(v.sum()) for k, v in rb.items()})
 id_ = id
 if __name__ == '__main__':

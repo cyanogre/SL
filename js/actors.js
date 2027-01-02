@@ -33,10 +33,12 @@ export const GENTE = ['leo', 'vera', 'odile', 'rox', 'clara', 'iris', 'sunny', '
 // quien no tiene modelo propio comparte cuerpo con otro (los de PROPIA sólo comparten los andares: su modelo es suyo)
 export const COMO = { mateo: 'dorian', noemi: 'iris', aldo: 'lasalle', celia: 'clara', pilar: 'nell', hugo: 'gus' }, PROPIA = ['mateo', 'noemi', 'aldo', 'celia', 'pilar', 'hugo'];
 // el público del Medianoche y el vestido de actuar de Rox: se cargan aparte, cuando hacen falta
-export const PUBLICO = ['pilar', 'noemi', 'tom', 'celia', 'mateo', 'aldo', 'hugo'], GALA = 'roxgala'; const DE = { tom: 'leo', roxgala: 'rox' };
+export const PUBLICO = ['pilar', 'noemi', 'tom', 'celia', 'mateo', 'aldo', 'hugo'], GALA = 'roxgala'; const DE = { tom: 'leo', roxgala: 'rox', ada: 'clara', leo19: 'leo', leo7: 'toby', leo7ab: 'toby', leo3: 'toby' };
+// los del recuerdo de la nana (arrullo.js)
+export const RECUERDO = ['ada', 'leo3', 'leo7', 'leo7ab', 'leo19'];
 // en bañador (para la poza): la misma cara, otro cuerpo; se carga sólo al ir a meterse
 const sin_ = (id) => (id.endsWith('bano') ? id.slice(0, -4) : id); for (const id of GENTE) DE[id + 'bano'] = id; // tallas: los niños y Otis
-export const TALLA = { maud: 0.84, toby: 0.77 };
+export const TALLA = { maud: 0.84, toby: 0.77, leo3: 0.62, leo7: 0.74, leo7ab: 0.74 };
 const DATA = {}; let hull;
 
 async function picture(url, near) { const i = new Image(); i.src = url; await i.decode(); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.magFilter = near ? THREE.NearestFilter : THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; }
@@ -54,6 +56,7 @@ const at_ = (f) => new URL('../gente/' + f, import.meta.url).href;
 async function carga(id) { if (DATA[id]) return; const [m, t, f] = await Promise.all([import(at_(id + '.js')), picture(at_(id + '.png'), true), picture(at_(sin_(id) + '-cara.png'))]); DATA[id] = Object.assign(unpack(m.default), { t, f }); }
 export async function loadPeople(on) { let k = 0; await Promise.all(GENTE.map(async (id) => { await carga(id); on?.(++k / GENTE.length); })); for (const id in COMO) if (!PROPIA.includes(id)) DATA[id] = DATA[COMO[id]]; }
 export const cargaBano = (ids) => Promise.all(ids.map((id) => carga(id + 'bano'))).then(() => true, () => false);
+export const cargaRecuerdo = () => Promise.all(RECUERDO.map(carga)).then(() => true, () => false);
 let PUB = null; export const cargaPublico = () => (PUB ||= Promise.all([...PUBLICO, GALA].map(carga)).then(() => true, () => { PUB = null; return false; })), hayPublico = () => [...PUBLICO, GALA].every((k) => DATA[k]);
 const e_ = new THREE.Euler(), q_ = Q4(), q2_ = Q4(), v1_ = V3(0, 0, 0), EX = V3(1, 0, 0);
 // cabeceo del pie según el tramo: hasta 1 es apoyo (talón, planta, despegue) y de 1 a 2, vuelo
