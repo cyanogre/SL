@@ -99,7 +99,7 @@ En los guiones, `- ` habla Leo, `~ ` piensa, `@alguien` cambia de voz, `^x` camb
 
 ### La gata y la nana
 
-En la hora perdida, Carbonilla habla y explica dónde está Leo (`js/gata.js`). Junto a la cabaña de Ada hay una luz sin agujas; al cogerla empieza la nana (`js/arrullo.js`): `VERSOS` lleva la letra con su segundo, `CANTO` la boca sílaba a sílaba, `SITIOS` los muebles y la luz de cada recuerdo y `PLANOS` desde dónde se mira en cada momento. La letra entera está en `musica/letra_nana.txt`.
+En la hora perdida, Carbonilla habla y explica dónde está Leo (`js/gata.js`). Junto a la cabaña de Ada hay una luz sin agujas; al cogerla empieza la nana (`js/arrullo.js`): `VERSOS` lleva la letra con su segundo, `CANTO` la boca sílaba a sílaba, `node tools/modelos/junta.mjs` reúne los cinco modelos del recuerdo en `gente/recuerdo.js`, `SITIOS` los muebles y la luz de cada recuerdo y `PLANOS` desde dónde se mira en cada momento. La letra entera está en `musica/letra_nana.txt`.
 
 ### Rehacer los personajes
 

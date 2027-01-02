@@ -56,7 +56,8 @@ const at_ = (f) => new URL('../gente/' + f, import.meta.url).href;
 async function carga(id) { if (DATA[id]) return; const [m, t, f] = await Promise.all([import(at_(id + '.js')), picture(at_(id + '.png'), true), picture(at_(sin_(id) + '-cara.png'))]); DATA[id] = Object.assign(unpack(m.default), { t, f }); }
 export async function loadPeople(on) { let k = 0; await Promise.all(GENTE.map(async (id) => { await carga(id); on?.(++k / GENTE.length); })); for (const id in COMO) if (!PROPIA.includes(id)) DATA[id] = DATA[COMO[id]]; }
 export const cargaBano = (ids) => Promise.all(ids.map((id) => carga(id + 'bano'))).then(() => true, () => false);
-export const cargaRecuerdo = () => Promise.all(RECUERDO.map(carga)).then(() => true, () => false);
+// los cinco de la nana vienen juntos en un solo archivo (tools/modelos/junta.mjs)
+export const cargaRecuerdo = () => import(at_('recuerdo.js')).then(({ default: R }) => Promise.all(RECUERDO.map(async (id) => { if (DATA[id]) return; const r = R[id], [t, f] = await Promise.all([picture(r.t, true), picture(r.f)]); DATA[id] = Object.assign(unpack(r.m), { t, f }); }))).then(() => true, () => false);
 let PUB = null; export const cargaPublico = () => (PUB ||= Promise.all([...PUBLICO, GALA].map(carga)).then(() => true, () => { PUB = null; return false; })), hayPublico = () => [...PUBLICO, GALA].every((k) => DATA[k]);
 const e_ = new THREE.Euler(), q_ = Q4(), q2_ = Q4(), v1_ = V3(0, 0, 0), EX = V3(1, 0, 0);
 // cabeceo del pie según el tramo: hasta 1 es apoyo (talón, planta, despegue) y de 1 a 2, vuelo
