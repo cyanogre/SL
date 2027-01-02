@@ -339,25 +339,7 @@ export const VIDAS5 = {
         ~ Me abrió la puerta con una reverencia. El asiento olía a pino y a tabaco de otra persona.
         ^nCinturón, jefe.
         - Está roto.
-        ^hPor eso se lo digo. ^pPara que lo agarre con la mano.`), 'eddie'); await g.trio.numero(); await g.conversa(() => g.di('eddie', `
-        ~ La plaza estaba donde siempre. El motor no había llegado a arrancar. El taxímetro marcaba tres dólares con siete.
-        - Eddie. No nos hemos movido.
-        ^c¿No? ^pPues se ha despeinado usted mucho para estar quieto.
-        ~ Me pasé la mano por el pelo. Me cayó en la rodilla un papelito de color, recortado a mano.
-        - Ese foco. El del final.
-        ^nQué foco.
-        - El de la silla. No había nadie.
-        ~ Eddie apagó la luz del cartel. Tardó un momento en quitar el dedo del interruptor.
-        ^sÉse no lo puse yo, jefe.
-        ? ¿Quién falta, Eddie? | a
-        ? Cóbrese | b
-        =a
-        ^tUno hace la lista de quién ha venido. ^pY siempre sobra una silla. ^nEn este pueblo llevamos años sin decir de quién es.
-        =b
-        ^nTres con siete. ^pNo, guárdeselo. ^tPor ese precio, aquí, a la gente se le quitan las ganas de cantar.
-        ==
-        ~ Me guardé el papelito en el bolsillo del abrigo. Abroché el botón que quedaba.
-        * rel eddie 3`), 'eddie'); g.S.flags.numero = 1; g.avanza(0.5); g.save(); } },
+        ^hPor eso se lo digo. ^pPara que lo agarre con la mano.`), 'eddie'); await g.trio.numero(1); g.S.flags.numero = 1; g.coches.taxi.tir.visible = true; g.avanza(1); await (await import('./despertar.js')).alta(g); g.save(); } },
     ] },
     { id: 'e2', n: 'Robar al revés', c: 3, p: 6, pts: 7, si: (g) => ['nell', 'benny', 'gus'].every((k) => g.S.rel[k]?.met), falta: 'Eddie tiene algo en el maletero. Todavía no conozco a la gente que hace falta.', ini: `
         ~ Eddie abrió el maletero y lo cerró otra vez. Miró a los dos lados y lo volvió a abrir.
@@ -638,8 +620,8 @@ export class Trio {
   async parada() { // los dos junto al taxi, y de noche: si es pronto, se espera
     const g = this.g, S = g.S, P = g.player, pronto = S.hour >= 5 && S.hour < 20; await g.ui.fade(true, pronto ? 'Me contó tres veces lo de la boca de riego. Cuando acabó ya era de noche.' : '', pronto ? 1.6 : 0.5); if (pronto) { S.hour = 20.5; } g.sala = null; S.sala = null; g.int.mete(null); P.pos.set(33.7, 3, 119.9); P.pos.y = g.G.col.ground(P.pos.x, P.pos.z, 4, 1); P.yaw = P.md = P.p.yaw = -2.4; P.speed = 0; g.vec.reset(); g.sync(); g.cam.yaw = 0.6; g.camara.corta(); await g.ui.fade(false, '', 0.7);
   }
-  async numero() {
-    const g = this.g, P = g.player, p = P.pos.clone(), y = P.yaw, h = g.S.hour; if (g.auto) return; sfx('portazo', 0.5); await g.ui.fade(true, '', 0.5); if (h >= 5 && h < 20) g.S.hour = 21; await (await import('./numero.js')).numero(g); g.S.hour = h; P.pos.copy(p); P.yaw = P.md = P.p.yaw = y; P.speed = 0; g.camara.corta(); g.sync(); await g.ui.fade(false, '', 1.2);
+  async numero(golpe) {
+    const g = this.g, P = g.player, p = P.pos.clone(), y = P.yaw, h = g.S.hour; if (g.auto) return golpe && (await import('./despertar.js')).despierta(g); sfx('portazo', 0.5); await g.ui.fade(true, '', 0.5); if (h >= 5 && h < 20) g.S.hour = 21; await (await import('./numero.js')).numero(g); g.S.hour = h; if (golpe) await (await import('./despertar.js')).despierta(g); P.pos.copy(p); P.yaw = P.md = P.p.yaw = y; P.speed = 0; g.camara.corta(); g.sync(); await g.ui.fade(false, '', 1.2);
   }
   // los dos sentados dentro, el motor que arranca y el taxi que sale de la plaza
   async subida() {

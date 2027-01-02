@@ -4,6 +4,7 @@ import { heightAt, splatAt, TRAILS } from './terrain.js';
 import { waterLevel } from './fishing.js';
 import * as audio from './audio.js';
 import { clamp, damp, lerp, angDiff } from './util.js';
+import { hueca, dentro, tiritas } from './habitaculo.js';
 
 const PI = Math.PI, sfx = audio.sfx, CR = '#c9c7bb', GOMA = '#26292d', memo = {};
 const una = (k, f) => (memo[k] ||= f());
@@ -19,7 +20,7 @@ export const luna = (t) => una('luna' + t, () => { const [a, b, c, d] = CAB[t]; 
 // o: {t: tipo, c2: techo, poli, extra, hueco: sin cristal (lo pone quien lo conduce), ruedas: false}
 export function carro(m, c, o = {}) {
   const t = o.t || 'sedan', [a, b, d, e] = CAB[t], t2 = o.poli ? '#e6dfcb' : o.c2 || c, N = { j: 0 };
-  m.add(perfil('bajos', bajos, 1.84, 0.07), c, 0, 0, 0, N); m.box(1.3, 0.3, 4.1, '#1c1e22', 0, 0.26, 0, N); if (o.hueco) m.box(1.5, 0.02, e - a - 0.06, '#1f2125', 0, 0.955, (a + e) / 2, N);
+  if (o.abierto) hueca(m, c, perfil); else { m.add(perfil('bajos', bajos, 1.84, 0.07), c, 0, 0, 0, N); m.box(1.3, 0.3, 4.1, '#1c1e22', 0, 0.26, 0, N); } if (o.hueco && !o.abierto) m.box(1.5, 0.02, e - a - 0.06, '#1f2125', 0, 0.955, (a + e) / 2, N);
   if (!o.hueco) m.add(luna(t), '#35464c', 0, 0, 0, N);
   m.add(una('techo' + t, () => perfil('t' + t, (s) => { s.moveTo(b - 0.06, 1.49); s.quadraticCurveTo((b + d) / 2, 1.57, d + 0.08, 1.48); s.lineTo(d + 0.06, 1.45); s.lineTo(b - 0.04, 1.45); s.lineTo(b - 0.06, 1.49); }, 1.38, 0.04)), t2, 0, 0, 0, N);
   for (const s of [-1, 1]) { const x = s * 0.775, X = s * 0.66; barra(m, [x, 0.94, a], [X, 1.49, b], 0.06, t2, 0.1); barra(m, [x, 0.94, e], [X, 1.49, d], 0.05, t2); const q = t === 'camioneta' ? [] : t === 'familiar' ? [-0.32, -1.16] : [-0.34]; for (const z of q) barra(m, [x, 0.94, z], [X, 1.49, z], 0.05, t2, 0.07); m.box(0.03, 0.04, e - a, CR, s * 0.785, 0.945, (a + e) / 2, N); }
@@ -27,7 +28,7 @@ export function carro(m, c, o = {}) {
   for (const q of [-1, 1]) { m.tube(0.075, 0.075, 1.86, CR, 0.93, 0.42, q * 2.33, { r: [0, 0, PI / 2], n: 8 }); for (const s of [-1, 1]) m.sph(0.078, CR, s * 0.92, 0.42, q * 2.33, { n: 8 }); m.box(0.5, 0.13, 0.02, '#e6dabb', 0, 0.5, q * 2.37, N); }
   m.box(0.98, 0.17, 0.04, '#2b2e32', 0, 0.58, 2.285, N); for (let i = 0; i < 4; i++) m.box(0.98, 0.014, 0.02, CR, 0, 0.6 + i * 0.04, 2.31, N);
   for (const s of [-1, 1]) { m.tube(0.125, 0.125, 0.06, CR, s * 0.68, 0.66, 2.25, { r: [PI / 2, 0, 0], n: 14 }); m.tube(0.1, 0.1, 0.05, '#ffe9b0', s * 0.68, 0.66, 2.275, { r: [PI / 2, 0, 0], n: 14, mat: 'glow' }); m.box(0.4, 0.13, 0.04, '#a8352a', s * 0.62, 0.68, -2.285, N); m.box(0.1, 0.13, 0.045, '#d8a24a', s * 0.84, 0.68, -2.28, N);
-    m.box(0.02, 0.03, 4.1, CR, s * 0.925, 0.6, 0, N); for (const z of t === 'camioneta' ? [-0.5, 0.82] : [-1.02, -0.34, 0.84]) m.box(0.008, 0.5, 0.014, '#1c1e22', s * 0.921, 0.4, z, N); for (const z of t === 'camioneta' ? [-0.34] : [-0.2, -0.9]) m.box(0.03, 0.025, 0.16, CR, s * 0.93, 0.78, z, N); m.box(0.14, 0.025, 0.03, CR, s * 0.87, 0.97, 0.74, N); m.sph(0.075, CR, s * 0.96, 1.03, 0.74, { n: 8, s: [1, 0.75, 0.5] });
+    m.box(0.02, 0.03, 4.1, CR, s * 0.925, 0.6, 0, N); for (const z of t === 'camioneta' ? [-0.5, 0.82] : [-1.02, -0.34, 0.84]) m.box(0.008, 0.5, 0.014, '#1c1e22', s * 0.921, 0.4, z, N); for (const z of t === 'camioneta' ? [-0.34] : [-0.2, -0.9]) m.box(0.03, 0.025, 0.16, CR, s * 0.93, 0.78, z, N); if (!o.abierto) { m.box(0.14, 0.025, 0.03, CR, s * 0.87, 0.97, 0.74, N); m.box(0.16, 0.1, 0.05, CR, s * 0.95, 0.99, 0.74, { j: 0, canto: 0.02 }); }
     if (o.ruedas !== false) for (const z of [-1.42, 1.42]) rueda(m, s * 0.8, 0.35, z); }
   if (t === 'camioneta') { m.box(1.56, 0.03, 1.66, '#3a3026', 0, 0.94, -1.38, N); for (const s of [-1, 1]) m.box(0.07, 0.3, 1.74, c, s * 0.85, 0.92, -1.38, N); m.box(1.7, 0.3, 0.07, c, 0, 0.92, -2.24, N); m.box(1.7, 0.3, 0.07, c, 0, 0.92, -0.56, N); }
   if (o.extra) o.extra(m);
@@ -68,8 +69,8 @@ export class Coches {
   constructor(g, Mesher) {
     this.g = g; this.col = g.G.col; const M = g.G.mats, W = g.G.world; this.vid = new THREE.MeshLambertMaterial({ color: '#2b3a40', transparent: true, opacity: 0.55, depthWrite: false }); this.vid2 = new THREE.MeshLambertMaterial({ color: '#50666c', transparent: true, opacity: 0.26, depthWrite: false });
     const arma = (c, o, quien) => {
-      const G = new THREE.Group(), m = new Mesher(), T = o.t || 'sedan'; m.jitter = 0; carro(m, c, { ...o, hueco: 1, ruedas: false });
-      for (const s of quien || o.dos ? [0.36, -0.36] : [-0.36]) { m.box(0.5, 0.16, 0.5, '#4a3a30', s, 0.72, -0.24, { j: 0 }); m.at(s, 0.84, -0.46, 0, (m) => m.box(0.48, 0.44, 0.12, '#5a4638', 0, 0, 0, { j: 0 }), -0.14); } m.add(una('vol', () => new THREE.TorusGeometry(0.17, 0.016, 6, 18)), '#1c1e22', 0.36, 1.08, 0.36, { r: [-0.5, 0, 0], j: 0 });
+      const G = new THREE.Group(), m = new Mesher(), T = o.t || 'sedan'; m.jitter = 0; carro(m, c, { ...o, hueco: 1, abierto: !quien, ruedas: false });
+      if (!quien) dentro(m, o.int); else { for (const s of [0.36, -0.36]) { m.box(0.5, 0.16, 0.5, '#4a3a30', s, 0.72, -0.24, { j: 0 }); m.at(s, 0.84, -0.46, 0, (m) => m.box(0.48, 0.44, 0.12, '#5a4638', 0, 0, 0, { j: 0 }), -0.14); } m.add(una('vol', () => new THREE.TorusGeometry(0.17, 0.016, 6, 18)), '#1c1e22', 0.36, 1.08, 0.36, { r: [-0.5, 0, 0], j: 0 }); }
       if (quien) { const q = quien === 2; m.tube(0.19, 0.14, 0.42, q ? '#6b4a3a' : '#33383f', 0.36, 0.84, -0.3, { n: 10, s: [1, 1, 0.7] }); m.sph(0.17, q ? '#6b4a3a' : '#33383f', 0.36, 1.2, -0.3, { n: 10, s: [1.15, 0.5, 0.75] }); m.sph(0.1, '#a87f66', 0.36, 1.335, -0.27, { n: 12, s: [0.85, 1.12, 0.95] }); m.sph(0.108, q ? '#3a2a22' : '#26262a', 0.36, 1.37, -0.29, { n: 12, s: [0.95, 0.85, 1] }); for (const s of [-1, 1]) barra(m, [0.36 + s * 0.2, 1.16, -0.26], [0.36 + s * 0.13, 1.06, 0.26], 0.075, q ? '#6b4a3a' : '#33383f'); }
       const b = m.build(M); b.traverse((x) => { x.castShadow = true; x.userData.sinCaras = 1; }); G.add(b); const v = new THREE.Mesh(luna(T), quien ? this.vid : this.vid2); v.renderOrder = 2; G.add(v);
       const ru = [[0.8, 1.42], [-0.8, 1.42], [0.8, -1.42], [-0.8, -1.42]].map(([x, z]) => { const e = new THREE.Group(), q = new Mesher(); q.jitter = 0; rueda(q, 0, 0, 0); const r = q.build(M); r.traverse((x) => (x.userData.sinCaras = 1)); e.add(r); e.position.set(x, 0.35, z); G.add(e); return { e, r }; });
@@ -80,14 +81,14 @@ export class Coches {
     // el coche de Ada
     this.mio = arma('#3f6b60', { c2: '#e0d5b8' }, 0); this.caja = this.col.box(0, 0, 0.95, 2.35, 0, -9, -8, true); W.inter.push((this.e = { kind: 'coche', id: 'coche', x: 0, z: 0, y: 0, r: 2.9, label: 'El coche' })); this.en = ENTREGAS.map(([id, n, x, z, f]) => { const e = { kind: 'entrega', id, x, z, y: heightAt(x, z), r: 6, label: `Dejar las fiambreras`, off: true, n, f }; W.inter.push(e); return e; });
     // el taxi de Eddie, siempre en su sitio de la plaza
-    const tx = (this.taxi = arma('#dba52c', { c2: '#2f3a36', dos: 1, extra: (m) => { m.box(0.56, 0.17, 0.2, '#f3ead2', 0, 1.56, -0.1, { j: 0, mat: 'glow' }); m.box(0.6, 0.03, 0.24, '#26282c', 0, 1.53, -0.1, { j: 0 }); for (const s of [-1, 1]) for (let i = 0; i < 14; i++) m.box(0.012, 0.055, 0.1, i % 2 ? '#f0e6cf' : '#1d1f22', s * 0.926, 0.68, -1.3 + i * 0.1, { j: 0 }), m.box(0.012, 0.055, 0.1, i % 2 ? '#1d1f22' : '#f0e6cf', s * 0.926, 0.625, -1.3 + i * 0.1, { j: 0 }); m.sph(0.07, '#efe9dc', -0.1, 1.05, 0.62, { n: 10, s: [1, 0.85, 1.25] }); m.sph(0.045, '#3a3230', -0.1, 1.11, 0.7, { n: 8 }); } }, 0)); asienta(tx.G, ...TAXI); tx.ry = TAXI[2]; { const y = heightAt(TAXI[0], TAXI[1]); this.col.box(TAXI[0], TAXI[1], 0.95, 2.35, TAXI[2], y - 0.5, y + 1.35); }
+    const tx = (this.taxi = arma('#dba52c', { c2: '#2f3a36', int: { taxi: 1, tap: '#3f4a3c', tap2: '#55624d', puerta: '#4a4234' }, extra: (m) => { for (const s of [-1, 1]) for (let i = 0; i < 14; i++) m.box(0.012, 0.055, 0.1, i % 2 ? '#f0e6cf' : '#1d1f22', s * 0.926, 0.68, -1.3 + i * 0.1, { j: 0 }), m.box(0.012, 0.055, 0.1, i % 2 ? '#1d1f22' : '#f0e6cf', s * 0.926, 0.625, -1.3 + i * 0.1, { j: 0 }); } }, 0)); asienta(tx.G, ...TAXI); tx.ry = TAXI[2]; { const q = new Mesher(20); q.jitter = 0; tiritas(q); tx.tir = q.build(M); tx.tir.traverse((x) => (x.userData.sinCaras = 1)); tx.tir.visible = false; tx.G.add(tx.tir); } { const y = heightAt(TAXI[0], TAXI[1]); this.col.box(TAXI[0], TAXI[1], 0.95, 2.35, TAXI[2], y - 0.5, y + 1.35); }
     this.ruta = null; this.pon();
   }
   get S() { return this.g.S; }
   get on() { return !!this.g.coche; }
   sitio() { return (this.S.coche ||= { x: CASA_COCHE[0], z: CASA_COCHE[1], ry: CASA_COCHE[2], gas: 34 }); }
   // al empezar o al cambiar de partida
-  pon() { const g = this.g; g.coche = false; this.pinta(); this.reparte(); }
+  pon() { const g = this.g; g.coche = false; this.taxi.tir.visible = !!g.S?.flags?.numero; this.pinta(); this.reparte(); }
   pinta() { const q = this.sitio(), [rx] = asienta(this.mio.G, q.x, q.z, q.ry); this.mio.rx = rx; this.mio.v = 0; const c = this.caja, y = heightAt(q.x, q.z); this.col.mueve(c, q.x, q.z, q.ry, y - 0.5, y + 1.35); Object.assign(this.e, { x: q.x, z: q.z, y }); this.e.label = this.S.tools?.includes('coche') ? 'Subir al coche' : 'El coche de mi madre'; for (const e of this.en) e.off = !(this.S.rep && this.S.rep.id === e.id); }
   abierta() { return !!this.S.flags?.b_barro; }
   reparte() {  const R = (this.ruta = this.abierta() ? this.larga : this.corta), n = this.L.length, act = this.activo(); this.par = [...(this.abierta() ? [[-2.5, FONDA.z]] : []), R.c1, [34, 113], R.c0].map(([x, z]) => cerca(R, x, z)); this.L.forEach((c, i) => { c.s = act ? ((i + 0.37) * R.L) / n + ((this.S.day || 0) * 37) % R.L : this.par[i % this.par.length] - (i >= this.par.length ? 13 : 0); c.s = ((c.s % R.L) + R.L) % R.L; c.v = act ? 6 : 0; c.es = act ? 0 : 1e9; c.ult = act ? -1 : i % this.par.length; c.lat = 0; this.coloca(c, 0); }); }
