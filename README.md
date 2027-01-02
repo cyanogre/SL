@@ -110,6 +110,7 @@ Con Playwright disponible. Cada una se reparte sola en varios procesos.
 | Prueba | Qué comprueba |
 |---|---|
 | `node tests/misiones.mjs` | Juega la historia entera y todas las historias personales hasta el final |
+| `node tests/numero.mjs` | La carrera del número de Eddie no atraviesa nada, la cámara no se mete en el suelo y al saltarlo todo vuelve a su sitio |
 | `node tests/mesas.mjs` | Juega con los controles de verdad los minijuegos de manos: barra, cerradura, piedra, piano y órgano |
 | `node tests/caminos.mjs` | Va corriendo desde la plaza hasta cada lugar sin atascarse |
 | `node tests/cosas.mjs` | Usa todo lo que se puede usar, diciendo que sí y que no |

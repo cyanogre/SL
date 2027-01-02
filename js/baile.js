@@ -65,9 +65,12 @@ export const PASOS = {
   saluda(c, o = {}) { const p = base(), u = su(o.u ?? 1); p.bow = 1.15 * u; p.L = [0.03, 0, 0.16 * u, 0]; p.cz = -0.04 * u; p.ar = [-0.2, -0.35 - 0.75 * u, -0.35, 0.1, -0.5 * u - 0.1, -0.05 * u + 0.1, -1.5 * u - 0.3, -0.7 * u]; p.m = [0.15, 0.3]; return p; },
 };
 const mez = (a, b, k) => { const L = (x, y) => x + (y - x) * k; const o = {}; for (const q of ['cx', 'cy', 'cz', 'ti', 'gy', 'tw', 'bow']) o[q] = L(a[q], b[q]); for (const q of ['R', 'L', 'ar', 'm', 'look']) o[q] = a[q].map((v, i) => L(v, b[q][i])); return o; };
-// sigue una partitura [[c, paso, opciones], …] en orden: al llegar a cada entrada se mezcla en d unidades (media, si no dice otra cosa)
+// a qué paso va cada cosa: casi todo se baila al doble, un apoyo por golpe; las palmas y los zapatos ya van solos
+const VEL = { palmas: 1, claque: 2 }, paso = (n, c, o) => PASOS[n](c * (VEL[n] ?? 2), o);
+// sigue una partitura [[c, paso, opciones], …] en orden. Al llegar a cada entrada el cuerpo se agacha y los brazos salen disparados, se pasan un poco y vuelven
 export function sigue(P, c, d = 0.5) {
-  let i = P.length - 1; while (i > 0 && P[i][0] > c) i--; const [a, n, o = {}] = P[i], q = PASOS[n](c - (o.suelto ? a : 0), o), k = i ? su((c - a) / (o.d || d)) : 1; if (k >= 1) return q; const [b, m, e = {}] = P[i - 1], r = PASOS[m](c - (e.suelto ? b : 0), e), z = mez(r, q, k), alza = sin(PI * k);
-  for (const l of ['R', 'L']) if (Math.hypot(r[l][0] - q[l][0], r[l][2] - q[l][2]) > 0.05) z[l][1] += 0.05 * alza; return z; // al cambiar de paso, el pie se levanta en vez de arrastrarse
+  let i = P.length - 1; while (i > 0 && P[i][0] > c) i--; const [a, n, o = {}] = P[i], q = paso(n, c, o), D = (o.d || d) * 0.9, t = i ? (c - a) / D : 9; if (t >= 2.4) return q; const [b, m, e = {}] = P[i - 1], r = paso(m, c, e), k = su(t), z = mez(r, q, k), br = t < 2.4 ? 1 - Math.exp(-3.6 * t) * cos(3.1 * t) : 1, f = br * (1 - su((t - 1.6) / 0.8)) + su((t - 1.6) / 0.8); void b;
+  for (let j = 0; j < 8; j++) z.ar[j] = r.ar[j] + (q.ar[j] - r.ar[j]) * f; z.tw = r.tw + (q.tw - r.tw) * f; z.ti = r.ti + (q.ti - r.ti) * f; const alza = sin(PI * cl(t)); z.cy -= 0.035 * alza;
+  for (const l of ['R', 'L']) if (t < 1 && Math.hypot(r[l][0] - q[l][0], r[l][2] - q[l][2]) > 0.05) z[l][1] += 0.06 * alza; return z; // al cambiar de paso, el pie se levanta en vez de arrastrarse
 }
 export const cuerpo = (p, mas = {}) => ({ bal: p, bow: p.bow, arms: [...p.ar, ...p.m], look: p.look, coge: 1, ...mas });

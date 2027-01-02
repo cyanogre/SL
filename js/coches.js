@@ -115,7 +115,7 @@ export class Coches {
     if (!g.sala && g.mode !== 'title' && !this.on) ve(g.player.pos.x, g.player.pos.z, 0.35, 'leo'); for (const n of g.vec?.todos || []) if (!n.esp && !n.home && n.p.root.visible) ve(n.pos.x, n.pos.z, 0.3, n); for (const o of [...this.L, this.mio]) if (o !== c) { const x = o.G.position.x, z = o.G.position.z, r = o.ry ?? this.sitio().ry; for (const k of [-1.5, 0, 1.5]) ve(x + Math.sin(r) * k, z + Math.cos(r) * k, 0.95, o); } return [D, q];
   }
   update(dt) {
-    const g = this.g, R = this.ruta, act = this.activo(); if (!this.S.flags) return; if (g.hora.on) { this.ruido(dt, 1e9); return; }
+    if (this.quieto) return; /* los lleva numero.js */ const g = this.g, R = this.ruta, act = this.activo(); if (!this.S.flags) return; if (g.hora.on) { this.ruido(dt, 1e9); return; }
     if ((this.abierta() ? this.larga : this.corta) !== R && (g.sala || g.ui?.negro || g.auto)) return this.reparte();
     let cer = 1e9, qv = 0; const P = g.player.pos;
     for (const c of this.L) {
